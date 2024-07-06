@@ -23,7 +23,7 @@ public class EnchMod
     }
 
     public static ResourceLocation in(String path) {
-        return new ResourceLocation(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
     @SubscribeEvent

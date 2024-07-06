@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.NotchInfo;
+import team.lodestar.enchmod.common.item.component.NotchInfo;
 
 public class NotchTooltipComponent implements ClientTooltipComponent {
 
@@ -23,7 +23,7 @@ public class NotchTooltipComponent implements ClientTooltipComponent {
 
     @Override
     public int getWidth(Font pFont) {
-        return NOTCH_SIZE * notchInfo.getCapacity();
+        return NOTCH_SIZE * notchInfo.capacity();
     }
 
     @Override
@@ -33,9 +33,9 @@ public class NotchTooltipComponent implements ClientTooltipComponent {
 
     @Override
     public void renderImage(Font pFont, int pX, int pY, GuiGraphics pGuiGraphics) {
-        for (int i = 0; i < notchInfo.getCapacity(); i++) {
+        for (int i = 0; i < notchInfo.capacity(); i++) {
             int x = pX + i * NOTCH_SIZE;
-            ResourceLocation texture = i < notchInfo.getUsed() ? NOTCH_FILLED : NOTCH_EMPTY;
+            ResourceLocation texture = i < notchInfo.used() ? NOTCH_FILLED : NOTCH_EMPTY;
             pGuiGraphics.blitSprite(texture, x, pY, NOTCH_SIZE, NOTCH_SIZE);
         }
     }
