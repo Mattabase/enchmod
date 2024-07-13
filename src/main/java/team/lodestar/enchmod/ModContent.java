@@ -4,13 +4,13 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import team.lodestar.enchmod.common.item.component.NotchInfo;
+import team.lodestar.enchmod.common.item.component.ItemExperience;
+import team.lodestar.enchmod.common.item.component.EnchantSlots;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 
 public class ModContent {
@@ -24,9 +24,14 @@ public class ModContent {
         EnchMod.MOD_ID
     );
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<NotchInfo>> NOTCHES_COMPONENT = DATA_COMPONENTS.registerComponentType(
-        "notches",
-        builder -> builder.persistent(NotchInfo.CODEC)
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<EnchantSlots>> ENCHANT_SLOTS = DATA_COMPONENTS.registerComponentType(
+        "enchant_slots",
+        builder -> builder.persistent(EnchantSlots.CODEC)
+    );
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemExperience>> ITEM_EXPERIENCE = DATA_COMPONENTS.registerComponentType(
+        "experience",
+        builder -> builder.persistent(ItemExperience.CODEC)
     );
 
     public static final DeferredHolder<MenuType<?>, MenuType<NewEnchantingTableMenu>> NEW_ENCHANTING_TABLE_MENU_TYPE = MENU_TYPES.register(
@@ -38,6 +43,7 @@ public class ModContent {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
+        MENU_TYPES.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
     }
 }

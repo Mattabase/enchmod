@@ -1,0 +1,92 @@
+package team.lodestar.enchmod.client.screen;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.ModContent;
+import team.lodestar.enchmod.common.item.component.EnchantSlots;
+import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
+
+public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
+
+    private static final ResourceLocation BACKGROUND_1_TEXTURE = EnchMod.in("textures/gui/container/new_enchantment_table_1.png");
+    private static final ResourceLocation LAPIS_SLOT_TEXTURE = EnchMod.in("lapis_slot");
+    private static final ResourceLocation BOOK_CLOSED_TEXTURE = EnchMod.in("book_closed");
+    private static final ResourceLocation BOOK_OPEN_TEXTURE = EnchMod.in("book_open");
+    private static final ResourceLocation ENCHANT_SLOT_DISABLED_TEXTURE = EnchMod.in("enchant_slot_disabled");
+    private static final ResourceLocation ENCHANT_SLOT_EMPTY_TEXTURE = EnchMod.in("enchant_slot_empty");
+    private static final WidgetSprites ENCHANT_SLOT_UPGRADE_SPRITES = new WidgetSprites(
+        EnchMod.in("upgrade_button"),
+        EnchMod.in("upgrade_button_highlight")
+    );
+    private final Button upgradeButton;
+
+    private final NewEnchantingTableMenu menu;
+
+    public NewEnchantingTableScreen(NewEnchantingTableMenu container, Inventory inventory, Component title) {
+        super(container, inventory, title);
+
+        title = Component.literal("the better enchanting screen");
+        imageWidth = 176;
+        imageHeight = 235;
+        inventoryLabelY = 142;
+        menu = container;
+
+        upgradeButton = addRenderableWidget(new ImageButton(
+            0,
+            0,
+            18,
+            18,
+            ENCHANT_SLOT_UPGRADE_SPRITES,
+            button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.UPGRADE_BUTTON)
+        ));
+
+        containerTick(); // tick the screen once, otherwise we get a single frame where everything looks out of place
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
+        this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
+        super.render(graphics, pMouseX, pMouseY, pPartialTick);
+
+        this.renderTooltip(graphics, pMouseX, pMouseY);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics graphics, float pPartialTick, int pMouseX, int pMouseY) {
+        graphics.blit(BACKGROUND_1_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+
+        if (menu.getEnchantItemSlot().hasItem()) {
+            graphics.blitSprite(LAPIS_SLOT_TEXTURE, leftPos + menu.getLapisSlot().x - 1, topPos + menu.getLapisSlot().y, 18, 22);
+            graphics.blitSprite(BOOK_OPEN_TEXTURE, leftPos + 22, topPos + 10, 132, 69);
+            renderEnchantSlots(graphics);
+        }
+        else
+            graphics.blitSprite(BOOK_CLOSED_TEXTURE, leftPos + 53, topPos + 10, 69, 71);
+    }
+
+    private void renderEnchantSlots(GuiGraphics graphics) {
+        EnchantSlots slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS, new EnchantSlots(0));
+
+        for (int i = 0; i < EnchantSlots.MAX_SLOTS; i++) {
+            ResourceLocation texture = i < slots.count() ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
+            graphics.blitSprite(texture, leftPos + 7 + i * 18, topPos + menu.getEnchantItemSlot().y + 20, 18, 18);
+        }
+    }
+
+    @Override
+    protected void containerTick() {
+        menu.getLapisSlot().setActive(menu.getEnchantItemSlot().hasItem());
+
+        EnchantSlots slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS, new EnchantSlots(0));
+        upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && slots.count() < EnchantSlots.MAX_SLOTS;
+        upgradeButton.setX(leftPos + 7 + slots.count() * 18);
+        upgradeButton.setY(topPos + menu.getEnchantItemSlot().y + 20);
+    }
+}

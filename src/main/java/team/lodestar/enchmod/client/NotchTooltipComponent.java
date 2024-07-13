@@ -5,11 +5,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.item.component.NotchInfo;
+import team.lodestar.enchmod.common.item.component.EnchantSlots;
 
 public class NotchTooltipComponent implements ClientTooltipComponent {
 
-    private final NotchInfo notchInfo;
+    private final EnchantSlots enchantSlots;
 
     private static final ResourceLocation NOTCH_EMPTY = EnchMod.in("notch_empty");
     private static final ResourceLocation NOTCH_FILLED = EnchMod.in("notch_filled");
@@ -17,13 +17,13 @@ public class NotchTooltipComponent implements ClientTooltipComponent {
     private static final ResourceLocation NOTCH_CURSED_FILLED = EnchMod.in("notch_cursed_filled");
     private static final int NOTCH_SIZE = 8;
 
-    public NotchTooltipComponent(NotchInfo notchInfo) {
-        this.notchInfo = notchInfo;
+    public NotchTooltipComponent(EnchantSlots enchantSlots) {
+        this.enchantSlots = enchantSlots;
     }
 
     @Override
     public int getWidth(Font pFont) {
-        return NOTCH_SIZE * notchInfo.capacity();
+        return NOTCH_SIZE * enchantSlots.count();
     }
 
     @Override
@@ -33,9 +33,10 @@ public class NotchTooltipComponent implements ClientTooltipComponent {
 
     @Override
     public void renderImage(Font pFont, int pX, int pY, GuiGraphics pGuiGraphics) {
-        for (int i = 0; i < notchInfo.capacity(); i++) {
+        for (int i = 0; i < enchantSlots.count(); i++) {
             int x = pX + i * NOTCH_SIZE;
-            ResourceLocation texture = i < notchInfo.used() ? NOTCH_FILLED : NOTCH_EMPTY;
+            // TODO: replace with the condition to check if the notch should be filled or not
+            ResourceLocation texture = false ? NOTCH_FILLED : NOTCH_EMPTY;
             pGuiGraphics.blitSprite(texture, x, pY, NOTCH_SIZE, NOTCH_SIZE);
         }
     }

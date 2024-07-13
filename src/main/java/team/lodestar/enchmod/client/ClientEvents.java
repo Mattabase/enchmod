@@ -8,7 +8,7 @@ import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactori
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.item.component.NotchInfo;
+import team.lodestar.enchmod.common.item.component.EnchantSlots;
 
 public class ClientEvents {
 
@@ -17,11 +17,11 @@ public class ClientEvents {
 
         @SubscribeEvent
         public static void onTooltipGatherComponents(RenderTooltipEvent.GatherComponents event) {
-            if (!event.getItemStack().isEnchanted())
+            if (!event.getItemStack().has(ModContent.ENCHANT_SLOTS))
                 return;
 
-            NotchInfo notches = event.getItemStack().get(ModContent.NOTCHES_COMPONENT.get());
-            event.getTooltipElements().add(1, Either.right(notches));
+            EnchantSlots slots = event.getItemStack().get(ModContent.ENCHANT_SLOTS.get());
+            event.getTooltipElements().add(1, Either.right(slots));
         }
     }
 
@@ -30,7 +30,7 @@ public class ClientEvents {
 
         @SubscribeEvent
         public static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
-            event.register(NotchInfo.class, NotchTooltipComponent::new);
+            event.register(EnchantSlots.class, NotchTooltipComponent::new);
         }
     }
 }
