@@ -15,15 +15,18 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.ModContent;
+import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.item.component.EnchantSlots;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 
 public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     private final ContainerLevelAccess access;
+    private final int[] bookGrid = new int[18];
     public static final int ITEM_SLOT = 0;
     public static final int LAPIS_SLOT = 1;
     public static final int UPGRADE_BUTTON = 0;
+    public static final int REROLL_BUTTON = 1;
 
     public NewEnchantingTableMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, new ItemStackHandler(10), ContainerLevelAccess.NULL);
@@ -34,7 +37,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         this.access = access;
 
         addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 95, true, stack -> stack.isEnchantable() || stack.isEnchanted(), () -> getLapisSlot().setActive(true), () -> getLapisSlot().setActive(false)));
-        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 78, false, stack -> stack.is(Items.LAPIS_LAZULI)));
+        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 76, false, stack -> stack.is(Items.LAPIS_LAZULI)));
 
         for (int l = 0; l < 3; l++)
             for (int j1 = 0; j1 < 9; j1++)
@@ -43,18 +46,8 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         for (int l = 0; l < 9; l++)
             addSlot(new Slot(playerInventory, l, 8 + l * 18, 211));
 
-        addDataSlot(new DataSlot() {
-            @Override
-            public int get() {
-                return getEnchantItemSlot().getItem().getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(0)).xp();
-            }
-
-            @Override
-            public void set(int pValue) {
-                ItemExperience progress = getEnchantItemSlot().getItem().getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(pValue));
-                getEnchantItemSlot().getItem().set(ModContent.ITEM_EXPERIENCE, progress);
-            }
-        });
+        for (int i = 0; i < bookGrid.length; i++)
+            addDataSlot(DataSlot.shared(bookGrid, i));
     }
 
     @Override
@@ -95,7 +88,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         int itemXp = getEnchantItemSlot().getItem().getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(0)).xp();
         int unlockedSlots = getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS, new EnchantSlots(0)).count();
         int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
-        int playerXp = player.totalExperience;
+        int playerXp = ModUtils.getTotalExperience(player);
 
         if (playerXp < neededXp) {
             itemXp += playerXp;

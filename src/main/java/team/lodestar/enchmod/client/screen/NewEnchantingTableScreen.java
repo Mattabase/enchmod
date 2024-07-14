@@ -1,16 +1,20 @@
 package team.lodestar.enchmod.client.screen;
 
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModContent;
 import team.lodestar.enchmod.common.item.component.EnchantSlots;
+import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
@@ -21,11 +25,21 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private static final ResourceLocation BOOK_OPEN_TEXTURE = EnchMod.in("book_open");
     private static final ResourceLocation ENCHANT_SLOT_DISABLED_TEXTURE = EnchMod.in("enchant_slot_disabled");
     private static final ResourceLocation ENCHANT_SLOT_EMPTY_TEXTURE = EnchMod.in("enchant_slot_empty");
+    private static final ResourceLocation XP_BAR_DISABLED_TEXTURE = EnchMod.in("xp_bar_disabled");
+    private static final ResourceLocation XP_BAR_BACKGROUND_TEXTURE = EnchMod.in("xp_bar_background");
+    private static final ResourceLocation XP_BAR_FILL_TEXTURE = ResourceLocation.withDefaultNamespace("hud/experience_bar_progress");
     private static final WidgetSprites ENCHANT_SLOT_UPGRADE_SPRITES = new WidgetSprites(
         EnchMod.in("upgrade_button"),
         EnchMod.in("upgrade_button_highlight")
     );
+    private static final WidgetSprites REROLL_BUTTON_SPRITES = new WidgetSprites(
+        EnchMod.in("reroll_button"),
+        EnchMod.in("reroll_button_disabled"),
+        EnchMod.in("reroll_button"),
+        EnchMod.in("reroll_button_disabled")
+    );
     private final Button upgradeButton;
+    private final Button rerollButton;
 
     private final NewEnchantingTableMenu menu;
 
@@ -47,6 +61,15 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.UPGRADE_BUTTON)
         ));
 
+        rerollButton = addRenderableWidget(new ImageButton(
+            0,
+            0,
+            18,
+            18,
+            REROLL_BUTTON_SPRITES,
+            button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.REROLL_BUTTON)
+        ));
+
         containerTick(); // tick the screen once, otherwise we get a single frame where everything looks out of place
     }
 
@@ -61,10 +84,11 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     @Override
     protected void renderBg(GuiGraphics graphics, float pPartialTick, int pMouseX, int pMouseY) {
         graphics.blit(BACKGROUND_1_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        renderItemExperienceBar(graphics);
 
         if (menu.getEnchantItemSlot().hasItem()) {
             graphics.blitSprite(LAPIS_SLOT_TEXTURE, leftPos + menu.getLapisSlot().x - 1, topPos + menu.getLapisSlot().y, 18, 22);
-            graphics.blitSprite(BOOK_OPEN_TEXTURE, leftPos + 22, topPos + 10, 132, 69);
+            graphics.blitSprite(BOOK_OPEN_TEXTURE, leftPos + 22, topPos + 8, 132, 69);
             renderEnchantSlots(graphics);
         }
         else
@@ -80,6 +104,22 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
     }
 
+    private void renderItemExperienceBar(GuiGraphics graphics) {
+        int x = leftPos + 7;
+        int y = topPos + menu.getEnchantItemSlot().y + 39;
+        float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(0)).xp();
+        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS.get(), new EnchantSlots(0)).count();
+
+        if (!menu.getEnchantItemSlot().hasItem() || slots == EnchantSlots.MAX_SLOTS) {
+            graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);
+            return;
+        }
+
+        float neededXp = Config.slotUpgradeCosts[slots];
+        graphics.blitSprite(XP_BAR_BACKGROUND_TEXTURE, x, y, 162, 5);
+        graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (itemXp / neededXp * 162), 5);
+    }
+
     @Override
     protected void containerTick() {
         menu.getLapisSlot().setActive(menu.getEnchantItemSlot().hasItem());
@@ -88,5 +128,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && slots.count() < EnchantSlots.MAX_SLOTS;
         upgradeButton.setX(leftPos + 7 + slots.count() * 18);
         upgradeButton.setY(topPos + menu.getEnchantItemSlot().y + 20);
+
+        rerollButton.visible = menu.getLapisSlot().isActive();
+        rerollButton.active = rerollButton.visible && menu.getLapisSlot().hasItem();
+        rerollButton.setX(leftPos + menu.getLapisSlot().x + 19);
+        rerollButton.setY(topPos + menu.getLapisSlot().y);
     }
 }

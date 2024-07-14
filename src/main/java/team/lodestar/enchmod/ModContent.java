@@ -1,14 +1,18 @@
 package team.lodestar.enchmod;
 
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegistryBuilder;
+import team.lodestar.enchmod.common.EnchantmentShape;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.common.item.component.EnchantSlots;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
@@ -38,6 +42,11 @@ public class ModContent {
         "new_enchanting_menu",
         () -> new MenuType<>(NewEnchantingTableMenu::new, FeatureFlags.DEFAULT_FLAGS)
     );
+
+    public static final ResourceKey<Registry<EnchantmentShape>> ENCHANTMENT_SHAPE_REGISTRY_KEY = ResourceKey.createRegistryKey(EnchMod.in("enchantment_shape"));
+    public static final Registry<EnchantmentShape> ENCHANTMENT_SHAPE_REGISTRY = new RegistryBuilder<>(ENCHANTMENT_SHAPE_REGISTRY_KEY)
+        .sync(true)
+        .create();
 
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);

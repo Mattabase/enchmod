@@ -13,6 +13,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.registries.NewRegistryEvent;
 import org.slf4j.Logger;
 import team.lodestar.enchmod.client.screen.NewEnchantingTableScreen;
 
@@ -39,6 +40,11 @@ public class EnchMod
         @SubscribeEvent
         private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
             event.register(ModContent.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), NewEnchantingTableScreen::new);
+        }
+
+        @SubscribeEvent
+        private static void registerRegistries(NewRegistryEvent event) {
+            event.register(ModContent.ENCHANTMENT_SHAPE_REGISTRY);
         }
     }
 }
