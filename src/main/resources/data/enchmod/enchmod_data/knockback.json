@@ -1,0 +1,5 @@
+{
+  "registry_name" : "minecraft:knockback",
+  "shape_type" : "medium",
+  "texture" : "enchmod:enchant/knockback"
+}

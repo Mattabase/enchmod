@@ -69,7 +69,6 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
 
             String typeName = object.getAsJsonPrimitive("shape_type").getAsString();
             EnchantmentShape.Type shapeType = EnchantmentShape.getType(typeName);
-
             if (shapeType == null) {
                 EnchMod.LOGGER.info("\"{}\" is not a valid enchantment shape type", typeName);
                 continue;
