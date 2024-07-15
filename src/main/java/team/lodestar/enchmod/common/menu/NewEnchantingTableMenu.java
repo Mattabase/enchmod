@@ -1,11 +1,11 @@
 package team.lodestar.enchmod.common.menu;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -165,6 +165,17 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         switch (pId) {
             case UPGRADE_BUTTON -> upgradeButtonClicked(pPlayer);
             case REROLL_BUTTON -> rerollButtonClicked(pPlayer);
+            // otherwise, a rune brick was clicked
+            default -> {
+                int row = pId - 2;
+                int enchantmentId = bookRows[row];
+                Registry<Enchantment> enchantmentRegistry = pPlayer.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+                Enchantment selectedEnchantment = enchantmentRegistry.byId(enchantmentId);
+                Holder<Enchantment> enchantmentHolder = enchantmentRegistry.wrapAsHolder(selectedEnchantment);
+                getEnchantItemSlot().getItem().enchant(enchantmentHolder, 1);
+
+                bookRows[row] = -1;
+            }
         }
 
         return super.clickMenuButton(pPlayer, pId);

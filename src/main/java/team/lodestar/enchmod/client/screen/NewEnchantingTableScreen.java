@@ -105,8 +105,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             graphics.blitSprite(BOOK_OPEN_TEXTURE, leftPos + 22, topPos + 8, 132, 69);
             renderEnchantSlots(graphics);
         }
-        else
+        else {
             graphics.blitSprite(BOOK_CLOSED_TEXTURE, leftPos + 53, topPos + 10, 69, 71);
+            removeBookWidgets();
+        }
     }
 
     private void renderEnchantSlots(GuiGraphics graphics) {
@@ -155,15 +157,18 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     private void onReroll() {
-        // remove current book widgets
-        for (AbstractWidget widget : bookGridWidgets)
-            removeWidget(widget);
-
         createNewBookWidgets();
     }
 
-    private void createNewBookWidgets() {
+    private void removeBookWidgets() {
+        for (AbstractWidget widget : bookGridWidgets)
+            removeWidget(widget);
+
         bookGridWidgets.clear();
+    }
+
+    private void createNewBookWidgets() {
+        removeBookWidgets();
 
         int[] bookRows = menu.getBookRows();
 
@@ -189,7 +194,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     enchantmentShape.shapeType().getWidth() * 16,
                     16,
                     new WidgetSprites(enchantmentShape.icon(), enchantmentShape.icon()),
-                    button -> applyEnchantment(finalI)
+                    button -> {
+                        applyEnchantment(finalI);
+                        removeWidget(button);
+                    }
                 )
             );
         }
