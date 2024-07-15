@@ -175,9 +175,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             int enchantmentId = bookRows[i];
             RegistryAccess registryAccess = getMinecraft().player.registryAccess();
             EnchantmentShape enchantmentShape = NewEnchantmentDataReloadListener.getEnchantmentShape(registryAccess, enchantmentId);
-            if (enchantmentShape == null) { //TODO: might not be needed..
-                continue;
-            }
             int x = leftPos + (i < bookRows.length / 2 ? 30 : 97);
             int y = topPos + 14 + (i % (bookRows.length / 2) * 18);
 
