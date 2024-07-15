@@ -41,10 +41,5 @@ public class EnchMod
         private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
             event.register(ModContent.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), NewEnchantingTableScreen::new);
         }
-
-        @SubscribeEvent
-        private static void registerRegistries(NewRegistryEvent event) {
-            event.register(ModContent.ENCHANTMENT_SHAPE_REGISTRY);
-        }
     }
 }

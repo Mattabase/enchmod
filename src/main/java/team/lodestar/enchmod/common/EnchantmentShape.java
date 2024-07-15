@@ -1,9 +1,10 @@
 package team.lodestar.enchmod.common;
 
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.resources.ResourceLocation;
 
-public record EnchantmentShape(ResourceKey<Enchantment> enchantment, Type shapeType) {
+public record EnchantmentShape(Type shapeType, ResourceLocation icon) {
+
+    public static int MAX_WIDTH = 3;
 
     public enum Type {
         SMALL(1), MEDIUM(2), LARGE(3);

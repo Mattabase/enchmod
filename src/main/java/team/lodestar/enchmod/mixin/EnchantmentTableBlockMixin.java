@@ -3,7 +3,6 @@ package team.lodestar.enchmod.mixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
@@ -16,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
-import team.lodestar.enchmod.common.EnchantingTableAccess;
+import team.lodestar.enchmod.accessor.EnchantingTableAccess;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 
 @Mixin(EnchantingTableBlock.class)

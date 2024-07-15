@@ -1,5 +1,9 @@
 package team.lodestar.enchmod.common.menu;
 
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,6 +14,7 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -19,10 +24,16 @@ import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.item.component.EnchantSlots;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+
 public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     private final ContainerLevelAccess access;
-    private final int[] bookGrid = new int[18];
+    private final Random rand = new Random();
+    private final int[] bookRows = new int[6];
+    private int syncCounter = 0; // used so that the client-side screen knows when a reroll happened
     public static final int ITEM_SLOT = 0;
     public static final int LAPIS_SLOT = 1;
     public static final int UPGRADE_BUTTON = 0;
@@ -37,7 +48,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         this.access = access;
 
         addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 95, true, stack -> stack.isEnchantable() || stack.isEnchanted(), () -> getLapisSlot().setActive(true), () -> getLapisSlot().setActive(false)));
-        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 76, false, stack -> stack.is(Items.LAPIS_LAZULI)));
+        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 76, getEnchantItemSlot().hasItem(), stack -> stack.is(Items.LAPIS_LAZULI)));
 
         for (int l = 0; l < 3; l++)
             for (int j1 = 0; j1 < 9; j1++)
@@ -46,8 +57,20 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         for (int l = 0; l < 9; l++)
             addSlot(new Slot(playerInventory, l, 8 + l * 18, 211));
 
-        for (int i = 0; i < bookGrid.length; i++)
-            addDataSlot(DataSlot.shared(bookGrid, i));
+        for (int i = 0; i < bookRows.length; i++)
+            addDataSlot(DataSlot.shared(bookRows, i));
+
+        addDataSlot(new DataSlot() {
+            @Override
+            public int get() {
+                return syncCounter;
+            }
+
+            @Override
+            public void set(int pValue) {
+                syncCounter = pValue;
+            }
+        });
     }
 
     @Override
@@ -57,26 +80,27 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         if (!quickMovedSlot.hasItem())
             return ItemStack.EMPTY;
 
-        ItemStack movedStack = quickMovedSlot.getItem();
+        ItemStack rawStack = quickMovedSlot.getItem();
+        ItemStack movedStack = rawStack.copy();
 
         if (quickMovedSlotIndex == LAPIS_SLOT || quickMovedSlotIndex == ITEM_SLOT) {
-            if (!moveItemStackTo(movedStack, 1, 37, true))
+            if (!moveItemStackTo(rawStack, 1, 38, true))
                 return ItemStack.EMPTY;
         }
         else {
-            if (movedStack.getItem() == Items.LAPIS_LAZULI && getLapisSlot().isActive()) {
-                if (!moveItemStackTo(movedStack, LAPIS_SLOT, LAPIS_SLOT + 1, false))
+            if (rawStack.getItem() == Items.LAPIS_LAZULI && getLapisSlot().isActive()) {
+                if (!moveItemStackTo(rawStack, LAPIS_SLOT, LAPIS_SLOT + 1, false))
                     return ItemStack.EMPTY;
             }
-            else if (movedStack.isEnchantable() || movedStack.isEnchanted()) {
-                if (!moveItemStackTo(movedStack, ITEM_SLOT, ITEM_SLOT + 1, false))
+            else if (rawStack.isEnchantable() || rawStack.isEnchanted()) {
+                if (!moveItemStackTo(rawStack, ITEM_SLOT, ITEM_SLOT + 1, false))
                     return ItemStack.EMPTY;
             }
             else
                 return ItemStack.EMPTY;
         }
 
-        if (movedStack.isEmpty())
+        if (rawStack.isEmpty())
             quickMovedSlot.set(ItemStack.EMPTY);
         else
             quickMovedSlot.setChanged();
@@ -104,10 +128,43 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         getEnchantItemSlot().getItem().set(ModContent.ENCHANT_SLOTS.get(), new EnchantSlots(unlockedSlots));
     }
 
+    private void rerollButtonClicked(Player player) {
+        getLapisSlot().remove(1);
+        rollRandomEnchantments(player.registryAccess());
+        notifyClientOfReroll();
+    }
+
+    private void rollRandomEnchantments(RegistryAccess registryAccess) {
+        int[] rows = new int[bookRows.length];
+        Arrays.fill(rows, -1);
+
+        int runesLeft = rand.nextInt(1, 5);
+        while (runesLeft > 0) {
+            int i = rand.nextInt(rows.length);
+
+            if (rows[i] != -1)
+                continue;
+
+            List<ResourceKey<Enchantment>> possibleEnchants = ModContent.ENCHANTMENT_SHAPES.keySet().stream().toList();
+            Registry<Enchantment> enchantmentRegistry = registryAccess.registryOrThrow(Registries.ENCHANTMENT);
+            rows[i] = enchantmentRegistry.getId(possibleEnchants.get(rand.nextInt(possibleEnchants.size())));
+            runesLeft--;
+        }
+
+        System.arraycopy(rows, 0, bookRows, 0, rows.length);
+    }
+
+    // this method's name is a little misleading. the client receives the reroll info via bookGrid's dataslots,
+    // but we need the client to execute some code the moment they receive the update. syncCounter is for that
+    private void notifyClientOfReroll() {
+        syncCounter++;
+    }
+
     @Override
     public boolean clickMenuButton(Player pPlayer, int pId) {
         switch (pId) {
             case UPGRADE_BUTTON -> upgradeButtonClicked(pPlayer);
+            case REROLL_BUTTON -> rerollButtonClicked(pPlayer);
         }
 
         return super.clickMenuButton(pPlayer, pId);
@@ -124,5 +181,13 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public ModularSlotItemHandler getLapisSlot() {
         return (ModularSlotItemHandler) slots.get(LAPIS_SLOT);
+    }
+
+    public int getSyncCounter() {
+        return syncCounter;
+    }
+
+    public int[] getBookRows() {
+        return bookRows;
     }
 }

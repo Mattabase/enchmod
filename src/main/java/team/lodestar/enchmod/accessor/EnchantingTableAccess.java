@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common;
+package team.lodestar.enchmod.accessor;
 
 import net.neoforged.neoforge.items.IItemHandler;
 

@@ -7,15 +7,25 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModContent;
+import team.lodestar.enchmod.common.EnchantmentShape;
 import team.lodestar.enchmod.common.item.component.EnchantSlots;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
@@ -38,10 +48,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         EnchMod.in("reroll_button"),
         EnchMod.in("reroll_button_disabled")
     );
+    private static final Random rand = new Random();
+
     private final Button upgradeButton;
     private final Button rerollButton;
+    private List<AbstractWidget> bookGridWidgets = new ArrayList<>();
 
     private final NewEnchantingTableMenu menu;
+    private int clientSideSyncCounter = 0;
 
     public NewEnchantingTableScreen(NewEnchantingTableMenu container, Inventory inventory, Component title) {
         super(container, inventory, title);
@@ -133,5 +147,59 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         rerollButton.active = rerollButton.visible && menu.getLapisSlot().hasItem();
         rerollButton.setX(leftPos + menu.getLapisSlot().x + 19);
         rerollButton.setY(topPos + menu.getLapisSlot().y);
+
+        if (menu.getSyncCounter() != clientSideSyncCounter) {
+            clientSideSyncCounter = menu.getSyncCounter();
+            onReroll();
+        }
+    }
+
+    private void onReroll() {
+        // remove current book widgets
+        for (AbstractWidget widget : bookGridWidgets)
+            removeWidget(widget);
+
+        createNewBookWidgets();
+    }
+
+    private void createNewBookWidgets() {
+        bookGridWidgets.clear();
+
+        int[] bookRows = menu.getBookRows();
+
+        for (int i = 0; i < bookRows.length; i++) {
+            if (bookRows[i] < 0)
+                continue;
+
+            int enchantmentId = bookRows[i];
+            Registry<Enchantment> enchantmentRegistry = minecraft.player.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+            ResourceKey<Enchantment> enchantment = enchantmentRegistry.getResourceKey(enchantmentRegistry.byId(enchantmentId)).get();
+            EnchantmentShape enchantmentShape = ModContent.ENCHANTMENT_SHAPES.get(enchantment);
+
+            int x = leftPos + (i < bookRows.length / 2 ? 30 : 97);
+            int y = topPos + 14 + (i % (bookRows.length / 2) * 18);
+
+            x += 16 * rand.nextInt(0, 1 + (EnchantmentShape.MAX_WIDTH - enchantmentShape.shapeType().getWidth()));
+
+            int finalI = i;
+            bookGridWidgets.add(
+                new ImageButton(
+                    x,
+                    y,
+                    enchantmentShape.shapeType().getWidth() * 16,
+                    16,
+                    new WidgetSprites(enchantmentShape.icon(), enchantmentShape.icon()),
+                    button -> applyEnchantment(finalI)
+                )
+            );
+        }
+
+        for (AbstractWidget widget : bookGridWidgets)
+            addRenderableWidget(widget);
+    }
+
+    private void applyEnchantment(int row) {
+        // first 2 buttons are reserved, so handle 2 + row
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 2 + row);
     }
 }
