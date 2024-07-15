@@ -150,11 +150,8 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             List<ResourceKey<Enchantment>> possibleEnchants = NewEnchantmentDataReloadListener.ENCHANTMENT_DATA.keySet().stream().toList();
             Registry<Enchantment> enchantmentRegistry = registryAccess.registryOrThrow(Registries.ENCHANTMENT);
             ResourceKey<Enchantment> key = possibleEnchants.get(rand.nextInt(possibleEnchants.size()));
-            EnchantmentShape shape = NewEnchantmentDataReloadListener.getValidEnchantmentShape(registryAccess, key);
-            if (shape != null) { //TODO: maybe this isn't needed? the above method throws an exception so..
-                rows[i] = enchantmentRegistry.getId(key);
-                runesLeft--;
-            }
+            rows[i] = enchantmentRegistry.getId(key);
+            runesLeft--;
         }
 
         System.arraycopy(rows, 0, bookRows, 0, rows.length);

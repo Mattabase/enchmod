@@ -5,16 +5,11 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModContent;
@@ -26,7 +21,6 @@ import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.Random;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
@@ -180,7 +174,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
             int enchantmentId = bookRows[i];
             RegistryAccess registryAccess = getMinecraft().player.registryAccess();
-            EnchantmentShape enchantmentShape = NewEnchantmentDataReloadListener.getValidEnchantmentShape(registryAccess, enchantmentId);
+            EnchantmentShape enchantmentShape = NewEnchantmentDataReloadListener.getEnchantmentShape(registryAccess, enchantmentId);
             if (enchantmentShape == null) { //TODO: might not be needed..
                 continue;
             }
