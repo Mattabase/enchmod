@@ -2,7 +2,6 @@ package team.lodestar.enchmod;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModLoadingContext;
@@ -10,13 +9,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
 import org.slf4j.Logger;
-import team.lodestar.enchmod.client.screen.NewEnchantingTableScreen;
+import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 @Mod(EnchMod.MOD_ID)

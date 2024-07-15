@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.screen;
+package team.lodestar.enchmod.client.screen.enchanting;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -167,6 +167,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         removeBookWidgets();
 
         int[] bookRows = menu.getBookRows();
+        boolean[][] occupied = new boolean[3][6];
 
         for (int i = 0; i < bookRows.length; i++) {
             if (bookRows[i] < 0)
@@ -178,7 +179,12 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             int x = leftPos + (i < bookRows.length / 2 ? 30 : 97);
             int y = topPos + 14 + (i % (bookRows.length / 2) * 18);
 
-            x += 16 * rand.nextInt(0, 1 + (EnchantmentShape.MAX_WIDTH - enchantmentShape.shapeType().getWidth()));
+            int offset = rand.nextInt(0, 1 + (EnchantmentShape.MAX_WIDTH - enchantmentShape.shapeType().getWidth()));
+
+            for (int j = offset; j < offset + enchantmentShape.shapeType().getWidth(); j++)
+                occupied[i % (bookRows.length / 2)][j + (i < bookRows.length / 2 ? 0 : 3)] = true;
+
+            x += 16 * offset;
 
             int finalI = i;
             bookGridWidgets.add(
@@ -196,8 +202,43 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             );
         }
 
+        fillWithScribbles(occupied);
+
         for (AbstractWidget widget : bookGridWidgets)
             addRenderableWidget(widget);
+    }
+
+    private void fillWithScribbles(boolean[][] occupied) {
+        int attempts = rand.nextInt(5, 10);
+
+        outerLoop:
+        for (int i = 0; i < attempts; i++) {
+            int x = rand.nextInt(6);
+            int y = rand.nextInt(3);
+            int type = rand.nextInt(1);
+
+            if (type == 0) {
+                int width = rand.nextInt(1, 3);
+
+                for (int j = x; j < x + width; j++) {
+                    if (j >= 6 || occupied[y][j])
+                        continue outerLoop;
+                }
+
+                for (int j = x; j < x + width; j++)
+                    occupied[y][j] = true;
+
+                bookGridWidgets.add(new DoodleWidget(
+                    leftPos + (x < 3 ? 30 : 97) + (x % 3) * 16,
+                    topPos + 14 + y * 18,
+                    width * 16,
+                    16,
+                    Component.empty(),
+                    width
+                ));
+            }
+        }
+
     }
 
     private void applyEnchantment(int row) {
