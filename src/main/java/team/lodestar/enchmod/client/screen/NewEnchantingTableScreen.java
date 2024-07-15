@@ -8,6 +8,7 @@ import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -21,6 +22,7 @@ import team.lodestar.enchmod.common.EnchantmentShape;
 import team.lodestar.enchmod.common.item.component.EnchantSlots;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
+import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -172,10 +174,11 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 continue;
 
             int enchantmentId = bookRows[i];
-            Registry<Enchantment> enchantmentRegistry = minecraft.player.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
-            ResourceKey<Enchantment> enchantment = enchantmentRegistry.getResourceKey(enchantmentRegistry.byId(enchantmentId)).get();
-            EnchantmentShape enchantmentShape = ModContent.ENCHANTMENT_SHAPES.get(enchantment);
-
+            RegistryAccess registryAccess = getMinecraft().player.registryAccess();
+            EnchantmentShape enchantmentShape = NewEnchantmentDataReloadListener.getValidEnchantmentShape(registryAccess, enchantmentId);
+            if (enchantmentShape == null) { //TODO: might not be needed..
+                continue;
+            }
             int x = leftPos + (i < bookRows.length / 2 ? 30 : 97);
             int y = topPos + 14 + (i % (bookRows.length / 2) * 18);
 

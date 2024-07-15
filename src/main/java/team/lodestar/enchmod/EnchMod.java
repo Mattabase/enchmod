@@ -11,17 +11,19 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import org.slf4j.Logger;
 import team.lodestar.enchmod.client.screen.NewEnchantingTableScreen;
+import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 @Mod(EnchMod.MOD_ID)
 public class EnchMod
 {
     public static final String MOD_ID = "enchmod";
-    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public EnchMod(IEventBus modEventBus)
     {
@@ -40,6 +42,15 @@ public class EnchMod
         @SubscribeEvent
         private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
             event.register(ModContent.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), NewEnchantingTableScreen::new);
+        }
+    }
+
+    @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
+    static class ForgeEvents {
+
+        @SubscribeEvent
+        public static void registerListeners(AddReloadListenerEvent event) {
+            NewEnchantmentDataReloadListener.register(event);
         }
     }
 }

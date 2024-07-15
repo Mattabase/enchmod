@@ -6,13 +6,29 @@ public record EnchantmentShape(Type shapeType, ResourceLocation icon) {
 
     public static int MAX_WIDTH = 3;
 
-    public enum Type {
-        SMALL(1), MEDIUM(2), LARGE(3);
+    public static Type getType(String name) {
+        for (Type value : Type.values()) {
+            if (value.name.equals(name)) {
+                return value;
+            }
+        }
+        return null;
+    }
 
+    public enum Type {
+        SMALL("small", 1), MEDIUM("medium", 2), LARGE("large", 3);
+
+        private final String name;
         private final int width;
 
-        Type(int width) {
+        Type(String name, int width) {
+            this.name = name;
             this.width = width;
+
+        }
+
+        public String getName() {
+            return name;
         }
 
         public int getWidth() {

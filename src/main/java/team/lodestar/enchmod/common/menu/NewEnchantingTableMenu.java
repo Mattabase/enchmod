@@ -5,7 +5,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -20,9 +19,11 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.ModContent;
+import team.lodestar.enchmod.common.EnchantmentShape;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.item.component.EnchantSlots;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
+import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 import java.util.Arrays;
 import java.util.List;
@@ -145,10 +146,14 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             if (rows[i] != -1)
                 continue;
 
-            List<ResourceKey<Enchantment>> possibleEnchants = ModContent.ENCHANTMENT_SHAPES.keySet().stream().toList();
+            List<ResourceKey<Enchantment>> possibleEnchants = NewEnchantmentDataReloadListener.ENCHANTMENT_DATA.keySet().stream().toList();
             Registry<Enchantment> enchantmentRegistry = registryAccess.registryOrThrow(Registries.ENCHANTMENT);
-            rows[i] = enchantmentRegistry.getId(possibleEnchants.get(rand.nextInt(possibleEnchants.size())));
-            runesLeft--;
+            ResourceKey<Enchantment> key = possibleEnchants.get(rand.nextInt(possibleEnchants.size()));
+            EnchantmentShape shape = NewEnchantmentDataReloadListener.getValidEnchantmentShape(registryAccess, key);
+            if (shape != null) { //TODO: maybe this isn't needed? the above method throws an exception so..
+                rows[i] = enchantmentRegistry.getId(key);
+                runesLeft--;
+            }
         }
 
         System.arraycopy(rows, 0, bookRows, 0, rows.length);

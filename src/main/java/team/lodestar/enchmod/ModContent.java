@@ -45,13 +45,6 @@ public class ModContent {
         () -> new MenuType<>(NewEnchantingTableMenu::new, FeatureFlags.DEFAULT_FLAGS)
     );
 
-    public static final Map<ResourceKey<Enchantment>, EnchantmentShape> ENCHANTMENT_SHAPES = Map.ofEntries(
-        Map.entry(Enchantments.FIRE_ASPECT, new EnchantmentShape(EnchantmentShape.Type.MEDIUM, EnchMod.in("enchant/fire_aspect"))),
-        Map.entry(Enchantments.INFINITY, new EnchantmentShape(EnchantmentShape.Type.LARGE, EnchMod.in("enchant/infinity"))),
-        Map.entry(Enchantments.POWER, new EnchantmentShape(EnchantmentShape.Type.SMALL, EnchMod.in("enchant/power"))),
-        Map.entry(Enchantments.PROTECTION, new EnchantmentShape(EnchantmentShape.Type.SMALL, EnchMod.in("enchant/protection")))
-    );
-
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
