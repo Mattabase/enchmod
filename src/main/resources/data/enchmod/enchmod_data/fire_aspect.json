@@ -1,5 +1,5 @@
 {
   "registry_name" : "minecraft:fire_aspect",
-  "shape_type" : "large",
+  "shape_type" : "medium",
   "texture" : "enchmod:enchant/fire_aspect"
 }

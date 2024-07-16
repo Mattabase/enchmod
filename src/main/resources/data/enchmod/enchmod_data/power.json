@@ -1,5 +1,5 @@
 {
   "registry_name" : "minecraft:power",
-  "shape_type" : "large",
-  "texture" : "enchmod:enchant/infinity"
+  "shape_type" : "small",
+  "texture" : "enchmod:enchant/power"
 }

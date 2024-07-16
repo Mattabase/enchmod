@@ -1,10 +1,7 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
@@ -33,6 +30,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private static final ResourceLocation ENCHANT_SLOT_EMPTY_TEXTURE = EnchMod.in("enchant_slot_empty");
     private static final ResourceLocation XP_BAR_DISABLED_TEXTURE = EnchMod.in("xp_bar_disabled");
     private static final ResourceLocation XP_BAR_BACKGROUND_TEXTURE = EnchMod.in("xp_bar_background");
+    private static final ResourceLocation EMPTY_SCRIBBLE_TEXTURE = EnchMod.in("empty_scribble");
     private static final ResourceLocation XP_BAR_FILL_TEXTURE = ResourceLocation.withDefaultNamespace("hud/experience_bar_progress");
     private static final WidgetSprites ENCHANT_SLOT_UPGRADE_SPRITES = new WidgetSprites(
         EnchMod.in("upgrade_button"),
@@ -209,16 +207,25 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     private void fillWithScribbles(boolean[][] occupied) {
-        int attempts = rand.nextInt(5, 10);
+        int attempts = rand.nextInt(15, 30);
+        boolean[] rowHasDoodle = new boolean[menu.getBookRows().length];
 
         outerLoop:
         for (int i = 0; i < attempts; i++) {
-            int x = rand.nextInt(6);
             int y = rand.nextInt(3);
-            int type = rand.nextInt(1);
+            int roll = rand.nextInt(10);
 
-            if (type == 0) {
+            if (roll < 2) {
                 int width = rand.nextInt(1, 3);
+                int x = switch (width) {
+                    case 1 -> rand.nextInt(6);
+                    case 2 -> new int[] { 0, 1, 3, 4 }[rand.nextInt(4)];
+                    case 3 -> rand.nextBoolean() ? 0 : 3;
+                    default -> throw new IllegalStateException("Illegal width: " + width);
+                };
+
+                if (rowHasDoodle[(x < 3 ? 0 : 3) + y])
+                    continue;
 
                 for (int j = x; j < x + width; j++) {
                     if (j >= 6 || occupied[y][j])
@@ -228,17 +235,42 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 for (int j = x; j < x + width; j++)
                     occupied[y][j] = true;
 
+                rowHasDoodle[(x < 3 ? 0 : 3) + y] = true;
                 bookGridWidgets.add(new DoodleWidget(
                     leftPos + (x < 3 ? 30 : 97) + (x % 3) * 16,
                     topPos + 14 + y * 18,
                     width * 16,
                     16,
-                    Component.empty(),
                     width
+                ));
+            }
+            else {
+                int x = rand.nextInt(6);
+                if (occupied[y][x])
+                    continue;
+
+                occupied[y][x] = true;
+
+                bookGridWidgets.add(new RuneScribbleWidget(
+                    leftPos + 1 + (x < 3 ? 30 : 97) + (x % 3) * 16,
+                    topPos + 15 + y * 18,
+                    width * 16,
+                    16
                 ));
             }
         }
 
+        for (int y = 0; y < occupied.length; y++) {
+            for (int x = 0; x < occupied[y].length; x++) {
+                if (occupied[y][x])
+                    continue;
+
+                ImageWidget empty = ImageWidget.sprite(16, 16, EMPTY_SCRIBBLE_TEXTURE);
+                empty.setX(leftPos + (x < 3 ? 30 : 97) + (x % 3) * 16);
+                empty.setY(topPos + 14 + y * 18);
+                bookGridWidgets.add(empty);
+            }
+        }
     }
 
     private void applyEnchantment(int row) {

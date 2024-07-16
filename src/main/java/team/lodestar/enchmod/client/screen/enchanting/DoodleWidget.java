@@ -16,8 +16,8 @@ public class DoodleWidget extends AbstractWidget {
     private final int width;
     private final int variant;
 
-    public DoodleWidget(int pX, int pY, int pWidth, int pHeight, Component pMessage, int width) {
-        super(pX, pY, pWidth, pHeight, pMessage);
+    public DoodleWidget(int pX, int pY, int pWidth, int pHeight, int width) {
+        super(pX, pY, pWidth, pHeight, Component.empty());
 
         this.width = width;
         this.variant = random.nextInt(switch (width) {
