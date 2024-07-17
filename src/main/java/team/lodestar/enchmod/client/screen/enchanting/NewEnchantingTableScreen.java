@@ -31,7 +31,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private static final ResourceLocation XP_BAR_DISABLED_TEXTURE = EnchMod.in("xp_bar_disabled");
     private static final ResourceLocation XP_BAR_BACKGROUND_TEXTURE = EnchMod.in("xp_bar_background");
     private static final ResourceLocation EMPTY_SCRIBBLE_TEXTURE = EnchMod.in("empty_scribble");
-    private static final ResourceLocation XP_BAR_FILL_TEXTURE = ResourceLocation.withDefaultNamespace("hud/experience_bar_progress");
+    private static final ResourceLocation XP_BAR_FILL_TEXTURE = EnchMod.in("xp_bar_fill");
     private static final WidgetSprites ENCHANT_SLOT_UPGRADE_SPRITES = new WidgetSprites(
         EnchMod.in("upgrade_button"),
         EnchMod.in("upgrade_button_highlight")
