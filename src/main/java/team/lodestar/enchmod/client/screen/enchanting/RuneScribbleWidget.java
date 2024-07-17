@@ -20,7 +20,7 @@ public class RuneScribbleWidget extends AbstractWidget {
         super(x, y, width, height, Component.empty());
 
         Arrays.fill(variants, -1);
-        int scribbles = rand.nextInt(1, variants.length);
+        int scribbles = rand.nextInt(2, variants.length);
 
         for (int i = 0; i < scribbles; i++)
             variants[i] = rand.nextInt(25);

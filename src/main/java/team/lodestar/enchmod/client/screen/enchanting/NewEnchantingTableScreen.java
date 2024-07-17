@@ -218,7 +218,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             if (roll < 2) {
                 int width = rand.nextInt(1, 3);
                 int x = switch (width) {
-                    case 1 -> rand.nextInt(6);
+                    case 1 -> new int[] { 0, 2, 3, 5 }[rand.nextInt(4)];
                     case 2 -> new int[] { 0, 1, 3, 4 }[rand.nextInt(4)];
                     case 3 -> rand.nextBoolean() ? 0 : 3;
                     default -> throw new IllegalStateException("Illegal width: " + width);
