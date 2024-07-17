@@ -12,7 +12,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.EnchantmentShape;
+import team.lodestar.enchmod.common.EnchantmentBrick;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +20,7 @@ import java.util.NoSuchElementException;
 
 public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadListener {
 
-    public static final Map<ResourceKey<Enchantment>, EnchantmentShape> ENCHANTMENT_DATA = new HashMap<>();
+    public static final Map<ResourceKey<Enchantment>, EnchantmentBrick> ENCHANTMENT_DATA = new HashMap<>();
 
     private static final Gson GSON = (new GsonBuilder()).create();
 
@@ -32,7 +32,7 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
         event.addListener(new NewEnchantmentDataReloadListener());
     }
 
-    public static EnchantmentShape getEnchantmentShape(RegistryAccess access, int id) {
+    public static EnchantmentBrick getEnchantmentShape(RegistryAccess access, int id) {
         return getEnchantmentShape(access.registryOrThrow(Registries.ENCHANTMENT), id);
     }
 
@@ -41,7 +41,7 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
      * The enchantment registry will always contain a key for the enchantment variable assuming it isn't null, no need to worry about unsafe optional get call
      */
     @SuppressWarnings("OptionalGetWithoutIsPresent")
-    public static EnchantmentShape getEnchantmentShape(Registry<Enchantment> registry, int id) {
+    public static EnchantmentBrick getEnchantmentShape(Registry<Enchantment> registry, int id) {
         Enchantment enchantment = registry.byId(id);
         if (enchantment == null) {
             throw new NoSuchElementException("Enchantment with numeral id: \"" + id + "\" does not exist. This is most likely a networking error");
@@ -49,7 +49,7 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
         return getEnchantmentShape(registry.getResourceKey(enchantment).get());
     }
 
-    public static EnchantmentShape getEnchantmentShape(ResourceKey<Enchantment> key) {
+    public static EnchantmentBrick getEnchantmentShape(ResourceKey<Enchantment> key) {
         return ENCHANTMENT_DATA.get(key);
     }
 
@@ -68,14 +68,14 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
             }
 
             String typeName = object.getAsJsonPrimitive("shape_type").getAsString();
-            EnchantmentShape.Type shapeType = EnchantmentShape.getType(typeName);
+            EnchantmentBrick.Type shapeType = EnchantmentBrick.getType(typeName);
             if (shapeType == null) {
                 EnchMod.LOGGER.info("\"{}\" is not a valid enchantment shape type", typeName);
                 continue;
             }
             ResourceLocation enchantmentTexture = ResourceLocation.parse(object.getAsJsonPrimitive("texture").getAsString());
 
-            ENCHANTMENT_DATA.put(enchantmentKey, new EnchantmentShape(shapeType, enchantmentTexture));
+            ENCHANTMENT_DATA.put(enchantmentKey, new EnchantmentBrick(getRegistryLookup().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantmentKey), shapeType, enchantmentTexture));
         }
     }
 }

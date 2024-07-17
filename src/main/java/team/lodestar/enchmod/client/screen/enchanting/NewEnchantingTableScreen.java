@@ -10,14 +10,15 @@ import net.minecraft.world.entity.player.Inventory;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.EnchantmentShape;
-import team.lodestar.enchmod.common.item.component.EnchantSlots;
+import team.lodestar.enchmod.common.EnchantmentBrick;
+import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
@@ -95,9 +96,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         renderItemExperienceBar(graphics);
 
         if (menu.getEnchantItemSlot().hasItem()) {
-            graphics.blitSprite(LAPIS_SLOT_TEXTURE, leftPos + menu.getLapisSlot().x - 1, topPos + menu.getLapisSlot().y, 18, 22);
+            graphics.blitSprite(LAPIS_SLOT_TEXTURE, leftPos + menu.getLapisSlot().x - 1, topPos + menu.getLapisSlot().y, 18, 23);
             graphics.blitSprite(BOOK_OPEN_TEXTURE, leftPos + 22, topPos + 8, 132, 69);
-            renderEnchantSlots(graphics);
+            renderItemEnchantBricks(graphics);
         }
         else {
             graphics.blitSprite(BOOK_CLOSED_TEXTURE, leftPos + 53, topPos + 10, 69, 71);
@@ -105,12 +106,28 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
     }
 
-    private void renderEnchantSlots(GuiGraphics graphics) {
-        EnchantSlots slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS, new EnchantSlots(0));
+    private void renderItemEnchantBricks(GuiGraphics graphics) {
+        ItemEnchantmentBricks bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS, ItemEnchantmentBricks.EMPTY);
 
-        for (int i = 0; i < EnchantSlots.MAX_SLOTS; i++) {
-            ResourceLocation texture = i < slots.count() ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
-            graphics.blitSprite(texture, leftPos + 7 + i * 18, topPos + menu.getEnchantItemSlot().y + 20, 18, 18);
+        int slotX = leftPos + 7;
+        int y = topPos + menu.getEnchantItemSlot().y + 20;
+
+        for (int i = 0; i < ItemEnchantmentBricks.MAX_SLOTS; i++) {
+            ResourceLocation texture = i < bricks.capacity() ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
+            graphics.blitSprite(texture, leftPos + 7 + i * 18, y, 18, 18);
+        }
+
+        for (int i = 0; i < bricks.capacity(); i++) {
+            Optional<EnchantmentBrick> brick = bricks.entries().get(i);
+            if (brick.isEmpty()) {
+                slotX += 18;
+                continue;
+            }
+
+            EnchantmentBrick enchantBrick = brick.get();
+            int width = enchantBrick.shapeType().getWidthInPixels();
+            graphics.blitSprite(enchantBrick.icon(), slotX + 1, y + 1, width, 16);
+            slotX += width + 2;
         }
     }
 
@@ -118,9 +135,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int x = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 39;
         float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(0)).xp();
-        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS.get(), new EnchantSlots(0)).count();
+        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS.get(), ItemEnchantmentBricks.EMPTY).capacity();
 
-        if (!menu.getEnchantItemSlot().hasItem() || slots == EnchantSlots.MAX_SLOTS) {
+        if (!menu.getEnchantItemSlot().hasItem() || slots == ItemEnchantmentBricks.MAX_SLOTS) {
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);
             return;
         }
@@ -134,9 +151,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     protected void containerTick() {
         menu.getLapisSlot().setActive(menu.getEnchantItemSlot().hasItem());
 
-        EnchantSlots slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS, new EnchantSlots(0));
-        upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && slots.count() < EnchantSlots.MAX_SLOTS;
-        upgradeButton.setX(leftPos + 7 + slots.count() * 18);
+        ItemEnchantmentBricks bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS, new ItemEnchantmentBricks(null, 0));
+        upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && bricks.capacity() < ItemEnchantmentBricks.MAX_SLOTS;
+        upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
         upgradeButton.setY(topPos + menu.getEnchantItemSlot().y + 20);
 
         rerollButton.visible = menu.getLapisSlot().isActive();
@@ -173,25 +190,25 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
             int enchantmentId = bookRows[i];
             RegistryAccess registryAccess = getMinecraft().player.registryAccess();
-            EnchantmentShape enchantmentShape = NewEnchantmentDataReloadListener.getEnchantmentShape(registryAccess, enchantmentId);
-            int x = leftPos + (i < bookRows.length / 2 ? 30 : 97);
+            EnchantmentBrick enchantmentBrick = NewEnchantmentDataReloadListener.getEnchantmentShape(registryAccess, enchantmentId);
+            int x = leftPos + (i < bookRows.length / 2 ? 29 : 95);
             int y = topPos + 14 + (i % (bookRows.length / 2) * 18);
 
-            int offset = rand.nextInt(0, 1 + (EnchantmentShape.MAX_WIDTH - enchantmentShape.shapeType().getWidth()));
+            int offset = rand.nextInt(0, 1 + (EnchantmentBrick.MAX_WIDTH - enchantmentBrick.shapeType().getWidthInSlots()));
 
-            for (int j = offset; j < offset + enchantmentShape.shapeType().getWidth(); j++)
+            for (int j = offset; j < offset + enchantmentBrick.shapeType().getWidthInSlots(); j++)
                 occupied[i % (bookRows.length / 2)][j + (i < bookRows.length / 2 ? 0 : 3)] = true;
 
-            x += 16 * offset;
+            x += 18 * offset;
 
             int finalI = i;
             bookGridWidgets.add(
                 new ImageButton(
                     x,
                     y,
-                    enchantmentShape.shapeType().getWidth() * 16,
+                    enchantmentBrick.shapeType().getWidthInPixels(),
                     16,
-                    new WidgetSprites(enchantmentShape.icon(), enchantmentShape.icon()),
+                    new WidgetSprites(enchantmentBrick.icon(), enchantmentBrick.icon()),
                     button -> {
                         applyEnchantment(finalI);
                         removeWidget(button);
@@ -237,9 +254,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
                 rowHasDoodle[(x < 3 ? 0 : 3) + y] = true;
                 bookGridWidgets.add(new DoodleWidget(
-                    leftPos + (x < 3 ? 30 : 97) + (x % 3) * 16,
+                    leftPos + (x < 3 ? 29 : 95) + (x % 3) * 18,
                     topPos + 14 + y * 18,
-                    width * 16,
+                    width * 18,
                     16,
                     width
                 ));
@@ -252,9 +269,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 occupied[y][x] = true;
 
                 bookGridWidgets.add(new RuneScribbleWidget(
-                    leftPos + 1 + (x < 3 ? 30 : 97) + (x % 3) * 16,
+                    leftPos + 1 + (x < 3 ? 29 : 95) + (x % 3) * 18,
                     topPos + 15 + y * 18,
-                    width * 16,
+                    width * 18,
                     16
                 ));
             }
@@ -266,7 +283,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     continue;
 
                 ImageWidget empty = ImageWidget.sprite(16, 16, EMPTY_SCRIBBLE_TEXTURE);
-                empty.setX(leftPos + (x < 3 ? 30 : 97) + (x % 3) * 16);
+                empty.setX(leftPos + (x < 3 ? 29 : 95) + (x % 3) * 18);
                 empty.setY(topPos + 14 + y * 18);
                 bookGridWidgets.add(empty);
             }

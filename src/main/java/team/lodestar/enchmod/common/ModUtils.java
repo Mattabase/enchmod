@@ -1,7 +1,12 @@
 package team.lodestar.enchmod.common;
 
+import com.mojang.datafixers.util.Either;
+import com.mojang.datafixers.util.Unit;
+import com.mojang.serialization.Codec;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+
+import java.util.Optional;
 
 public class ModUtils {
 
@@ -17,5 +22,15 @@ public class ModUtils {
             levelAsXp = 1395 + ((9 * n * n - 307 * n + 1334) / 2);
 
         return levelAsXp + Mth.floor(player.experienceProgress * (float)player.getXpNeededForNextLevel());
+    }
+
+    public static <O> Codec<Optional<O>> optionalCodec(Codec<O> codec) {
+        return Codec.either(
+            codec,
+            Codec.unit(Unit.INSTANCE)
+        ).xmap(
+            e -> e.map(Optional::of, u -> Optional.empty()),
+            o -> o.map(Either::<O, Unit>left).orElse(Either.right(Unit.INSTANCE))
+        );
     }
 }

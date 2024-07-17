@@ -5,11 +5,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.item.component.EnchantSlots;
+import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 
 public class NotchTooltipComponent implements ClientTooltipComponent {
 
-    private final EnchantSlots enchantSlots;
+    private final ItemEnchantmentBricks itemEnchantmentBricks;
 
     private static final ResourceLocation NOTCH_EMPTY = EnchMod.in("notch_empty");
     private static final ResourceLocation NOTCH_FILLED = EnchMod.in("notch_filled");
@@ -18,13 +18,13 @@ public class NotchTooltipComponent implements ClientTooltipComponent {
     private static final int NOTCH_SIZE = 4;
     private static final int NOTCH_PADDING = 1; // horizontal padding between notches
 
-    public NotchTooltipComponent(EnchantSlots enchantSlots) {
-        this.enchantSlots = enchantSlots;
+    public NotchTooltipComponent(ItemEnchantmentBricks itemEnchantmentBricks) {
+        this.itemEnchantmentBricks = itemEnchantmentBricks;
     }
 
     @Override
     public int getWidth(Font pFont) {
-        return (NOTCH_SIZE + NOTCH_PADDING) * enchantSlots.count();
+        return (NOTCH_SIZE + NOTCH_PADDING) * itemEnchantmentBricks.capacity();
     }
 
     @Override
@@ -34,10 +34,9 @@ public class NotchTooltipComponent implements ClientTooltipComponent {
 
     @Override
     public void renderImage(Font pFont, int pX, int pY, GuiGraphics pGuiGraphics) {
-        for (int i = 0; i < enchantSlots.count(); i++) {
+        for (int i = 0; i < itemEnchantmentBricks.capacity(); i++) {
             int x = pX + i * (NOTCH_SIZE + NOTCH_PADDING);
-            // TODO: replace with the condition to check if the notch should be filled or not
-            ResourceLocation texture = false ? NOTCH_FILLED : NOTCH_EMPTY;
+            ResourceLocation texture = i < itemEnchantmentBricks.occupiedCount() ? NOTCH_FILLED : NOTCH_EMPTY;
             pGuiGraphics.blitSprite(texture, x, pY, NOTCH_SIZE, NOTCH_SIZE);
         }
     }

@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.common.menu;
 
-import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -20,12 +19,13 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.EnchantmentShape;
+import team.lodestar.enchmod.common.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
-import team.lodestar.enchmod.common.item.component.EnchantSlots;
+import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -111,8 +111,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     private void upgradeButtonClicked(Player player) {
+        ItemEnchantmentBricks itemBricks = getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS, ItemEnchantmentBricks.EMPTY);
+        int unlockedSlots = itemBricks.capacity();
         int itemXp = getEnchantItemSlot().getItem().getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(0)).xp();
-        int unlockedSlots = getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANT_SLOTS, new EnchantSlots(0)).count();
         int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
         int playerXp = ModUtils.getTotalExperience(player);
 
@@ -122,12 +123,11 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         } else {
             player.giveExperiencePoints(-neededXp);
             itemXp = 0;
-            unlockedSlots++;
             player.playSound(SoundEvents.PLAYER_LEVELUP, 1.0f, 0.9f);
+            getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(1));
         }
 
         getEnchantItemSlot().getItem().set(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(itemXp));
-        getEnchantItemSlot().getItem().set(ModContent.ENCHANT_SLOTS.get(), new EnchantSlots(unlockedSlots));
     }
 
     private void rerollButtonClicked(Player player) {
@@ -163,6 +163,18 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         syncCounter++;
     }
 
+    private void enchantmentBrickOnBookClicked(RegistryAccess access, int row, int enchantmentId) {
+        Registry<Enchantment> enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);
+        EnchantmentBrick enchantmentBrick = NewEnchantmentDataReloadListener.getEnchantmentShape(enchantmentRegistry, enchantmentId);
+        ItemEnchantmentBricks itemBricks = getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS, new ItemEnchantmentBricks(new ArrayList<>(), 0));
+
+        if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.capacity() - itemBricks.occupiedCount())
+            return;
+
+        getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS, itemBricks.addBrickAt(enchantmentBrick, itemBricks.occupiedCount()));
+        bookRows[row] = -1;
+    }
+
     @Override
     public boolean clickMenuButton(Player pPlayer, int pId) {
         switch (pId) {
@@ -172,12 +184,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             default -> {
                 int row = pId - 2;
                 int enchantmentId = bookRows[row];
-                Registry<Enchantment> enchantmentRegistry = pPlayer.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
-                Enchantment selectedEnchantment = enchantmentRegistry.byId(enchantmentId);
-                Holder<Enchantment> enchantmentHolder = enchantmentRegistry.wrapAsHolder(selectedEnchantment);
-                getEnchantItemSlot().getItem().enchant(enchantmentHolder, 1);
-
-                bookRows[row] = -1;
+                enchantmentBrickOnBookClicked(pPlayer.registryAccess(), row, enchantmentId);
             }
         }
 

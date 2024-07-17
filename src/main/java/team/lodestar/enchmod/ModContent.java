@@ -3,21 +3,15 @@ package team.lodestar.enchmod;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import team.lodestar.enchmod.common.EnchantmentShape;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
-import team.lodestar.enchmod.common.item.component.EnchantSlots;
+import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
-
-import java.util.Map;
 
 public class ModContent {
 
@@ -30,9 +24,9 @@ public class ModContent {
         EnchMod.MOD_ID
     );
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<EnchantSlots>> ENCHANT_SLOTS = DATA_COMPONENTS.registerComponentType(
-        "enchant_slots",
-        builder -> builder.persistent(EnchantSlots.CODEC)
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemEnchantmentBricks>> ENCHANTMENT_BRICKS = DATA_COMPONENTS.registerComponentType(
+        "enchantment_bricks",
+        builder -> builder.persistent(ItemEnchantmentBricks.CODEC)
     );
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemExperience>> ITEM_EXPERIENCE = DATA_COMPONENTS.registerComponentType(

@@ -1,0 +1,24 @@
+package team.lodestar.enchmod.mixin;
+
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Shadow;
+import team.lodestar.enchmod.ModContent;
+import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
+
+@Mixin(ItemStack.class)
+public abstract class ItemStackMixin {
+
+    @Shadow public abstract DataComponentMap getComponents();
+
+    /**
+     * @author Trivaxy
+     * @reason This mod replaces the existing enchanting system, now enchantments depend solely on bricks
+     */
+    @Overwrite
+    public boolean isEnchanted() {
+        return getComponents().getOrDefault(ModContent.ENCHANTMENT_BRICKS.get(), ItemEnchantmentBricks.EMPTY).hasEnchantments();
+    }
+}
