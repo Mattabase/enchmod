@@ -62,6 +62,28 @@ public record ItemEnchantmentBricks(List<Optional<EnchantmentBrick>> entries, in
         return new ItemEnchantmentBricks(Collections.unmodifiableList(newBricks), capacity);
     }
 
+    public ItemEnchantmentBricks addBrick(EnchantmentBrick brick) {
+        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(entries);
+
+        outer:
+        for (int i = 0; i < entries.size(); i++) {
+            for (int j = i; j < i + brick.shapeType().getWidthInSlots(); j++) {
+                if (j >= entries.size() || entries.get(j).isPresent()) {
+                    i = j;
+                    continue outer;
+                }
+            }
+
+            for (int j = 0; j < brick.shapeType().getWidthInSlots(); j++)
+                newBricks.remove(i); // clear out empty slots
+
+            newBricks.add(i, Optional.of(brick));
+            break;
+        }
+
+        return new ItemEnchantmentBricks(Collections.unmodifiableList(newBricks), capacity);
+    }
+
     public ItemEnchantmentBricks addBrickAt(EnchantmentBrick brick, int index) {
         List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(entries);
         newBricks.add(index, Optional.of(brick));

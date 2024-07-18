@@ -175,7 +175,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.capacity() - itemBricks.occupiedCount())
             return;
 
-        getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS, itemBricks.addBrickAt(enchantmentBrick, itemBricks.occupiedCount()));
+        getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
         bookRows[row] = -1;
         notifyClientOfEnchantSuccess();
     }

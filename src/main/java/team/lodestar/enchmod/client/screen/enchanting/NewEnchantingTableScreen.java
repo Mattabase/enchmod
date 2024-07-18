@@ -115,14 +115,13 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             graphics.blitSprite(texture, leftPos + 7 + i * 18, y, 18, 18);
         }
 
-        for (int i = 0; i < bricks.capacity(); i++) {
-            Optional<EnchantmentBrick> brick = bricks.entries().get(i);
-            if (brick.isEmpty()) {
+        for (Optional<EnchantmentBrick> entry : bricks.entries()) {
+            if (entry.isEmpty()) {
                 slotX += 18;
                 continue;
             }
 
-            EnchantmentBrick enchantBrick = brick.get();
+            EnchantmentBrick enchantBrick = entry.get();
             int width = enchantBrick.shapeType().getWidthInPixels();
             graphics.blitSprite(enchantBrick.icon(), slotX + 1, y + 1, width, 16);
             slotX += width + 2;
