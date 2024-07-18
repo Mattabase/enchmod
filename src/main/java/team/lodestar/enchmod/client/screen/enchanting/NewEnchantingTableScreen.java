@@ -16,10 +16,7 @@ import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
+import java.util.*;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
@@ -48,6 +45,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private final Button upgradeButton;
     private final Button rerollButton;
     private List<AbstractWidget> bookGridWidgets = new ArrayList<>();
+    private Deque<AbstractWidget> lastClickedBricks = new ArrayDeque<>();
 
     private final NewEnchantingTableMenu menu;
     private int clientSideSyncCounter = 0;
@@ -161,14 +159,26 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         rerollButton.setX(leftPos + menu.getLapisSlot().x + 19);
         rerollButton.setY(topPos + menu.getLapisSlot().y);
 
-        if (menu.getSyncCounter() != clientSideSyncCounter) {
-            clientSideSyncCounter = menu.getSyncCounter();
-            onReroll();
+        handleMessagesFromServer();
+    }
+
+    private void handleMessagesFromServer() {
+        int syncDiff = menu.getSyncCounter() - clientSideSyncCounter;
+
+        switch (syncDiff) {
+            case 1 -> onReroll();
+            case 2 -> onEnchantSuccess();
         }
+
+        clientSideSyncCounter = menu.getSyncCounter();
     }
 
     private void onReroll() {
         createNewBookWidgets();
+    }
+
+    private void onEnchantSuccess() {
+        removeWidget(lastClickedBricks.removeFirst());
     }
 
     private void removeBookWidgets() {
@@ -209,10 +219,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     enchantmentBrick.shapeType().getWidthInPixels(),
                     16,
                     new WidgetSprites(enchantmentBrick.icon(), enchantmentBrick.icon()),
-                    button -> {
-                        applyEnchantment(finalI);
-                        removeWidget(button);
-                    }
+                    button -> enchantBrickClicked(finalI, button)
                 )
             );
         }
@@ -290,8 +297,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
     }
 
-    private void applyEnchantment(int row) {
+    private void enchantBrickClicked(int row, Button brickButton) {
         // first 2 buttons are reserved, so handle 2 + row
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 2 + row);
+        lastClickedBricks.push(brickButton);
     }
 }

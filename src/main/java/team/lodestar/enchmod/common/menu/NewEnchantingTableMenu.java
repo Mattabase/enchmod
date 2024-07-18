@@ -163,6 +163,10 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         syncCounter++;
     }
 
+    private void notifyClientOfEnchantSuccess() {
+        syncCounter += 2;
+    }
+
     private void enchantmentBrickOnBookClicked(RegistryAccess access, int row, int enchantmentId) {
         Registry<Enchantment> enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);
         EnchantmentBrick enchantmentBrick = NewEnchantmentDataReloadListener.getEnchantmentShape(enchantmentRegistry, enchantmentId);
@@ -173,6 +177,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
         getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS, itemBricks.addBrickAt(enchantmentBrick, itemBricks.occupiedCount()));
         bookRows[row] = -1;
+        notifyClientOfEnchantSuccess();
     }
 
     @Override
