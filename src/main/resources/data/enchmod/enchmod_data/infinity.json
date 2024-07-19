@@ -1,5 +1,5 @@
 {
-  "registry_name" : "minecraft:infinity",
-  "shape_type" : "large",
+  "enchantment" : "minecraft:infinity",
+  "size" : "large",
   "texture" : "enchmod:enchant/infinity"
 }

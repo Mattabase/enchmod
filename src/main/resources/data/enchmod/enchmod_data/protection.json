@@ -1,5 +1,5 @@
 {
-  "registry_name" : "minecraft:protection",
-  "shape_type" : "small",
+  "enchantment" : "minecraft:protection",
+  "size" : "small",
   "texture" : "enchmod:enchant/protection"
 }

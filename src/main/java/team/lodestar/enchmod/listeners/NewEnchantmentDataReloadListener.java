@@ -1,6 +1,9 @@
 package team.lodestar.enchmod.listeners;
 
-import com.google.gson.*;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -60,14 +63,14 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
             ResourceLocation location = (ResourceLocation) objectIn.keySet().toArray()[i];
             JsonObject object = objectIn.get(location).getAsJsonObject();
 
-            ResourceLocation enchantmentName = ResourceLocation.parse(object.getAsJsonPrimitive("registry_name").getAsString());
+            ResourceLocation enchantmentName = ResourceLocation.parse(object.getAsJsonPrimitive("enchantment").getAsString());
             ResourceKey<Enchantment> enchantmentKey = ResourceKey.create(Registries.ENCHANTMENT, enchantmentName);
             if (getRegistryLookup().lookupOrThrow(Registries.ENCHANTMENT).get(enchantmentKey).isEmpty()) {
                 EnchMod.LOGGER.info("\"{}\" enchantment type does not exist", enchantmentName);
                 continue;
             }
 
-            String typeName = object.getAsJsonPrimitive("shape_type").getAsString();
+            String typeName = object.getAsJsonPrimitive("size").getAsString();
             EnchantmentBrick.Type shapeType = EnchantmentBrick.getType(typeName);
             if (shapeType == null) {
                 EnchMod.LOGGER.info("\"{}\" is not a valid enchantment shape type", typeName);
