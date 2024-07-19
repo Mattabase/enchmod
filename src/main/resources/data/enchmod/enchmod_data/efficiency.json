@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:efficiency",
+  "size" : "small",
+  "texture" : "enchmod:enchant/efficiency"
+}

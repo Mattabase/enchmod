@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:multishot",
+  "size" : "medium",
+  "texture" : "enchmod:enchant/multishot"
+}

@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:projectile_protection",
+  "size" : "small",
+  "texture" : "enchmod:enchant/projectile_protection"
+}

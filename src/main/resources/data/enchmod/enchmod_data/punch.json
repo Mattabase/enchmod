@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:punch",
+  "size" : "medium",
+  "texture" : "enchmod:enchant/punch"
+}
