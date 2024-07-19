@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 
-public class NotchTooltipComponent implements ClientTooltipComponent {
+public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipComponent {
 
     private final ItemEnchantmentBricks itemEnchantmentBricks;
 
@@ -18,7 +18,7 @@ public class NotchTooltipComponent implements ClientTooltipComponent {
     private static final int NOTCH_SIZE = 4;
     private static final int NOTCH_PADDING = 1; // horizontal padding between notches
 
-    public NotchTooltipComponent(ItemEnchantmentBricks itemEnchantmentBricks) {
+    public ItemEnchantmentBricksTooltipComponent(ItemEnchantmentBricks itemEnchantmentBricks) {
         this.itemEnchantmentBricks = itemEnchantmentBricks;
     }
 

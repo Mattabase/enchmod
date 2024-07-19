@@ -54,19 +54,8 @@ public class EnchMod
 
         @SubscribeEvent
         public static void enchantmentInfoRequested(GetEnchantmentLevelEvent event) {
-            ItemEnchantments.Mutable enchantments = event.getEnchantments();
-            enchantments.removeIf(e -> true);
-
             ItemEnchantmentBricks bricks = event.getStack().getOrDefault(ModContent.ENCHANTMENT_BRICKS.get(), ItemEnchantmentBricks.EMPTY);
-            if (bricks.isEmpty())
-                return;
-
-            for (EnchantmentBrick brick : bricks.getBricks()) {
-                if (!enchantments.keySet().contains(brick.enchantment()))
-                    enchantments.set(brick.enchantment(), 1);
-                else
-                    enchantments.set(brick.enchantment(), enchantments.getLevel(brick.enchantment()) + 1);
-            }
+            bricks.fillIntoItemEnchantments(event.getEnchantments());
         }
     }
 }

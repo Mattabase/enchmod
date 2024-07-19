@@ -1,6 +1,9 @@
 package team.lodestar.enchmod.client;
 
 import com.mojang.datafixers.util.Either;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -22,6 +25,11 @@ public class ClientEvents {
 
             ItemEnchantmentBricks slots = event.getItemStack().get(ModContent.ENCHANTMENT_BRICKS.get());
             event.getTooltipElements().add(1, Either.right(slots));
+
+            ItemEnchantments enchantments = slots.asItemEnchantments();
+            int i = 2;
+            for (Holder<Enchantment> enchantment : enchantments.keySet())
+                event.getTooltipElements().add(i++, Either.left(Enchantment.getFullname(enchantment, enchantments.getLevel(enchantment))));
         }
     }
 
@@ -30,7 +38,7 @@ public class ClientEvents {
 
         @SubscribeEvent
         public static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
-            event.register(ItemEnchantmentBricks.class, NotchTooltipComponent::new);
+            event.register(ItemEnchantmentBricks.class, ItemEnchantmentBricksTooltipComponent::new);
         }
     }
 }
