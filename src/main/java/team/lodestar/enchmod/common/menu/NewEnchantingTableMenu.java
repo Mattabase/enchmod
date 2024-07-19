@@ -86,7 +86,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         ItemStack movedStack = rawStack.copy();
 
         if (quickMovedSlotIndex == LAPIS_SLOT || quickMovedSlotIndex == ITEM_SLOT) {
-            if (!moveItemStackTo(rawStack, 1, 38, true))
+            if (!moveItemStackTo(rawStack, 2, 38, true))
                 return ItemStack.EMPTY;
         }
         else {
