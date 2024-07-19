@@ -3,6 +3,7 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.EnchMod;
@@ -27,6 +28,7 @@ public class DoodleWidget extends AbstractWidget {
         });
     }
 
+
     @Override
     protected void renderWidget(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
         pGuiGraphics.blitSprite(DOODLE_TEXTURES, 96, 32, 16 * width * variant, 16 * (width - 1), getX(), getY(), 0, width * 16, 16);
@@ -34,6 +36,14 @@ public class DoodleWidget extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput pNarrationElementOutput) {
+    }
 
+    @Override
+    public void playDownSound(SoundManager pHandler) {
+    }
+
+    @Override
+    public boolean isActive() {
+        return false;
     }
 }

@@ -3,6 +3,7 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.EnchMod;
@@ -41,5 +42,14 @@ public class RuneScribbleWidget extends AbstractWidget {
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput pNarrationElementOutput) {
+    }
+
+    @Override
+    public void playDownSound(SoundManager pHandler) {
+    }
+
+    @Override
+    public boolean isActive() {
+        return false;
     }
 }
