@@ -5,6 +5,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -123,7 +124,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         } else {
             player.giveExperiencePoints(-neededXp);
             itemXp = 0;
-            player.playSound(SoundEvents.PLAYER_LEVELUP, 1.0f, 0.9f);
+            access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1.0F, 2));
             getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(1));
         }
 
