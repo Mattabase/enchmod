@@ -25,6 +25,7 @@ public class EnchantRollProvider {
     private static final int BASE_MINIMUM_ROLLS = 1;
     private static final int BASE_MAXIMUM_ROLLS = 3;
     private static final int BOOKSHELVES_PER_ROLL = 5;
+    private static final int MAXIMUM_ROLLS = 6;
     private static final RandomSource RANDOM = RandomSource.create();
 
     public static List<EnchantmentBrick> rollRandomBricks(Level level, BlockPos tablePos, ItemStack stack, RegistryAccess access) {
@@ -37,6 +38,9 @@ public class EnchantRollProvider {
             .stream()
             .filter(stack::isPrimaryItemFor)
             .toList();
+
+        if (rolls > MAXIMUM_ROLLS)
+            rolls = MAXIMUM_ROLLS;
 
         List<EnchantmentBrick> bricks = new ArrayList<>();
         for (int i = 0; i < rolls; i++) {
