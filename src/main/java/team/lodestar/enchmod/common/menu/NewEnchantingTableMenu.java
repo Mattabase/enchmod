@@ -20,16 +20,14 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.ModContent;
+import team.lodestar.enchmod.common.enchant.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchant.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
@@ -141,18 +139,16 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         int[] rows = new int[bookRows.length];
         Arrays.fill(rows, -1);
 
-        int runesLeft = rand.nextInt(1, 5);
-        while (runesLeft > 0) {
-            int i = rand.nextInt(rows.length);
+        List<EnchantmentBrick> rollResult = access.evaluate(
+            (level, pos) -> EnchantRollProvider.rollRandomBricks(level, pos, getEnchantItemSlot().getItem(), registryAccess))
+            .get();
 
+        while (!rollResult.isEmpty()) {
+            int i = rand.nextInt(rows.length);
             if (rows[i] != -1)
                 continue;
 
-            List<ResourceKey<Enchantment>> possibleEnchants = NewEnchantmentDataReloadListener.ENCHANTMENT_DATA.keySet().stream().toList();
-            Registry<Enchantment> enchantmentRegistry = registryAccess.registryOrThrow(Registries.ENCHANTMENT);
-            ResourceKey<Enchantment> key = possibleEnchants.get(rand.nextInt(possibleEnchants.size()));
-            rows[i] = enchantmentRegistry.getId(key);
-            runesLeft--;
+            rows[i] = registryAccess.registryOrThrow(Registries.ENCHANTMENT).getId(rollResult.removeLast().enchantment().unwrapKey().get());
         }
 
         System.arraycopy(rows, 0, bookRows, 0, rows.length);

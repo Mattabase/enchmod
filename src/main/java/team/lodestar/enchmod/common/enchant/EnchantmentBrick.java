@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
 
 public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, ResourceLocation icon) {
 
-    public static int MAX_WIDTH = 3;
+    public static final int MAX_WIDTH = 3;
     public static Codec<EnchantmentBrick> CODEC = RecordCodecBuilder.create(
         instance -> instance.group(
             RegistryFixedCodec.create(Registries.ENCHANTMENT).fieldOf("enchantment").forGetter(EnchantmentBrick::enchantment),

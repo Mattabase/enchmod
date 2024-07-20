@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -59,6 +61,7 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> objectIn, ResourceManager resourceManagerIn, ProfilerFiller profilerIn) {
         ENCHANTMENT_DATA.clear();
+
         for (int i = 0; i < objectIn.size(); i++) {
             ResourceLocation location = (ResourceLocation) objectIn.keySet().toArray()[i];
             JsonObject object = objectIn.get(location).getAsJsonObject();
@@ -80,5 +83,36 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
 
             ENCHANTMENT_DATA.put(enchantmentKey, new EnchantmentBrick(getRegistryLookup().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantmentKey), shapeType, enchantmentTexture));
         }
+
+        populateUnknownEntries(getRegistryLookup());
+    }
+
+    private void populateUnknownEntries(HolderLookup.Provider provider) {
+        provider.lookupOrThrow(Registries.ENCHANTMENT).listElements()
+            .forEach(enchantment -> ENCHANTMENT_DATA.computeIfAbsent(enchantment.key(), key -> createUnknownEntryFor(enchantment)));
+    }
+
+    private EnchantmentBrick createUnknownEntryFor(Holder<Enchantment> enchantment) {
+        Enchantment.EnchantmentDefinition definition = enchantment.value().definition();
+
+        if (definition.maxLevel() == 1)
+            return unknownLarge(enchantment);
+
+        if (definition.weight() >= 5)
+            return unknownSmall(enchantment);
+        else
+            return unknownMedium(enchantment);
+    }
+
+    private static EnchantmentBrick unknownSmall(Holder<Enchantment> enchantment) {
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.SMALL, EnchMod.in("enchant/unknown_small"));
+    }
+
+    private static EnchantmentBrick unknownMedium(Holder<Enchantment> enchantment) {
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.MEDIUM, EnchMod.in("enchant/unknown_medium"));
+    }
+
+    private static EnchantmentBrick unknownLarge(Holder<Enchantment> enchantment) {
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.LARGE, EnchMod.in("enchant/unknown_large"));
     }
 }
