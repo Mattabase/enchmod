@@ -43,7 +43,7 @@ public class EnchMod
     }
 
     @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
-    static class ForgeEvents {
+    static class GameEvents {
 
         @SubscribeEvent
         public static void registerListeners(AddReloadListenerEvent event) {
