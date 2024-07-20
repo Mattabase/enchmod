@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common;
+package team.lodestar.enchmod.common.enchant;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

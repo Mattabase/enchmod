@@ -20,7 +20,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchant.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.common.item.component.ItemExperience;

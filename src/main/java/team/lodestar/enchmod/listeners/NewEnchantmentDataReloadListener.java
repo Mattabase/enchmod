@@ -15,7 +15,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchant.EnchantmentBrick;
 
 import java.util.HashMap;
 import java.util.Map;

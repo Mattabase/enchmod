@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Inventory;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchant.EnchantmentBrick;
 import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;

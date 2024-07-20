@@ -2,7 +2,6 @@ package team.lodestar.enchmod;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModLoadingContext;
@@ -14,7 +13,6 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import org.slf4j.Logger;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
-import team.lodestar.enchmod.common.EnchantmentBrick;
 import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
