@@ -3,8 +3,11 @@ package team.lodestar.enchmod.common;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.Optional;
 
@@ -32,5 +35,19 @@ public class ModUtils {
             e -> e.map(Optional::of, u -> Optional.empty()),
             o -> o.map(Either::<O, Unit>left).orElse(Either.right(Unit.INSTANCE))
         );
+    }
+
+    public static Optional<BlockPos> locateNearbyEnchantingTable(LevelAccessor level, BlockPos pos, int radius) {
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = -radius; y <= radius; y++) {
+                for (int z = -radius; z <= radius; z++) {
+                    BlockPos checked = pos.offset(x, y, z);
+                    if (level.getBlockState(checked).is(Blocks.ENCHANTING_TABLE))
+                        return Optional.of(checked);
+                }
+            }
+        }
+
+        return Optional.empty();
     }
 }

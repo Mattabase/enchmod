@@ -10,22 +10,22 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.stream.Stream;
 
 public class EnchantRollProvider {
 
-    private static final int CHECKED_RADIUS = 2;
-    private static final int BASE_MINIMUM_ROLLS = 1;
-    private static final int BASE_MAXIMUM_ROLLS = 3;
-    private static final int BOOKSHELVES_PER_ROLL = 5;
-    private static final int MAXIMUM_ROLLS = 6;
+    public static final int CHECKED_RADIUS = 2;
+    public static final int BASE_MINIMUM_ROLLS = 1;
+    public static final int BASE_MAXIMUM_ROLLS = 3;
+    public static final int BOOKSHELVES_PER_ROLL = 5;
+    public static final int MAXIMUM_ROLLS = 6;
+    public static final int MAXIMUM_EFFECTIVE_BOOKSHELVES = (MAXIMUM_ROLLS - BASE_MAXIMUM_ROLLS) * BOOKSHELVES_PER_ROLL;
     private static final RandomSource RANDOM = RandomSource.create();
 
     public static List<EnchantmentBrick> rollRandomBricks(Level level, BlockPos tablePos, ItemStack stack, RegistryAccess access) {
@@ -51,7 +51,7 @@ public class EnchantRollProvider {
         return bricks;
     }
 
-    private static NearbyInfo getNearbyInfo(Level level, BlockPos pos) {
+    public static NearbyInfo getNearbyInfo(LevelAccessor level, BlockPos pos) {
         int bookshelfCount = 0;
 
         for (int x = -CHECKED_RADIUS; x <= CHECKED_RADIUS; x++) {
@@ -68,5 +68,5 @@ public class EnchantRollProvider {
         return new NearbyInfo(bookshelfCount);
     }
 
-    private record NearbyInfo(int bookshelfCount) {}
+    public record NearbyInfo(int bookshelfCount) {}
 }
