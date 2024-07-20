@@ -3,18 +3,18 @@ package team.lodestar.enchmod.mixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EnchantingTableBlock;
+import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.injection.Inject;
 import team.lodestar.enchmod.accessor.EnchantingTableAccess;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 
@@ -51,5 +51,15 @@ public abstract class EnchantmentTableBlockMixin extends Block {
             serverPlayer.openMenu(state.getMenuProvider(level, pos));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pMovedByPiston) {
+        EnchantingTableAccess access = (EnchantingTableAccess) pLevel.getBlockEntity(pPos);
+
+        for (int i = 0; i < access.getItems().getSlots(); i++)
+            Containers.dropItemStack(pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), access.getItems().getStackInSlot(i));
+
+        super.onRemove(pState, pLevel, pPos, pNewState, pMovedByPiston);
     }
 }
