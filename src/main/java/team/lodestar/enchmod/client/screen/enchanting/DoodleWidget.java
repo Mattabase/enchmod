@@ -22,7 +22,7 @@ public class DoodleWidget extends AbstractWidget {
 
         this.widthInSlots = widthInSlots;
         this.variant = random.nextInt(switch (widthInSlots) {
-            case 1 -> 6;
+            case 1 -> 7;
             case 2 -> 3;
             default -> throw new IllegalStateException("Doodles can only have a width of up to 2");
         });
@@ -31,7 +31,7 @@ public class DoodleWidget extends AbstractWidget {
     @Override
     protected void renderWidget(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
         int doodleWidth = (widthInSlots == 1 ? 16 : 34);
-        pGuiGraphics.blitSprite(DOODLE_TEXTURES, 102, 32, doodleWidth * variant, 16 * (widthInSlots - 1), getX(), getY(), 0, doodleWidth, 16);
+        pGuiGraphics.blitSprite(DOODLE_TEXTURES, 112, 32, doodleWidth * variant, 16 * (widthInSlots - 1), getX(), getY(), 0, doodleWidth, 16);
     }
 
     @Override
