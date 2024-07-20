@@ -3,6 +3,7 @@ package team.lodestar.enchmod.mixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -19,7 +20,7 @@ import team.lodestar.enchmod.accessor.EnchantingTableAccess;
 public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity implements EnchantingTableAccess {
 
     @Unique
-    private final ItemStackHandler items = new ItemStackHandler(10) {
+    private final ItemStackHandler items = new ItemStackHandler(2) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();

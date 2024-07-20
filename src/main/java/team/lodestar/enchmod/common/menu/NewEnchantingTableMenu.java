@@ -43,7 +43,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     public static final int REROLL_BUTTON = 1;
 
     public NewEnchantingTableMenu(int containerId, Inventory playerInventory) {
-        this(containerId, playerInventory, new ItemStackHandler(10), ContainerLevelAccess.NULL);
+        this(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL);
     }
 
     public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access) {
