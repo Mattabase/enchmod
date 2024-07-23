@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:respiration",
+  "size" : "small",
+  "texture" : "enchmod:enchant/respiration"
+}

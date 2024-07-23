@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:silk_touch",
+  "size" : "large",
+  "texture" : "enchmod:enchant/silk_touch"
+}
