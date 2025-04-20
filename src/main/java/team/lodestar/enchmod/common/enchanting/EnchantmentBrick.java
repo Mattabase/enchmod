@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchant;
+package team.lodestar.enchmod.common.enchanting;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -7,8 +7,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.NotNull;
+import team.lodestar.enchmod.EnchMod;
 
 public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, ResourceLocation icon) {
 
@@ -30,17 +33,26 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         return null;
     }
 
+    public ItemStack asEnchantmentBook(int level) {
+        ItemStack stack = Items.ENCHANTED_BOOK.getDefaultInstance();
+        stack.enchant(enchantment, level);
+        return stack;
+    }
     public enum Type implements StringRepresentable {
-        SMALL("small", 1, 16), MEDIUM("medium", 2, 34), LARGE("large", 3, 52);
+        SMALL("small", 1, 16, EnchMod.path("enchant/highlight_small")),
+        MEDIUM("medium", 2, 34, EnchMod.path("enchant/highlight_medium")),
+        LARGE("large", 3, 52, EnchMod.path("enchant/highlight_large"));
 
         private final String name;
         private final int widthInSlots;
         private final int widthInPixels;
+        private final ResourceLocation highlightTexture;
 
-        Type(String name, int widthInSlots, int widthInPixels) {
+        Type(String name, int widthInSlots, int widthInPixels, ResourceLocation highlightTexture) {
             this.name = name;
             this.widthInSlots = widthInSlots;
             this.widthInPixels = widthInPixels;
+            this.highlightTexture = highlightTexture;
         }
 
         public int getWidthInSlots() {
@@ -49,6 +61,10 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
 
         public int getWidthInPixels() {
             return widthInPixels;
+        }
+
+        public ResourceLocation getHighlightTexture() {
+            return highlightTexture;
         }
 
         @Override

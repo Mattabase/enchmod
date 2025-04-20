@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import team.lodestar.enchmod.common.enchant.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
@@ -108,6 +108,10 @@ public record ItemEnchantmentBricks(List<Optional<EnchantmentBrick>> entries, in
         }
 
         return enchantments.toImmutable();
+    }
+
+    public int getEnchantmentLevel(Holder<Enchantment> enchantment) {
+        return asItemEnchantments().getLevel(enchantment);
     }
 
     public void fillIntoItemEnchantments(ItemEnchantments.Mutable enchantmentsMutable) {

@@ -11,10 +11,10 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
 
     private final ItemEnchantmentBricks itemEnchantmentBricks;
 
-    private static final ResourceLocation NOTCH_EMPTY = EnchMod.in("notch_empty");
-    private static final ResourceLocation NOTCH_FILLED = EnchMod.in("notch_filled");
-    private static final ResourceLocation NOTCH_CURSED_EMPTY = EnchMod.in("notch_cursed_empty");
-    private static final ResourceLocation NOTCH_CURSED_FILLED = EnchMod.in("notch_cursed_filled");
+    private static final ResourceLocation NOTCH_EMPTY = EnchMod.path("notch_empty");
+    private static final ResourceLocation NOTCH_FILLED = EnchMod.path("notch_filled");
+    private static final ResourceLocation NOTCH_CURSED_EMPTY = EnchMod.path("notch_cursed_empty");
+    private static final ResourceLocation NOTCH_CURSED_FILLED = EnchMod.path("notch_cursed_filled");
     private static final int NOTCH_SIZE = 4;
     private static final int NOTCH_PADDING = 1; // horizontal padding between notches
 

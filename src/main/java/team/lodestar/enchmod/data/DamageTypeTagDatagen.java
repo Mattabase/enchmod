@@ -1,0 +1,29 @@
+package team.lodestar.enchmod.data;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.DamageTypeTagsProvider;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.ModTags;
+
+import java.util.concurrent.CompletableFuture;
+
+public class DamageTypeTagDatagen extends DamageTypeTagsProvider {
+
+    public DamageTypeTagDatagen(PackOutput pOutput, CompletableFuture<Provider> pProvider, ExistingFileHelper existingFileHelper) {
+        super(pOutput, pProvider, EnchMod.MOD_ID, existingFileHelper);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    protected void addTags(Provider pProvider) {
+        tag(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)
+                .addTag(DamageTypeTags.IS_PLAYER_ATTACK)
+                .add(DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
+
+    }
+}

@@ -15,7 +15,7 @@ public class RuneScribbleWidget extends AbstractWidget {
 
     private final int[] variants = new int[4];
     private static final Random rand = new Random();
-    private static final ResourceLocation RUNE_SCRIBBLES_TEXTURES = EnchMod.in("runes");
+    private static final ResourceLocation RUNE_SCRIBBLES_TEXTURES = EnchMod.path("runes");
 
     public RuneScribbleWidget(int x, int y, int width, int height) {
         super(x, y, width, height, Component.empty());

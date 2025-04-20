@@ -1,8 +1,6 @@
-package team.lodestar.enchmod.common.enchant;
+package team.lodestar.enchmod.common.enchanting;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EnchantmentTags;
@@ -29,16 +27,34 @@ public class EnchantRollProvider {
     private static final RandomSource RANDOM = RandomSource.create();
 
     public static List<EnchantmentBrick> rollRandomBricks(Level level, BlockPos tablePos, ItemStack stack, RegistryAccess access) {
-        NearbyInfo nearby = getNearbyInfo(level, tablePos);
+        var nearby = getNearbyInfo(level, tablePos);
         int rolls = RANDOM.nextInt(BASE_MINIMUM_ROLLS, BASE_MAXIMUM_ROLLS + 1) + nearby.bookshelfCount() / BOOKSHELVES_PER_ROLL;
-        List<Holder<Enchantment>> enchantments = access
-                .registryOrThrow(Registries.ENCHANTMENT)
-                .getTag(EnchantmentTags.IN_ENCHANTING_TABLE)
-                .orElseThrow()
-                .stream()
-                .filter(stack::isPrimaryItemFor)
-                .filter(e -> stack.getEnchantmentLevel(e) < e.value().getMaxLevel())
-                .toList();
+        var enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);
+        var possibleEnchantments = enchantmentRegistry.getTag(EnchantmentTags.IN_ENCHANTING_TABLE).orElseThrow();
+        List<Holder<Enchantment>> enchantments = new ArrayList<>();
+        for (Holder<Enchantment> possibleEnchantment : possibleEnchantments) {
+            if (!stack.isPrimaryItemFor(possibleEnchantment)) {
+                continue;
+            }
+            if (stack.getEnchantmentLevel(possibleEnchantment) >= possibleEnchantment.value().getMaxLevel()) {
+                continue;
+            }
+            var existingEnchantments = stack.getAllEnchantments(enchantmentRegistry.asLookup());
+            boolean hasIncompatibleEnchantment = false;
+            for (Holder<Enchantment> existingEnchantment : existingEnchantments.keySet()) {
+                if (existingEnchantment.equals(possibleEnchantment)) {
+                    continue;
+                }
+                if (!Enchantment.areCompatible(existingEnchantment, possibleEnchantment)) {
+                    hasIncompatibleEnchantment = true;
+                    break;
+                }
+            }
+            if (hasIncompatibleEnchantment) {
+                continue;
+            }
+            enchantments.add(possibleEnchantment);
+        }
         if (rolls > MAXIMUM_ROLLS)
             rolls = MAXIMUM_ROLLS;
 

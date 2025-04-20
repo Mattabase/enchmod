@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import org.slf4j.Logger;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.common.ModUtils;
-import team.lodestar.enchmod.common.enchant.EnchantRollProvider;
+import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
@@ -39,7 +39,7 @@ public class EnchMod
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
-    public static ResourceLocation in(String path) {
+    public static ResourceLocation path(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 

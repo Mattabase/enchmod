@@ -4,7 +4,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,8 +20,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.enchant.EnchantRollProvider;
-import team.lodestar.enchmod.common.enchant.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
+import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
 import team.lodestar.enchmod.common.item.component.ItemExperience;
@@ -49,15 +48,15 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         super(ModContent.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), containerId);
         this.access = access;
 
-        addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 95, true, stack -> stack.isEnchantable() || stack.isEnchanted(), () -> getLapisSlot().setActive(true), () -> getLapisSlot().setActive(false)));
-        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 76, getEnchantItemSlot().hasItem(), stack -> stack.is(Items.LAPIS_LAZULI)));
+        addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 102, true, stack -> stack.isEnchantable() || stack.isEnchanted(), () -> getLapisSlot().setActive(true), () -> getLapisSlot().setActive(false)));
+        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 83, getEnchantItemSlot().hasItem(), stack -> stack.is(Items.LAPIS_LAZULI)));
 
         for (int l = 0; l < 3; l++)
             for (int j1 = 0; j1 < 9; j1++)
-                addSlot(new Slot(playerInventory, j1 + l * 9 + 9, 8 + j1 * 18, 153 + l * 18));
+                addSlot(new Slot(playerInventory, j1 + l * 9 + 9, 8 + j1 * 18, 160 + l * 18));
 
         for (int l = 0; l < 9; l++)
-            addSlot(new Slot(playerInventory, l, 8 + l * 18, 211));
+            addSlot(new Slot(playerInventory, l, 8 + l * 18, 218));
 
         for (int i = 0; i < bookRows.length; i++)
             addDataSlot(DataSlot.shared(bookRows, i));

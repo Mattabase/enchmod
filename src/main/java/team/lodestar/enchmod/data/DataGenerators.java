@@ -26,6 +26,9 @@ public class DataGenerators {
 
         var registryDataProvider = new RegistryDataGenerator(output, provider);
         generator.addProvider(includeServer, registryDataProvider);
+        generator.addProvider(includeServer, new EnchantmentLangDatagen(output));
+
+        generator.addProvider(includeServer, new DamageTypeTagDatagen(output, provider, helper));
 
     }
 }

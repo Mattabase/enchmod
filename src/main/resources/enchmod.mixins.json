@@ -5,6 +5,7 @@
   "mixins": [
     "EnchantmentTableBlockEntityMixin",
     "EnchantmentTableBlockMixin",
+    "EntityFlagsPredicateMixin",
     "ItemStackMixin",
     "PlayerMixin"
   ]

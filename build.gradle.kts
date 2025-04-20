@@ -155,6 +155,10 @@ dependencies {
     // JEI Dependency
     compileOnlyApi(("mezz.jei:jei-${project.property("minecraft_version")}-neoforge-api:${project.property("jei_version")}"))
     runtimeOnly(("mezz.jei:jei-${project.property("minecraft_version")}-neoforge:${project.property("jei_version")}"))
+
+    implementation("curse.maven:prickle-1023259:5836410")
+    implementation("curse.maven:bookshelf-228525:6438571")
+    implementation("curse.maven:enchantment-descriptions-250419:6348560")
 }
 
 val generateModMetadata by tasks.registering(ProcessResources::class) {

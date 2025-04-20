@@ -12,7 +12,7 @@ import java.util.Random;
 
 public class DoodleWidget extends AbstractWidget {
 
-    private static final ResourceLocation DOODLE_TEXTURES = EnchMod.in("doodles");
+    private static final ResourceLocation DOODLE_TEXTURES = EnchMod.path("doodles");
     private static final Random random = new Random();
     private final int widthInSlots;
     private final int variant;

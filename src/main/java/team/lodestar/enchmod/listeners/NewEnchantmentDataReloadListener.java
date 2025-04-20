@@ -17,7 +17,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchant.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -104,14 +104,14 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
     }
 
     private static EnchantmentBrick unknownSmall(Holder<Enchantment> enchantment) {
-        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.SMALL, EnchMod.in("enchant/unknown_small"));
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.SMALL, EnchMod.path("enchant/unknown_small"));
     }
 
     private static EnchantmentBrick unknownMedium(Holder<Enchantment> enchantment) {
-        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.MEDIUM, EnchMod.in("enchant/unknown_medium"));
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.MEDIUM, EnchMod.path("enchant/unknown_medium"));
     }
 
     private static EnchantmentBrick unknownLarge(Holder<Enchantment> enchantment) {
-        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.LARGE, EnchMod.in("enchant/unknown_large"));
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.LARGE, EnchMod.path("enchant/unknown_large"));
     }
 }

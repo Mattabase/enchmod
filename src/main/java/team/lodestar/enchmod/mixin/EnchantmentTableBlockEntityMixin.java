@@ -3,7 +3,6 @@ package team.lodestar.enchmod.mixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -14,10 +13,10 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import team.lodestar.enchmod.accessor.EnchantingTableAccess;
+import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 
 @Mixin(EnchantingTableBlockEntity.class)
-public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity implements EnchantingTableAccess {
+public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity implements EnchantingTableAccessor {
 
     @Unique
     private final ItemStackHandler items = new ItemStackHandler(2) {
