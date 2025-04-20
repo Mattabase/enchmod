@@ -32,19 +32,19 @@ public class EnchantRollProvider {
         NearbyInfo nearby = getNearbyInfo(level, tablePos);
         int rolls = RANDOM.nextInt(BASE_MINIMUM_ROLLS, BASE_MAXIMUM_ROLLS + 1) + nearby.bookshelfCount() / BOOKSHELVES_PER_ROLL;
         List<Holder<Enchantment>> enchantments = access
-            .registryOrThrow(Registries.ENCHANTMENT)
-            .getTag(EnchantmentTags.IN_ENCHANTING_TABLE)
-            .get()
-            .stream()
-            .filter(stack::isPrimaryItemFor)
-            .toList();
-
+                .registryOrThrow(Registries.ENCHANTMENT)
+                .getTag(EnchantmentTags.IN_ENCHANTING_TABLE)
+                .orElseThrow()
+                .stream()
+                .filter(stack::isPrimaryItemFor)
+                .filter(e -> stack.getEnchantmentLevel(e) < e.value().getMaxLevel())
+                .toList();
         if (rolls > MAXIMUM_ROLLS)
             rolls = MAXIMUM_ROLLS;
 
         List<EnchantmentBrick> bricks = new ArrayList<>();
         for (int i = 0; i < rolls; i++) {
-            ResourceKey<Enchantment> chosenEnchant = enchantments.get(RANDOM.nextInt(enchantments.size())).unwrapKey().get();
+            ResourceKey<Enchantment> chosenEnchant = enchantments.get(RANDOM.nextInt(enchantments.size())).unwrapKey().orElseThrow();
             bricks.add(NewEnchantmentDataReloadListener.getEnchantmentShape(chosenEnchant));
         }
 

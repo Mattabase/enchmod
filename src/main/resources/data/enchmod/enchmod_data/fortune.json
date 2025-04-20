@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:fortune",
+  "size" : "large",
+  "texture" : "enchmod:enchant/luck"
+}

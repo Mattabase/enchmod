@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:mending",
+  "size" : "large",
+  "texture" : "enchmod:enchant/mending"
+}

@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:flame",
+  "size" : "medium",
+  "texture" : "enchmod:enchant/fire_aspect"
+}

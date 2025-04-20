@@ -43,15 +43,14 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
 
     /**
      * @author SammySemicolon
-     * The enchantment registry will always contain a key for the enchantment variable assuming it isn't null, no need to worry about unsafe optional get call
+     * Returns an EnchantmentBrick tied to the networked enchantment id.
      */
-    @SuppressWarnings("OptionalGetWithoutIsPresent")
     public static EnchantmentBrick getEnchantmentShape(Registry<Enchantment> registry, int id) {
         Enchantment enchantment = registry.byId(id);
         if (enchantment == null) {
             throw new NoSuchElementException("Enchantment with numeral id: \"" + id + "\" does not exist. This is most likely a networking error");
         }
-        return getEnchantmentShape(registry.getResourceKey(enchantment).get());
+        return getEnchantmentShape(registry.getResourceKey(enchantment).orElseThrow());
     }
 
     public static EnchantmentBrick getEnchantmentShape(ResourceKey<Enchantment> key) {

@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:quick_charge",
+  "size" : "small",
+  "texture" : "enchmod:enchant/quick_charge"
+}

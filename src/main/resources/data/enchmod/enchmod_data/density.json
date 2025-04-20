@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:density",
+  "size" : "medium",
+  "texture" : "enchmod:enchant/density"
+}

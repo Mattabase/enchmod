@@ -1,0 +1,5 @@
+{
+  "enchantment" : "minecraft:looting",
+  "size" : "large",
+  "texture" : "enchmod:enchant/luck"
+}

@@ -1,5 +1,5 @@
 {
   "enchantment" : "minecraft:sweeping_edge",
-  "size" : "medium",
+  "size" : "small",
   "texture" : "enchmod:enchant/sweeping_edge"
 }
