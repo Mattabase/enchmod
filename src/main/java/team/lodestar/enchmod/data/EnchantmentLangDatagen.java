@@ -23,7 +23,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
         add("enchantment.minecraft.bane_of_arthropods", "Arthropods");
         add("enchantment.minecraft.bane_of_arthropods.desc", "Kills spawn friendly silverfishes :)");
-        add("enchantment.minecraft.bane_of_arthropods.subtext", "Bugs");
+        add("enchantment.minecraft.bane_of_arthropods.subtext", "Bugs.");
 
         add("enchantment.minecraft.impaling.desc", "Increases damage to wet targets.");
         add("enchantment.minecraft.impaling.subtext", "Bugs");
