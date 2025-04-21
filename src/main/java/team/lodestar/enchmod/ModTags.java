@@ -6,10 +6,23 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.item.Item;
 
 public class ModTags {
 
-    public class DamageTypeTags {
+    public static class ItemTags {
+        public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = tag("enchantable/knockback");
+
+        private static TagKey<Item> modTag(String path) {
+            return ModTags.modTag(Registries.ITEM, path);
+        }
+
+        public static TagKey<Item> tag(String path) {
+            return ModTags.tag(Registries.ITEM, path);
+        }
+    }
+
+    public static class DamageTypeTags {
 
         public static final TagKey<DamageType> IS_CONTACT_DAMAGE = tag("is_contact_damage");
 

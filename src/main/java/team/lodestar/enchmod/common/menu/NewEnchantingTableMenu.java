@@ -184,6 +184,12 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             return;
         }
 
+        if (!EnchantRollProvider.canBeApplied(registryAccess, heldItem, enchantment)) {
+            playNoSound();
+            return;
+        }
+
+
         getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
         bookRows[row] = -1;
         notifyClientOfEnchantSuccess();

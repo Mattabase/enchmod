@@ -39,18 +39,7 @@ public class EnchantRollProvider {
             if (stack.getEnchantmentLevel(possibleEnchantment) >= possibleEnchantment.value().getMaxLevel()) {
                 continue;
             }
-            var existingEnchantments = stack.getAllEnchantments(enchantmentRegistry.asLookup());
-            boolean hasIncompatibleEnchantment = false;
-            for (Holder<Enchantment> existingEnchantment : existingEnchantments.keySet()) {
-                if (existingEnchantment.equals(possibleEnchantment)) {
-                    continue;
-                }
-                if (!Enchantment.areCompatible(existingEnchantment, possibleEnchantment)) {
-                    hasIncompatibleEnchantment = true;
-                    break;
-                }
-            }
-            if (hasIncompatibleEnchantment) {
+            if (!canBeApplied(access, stack, possibleEnchantment)) {
                 continue;
             }
             enchantments.add(possibleEnchantment);
@@ -65,6 +54,20 @@ public class EnchantRollProvider {
         }
 
         return bricks;
+    }
+
+    public static boolean canBeApplied(RegistryAccess access, ItemStack stack, Holder<Enchantment> enchantment) {
+        var enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);
+        var existingEnchantments = stack.getAllEnchantments(enchantmentRegistry.asLookup());
+        for (Holder<Enchantment> existingEnchantment : existingEnchantments.keySet()) {
+            if (existingEnchantment.equals(enchantment)) {
+                continue;
+            }
+            if (!Enchantment.areCompatible(existingEnchantment, enchantment)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static NearbyInfo getNearbyInfo(LevelAccessor level, BlockPos pos) {

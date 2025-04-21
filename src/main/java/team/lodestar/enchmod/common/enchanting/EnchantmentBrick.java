@@ -3,6 +3,7 @@ package team.lodestar.enchmod.common.enchanting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -32,12 +33,13 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         }
         return null;
     }
-
+    
     public ItemStack asEnchantmentBook(int level) {
         ItemStack stack = Items.ENCHANTED_BOOK.getDefaultInstance();
         stack.enchant(enchantment, level);
         return stack;
     }
+
     public enum Type implements StringRepresentable {
         SMALL("small", 1, 16, EnchMod.path("enchant/highlight_small")),
         MEDIUM("medium", 2, 34, EnchMod.path("enchant/highlight_medium")),

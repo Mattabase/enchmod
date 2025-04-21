@@ -188,6 +188,23 @@ public class EnchantmentDatagen {
         );
         register(
                 context,
+                KNOCKBACK,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.KNOCKBACK_ENCHANTABLE),
+                                        5,
+                                        2,
+                                        Enchantment.dynamicCost(5, 20),
+                                        Enchantment.dynamicCost(55, 20),
+                                        2,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(EnchantmentEffectComponents.KNOCKBACK, new AddValue(LevelBasedValue.perLevel(1.25F)))
+        );
+
+        register(
+                context,
                 Enchantments.MULTISHOT,
                 Enchantment.enchantment(
                                 Enchantment.definition(
