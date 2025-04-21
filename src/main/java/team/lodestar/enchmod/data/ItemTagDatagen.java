@@ -23,10 +23,13 @@ public class ItemTagDatagen extends ItemTagsProvider {
         super(pOutput, pLookupProvider, pBlockTags, EnchMod.MOD_ID, existingFileHelper);
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     protected void addTags(Provider pProvider) {
         tag(ModTags.ItemTags.KNOCKBACK_ENCHANTABLE)
                 .addTag(ItemTags.SWORD_ENCHANTABLE)
                 .add(Items.MACE, Items.TRIDENT);
+        tag(ModTags.ItemTags.RANGED_ENCHANTABLE)
+                .addTags(ItemTags.CROSSBOW_ENCHANTABLE, ItemTags.BOW_ENCHANTABLE);
     }
 }

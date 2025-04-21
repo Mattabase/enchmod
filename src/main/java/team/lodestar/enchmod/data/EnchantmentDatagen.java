@@ -146,29 +146,6 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
-        
-        register(
-                context,
-                Enchantments.POWER,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.BOW_ENCHANTABLE),
-                                        10,
-                                        3,
-                                        Enchantment.dynamicCost(1, 10),
-                                        Enchantment.dynamicCost(16, 10),
-                                        1,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.DAMAGE,
-                                new AddValue(LevelBasedValue.perLevel(0.5F)),
-                                LootItemEntityPropertyCondition.hasProperties(
-                                        LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
-                                )
-                        )
-        );
         register(
                 context,
                 Enchantments.SHARPNESS,
@@ -202,6 +179,29 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(EnchantmentEffectComponents.KNOCKBACK, new AddValue(LevelBasedValue.perLevel(1.25F)))
         );
+        register(
+                context,
+                Enchantments.POWER,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        10,
+                                        3,
+                                        Enchantment.dynamicCost(1, 10),
+                                        Enchantment.dynamicCost(16, 10),
+                                        1,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.DAMAGE,
+                                new AddValue(LevelBasedValue.perLevel(0.5F)),
+                                LootItemEntityPropertyCondition.hasProperties(
+                                        LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                                )
+                        )
+        );
+
 
         register(
                 context,
