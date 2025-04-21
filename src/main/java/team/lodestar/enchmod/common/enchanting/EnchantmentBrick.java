@@ -3,27 +3,107 @@ package team.lodestar.enchmod.common.enchanting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.ModUtils;
+import team.lodestar.enchmod.listeners.EnchantmentBrickDataReloadListener;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
 public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, ResourceLocation icon) {
 
     public static final int MAX_WIDTH = 3;
-    public static Codec<EnchantmentBrick> CODEC = RecordCodecBuilder.create(
+
+
+    public static final Codec<Optional<EnchantmentBrick>> CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT).xmap(
+            EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA::get,
+            EnchantmentBrick::getKey));
+    public static final Codec<List<Optional<EnchantmentBrick>>> LIST = CODEC.listOf();
+
+    public static Codec<EnchantmentBrick> DIRECT_CODEC = RecordCodecBuilder.create(
         instance -> instance.group(
-            RegistryFixedCodec.create(Registries.ENCHANTMENT).fieldOf("enchantment").forGetter(EnchantmentBrick::enchantment),
+            Enchantment.CODEC.fieldOf("enchantment").forGetter(EnchantmentBrick::enchantment),
             StringRepresentable.fromEnum(Type::values).fieldOf("size").forGetter(EnchantmentBrick::shapeType),
             ResourceLocation.CODEC.fieldOf("texture").forGetter(EnchantmentBrick::icon)
         ).apply(instance, EnchantmentBrick::new)
     );
+
+    /**
+     * @author SammySemicolon
+     * Returns an EnchantmentBrick tied to the networked enchantment id.
+     */
+    public static EnchantmentBrick getEnchantmentNetworkedBrick(RegistryAccess access, int id) {
+        return getEnchantmentNetworkedBrick(access.registryOrThrow(Registries.ENCHANTMENT), id);
+    }
+
+    /**
+     * @author SammySemicolon
+     * Returns an EnchantmentBrick tied to the networked enchantment id.
+     */
+    public static EnchantmentBrick getEnchantmentNetworkedBrick(Registry<Enchantment> registry, int id) {
+        Enchantment enchantment = registry.byId(id);
+        if (enchantment == null) {
+            throw new NoSuchElementException("Enchantment with numeral id: \"" + id + "\" does not exist. This is most likely a networking error");
+        }
+        return getEnchantmentBrick(registry.getResourceKey(enchantment).orElseThrow());
+    }
+
+    /**
+     * @author SammySemicolon
+     * Returns an EnchantmentBrick tied based Enchantment Instance
+     */
+    public static EnchantmentBrick getEnchantmentBrick(EnchantmentInstance instance) {
+        return getEnchantmentBrick(instance.enchantment);
+    }
+    /**
+     * @author SammySemicolon
+     * Returns an EnchantmentBrick tied based Enchantment Holder
+     */
+    public static EnchantmentBrick getEnchantmentBrick(Holder<Enchantment> holder) {
+        return getEnchantmentBrick(holder.getKey());
+    }
+
+    /**
+     * @author SammySemicolon
+     * Returns an EnchantmentBrick tied based Enchantment Key
+     */
+    public static EnchantmentBrick getEnchantmentBrick(ResourceLocation key) {
+        return getEnchantmentBrick(ResourceKey.create(Registries.ENCHANTMENT, key));
+    }
+
+    /**
+     * @author SammySemicolon
+     * Returns an EnchantmentBrick tied based Enchantment ID
+     */
+    public static EnchantmentBrick getEnchantmentBrick(ResourceKey<Enchantment> key) {
+        return EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA.get(key);
+    }
+
+
+    public ItemStack asEnchantmentBook(int level) {
+        ItemStack stack = Items.ENCHANTED_BOOK.getDefaultInstance();
+        stack.enchant(enchantment, level);
+        return stack;
+    }
+
+    public ResourceKey<Enchantment> getKey() {
+        return enchantment().unwrapKey().orElseThrow();
+    }
+    public ResourceLocation getId() {
+        return getKey().location();
+    }
 
     public static Type getType(String name) {
         for (Type value : Type.values()) {
@@ -32,12 +112,6 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
             }
         }
         return null;
-    }
-    
-    public ItemStack asEnchantmentBook(int level) {
-        ItemStack stack = Items.ENCHANTED_BOOK.getDefaultInstance();
-        stack.enchant(enchantment, level);
-        return stack;
     }
 
     public enum Type implements StringRepresentable {

@@ -1,6 +1,5 @@
-package team.lodestar.enchmod.data;
+package team.lodestar.enchmod.data.tag;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.DamageTypeTagsProvider;

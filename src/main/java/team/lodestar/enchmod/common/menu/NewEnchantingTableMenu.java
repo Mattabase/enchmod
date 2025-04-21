@@ -19,13 +19,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import team.lodestar.enchmod.Config;
-import team.lodestar.enchmod.ModContent;
 import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
-import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
-import team.lodestar.enchmod.common.item.component.ItemExperience;
-import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
+import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
+import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.ModMenuTypes;
 
 import java.util.*;
 
@@ -45,7 +45,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access) {
-        super(ModContent.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), containerId);
+        super(ModMenuTypes.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), containerId);
         this.access = access;
 
         addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 102, true, stack -> stack.isEnchantable() || stack.isEnchanted(), () -> getLapisSlot().setActive(true), () -> getLapisSlot().setActive(false)));
@@ -111,9 +111,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     private void upgradeButtonClicked(Player player) {
         ItemStack heldItem = getEnchantItemSlot().getItem();
-        ItemEnchantmentBricks itemBricks = heldItem.getOrDefault(ModContent.ENCHANTMENT_BRICKS, ItemEnchantmentBricks.EMPTY);
+        EnchantmentBrickDataComponent itemBricks = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
         int unlockedSlots = itemBricks.capacity();
-        int itemXp = heldItem.getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(0)).xp();
+        int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
         int playerXp = ModUtils.getTotalExperience(player);
 
@@ -121,13 +121,13 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             player.giveExperiencePoints(-neededXp);
             itemXp = 0;
             access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1.0F, 2));
-            heldItem.set(ModContent.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(1));
+            heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(1));
         }
         else {
             itemXp += playerXp;
             player.giveExperiencePoints(-playerXp);
         }
-        heldItem.set(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(itemXp));
+        heldItem.set(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(itemXp));
     }
 
     private void rerollButtonClicked(Player player) {
@@ -170,14 +170,14 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     private void enchantmentBrickOnBookClicked(RegistryAccess registryAccess, int row, int enchantmentId) {
         ItemStack heldItem = getEnchantItemSlot().getItem();
         Registry<Enchantment> enchantmentRegistry = registryAccess.registryOrThrow(Registries.ENCHANTMENT);
-        EnchantmentBrick enchantmentBrick = NewEnchantmentDataReloadListener.getEnchantmentShape(enchantmentRegistry, enchantmentId);
+        EnchantmentBrick enchantmentBrick = EnchantmentBrick.getEnchantmentNetworkedBrick(enchantmentRegistry, enchantmentId);
         Holder<Enchantment> enchantment = enchantmentBrick.enchantment();
         if (heldItem.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel()) {
             playNoSound();
             return;
         }
 
-        ItemEnchantmentBricks itemBricks = getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS, new ItemEnchantmentBricks(new ArrayList<>(), 0));
+        EnchantmentBrickDataComponent itemBricks = getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(new ArrayList<>(), 0));
 
         if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.capacity() - itemBricks.occupiedCount()) {
             playNoSound();
@@ -190,7 +190,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         }
 
 
-        getEnchantItemSlot().getItem().set(ModContent.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
+        getEnchantItemSlot().getItem().set(ModDataComponents.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
         bookRows[row] = -1;
         notifyClientOfEnchantSuccess();
     }

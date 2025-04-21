@@ -17,6 +17,11 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
 
+        add("enchantment.enchmod.forward_strike", "Forward Strike");
+        add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
+        add("enchantment.enchmod.forward_strike.subtext", "Jab thrice.");
+
+
         //Order; Protections, Lucks, Curses, Everything else
         //Use order as defined in Enchantments.java
         //This is important

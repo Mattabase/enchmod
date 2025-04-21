@@ -10,6 +10,8 @@ import java.util.List;
 @EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public class Config
 {
+
+    //TODO: we are making this use lodestone ASAP
     private static final List<Integer> DEFAULT_SLOT_UPGRADE_SLOTS = List.of(
         16, 24, 38, 60, 95, 145, 215, 310, 440
     );

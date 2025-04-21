@@ -23,7 +23,9 @@ import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
 
 import static net.minecraft.world.item.enchantment.Enchantments.*;
 
@@ -32,6 +34,55 @@ public class EnchantmentDatagen {
     public static void bootstrap(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
+        newEnchantments(context, items);
+        vanillaTweaks(context, items);
+
+    }
+
+    public static void newEnchantments(BootstrapContext<Enchantment> context, HolderGetter<Item> items) {
+        register(
+                context,
+                ModEnchantmentKeys.FORWARD_STRIKE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ItemTags.TRIDENT_ENCHANTABLE),
+                                        2,
+                                        3,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        EnchMod.path("enchantment.forward_strike"),
+                                        Attributes.SWEEPING_DAMAGE_RATIO,
+                                        new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F, 1.0F)),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.SNIPE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+        );
+    }
+
+    public static void vanillaTweaks(BootstrapContext<Enchantment> context, HolderGetter<Item> items) {
+        //Max level halved, Effectiveness doubled, added Contact Damage Requirement
         register(
                 context,
                 PROTECTION,
@@ -54,6 +105,7 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
+        //Max level halved, Effectiveness doubled
         register(
                 context,
                 FIRE_PROTECTION,
@@ -89,6 +141,7 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
+        //Max level halved, Effectiveness doubled
         register(
                 context,
                 BLAST_PROTECTION,
@@ -122,6 +175,7 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
+        //Max level halved, Effectiveness doubled
         register(
                 context,
                 PROJECTILE_PROTECTION,
@@ -146,6 +200,7 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
+        //Max level reduced by 2, Stat bonus unchanged
         register(
                 context,
                 Enchantments.SHARPNESS,
@@ -163,6 +218,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(EnchantmentEffectComponents.DAMAGE, new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F)))
         );
+        //Can now go on tridents and maces, 25% more effective
         register(
                 context,
                 KNOCKBACK,
@@ -179,6 +235,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(EnchantmentEffectComponents.KNOCKBACK, new AddValue(LevelBasedValue.perLevel(1.25F)))
         );
+        //Max level reduced by 2, can also go to crossbows
         register(
                 context,
                 Enchantments.POWER,
@@ -202,7 +259,7 @@ public class EnchantmentDatagen {
                         )
         );
 
-
+        //Max level set to 5, adds 1 projectile per, spread reduced to compensate
         register(
                 context,
                 Enchantments.MULTISHOT,
@@ -220,6 +277,7 @@ public class EnchantmentDatagen {
                         .withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(1.0F)))
                         .withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)))
         );
+        //Max level set to 3 down from 5, originally each level gave 50% extra damage per block, not the first gives 100% while the latter two grant 75%
         register(
                 context,
                 Enchantments.DENSITY,
@@ -236,6 +294,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK, new AddValue(LevelBasedValue.perLevel(1.0F, 0.75F)))
         );
+        //Max level set to 3 down from 4, 20% Armor Piercing per level instead of 15%
         register(
                 context,
                 Enchantments.BREACH,

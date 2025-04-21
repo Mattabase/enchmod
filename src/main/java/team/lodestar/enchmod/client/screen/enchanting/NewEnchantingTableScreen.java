@@ -12,12 +12,11 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.ModContent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
-import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
-import team.lodestar.enchmod.common.item.component.ItemExperience;
+import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
-import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
+import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
 
@@ -127,9 +126,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     protected void containerTick() {
         menu.getLapisSlot().setActive(menu.getEnchantItemSlot().hasItem());
 
-        ItemEnchantmentBricks bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS, new ItemEnchantmentBricks(null, 0));
+        EnchantmentBrickDataComponent bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(null, 0));
         upgradeButton.setFocused(false);
-        upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && bricks.capacity() < ItemEnchantmentBricks.MAX_SLOTS;
+        upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && bricks.capacity() < EnchantmentBrickDataComponent.MAX_SLOTS;
         upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
         upgradeButton.setY(topPos + menu.getEnchantItemSlot().y + 27);
 
@@ -179,12 +178,12 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     private void renderItemEnchantBricks(GuiGraphics graphics, int pMouseX, int pMouseY) {
-        ItemEnchantmentBricks bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS, ItemEnchantmentBricks.EMPTY);
+        EnchantmentBrickDataComponent bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
 
         int slotX = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 27;
 
-        for (int i = 0; i < ItemEnchantmentBricks.MAX_SLOTS; i++) {
+        for (int i = 0; i < EnchantmentBrickDataComponent.MAX_SLOTS; i++) {
             ResourceLocation texture = i < bricks.capacity() ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
             graphics.blitSprite(texture, leftPos + 7 + i * 18, y, 18, 18);
         }
@@ -211,10 +210,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private void renderItemExperienceBar(GuiGraphics graphics) {
         int x = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 39;
-        float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ITEM_EXPERIENCE.get(), new ItemExperience(0)).xp();
-        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModContent.ENCHANTMENT_BRICKS.get(), ItemEnchantmentBricks.EMPTY).capacity();
+        float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
+        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).capacity();
 
-        if (!menu.getEnchantItemSlot().hasItem() || slots == ItemEnchantmentBricks.MAX_SLOTS) {
+        if (!menu.getEnchantItemSlot().hasItem() || slots == EnchantmentBrickDataComponent.MAX_SLOTS) {
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);
             return;
         }
@@ -255,7 +254,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
             int enchantmentId = bookRows[i];
             RegistryAccess registryAccess = getMinecraft().player.registryAccess();
-            EnchantmentBrick enchantmentBrick = NewEnchantmentDataReloadListener.getEnchantmentShape(registryAccess, enchantmentId);
+            EnchantmentBrick enchantmentBrick = EnchantmentBrick.getEnchantmentNetworkedBrick(registryAccess, enchantmentId);
             int x = leftPos + (i < bookRows.length / 2 ? 29 : 95);
             int y = topPos + 21 + (i % (bookRows.length / 2) * 18);
 

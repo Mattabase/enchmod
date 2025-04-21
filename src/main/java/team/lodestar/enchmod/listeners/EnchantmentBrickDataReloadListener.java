@@ -3,12 +3,12 @@ package team.lodestar.enchmod.listeners;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.mojang.serialization.JsonOps;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -21,40 +21,19 @@ import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.NoSuchElementException;
 
-public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadListener {
+public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReloadListener {
 
     public static final Map<ResourceKey<Enchantment>, EnchantmentBrick> ENCHANTMENT_DATA = new HashMap<>();
 
-    private static final Gson GSON = (new GsonBuilder()).create();
+    private static final Gson GSON = new GsonBuilder().create();
 
-    public NewEnchantmentDataReloadListener() {
+    public EnchantmentBrickDataReloadListener() {
         super(GSON, "enchmod_data");
     }
 
     public static void register(AddReloadListenerEvent event) {
-        event.addListener(new NewEnchantmentDataReloadListener());
-    }
-
-    public static EnchantmentBrick getEnchantmentShape(RegistryAccess access, int id) {
-        return getEnchantmentShape(access.registryOrThrow(Registries.ENCHANTMENT), id);
-    }
-
-    /**
-     * @author SammySemicolon
-     * Returns an EnchantmentBrick tied to the networked enchantment id.
-     */
-    public static EnchantmentBrick getEnchantmentShape(Registry<Enchantment> registry, int id) {
-        Enchantment enchantment = registry.byId(id);
-        if (enchantment == null) {
-            throw new NoSuchElementException("Enchantment with numeral id: \"" + id + "\" does not exist. This is most likely a networking error");
-        }
-        return getEnchantmentShape(registry.getResourceKey(enchantment).orElseThrow());
-    }
-
-    public static EnchantmentBrick getEnchantmentShape(ResourceKey<Enchantment> key) {
-        return ENCHANTMENT_DATA.get(key);
+        event.addListener(new EnchantmentBrickDataReloadListener());
     }
 
     @Override
@@ -62,25 +41,17 @@ public class NewEnchantmentDataReloadListener extends SimpleJsonResourceReloadLi
         ENCHANTMENT_DATA.clear();
 
         for (int i = 0; i < objectIn.size(); i++) {
-            ResourceLocation location = (ResourceLocation) objectIn.keySet().toArray()[i];
-            JsonObject object = objectIn.get(location).getAsJsonObject();
+            var location = (ResourceLocation) objectIn.keySet().toArray()[i];
+            var object = objectIn.get(location).getAsJsonObject();
 
-            ResourceLocation enchantmentName = ResourceLocation.parse(object.getAsJsonPrimitive("enchantment").getAsString());
-            ResourceKey<Enchantment> enchantmentKey = ResourceKey.create(Registries.ENCHANTMENT, enchantmentName);
-            if (getRegistryLookup().lookupOrThrow(Registries.ENCHANTMENT).get(enchantmentKey).isEmpty()) {
-                EnchMod.LOGGER.info("\"{}\" enchantment type does not exist", enchantmentName);
-                continue;
+            try {
+                var brick = EnchantmentBrick.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).getOrThrow(JsonParseException::new);
+                var key = brick.enchantment().getKey();
+                ENCHANTMENT_DATA.put(key, brick);
             }
-
-            String typeName = object.getAsJsonPrimitive("size").getAsString();
-            EnchantmentBrick.Type shapeType = EnchantmentBrick.getType(typeName);
-            if (shapeType == null) {
-                EnchMod.LOGGER.info("\"{}\" is not a valid enchantment shape type", typeName);
-                continue;
+            catch (JsonParseException exception) {
+                EnchMod.LOGGER.info("Could not parse Enchantment Brick Data: ", exception);
             }
-            ResourceLocation enchantmentTexture = ResourceLocation.parse(object.getAsJsonPrimitive("texture").getAsString());
-
-            ENCHANTMENT_DATA.put(enchantmentKey, new EnchantmentBrick(getRegistryLookup().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantmentKey), shapeType, enchantmentTexture));
         }
 
         populateUnknownEntries(getRegistryLookup());

@@ -33,7 +33,7 @@ public class EntityFlagsPredicateMixin implements ExtendedEntityFlagsPredicate {
 
 
     @ModifyReturnValue(method = "equals", at = @At("RETURN"))
-    boolean enchmod$equals(boolean original, @Local(argsOnly = true) Object object) {
+    boolean enchmod$equals(boolean original, Object object) {
         if (!original) {
             return false;
         }
@@ -41,7 +41,7 @@ public class EntityFlagsPredicateMixin implements ExtendedEntityFlagsPredicate {
     }
 
     @ModifyReturnValue(method = "matches", at = @At("RETURN"))
-    boolean enchmod$test(boolean original, @Local(argsOnly = true) Entity entity) {
+    boolean enchmod$test(boolean original, Entity entity) {
         if (!original) {
             return false;
         }

@@ -5,8 +5,8 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
+import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.registry.ModDataComponents;
 
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin {
@@ -19,6 +19,6 @@ public abstract class ItemStackMixin {
      */
     @Overwrite
     public boolean isEnchanted() {
-        return getComponents().getOrDefault(ModContent.ENCHANTMENT_BRICKS.get(), ItemEnchantmentBricks.EMPTY).hasEnchantments();
+        return getComponents().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).hasEnchantments();
     }
 }

@@ -8,13 +8,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
-import team.lodestar.enchmod.listeners.NewEnchantmentDataReloadListener;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo.getNearbyInfo;
 
 public class EnchantRollProvider {
 
@@ -50,7 +48,7 @@ public class EnchantRollProvider {
         List<EnchantmentBrick> bricks = new ArrayList<>();
         for (int i = 0; i < rolls; i++) {
             ResourceKey<Enchantment> chosenEnchant = enchantments.get(RANDOM.nextInt(enchantments.size())).unwrapKey().orElseThrow();
-            bricks.add(NewEnchantmentDataReloadListener.getEnchantmentShape(chosenEnchant));
+            bricks.add(EnchantmentBrick.getEnchantmentBrick(chosenEnchant));
         }
 
         return bricks;
@@ -69,23 +67,4 @@ public class EnchantRollProvider {
         }
         return true;
     }
-
-    public static NearbyInfo getNearbyInfo(LevelAccessor level, BlockPos pos) {
-        int bookshelfCount = 0;
-
-        for (int x = -CHECKED_RADIUS; x <= CHECKED_RADIUS; x++) {
-            for (int y = -CHECKED_RADIUS; y <= CHECKED_RADIUS; y++) {
-                for (int z = -CHECKED_RADIUS; z <= CHECKED_RADIUS; z++) {
-                    BlockState block = level.getBlockState(pos.offset(x, y, z));
-
-                    if (block.is(Tags.Blocks.BOOKSHELVES))
-                        bookshelfCount++;
-                }
-            }
-        }
-
-        return new NearbyInfo(bookshelfCount);
-    }
-
-    public record NearbyInfo(int bookshelfCount) {}
 }

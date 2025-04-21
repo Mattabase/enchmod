@@ -1,0 +1,28 @@
+package team.lodestar.enchmod.registry.key;
+
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.Level;
+import team.lodestar.enchmod.EnchMod;
+
+public class ModEnchantmentKeys {
+
+    public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
+    public static final ResourceKey<Enchantment> SNIPE = keyOf("snipe");
+
+    static ResourceKey<Enchantment> keyOf(String id) {
+        return ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));
+    }
+
+    //TODO: move this to lodestone, there's a duplicate in malum
+    public static int getEnchantmentLevel(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
+        HolderGetter<Enchantment> enchantmentLookup = level.registryAccess().asGetterLookup().lookupOrThrow(Registries.ENCHANTMENT);
+        return stack.getEnchantmentLevel(enchantmentLookup.getOrThrow(key));
+    }
+    public static boolean hasEnchantment(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
+        return getEnchantmentLevel(level, key, stack) > 0;
+    }
+}

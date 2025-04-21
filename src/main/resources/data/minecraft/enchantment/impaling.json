@@ -1,5 +1,6 @@
 {
-  "comment": "can't datagen this one due to the new entity properties",
+  "comment1": "can't datagen this one due to the new entity properties",
+  "comment2": "Max level set to 3, scaling changed slightly, works on any wet mob now.",
   "anvil_cost": 4,
   "description": {
     "translate": "enchantment.minecraft.impaling"

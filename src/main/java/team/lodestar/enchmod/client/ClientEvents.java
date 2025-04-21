@@ -10,8 +10,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.ModContent;
-import team.lodestar.enchmod.common.item.component.ItemEnchantmentBricks;
+import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.registry.ModDataComponents;
 
 public class ClientEvents {
 
@@ -20,10 +20,10 @@ public class ClientEvents {
 
         @SubscribeEvent
         public static void onTooltipGatherComponents(RenderTooltipEvent.GatherComponents event) {
-            if (!event.getItemStack().has(ModContent.ENCHANTMENT_BRICKS))
+            if (!event.getItemStack().has(ModDataComponents.ENCHANTMENT_BRICKS))
                 return;
 
-            ItemEnchantmentBricks slots = event.getItemStack().get(ModContent.ENCHANTMENT_BRICKS.get());
+            EnchantmentBrickDataComponent slots = event.getItemStack().get(ModDataComponents.ENCHANTMENT_BRICKS.get());
             event.getTooltipElements().add(1, Either.right(slots));
 
             ItemEnchantments enchantments = slots.asItemEnchantments();
@@ -38,7 +38,7 @@ public class ClientEvents {
 
         @SubscribeEvent
         public static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
-            event.register(ItemEnchantmentBricks.class, ItemEnchantmentBricksTooltipComponent::new);
+            event.register(EnchantmentBrickDataComponent.class, ItemEnchantmentBricksTooltipComponent::new);
         }
     }
 }
