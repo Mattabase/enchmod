@@ -47,6 +47,36 @@
           ]
         }
       }
+    ],
+    "minecraft:post_attack": [
+      {
+        "affected": "damaging_entity",
+        "effect": {
+          "type": "minecraft:ignite",
+          "duration": {
+            "type": "minecraft:linear",
+            "base": 20.0,
+            "per_level_above_first": 20.0
+          }
+        },
+        "enchanted": "victim",
+        "requirements": {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "expected": true,
+                    "id": "enchmod:is_contact_damage"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
     ]
   },
   "max_cost": {

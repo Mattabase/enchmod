@@ -1,4 +1,7 @@
 {
+  "enchantment.enchmod.forward_strike": "Forward Strike",
+  "enchantment.enchmod.forward_strike.desc": "Causes damage to enemies behind the main target.",
+  "enchantment.enchmod.forward_strike.subtext": "Jab thrice.",
   "enchantment.minecraft.aqua_affinity.subtext": "Hydrodynamic swinging.",
   "enchantment.minecraft.bane_of_arthropods": "Arthropods",
   "enchantment.minecraft.bane_of_arthropods.desc": "Kills spawn friendly silverfishes :)",

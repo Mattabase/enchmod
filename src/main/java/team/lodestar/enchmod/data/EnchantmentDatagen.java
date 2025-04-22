@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.AddValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect;
+import net.minecraft.world.item.enchantment.effects.Ignite;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
@@ -105,7 +106,7 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
-        //Max level halved, Effectiveness doubled
+        //Max level halved, Effectiveness doubled, Ignites Direct Attackers
         register(
                 context,
                 FIRE_PROTECTION,
@@ -128,6 +129,18 @@ public class EnchantmentDatagen {
                                                 DamageSourcePredicate.Builder.damageType()
                                                         .tag(TagPredicate.is(DamageTypeTags.IS_FIRE))
                                                         .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                        )
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.VICTIM,
+                                EnchantmentTarget.DAMAGING_ENTITY,
+                                new Ignite(LevelBasedValue.perLevel(2)),
+                                AllOfCondition.allOf(
+                                        DamageSourceCondition.hasDamageSource(
+                                                DamageSourcePredicate.Builder.damageType()
+                                                        .tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
                                         )
                                 )
                         )
