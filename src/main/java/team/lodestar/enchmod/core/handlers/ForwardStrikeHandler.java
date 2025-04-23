@@ -58,7 +58,6 @@ public class ForwardStrikeHandler {
                 var targetPosition = target.position().add(0, target.getBbHeight() / 2f, 0);
                 var direction = targetPosition.subtract(playerPosition).normalize();
                 particle
-                        .setColor(NetworkedParticleEffectColorData.fromColor(ColorParticleData.createGrayParticleColor(player.getRandom())))
                         .setForwardOffset(1.5f)
                         .spawnForwardSlashingParticle(player, direction);
             }

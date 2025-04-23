@@ -1,4 +1,4 @@
-// 1.21.1	2025-04-23T17:59:29.9803001	Registries
+// 1.21.1	2025-04-24T00:57:56.6787193	Registries
 b487f200974846cdd0f9d4f94d06b7e9be39b4f0 data/enchmod/damage_type/trident.json
 c3153c7362d8c209dce59d56be0c9d36d326c89a data/enchmod/enchantment/forward_strike.json
 63d6bf5fe9420b46a581f9c6c9e4c3f0f69a5a95 data/enchmod/enchantment/snipe.json
@@ -12,3 +12,4 @@ db1de723b426ca3fc784a2dcfe477ff6ebe15599 data/minecraft/enchantment/knockback.js
 ebd2752cb1a735e012a466d893fc8ddd8a58a284 data/minecraft/enchantment/projectile_protection.json
 68ec40f7da0fb47955bfc9f4608e0c8277a81d29 data/minecraft/enchantment/protection.json
 c2c6e9253f070bad9a37e781b4e21e852352b4de data/minecraft/enchantment/sharpness.json
+b5e4fad3d28a2d4b682c285d9340623e73c39d25 data/minecraft/enchantment/thorns.json

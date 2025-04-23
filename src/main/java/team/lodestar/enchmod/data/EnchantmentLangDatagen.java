@@ -46,6 +46,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.fortune.desc", "Grants extra loot from various sources.");
         add("enchantment.minecraft.luck_of_the_sea.desc", "Grants extra loot from various sources.");
 
+        add("enchantment.minecraft.thorns.desc", "Causes damage to direct attackers.");
         add("enchantment.minecraft.bane_of_arthropods.desc", "Kills spawn friendly silverfishes :)");
         add("enchantment.minecraft.sweeping_edge.desc", "Increases the damage and radius of sweeping attacks.");
         add("enchantment.minecraft.impaling.desc", "Increases damage to wet targets.");

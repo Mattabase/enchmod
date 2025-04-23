@@ -11,19 +11,17 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.enchantment.effects.AddValue;
-import net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect;
-import net.minecraft.world.item.enchantment.effects.Ignite;
+import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
-import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
-import net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.*;
+import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
 import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
@@ -35,12 +33,13 @@ public class EnchantmentDatagen {
     public static void bootstrap(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
-        newEnchantments(context, items);
-        vanillaTweaks(context, items);
+        HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
+        newEnchantments(context, items, enchantments, damageTypes);
+        vanillaTweaks(context, items, enchantments, damageTypes);
 
     }
 
-    public static void newEnchantments(BootstrapContext<Enchantment> context, HolderGetter<Item> items) {
+    public static void newEnchantments(BootstrapContext<Enchantment> context, HolderGetter<Item> items, HolderGetter<Enchantment> enchantments, HolderGetter<DamageType> damageTypes) {
         register(
                 context,
                 ModEnchantmentKeys.FORWARD_STRIKE,
@@ -82,7 +81,7 @@ public class EnchantmentDatagen {
         );
     }
 
-    public static void vanillaTweaks(BootstrapContext<Enchantment> context, HolderGetter<Item> items) {
+    public static void vanillaTweaks(BootstrapContext<Enchantment> context, HolderGetter<Item> items, HolderGetter<Enchantment> enchantments, HolderGetter<DamageType> damageTypes) {
         //Max level halved, Effectiveness doubled, added Contact Damage Requirement
         register(
                 context,
@@ -213,6 +212,37 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
+        //Max level increased by one, Chance changed from 15% per level to a flat 40%
+        //Damage originally 1-5, now 1-2 per level
+        register(
+                context,
+                THORNS,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
+                                        items.getOrThrow(ItemTags.CHEST_ARMOR_ENCHANTABLE),
+                                        1,
+                                        4,
+                                        Enchantment.dynamicCost(10, 20),
+                                        Enchantment.dynamicCost(60, 20),
+                                        8,
+                                        EquipmentSlotGroup.ANY
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.VICTIM,
+                                EnchantmentTarget.ATTACKER,
+                                AllOf.entityEffects(
+                                        new DamageEntity(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F), damageTypes.getOrThrow(DamageTypes.THORNS))
+                                ),
+                                AllOfCondition.allOf(
+                                        LootItemRandomChanceCondition.randomChance(EnchantmentLevelProvider.forEnchantmentLevel(LevelBasedValue.perLevel(0.4F, 0.1F))),
+                                        DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)))
+                                )
+                        )
+        );
+    
         //Max level reduced by 2, Stat bonus unchanged
         register(
                 context,

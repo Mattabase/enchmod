@@ -12,6 +12,7 @@ public class ModParticleTypes {
     public static DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, EnchMod.MOD_ID);
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> FORWARD_STRIKE = PARTICLES.register("forward_strike", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> THORNS_THORN = PARTICLES.register("thorns_thorn", LodestoneWorldParticleType::new);
 
 
     public static void registerParticleFactory(RegisterParticleProvidersEvent event) {

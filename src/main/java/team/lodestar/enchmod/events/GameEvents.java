@@ -10,6 +10,7 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import team.lodestar.enchmod.core.handlers.EnchantmentLookupHandler;
 import team.lodestar.enchmod.core.handlers.ForwardStrikeHandler;
+import team.lodestar.enchmod.core.handlers.ThornsHandler;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
@@ -27,6 +28,7 @@ public class GameEvents {
     @SubscribeEvent
     public static void postDamage(LivingDamageEvent.Post event) {
         ForwardStrikeHandler.spawnParticle(event);
+        ThornsHandler.spawnParticle(event);
     }
 
     @SubscribeEvent
