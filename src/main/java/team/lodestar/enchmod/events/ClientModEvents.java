@@ -1,0 +1,16 @@
+package team.lodestar.enchmod.events;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import team.lodestar.enchmod.registry.client.ModParticleTypes;
+
+@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+public class ClientModEvents {
+
+    @SubscribeEvent
+    public static void registerParticleFactory(RegisterParticleProvidersEvent event) {
+        ModParticleTypes.registerParticleFactory(event);
+    }
+}

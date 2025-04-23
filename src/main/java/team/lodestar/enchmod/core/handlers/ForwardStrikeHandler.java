@@ -1,17 +1,23 @@
-package team.lodestar.enchmod.handler;
+package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.living.ArmorHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
+import team.lodestar.lodestone.helpers.WeaponParticleEffectHelper;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.util.Optional;
 
@@ -23,6 +29,19 @@ public class ForwardStrikeHandler {
         ItemStack weaponItem = entity.getWeaponItem();
         if (getForwardStrikeLevel(level, weaponItem) > 0) {
             event.setSweeping(true);
+        }
+    }
+
+    public static void spawnParticle(LivingDamageEvent.Post event) {
+        if (event.getSource().getEntity() instanceof Player player) {
+            Level level = player.level();
+            ItemStack weaponItem = player.getWeaponItem();
+            if (getForwardStrikeLevel(level, weaponItem) > 0) {
+                var particle = WeaponParticleEffectHelper.createEffect(ModParticleEffectTypes.FORWARD_STRIKE);
+                particle.setColor(NetworkedParticleEffectColorData.fromColor(ColorParticleData.createGrayParticleColor(player.getRandom())))
+                        .setForwardOffset(1.5f)
+                        .spawnForwardSlashingParticle(player);
+            }
         }
     }
 

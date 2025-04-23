@@ -1,11 +1,9 @@
 package team.lodestar.enchmod;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
+import team.lodestar.enchmod.registry.client.ModParticleTypes;
 
 public class ModContent {
 
@@ -23,5 +21,6 @@ public class ModContent {
 
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);
+        ModParticleTypes.PARTICLES.register(modEventBus);
     }
 }

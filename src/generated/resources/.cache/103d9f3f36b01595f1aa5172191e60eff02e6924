@@ -1,10 +1,10 @@
-// 1.21.1	2025-04-22T21:17:59.932341	Registries
+// 1.21.1	2025-04-23T03:48:06.157098	Registries
 c3153c7362d8c209dce59d56be0c9d36d326c89a data/enchmod/enchantment/forward_strike.json
 63d6bf5fe9420b46a581f9c6c9e4c3f0f69a5a95 data/enchmod/enchantment/snipe.json
 c361afb59da4c6d5e2c62395977336fbbb302505 data/minecraft/enchantment/blast_protection.json
 661cbd6c858787355c234000eeceb4353f949a66 data/minecraft/enchantment/breach.json
 f16b0cd4b7424605e5fe9a20c4c69e9c718c0791 data/minecraft/enchantment/density.json
-bcbc7c4cad66ecf0f8e636f7c5cd6cec558e52de data/minecraft/enchantment/fire_protection.json
+0fb958c12585e48f966427269b03f893cbef1067 data/minecraft/enchantment/fire_protection.json
 db1de723b426ca3fc784a2dcfe477ff6ebe15599 data/minecraft/enchantment/knockback.json
 3fc40062477ae0dfb311c56c97880f220f72c933 data/minecraft/enchantment/multishot.json
 4846c2ff707af7eae9b030d669b376f484b9feab data/minecraft/enchantment/power.json

@@ -136,7 +136,7 @@ public class EnchantmentDatagen {
                                 EnchantmentEffectComponents.POST_ATTACK,
                                 EnchantmentTarget.VICTIM,
                                 EnchantmentTarget.DAMAGING_ENTITY,
-                                new Ignite(LevelBasedValue.perLevel(2)),
+                                new Ignite(LevelBasedValue.perLevel(1.5f)),
                                 AllOfCondition.allOf(
                                         DamageSourceCondition.hasDamageSource(
                                                 DamageSourcePredicate.Builder.damageType()
@@ -149,7 +149,7 @@ public class EnchantmentDatagen {
                                 new EnchantmentAttributeEffect(
                                         ResourceLocation.withDefaultNamespace("enchantment.fire_protection"),
                                         Attributes.BURNING_TIME,
-                                        LevelBasedValue.perLevel(-0.3F),
+                                        LevelBasedValue.perLevel(-0.2F),
                                         AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                                 )
                         )

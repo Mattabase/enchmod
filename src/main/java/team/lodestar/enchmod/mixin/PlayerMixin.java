@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import team.lodestar.enchmod.handler.ForwardStrikeHandler;
+import team.lodestar.enchmod.core.handlers.ForwardStrikeHandler;
 
 import java.util.Optional;
 
@@ -19,6 +19,9 @@ public class PlayerMixin {
 
     @Unique
     private Entity enchmod$target;
+
+    @Unique
+    private boolean enchmod$cancelParticle;
 
     @Inject(method = "attack", at = @At(value = "HEAD"))
     private void enchMod$cacheTarget(Entity target, CallbackInfo ci) {
@@ -30,9 +33,18 @@ public class PlayerMixin {
         Player player = (Player)((Object)this);
         Optional<AABB> forwardStrike = ForwardStrikeHandler.modifySweepingArea(player, enchmod$target, aabb);
         if (forwardStrike.isPresent()) {
+            enchmod$cancelParticle = true;
             return forwardStrike.get();
         }
         float scaleBonus = (float)player.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO)*4f;
         return aabb.inflate(scaleBonus, scaleBonus*0.3f, scaleBonus);
+    }
+
+    @Inject(method = "sweepAttack", at = @At("HEAD"), cancellable = true)
+    private void enchMod$cancelSweepParticle(CallbackInfo ci) {
+        if (enchmod$cancelParticle) {
+            enchmod$cancelParticle = false;
+            ci.cancel();
+        }
     }
 }

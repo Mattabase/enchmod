@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.handler;
+package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;

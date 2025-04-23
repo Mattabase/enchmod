@@ -156,6 +156,9 @@ dependencies {
     compileOnlyApi(("mezz.jei:jei-${project.property("minecraft_version")}-neoforge-api:${project.property("jei_version")}"))
     runtimeOnly(("mezz.jei:jei-${project.property("minecraft_version")}-neoforge:${project.property("jei_version")}"))
 
+    compileOnlyApi(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
+    runtimeOnly(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
+
     implementation("curse.maven:prickle-1023259:5836410")
     implementation("curse.maven:bookshelf-228525:6438571")
     implementation("curse.maven:enchantment-descriptions-250419:6348560")

@@ -8,8 +8,8 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": -0.3,
-          "per_level_above_first": -0.3
+          "base": -0.2,
+          "per_level_above_first": -0.2
         },
         "attribute": "minecraft:generic.burning_time",
         "id": "minecraft:enchantment.fire_protection",
@@ -55,8 +55,8 @@
           "type": "minecraft:ignite",
           "duration": {
             "type": "minecraft:linear",
-            "base": 20.0,
-            "per_level_above_first": 20.0
+            "base": 1.5,
+            "per_level_above_first": 1.5
           }
         },
         "enchanted": "victim",

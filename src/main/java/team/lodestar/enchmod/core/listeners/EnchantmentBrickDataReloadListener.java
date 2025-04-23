@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.listeners;
+package team.lodestar.enchmod.core.listeners;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
