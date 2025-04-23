@@ -1,0 +1,32 @@
+package team.lodestar.enchmod.registry;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.JukeboxSong;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import team.lodestar.enchmod.EnchMod;
+
+import static team.lodestar.enchmod.ModContent.register;
+
+public class ModSoundEvents {
+
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, EnchMod.MOD_ID);
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_OPEN = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_opened")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_REROLL = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantments_rerolled")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_UPGRADE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("item_enchantments_upgraded")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_CLOSE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_closed")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> NO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_denies_service")));
+
+
+    public static DeferredHolder<SoundEvent, SoundEvent> register(SoundEvent soundEvent) {
+        return SOUNDS.register(soundEvent.getLocation().getPath(), () -> soundEvent);
+    }
+
+    public static ResourceKey<JukeboxSong> register(String name){
+        return ResourceKey.create(Registries.JUKEBOX_SONG, EnchMod.path(name));
+    }
+}

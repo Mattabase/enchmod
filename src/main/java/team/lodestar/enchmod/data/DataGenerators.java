@@ -32,10 +32,15 @@ public class DataGenerators {
         generator.addProvider(includeServer, registryDataDatagen);
         generator.addProvider(includeServer, new EnchantmentLangDatagen(output));
 
+        var soundDatagen = new SoundEventDatagen(output, helper);
+
         var blockTagDatagen = new BlockTagDatagen(output, registryProvider, helper);
         var damageTypeDatagen = new DamageTypeTagDatagen(output, registryProvider, helper);
         var enchantmentTagDatagen = new EnchantmentTagDatagen(output, registryProvider, helper);
         var itemTagDatagen = new ItemTagDatagen(output, registryProvider, blockTagDatagen.contentsGetter(), helper);
+
+        generator.addProvider(includeClient, soundDatagen);
+
         generator.addProvider(includeServer, blockTagDatagen);
         generator.addProvider(includeServer, damageTypeDatagen);
         generator.addProvider(includeServer, enchantmentTagDatagen);

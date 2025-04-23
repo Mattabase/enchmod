@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.mixin;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +27,12 @@ public class PlayerMixin {
     @Inject(method = "attack", at = @At(value = "HEAD"))
     private void enchMod$cacheTarget(Entity target, CallbackInfo ci) {
         enchmod$target = target;
+    }
+
+    @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
+    private DamageSource malum$attack(DamageSource pSource) {
+        Player player = (Player) (Object) this;
+        return ForwardStrikeHandler.modifyDamageSource(player, pSource);
     }
 
     @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))

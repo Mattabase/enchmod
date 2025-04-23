@@ -1,0 +1,40 @@
+{
+  "enchantment_table_closed": {
+    "sounds": [
+      "enchmod:ui/close1",
+      "enchmod:ui/close2"
+    ],
+    "subtitle": "enchmod.subtitle.enchantment_table_closed"
+  },
+  "enchantment_table_denies_service": {
+    "sounds": [
+      "mob/villager/no1",
+      "mob/villager/no2",
+      "mob/villager/no3"
+    ],
+    "subtitle": "enchmod.subtitle.enchantment_table_denies_service"
+  },
+  "enchantment_table_opened": {
+    "sounds": [
+      "enchmod:ui/open1",
+      "enchmod:ui/open2",
+      "enchmod:ui/open3",
+      "enchmod:ui/open4"
+    ],
+    "subtitle": "enchmod.subtitle.enchantment_table_opened"
+  },
+  "enchantments_rerolled": {
+    "sounds": [
+      "enchmod:ui/reroll1",
+      "enchmod:ui/reroll2",
+      "enchmod:ui/reroll3"
+    ],
+    "subtitle": "enchmod.subtitle.enchantments_rerolled"
+  },
+  "item_enchantments_upgraded": {
+    "sounds": [
+      "enchmod:ui/upgrade"
+    ],
+    "subtitle": "enchmod.subtitle.item_enchantments_upgraded"
+  }
+}

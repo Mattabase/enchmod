@@ -58,14 +58,6 @@ public class ModularSlotItemHandler extends SlotItemHandler {
     }
 
     @Override
-    public void setByPlayer(ItemStack pNewStack, ItemStack pOldStack) {
-        super.setByPlayer(pNewStack, pOldStack);
-
-        if (onPlace != null)
-            onPlace.run();
-    }
-
-    @Override
     public void onTake(Player pPlayer, ItemStack pStack) {
         super.onTake(pPlayer, pStack);
 

@@ -1,0 +1,58 @@
+package team.lodestar.enchmod.data;
+
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.SoundDefinition;
+import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.registry.ModSoundEvents;
+
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+public class SoundEventDatagen extends SoundDefinitionsProvider {
+
+    public SoundEventDatagen(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
+        super(packOutput, EnchMod.MOD_ID, existingFileHelper);
+    }
+
+    @Override
+    public void registerSounds() {
+        this.add(ModSoundEvents.ENCHANTMENT_TABLE_OPEN, s -> definition(s).with(sounds("ui/open", 4)));
+        this.add(ModSoundEvents.ENCHANTMENT_TABLE_REROLL, s -> definition(s).with(sounds("ui/reroll", 3)));
+        this.add(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, s -> definition(s).with(sound("ui/upgrade")));
+        this.add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> definition(s).with(sounds("ui/close", 2)));
+        this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
+    }
+
+    protected SoundDefinition definition(SoundEvent soundEvent) {
+        return SoundDefinition.definition().subtitle(malumSubtitle(soundEvent));
+    }
+
+    public void add(final Supplier<SoundEvent> soundEvent, final Function<SoundEvent, SoundDefinition> definition) {
+        add(soundEvent, definition.apply(soundEvent.get()));
+    }
+
+    public static SoundDefinition.Sound sound(String name) {
+        return sound(EnchMod.path(name));
+    }
+
+    public SoundDefinition.Sound[] sounds(String name, int variants) {
+        SoundDefinition.Sound[] sounds = new SoundDefinition.Sound[variants];
+        for (int i = 0; i < variants; i++) {
+            var resourceLocation = name.contains(":") ? ResourceLocation.parse(name + (i + 1)) : EnchMod.path(name + (i + 1));
+            sounds[i] = sound(resourceLocation);
+        }
+        return sounds;
+    }
+
+    public String malumSubtitle(SoundEvent soundEvent) {
+        return malumSubtitle(soundEvent.getLocation());
+    }
+
+    public String malumSubtitle(ResourceLocation id) {
+        return EnchMod.MOD_ID + ".subtitle." + id.getPath();
+    }
+}

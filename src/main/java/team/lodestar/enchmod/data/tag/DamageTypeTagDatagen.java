@@ -8,6 +8,8 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.registry.key.ModDamageTypeKeys;
+import team.lodestar.lodestone.registry.common.tag.LodestoneDamageTypeTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -23,6 +25,11 @@ public class DamageTypeTagDatagen extends DamageTypeTagsProvider {
         tag(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)
                 .addTag(DamageTypeTags.IS_PLAYER_ATTACK)
                 .add(DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
+
+        tag(LodestoneDamageTypeTags.CAN_TRIGGER_MAGIC)
+                .add(ModDamageTypeKeys.TRIDENT);
+        tag(DamageTypeTags.IS_PLAYER_ATTACK)
+                .add(ModDamageTypeKeys.TRIDENT);
 
     }
 }
