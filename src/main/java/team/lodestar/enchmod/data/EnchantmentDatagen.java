@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.data;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -7,12 +8,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,8 +25,10 @@ import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
+import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.enchantment.effects.LaunchForward;
 import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
 
 import static net.minecraft.world.item.enchantment.Enchantments.*;
@@ -76,6 +81,29 @@ public class EnchantmentDatagen {
                                         Enchantment.dynamicCost(20, 9),
                                         4,
                                         EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.RECOIL,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.ATTACKER,
+                                new LaunchForward(
+                                        new LevelBasedValue.Linear(1.0F, 1.0F)
                                 )
                         )
         );

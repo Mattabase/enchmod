@@ -6,6 +6,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
@@ -48,6 +49,8 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
     private final RandomSource random;
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
+    private boolean itemWasEnchanted = false;
+
     public static final int ITEM_SLOT = 0;
     public static final int LAPIS_SLOT = 1;
     public static final int UPGRADE_BUTTON = 0;
@@ -82,7 +85,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
 
         for (int l = 0; l < 9; l++)
             addSlot(new Slot(playerInventory, l, 8 + l * 18, 218));
-
     }
 
     @Override
@@ -140,6 +142,10 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
     public void toggleLapisSlot(boolean value) {
         getLapisSlot().setActive(value);
         playSound(value ? ModSoundEvents.ENCHANTMENT_TABLE_OPEN : ModSoundEvents.ENCHANTMENT_TABLE_CLOSE);
+        if (itemWasEnchanted) {
+            itemWasEnchanted = false;
+            access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS));
+        }
     }
 
     private void upgradeButtonClicked(Player player) {
@@ -217,6 +223,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
 
         getEnchantItemSlot().getItem().set(ModDataComponents.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
         bricks.set(slot, Optional.empty());
+        itemWasEnchanted = true;
         syncBricks();
     }
 
