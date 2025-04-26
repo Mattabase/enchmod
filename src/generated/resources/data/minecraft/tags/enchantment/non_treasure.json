@@ -1,6 +1,7 @@
 {
   "values": [
     "enchmod:forward_strike",
-    "enchmod:snipe"
+    "enchmod:snipe",
+    "enchmod:recoil"
   ]
 }

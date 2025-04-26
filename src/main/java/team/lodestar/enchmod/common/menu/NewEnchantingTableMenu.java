@@ -41,6 +41,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     private final RandomSource random;
     private final int[] bookRows = new int[6];
     private int syncCounter = 0; // used so that the client-side screen knows when a reroll happened
+    private boolean itemWasEnchanted = false;
     public static final int ITEM_SLOT = 0;
     public static final int LAPIS_SLOT = 1;
     public static final int UPGRADE_BUTTON = 0;
@@ -144,6 +145,10 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     public void toggleLapisSlot(boolean value) {
         getLapisSlot().setActive(value);
         playSound(value ? ModSoundEvents.ENCHANTMENT_TABLE_OPEN : ModSoundEvents.ENCHANTMENT_TABLE_CLOSE);
+        if (itemWasEnchanted) {
+            itemWasEnchanted = false;
+            access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS));
+        }
     }
 
     private void upgradeButtonClicked(Player player) {
@@ -245,6 +250,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         getEnchantItemSlot().getItem().set(ModDataComponents.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
         bookRows[row] = -1;
         notifyClientOfEnchantSuccess();
+        itemWasEnchanted = true;
     }
 
     public void playNoSound() {
