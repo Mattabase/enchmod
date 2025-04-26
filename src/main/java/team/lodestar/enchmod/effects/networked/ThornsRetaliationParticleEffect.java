@@ -1,6 +1,11 @@
 package team.lodestar.enchmod.effects.networked;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -16,22 +21,57 @@ import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
 import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 
-public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType {
+import java.util.Optional;
+
+public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType<ThornsRetaliationParticleEffect.ThornsRetaliationEffectData> {
+
+    public static class ThornsRetaliationEffectData extends WeaponParticleEffectData {
+        public static final Codec<ThornsRetaliationEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Vec3.CODEC.fieldOf("direction").forGetter(data -> data.direction),
+                Codec.BOOL.fieldOf("mirror").forGetter(data -> data.isMirrored),
+                Codec.FLOAT.fieldOf("slashRotation").forGetter(data -> data.slashRotation),
+                Codec.INT.fieldOf("thornCount").forGetter(data -> data.thornCount)
+        ).apply(instance, ThornsRetaliationEffectData::new));
+
+        public static final StreamCodec<ByteBuf, ThornsRetaliationEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+
+        public static final ThornsRetaliationEffectData DEFAULT = new ThornsRetaliationEffectData(Vec3.ZERO, false, 0, 0);
+
+        public final int thornCount;
+
+        public ThornsRetaliationEffectData(Vec3 direction, boolean isMirrored, float slashRotation, int thornCount) {
+            super(direction, isMirrored, slashRotation);
+            this.thornCount = thornCount;
+        }
+
+        public ThornsRetaliationEffectData withThornCount(int thornCount) {
+            return new ThornsRetaliationEffectData(direction, isMirrored, slashRotation, thornCount);
+        }
+
+        @Override
+        public WeaponParticleEffectData modify(Vec3 direction, boolean isMirrored, float slashRotation) {
+            return new ThornsRetaliationEffectData(direction, isMirrored, slashRotation, thornCount);
+        }
+    }
 
     public ThornsRetaliationParticleEffect(String id) {
         super(id);
     }
 
-    public static NetworkedParticleEffectExtraData createData(Vec3 direction, boolean mirror, float angle, int thornCount) {
-        NetworkedParticleEffectExtraData data = WeaponParticleEffectType.createData(direction, mirror, angle);
-        CompoundTag compoundTag = data.compoundTag;
-        compoundTag.putInt("thornCount", thornCount);
-        return data;
+    @Override
+    public Optional<? extends NetworkedParticleEffectExtraData> getDefaultExtraData() {
+        return Optional.of(ThornsRetaliationEffectData.DEFAULT);
     }
 
     @Override
-    public void spawnParticles(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, NetworkedParticleEffectExtraData nbtData, Vec3 direction, float angle, boolean mirror, float spinOffset) {
-        float thornsCount = nbtData.compoundTag.getInt("thornCount");
+    public Optional<StreamCodec<ByteBuf, ? extends NetworkedParticleEffectExtraData>> getExtraCodec() {
+        return Optional.of(ThornsRetaliationEffectData.STREAM_CODEC);
+    }
+
+    @Override
+    public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, ThornsRetaliationEffectData extraData) {
+        var direction = extraData.direction;
+        float thornsCount = extraData.thornCount;
         float yRot = ((float) (Mth.atan2(direction.x, direction.z) * (double) (180F / (float) Math.PI)));
         float yaw = (float) Math.toRadians(yRot);
         Vec3 left = new Vec3(-Math.cos(yaw), 0, Math.sin(yaw));
@@ -45,12 +85,11 @@ public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType {
             }
             var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.THORNS_THORN, colorData);
             slash.getBuilder()
-                    .setSpinData(SpinParticleData.create(0).setSpinOffset(spinOffset+1.57f).build())
-                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.2f, 0.4f)).build())
+                    .setSpinData(SpinParticleData.create(0).build())
+                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.4f, 0.5f)).build())
                     .setMotion(thornDirection.scale(RandomHelper.randomBetween(random, 0.2f, 0.3f)))
                     .setBehavior(SparkParticleBehavior.sparkBehavior());
             slash.spawnParticles();
         }
-
     }
 }

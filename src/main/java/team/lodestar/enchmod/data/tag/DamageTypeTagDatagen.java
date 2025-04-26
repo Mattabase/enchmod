@@ -24,7 +24,7 @@ public class DamageTypeTagDatagen extends DamageTypeTagsProvider {
     protected void addTags(Provider pProvider) {
         tag(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)
                 .addTag(DamageTypeTags.IS_PLAYER_ATTACK)
-                .add(DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
+                .add(DamageTypes.THORNS, DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
 
         tag(LodestoneDamageTypeTags.CAN_TRIGGER_MAGIC)
                 .add(ModDamageTypeKeys.TRIDENT);
