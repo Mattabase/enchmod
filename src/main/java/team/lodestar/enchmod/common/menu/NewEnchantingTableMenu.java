@@ -1,46 +1,53 @@
 package team.lodestar.enchmod.common.menu;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
+import team.lodestar.enchmod.common.network.EnchantmentTableUpdateBricksPayload;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
 
+import javax.annotation.Nullable;
 import java.util.*;
 
-public class NewEnchantingTableMenu extends AbstractContainerMenu {
+public class NewEnchantingTableMenu extends AbstractContainerMenu implements IContainerFactory<NewEnchantingTableMenu> {
+
+    public static final int BRICK_SLOTS = 6;
 
     private final ContainerLevelAccess access;
+
     private final Player player;
+    private final BlockPos pos;
     private final RandomSource random;
-    private final int[] bookRows = new int[6];
-    private int syncCounter = 0; // used so that the client-side screen knows when a reroll happened
+
+    private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
     public static final int ITEM_SLOT = 0;
     public static final int LAPIS_SLOT = 1;
     public static final int UPGRADE_BUTTON = 0;
@@ -48,14 +55,22 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public long mostRecentSound = 0;
 
-    public NewEnchantingTableMenu(int containerId, Inventory playerInventory) {
-        this(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL);
+    @Override
+    public NewEnchantingTableMenu create(int windowId, Inventory inv, RegistryFriendlyByteBuf data) {
+        NewEnchantingTableMenu menu = new NewEnchantingTableMenu(windowId, inv);
+        menu.setBricks(EnchantmentBrick.STREAM_LIST_CODEC.decode(data));
+        return menu;
     }
 
-    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access) {
+    public NewEnchantingTableMenu(int containerId, Inventory playerInventory) {
+        this(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL, null);
+    }
+
+    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access, @Nullable BlockPos pos) {
         super(ModMenuTypes.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), containerId);
         this.access = access;
         this.player = playerInventory.player;
+        this.pos = pos;
         this.random = player.getRandom();
         addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 102, true, stack -> stack.isEnchantable() || stack.isEnchanted(),
                 () -> toggleLapisSlot(true), () -> toggleLapisSlot(false)));
@@ -68,20 +83,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         for (int l = 0; l < 9; l++)
             addSlot(new Slot(playerInventory, l, 8 + l * 18, 218));
 
-        for (int i = 0; i < bookRows.length; i++)
-            addDataSlot(DataSlot.shared(bookRows, i));
-
-        addDataSlot(new DataSlot() {
-            @Override
-            public int get() {
-                return syncCounter;
-            }
-
-            @Override
-            public void set(int pValue) {
-                syncCounter = pValue;
-            }
-        });
     }
 
     @Override
@@ -91,9 +92,8 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             case REROLL_BUTTON -> rerollButtonClicked(pPlayer);
             // otherwise, a rune brick was clicked
             default -> {
-                int row = pId - 2;
-                int enchantmentId = bookRows[row];
-                enchantmentBrickOnBookClicked(pPlayer.registryAccess(), row, enchantmentId);
+                int slot = pId - 2;
+                enchantmentBrickClicked(pPlayer.registryAccess(), slot);
             }
         }
 
@@ -118,17 +118,14 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         if (quickMovedSlotIndex == LAPIS_SLOT || quickMovedSlotIndex == ITEM_SLOT) {
             if (!moveItemStackTo(rawStack, 2, 38, true))
                 return ItemStack.EMPTY;
-        }
-        else {
+        } else {
             if (rawStack.getItem() == Items.LAPIS_LAZULI && getLapisSlot().isActive()) {
                 if (!moveItemStackTo(rawStack, LAPIS_SLOT, LAPIS_SLOT + 1, false))
                     return ItemStack.EMPTY;
-            }
-            else if (rawStack.isEnchantable() || rawStack.isEnchanted()) {
+            } else if (rawStack.isEnchantable() || rawStack.isEnchanted()) {
                 if (!moveItemStackTo(rawStack, ITEM_SLOT, ITEM_SLOT + 1, false))
                     return ItemStack.EMPTY;
-            }
-            else
+            } else
                 return ItemStack.EMPTY;
         }
 
@@ -139,7 +136,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
         return movedStack;
     }
-
 
     public void toggleLapisSlot(boolean value) {
         getLapisSlot().setActive(value);
@@ -159,8 +155,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             itemXp = 0;
             playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
             heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(1));
-        }
-        else {
+        } else {
             itemXp += playerXp;
             player.giveExperiencePoints(-playerXp);
         }
@@ -172,57 +167,35 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             getLapisSlot().remove(1);
         }
         playSound(ModSoundEvents.ENCHANTMENT_TABLE_REROLL);
-        rollRandomEnchantments(player.registryAccess());
-        notifyClientOfReroll();
-    }
-
-    public void playSound(Holder<SoundEvent> soundEvent) {
-        playSound(soundEvent, 1);
-    }
-    public void playSound(Holder<SoundEvent> soundEvent, float pitch) {
-        if (!player.level().isClientSide) {
-            long gameTime = player.level().getGameTime();
-            if (mostRecentSound != gameTime) {
-                float randomPitch = RandomHelper.randomBetween(random, 0.9f, 1.1f) * pitch;
-                access.execute((level, pos) -> level.playSound(null, pos, soundEvent.value(), SoundSource.BLOCKS, 1.0F, randomPitch));
-                mostRecentSound = gameTime;
-            }
+        RegistryAccess registryAccess = player.registryAccess();
+        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>();
+        for (int i = 0; i < BRICK_SLOTS; i++) {
+            newBricks.add(Optional.empty());
         }
-    }
-
-    private void rollRandomEnchantments(RegistryAccess registryAccess) {
-        int[] rows = new int[bookRows.length];
-        Arrays.fill(rows, -1);
 
         List<EnchantmentBrick> rollResult = access.evaluate(
-            (level, pos) -> EnchantRollProvider.rollRandomBricks(level, pos, getEnchantItemSlot().getItem(), registryAccess))
-            .orElseThrow();
+                        (level, pos) -> EnchantRollProvider.rollRandomBricks(level, pos, getEnchantItemSlot().getItem(), registryAccess))
+                .orElseThrow();
+
 
         while (!rollResult.isEmpty()) {
-            int i = random.nextInt(rows.length);
-            if (rows[i] != -1)
+            int i = random.nextInt(BRICK_SLOTS);
+            if (newBricks.get(i).isPresent()) {
                 continue;
-
-            rows[i] = registryAccess.registryOrThrow(Registries.ENCHANTMENT).getId(rollResult.removeLast().enchantment().unwrapKey().get());
+            }
+            newBricks.set(i, Optional.of(rollResult.removeLast()));
         }
-
-        System.arraycopy(rows, 0, bookRows, 0, rows.length);
-    }
-    // this method's name is a little misleading. the client receives the reroll info via bookGrid's dataslots,
-    // but we need the client to execute some code the moment they receive the update. syncCounter is for that
-
-    private void notifyClientOfReroll() {
-        syncCounter++;
+        setBricks(newBricks);
+        syncBricks();
     }
 
-    private void notifyClientOfEnchantSuccess() {
-        syncCounter += 2;
-    }
-
-    private void enchantmentBrickOnBookClicked(RegistryAccess registryAccess, int row, int enchantmentId) {
+    private void enchantmentBrickClicked(RegistryAccess registryAccess, int slot) {
         ItemStack heldItem = getEnchantItemSlot().getItem();
-        Registry<Enchantment> enchantmentRegistry = registryAccess.registryOrThrow(Registries.ENCHANTMENT);
-        EnchantmentBrick enchantmentBrick = EnchantmentBrick.getEnchantmentNetworkedBrick(enchantmentRegistry, enchantmentId);
+        Optional<EnchantmentBrick> optional = getBricks().get(slot);
+        if (optional.isEmpty()) {
+            throw new UnsupportedOperationException("Somehow, a non-existent Enchantment Brick was clicked! Wow!");
+        }
+        EnchantmentBrick enchantmentBrick = optional.get();
         Holder<Enchantment> enchantment = enchantmentBrick.enchantment();
         if (heldItem.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel()) {
             playNoSound();
@@ -243,12 +216,43 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
 
         getEnchantItemSlot().getItem().set(ModDataComponents.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
-        bookRows[row] = -1;
-        notifyClientOfEnchantSuccess();
+        bricks.set(slot, Optional.empty());
+        syncBricks();
+    }
+
+    public void syncBricks() {
+        if (player.level() instanceof ServerLevel serverLevel) {
+            PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpdateBricksPayload(pos, getBricks()));
+        }
     }
 
     public void playNoSound() {
         playSound(ModSoundEvents.NO);
+    }
+
+    public void playSound(Holder<SoundEvent> soundEvent) {
+        playSound(soundEvent, 1);
+    }
+
+    public void playSound(Holder<SoundEvent> soundEvent, float pitch) {
+        //TODO: the gametime check might not be needed, need to confirm.
+        Level level = player.level();
+        if (!level.isClientSide) {
+            long gameTime = level.getGameTime();
+            if (mostRecentSound != gameTime) {
+                float randomPitch = RandomHelper.randomBetween(random, 0.9f, 1.1f) * pitch;
+                access.execute((l, pos) -> l.playSound(null, pos, soundEvent.value(), SoundSource.BLOCKS, 1.0F, randomPitch));
+                mostRecentSound = gameTime;
+            }
+        }
+    }
+
+    public void setBricks(List<Optional<EnchantmentBrick>> bricks) {
+        this.bricks = bricks;
+    }
+
+    public List<Optional<EnchantmentBrick>> getBricks() {
+        return bricks;
     }
 
     public Slot getEnchantItemSlot() {
@@ -257,13 +261,5 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public ModularSlotItemHandler getLapisSlot() {
         return (ModularSlotItemHandler) slots.get(LAPIS_SLOT);
-    }
-
-    public int getSyncCounter() {
-        return syncCounter;
-    }
-
-    public int[] getBookRows() {
-        return bookRows;
     }
 }

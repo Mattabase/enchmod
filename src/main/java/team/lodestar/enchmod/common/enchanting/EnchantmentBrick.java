@@ -2,10 +2,13 @@ package team.lodestar.enchmod.common.enchanting;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
@@ -30,7 +33,11 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
     public static final Codec<Optional<EnchantmentBrick>> CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT).xmap(
             EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA::get,
             EnchantmentBrick::getKey));
-    public static final Codec<List<Optional<EnchantmentBrick>>> LIST = CODEC.listOf();
+
+    public static final Codec<List<Optional<EnchantmentBrick>>> LIST_CODEC = CODEC.listOf();
+
+    public static final StreamCodec<ByteBuf, Optional<EnchantmentBrick>> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, List<Optional<EnchantmentBrick>>> STREAM_LIST_CODEC = ByteBufCodecs.fromCodec(LIST_CODEC);
 
     public static Codec<EnchantmentBrick> DIRECT_CODEC = RecordCodecBuilder.create(
         instance -> instance.group(

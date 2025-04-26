@@ -9,13 +9,12 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 
 import java.util.*;
-import java.util.stream.Stream;
 
 public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> entries, int capacity) implements TooltipComponent {
 
     public static final Codec<EnchantmentBrickDataComponent> CODEC = RecordCodecBuilder.create(obj ->
             obj.group(
-                    EnchantmentBrick.LIST.fieldOf("entries").forGetter(EnchantmentBrickDataComponent::entries),
+                    EnchantmentBrick.LIST_CODEC.fieldOf("entries").forGetter(EnchantmentBrickDataComponent::entries),
                     Codec.INT.fieldOf("capacity").forGetter(EnchantmentBrickDataComponent::capacity)
             ).apply(obj, EnchantmentBrickDataComponent::new));
 

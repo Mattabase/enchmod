@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EnchantingTableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
@@ -30,11 +31,13 @@ public abstract class EnchantmentTableBlockMixin extends Block {
     @Override
     @Overwrite
     public MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
-        return new SimpleMenuProvider((id, inventory, player) -> new NewEnchantingTableMenu(
-            id,
-            inventory,
-            ((EnchantingTableAccessor)level.getBlockEntity(pos)).getItems(),
-            ContainerLevelAccess.create(level, pos)
+        var inventory = level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor ? accessor.getItems() : new ItemStackHandler(2);
+        return new SimpleMenuProvider((containerId, playerInventory, player) -> new NewEnchantingTableMenu(
+                containerId,
+                playerInventory,
+                inventory,
+                ContainerLevelAccess.create(level, pos),
+                pos
         ), Component.empty());
     }
 
