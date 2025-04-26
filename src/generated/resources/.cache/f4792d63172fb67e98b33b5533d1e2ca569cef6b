@@ -1,4 +1,4 @@
-// 1.21.1	2025-04-23T17:59:29.9782993	Tags for minecraft:damage_type mod id enchmod
+// 1.21.1	2025-04-24T17:21:06.2161542	Tags for minecraft:damage_type mod id enchmod
 35c90753c4d6506fe63c89c20db6be05acf6f04e data/c/tags/damage_type/can_trigger_magic_damage.json
-6a08ea3b95b2894ed879b20d894ada3193dc4af8 data/enchmod/tags/damage_type/is_contact_damage.json
+3b608eb7ce14255676feacfdd86ee0bba6623c97 data/enchmod/tags/damage_type/is_contact_damage.json
 35c90753c4d6506fe63c89c20db6be05acf6f04e data/minecraft/tags/damage_type/is_player_attack.json
