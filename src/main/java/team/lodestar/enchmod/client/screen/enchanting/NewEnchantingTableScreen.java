@@ -56,17 +56,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private final List<AbstractWidget> bookGridWidgets = new ArrayList<>();
     private final Deque<AbstractWidget> lastClickedBricks = new ArrayDeque<>();
 
-    private final NewEnchantingTableMenu menu;
-    private int clientSideSyncCounter = 0;
 
     private Runnable tooltipDraw;
 
-    public NewEnchantingTableScreen(NewEnchantingTableMenu container, Inventory inventory, Component title) {
-        super(container, inventory, Component.translatable("container.enchant"));
+    public NewEnchantingTableScreen(NewEnchantingTableMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
         imageWidth = 176;
         imageHeight = 242;
         inventoryLabelY = 149;
-        menu = container;
 
         upgradeButton = addRenderableWidget(new TooltipImageButton(
                 this,
@@ -89,6 +86,12 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 this::rerollButtonClicked
         ));
         containerTick(); // tick the screen once, otherwise we get a single frame where everything looks out of place
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        updateBricks(menu.getBricks());
     }
 
     @Override
@@ -138,22 +141,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         rerollButton.setX(leftPos + menu.getLapisSlot().x + 19);
         rerollButton.setY(topPos + menu.getLapisSlot().y);
 
-        handleMessagesFromServer();
     }
 
-    private void handleMessagesFromServer() {
-        int syncDiff = menu.getSyncCounter() - clientSideSyncCounter;
-
-        switch (syncDiff) {
-            case 1 -> onReroll();
-            case 2 -> onEnchantSuccess();
-        }
-
-        clientSideSyncCounter = menu.getSyncCounter();
-    }
-
-    private void onReroll() {
-        createNewBookWidgets();
+    public void updateBricks(List<Optional<EnchantmentBrick>> bricks) {
+        createNewBookWidgets(bricks);
     }
 
     private void onEnchantSuccess() {
@@ -242,26 +233,26 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         bookGridWidgets.clear();
     }
 
-    private void createNewBookWidgets() {
+    private void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {
         removeBookWidgets();
-
-        int[] bookRows = menu.getBookRows();
+        random.setSeed(bricks.hashCode());
         boolean[][] occupied = new boolean[3][6];
 
-        for (int i = 0; i < bookRows.length; i++) {
-            if (bookRows[i] < 0)
+        for (int i = 0; i < bricks.size(); i++) {
+            Optional<EnchantmentBrick> optional = bricks.get(i);
+            if (optional.isEmpty()) {
                 continue;
-
-            int enchantmentId = bookRows[i];
-            RegistryAccess registryAccess = getMinecraft().player.registryAccess();
-            EnchantmentBrick enchantmentBrick = EnchantmentBrick.getEnchantmentNetworkedBrick(registryAccess, enchantmentId);
-            int x = leftPos + (i < bookRows.length / 2 ? 29 : 95);
-            int y = topPos + 21 + (i % (bookRows.length / 2) * 18);
+            }
+            EnchantmentBrick enchantmentBrick = optional.get();
+            int x = leftPos + (i < 3 ? 29 : 95);
+            int y = topPos + 21 + (i % 3) * 18;
 
             int offset = random.nextInt(0, 1 + (EnchantmentBrick.MAX_WIDTH - enchantmentBrick.shapeType().getWidthInSlots()));
 
+
+
             for (int j = offset; j < offset + enchantmentBrick.shapeType().getWidthInSlots(); j++)
-                occupied[i % (bookRows.length / 2)][j + (i < bookRows.length / 2 ? 0 : 3)] = true;
+                occupied[i % 3][j + (i < 3 ? 0 : 3)] = true;
 
             x += 18 * offset;
 
@@ -273,6 +264,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     )
             );
         }
+        random.setSeed(Arrays.deepHashCode(occupied));
         fillWithScribbles(occupied);
 
         for (AbstractWidget widget : bookGridWidgets)
@@ -281,7 +273,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     private void fillWithScribbles(boolean[][] occupied) {
         int attempts = random.nextInt(15, 30);
-        boolean[] rowHasDoodle = new boolean[menu.getBookRows().length];
+        boolean[] rowHasDoodle = new boolean[6];
 
         outerLoop:
         for (int i = 0; i < attempts; i++) {

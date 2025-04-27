@@ -11,15 +11,16 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EnchantingTableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 
 @Mixin(EnchantingTableBlock.class)
-public abstract class EnchantmentTableBlockMixin extends Block {
+public abstract class EnchantingTableBlockMixin extends Block {
 
-    public EnchantmentTableBlockMixin(Properties p_49795_) {
+    public EnchantingTableBlockMixin(Properties p_49795_) {
         super(p_49795_);
     }
 
@@ -30,12 +31,15 @@ public abstract class EnchantmentTableBlockMixin extends Block {
     @Override
     @Overwrite
     public MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
-        return new SimpleMenuProvider((id, inventory, player) -> new NewEnchantingTableMenu(
-            id,
-            inventory,
-            ((EnchantingTableAccessor)level.getBlockEntity(pos)).getItems(),
-            ContainerLevelAccess.create(level, pos)
-        ), Component.empty());
+        if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
+            return new SimpleMenuProvider((containerId, playerInventory, player) -> new NewEnchantingTableMenu(
+                    containerId,
+                    playerInventory,
+                    accessor,
+                    ContainerLevelAccess.create(level, pos)
+            ), Component.translatable("container.enchant"));
+        }
+        throw new UnsupportedOperationException("Enchantment Table Block Entity not found.");
     }
 
     /**
@@ -46,18 +50,20 @@ public abstract class EnchantmentTableBlockMixin extends Block {
     @Overwrite
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(state.getMenuProvider(level, pos));
+            if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
+                MenuProvider menuProvider = state.getMenuProvider(level, pos);
+                serverPlayer.openMenu(menuProvider, d -> NewEnchantingTableMenu.writeData(d, pos, accessor.getBricks()));
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
     protected void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pMovedByPiston) {
-        EnchantingTableAccessor access = (EnchantingTableAccessor) pLevel.getBlockEntity(pPos);
-
-        for (int i = 0; i < access.getItems().getSlots(); i++)
-            Containers.dropItemStack(pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), access.getItems().getStackInSlot(i));
-
+        if (pLevel.getBlockEntity(pPos) instanceof EnchantingTableAccessor accessor) {
+            for (int i = 0; i < accessor.getItems().getSlots(); i++)
+                Containers.dropItemStack(pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), accessor.getItems().getStackInSlot(i));
+        }
         super.onRemove(pState, pLevel, pPos, pNewState, pMovedByPiston);
     }
 }
