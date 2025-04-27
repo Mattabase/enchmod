@@ -16,6 +16,7 @@ import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent
 import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
+import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 public class EnchantmentLookupHandler {
@@ -38,20 +39,28 @@ public class EnchantmentLookupHandler {
     }
 
     public static void processBookshelfPlacement(BlockEvent.EntityPlaceEvent event) {
-        if (!event.getPlacedBlock().is(Tags.Blocks.BOOKSHELVES) || !(event.getEntity() instanceof Player))
+        if (!event.getPlacedBlock().is(Tags.Blocks.BOOKSHELVES) || !(event.getEntity() instanceof Player player)) {
             return;
-
-        var enchantingTablePos = ModUtils.locateNearbyEnchantingTable(event.getLevel(), event.getPos(), EnchantRollProvider.CHECKED_RADIUS);
-        if (enchantingTablePos.isEmpty())
-            return;
-
-        var nearby = EnchantmentTableInfo.getNearbyInfo(event.getLevel(), enchantingTablePos.get());
-        int bookshelves = nearby.bookshelfCount();
-
-        if (bookshelves % EnchantRollProvider.BOOKSHELVES_PER_ROLL == 0) {
-            if (bookshelves <= EnchantRollProvider.MAXIMUM_EFFECTIVE_BOOKSHELVES) {
-                event.getLevel().playSound(null, enchantingTablePos.get(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 3f, 0.6f);
-            }
         }
+
+        var optional = EnchantmentTableInfo.locateNearbyEnchantingTable(player.level(), event.getPos(), EnchantRollProvider.CHECKED_RADIUS);
+        if (optional.isEmpty()) {
+            return;
+        }
+        var enchantingTable = optional.get();
+        var accessor = ((EnchantingTableAccessor)enchantingTable);
+        var oldInfo = accessor.getInfo();
+        var newInfo = EnchantmentTableInfo.getNearbyInfo(event.getLevel(), enchantingTable.getBlockPos());
+        int oldBookshelves = oldInfo.bookshelfCount();
+        int newBookshelves = newInfo.bookshelfCount();
+
+        int i = EnchantRollProvider.BOOKSHELVES_PER_ROLL;
+        while (i <= EnchantRollProvider.MAXIMUM_EFFECTIVE_BOOKSHELVES) {
+            if (newBookshelves >= i && oldBookshelves < i) {
+                event.getLevel().playSound(null, enchantingTable.getBlockPos(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 3f, 0.6f);
+            }
+            i+= EnchantRollProvider.BOOKSHELVES_PER_ROLL;
+        }
+        accessor.setInfo(newInfo);
     }
 }

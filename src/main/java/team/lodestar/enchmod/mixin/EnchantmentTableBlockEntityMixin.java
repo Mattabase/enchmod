@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 
 import java.util.ArrayList;
@@ -40,6 +41,9 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         }
     };
 
+    @Unique
+    private EnchantmentTableInfo info = EnchantmentTableInfo.DEFAULT;
+
     @Override
     public ItemStackHandler getItems() {
         return items;
@@ -55,6 +59,16 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         this.bricks = bricks;
     }
 
+    @Override
+    public EnchantmentTableInfo getInfo() {
+        return info;
+    }
+
+    @Override
+    public void setInfo(EnchantmentTableInfo info) {
+        this.info = info;
+    }
+
     public EnchantmentTableBlockEntityMixin(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
@@ -63,11 +77,13 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     private void enchMod$saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         pTag.put("items", items.serializeNBT(pRegistries));
         pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, getBricks()).getOrThrow());
+        pTag.put("info", EnchantmentTableInfo.CODEC.encodeStart(NbtOps.INSTANCE, info).getOrThrow());
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void enchMod$loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         items.deserializeNBT(pRegistries, pTag.getCompound("items"));
         bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
+        info = EnchantmentTableInfo.CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("info")).result().orElse(EnchantmentTableInfo.DEFAULT);
     }
 }
