@@ -23,6 +23,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static net.minecraft.nbt.Tag.TAG_COMPOUND;
+import static net.minecraft.nbt.Tag.TAG_LIST;
+
 @Mixin(EnchantingTableBlockEntity.class)
 public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity implements EnchantingTableAccessor {
 
@@ -57,14 +60,14 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     }
 
     @Inject(method = "saveAdditional", at = @At("TAIL"))
-    private void saveItems(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
+    private void enchMod$saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         pTag.put("items", items.serializeNBT(pRegistries));
-        pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, bricks).getOrThrow());
+        pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, getBricks()).getOrThrow());
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
-    private void loadItems(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
+    private void enchMod$loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         items.deserializeNBT(pRegistries, pTag.getCompound("items"));
-        bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("bricks")).result().orElse(new ArrayList<>());
+        bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
     }
 }
