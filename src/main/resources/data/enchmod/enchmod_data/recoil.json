@@ -1,5 +1,5 @@
 {
   "enchantment" : "enchmod:recoil",
-  "size" : "small",
+  "size" : "medium",
   "texture" : "enchmod:enchant/recoil"
 }

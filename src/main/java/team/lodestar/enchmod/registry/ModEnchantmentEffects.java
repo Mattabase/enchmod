@@ -1,21 +1,36 @@
 package team.lodestar.enchmod.registry;
 
 import com.mojang.serialization.MapCodec;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.effects.networked.ForwardStrikeAttackParticleEffect;
 import team.lodestar.enchmod.enchantment.effects.LaunchForward;
 
+import java.util.List;
+import java.util.function.UnaryOperator;
+
 public class ModEnchantmentEffects {
+    public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_EFFECT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MOD_ID);
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT = ENCHANTMENT_EFFECT_COMPONENTS.register("on_shoot", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
+            .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
+            .build()));
+
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENCHANTMENT_ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MOD_ID);
-
-    public static final DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = register("launch_forward", LaunchForward.CODEC);
-
-    public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> register(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
+    public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
         return ENCHANTMENT_ENTITY_EFFECTS.register(name, () -> entityEffect);
+    }
+
+    public static final DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForward.CODEC);
+
+    public static void register(IEventBus bus) {
+        ENCHANTMENT_EFFECT_COMPONENTS.register(bus);
+        ENCHANTMENT_ENTITY_EFFECTS.register(bus);
     }
 }

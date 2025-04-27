@@ -10,6 +10,7 @@ import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -26,17 +27,26 @@ public record LaunchForward(LevelBasedValue force) implements EnchantmentEntityE
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        float f = this.force.calculate(enchantmentLevel);
-        float yRot = entity.getYRot();
-        float xRot = entity.getXRot();
-        float xPush = -Mth.sin(yRot * ((float)Math.PI / 180F)) * Mth.cos(xRot * ((float)Math.PI / 180F));
-        float yPush = -Mth.sin(xRot * ((float)Math.PI / 180F));
-        float zPush = Mth.cos(yRot * ((float)Math.PI / 180F)) * Mth.cos(xRot * ((float)Math.PI / 180F));
-        float norm = Mth.sqrt(xPush * xPush + yPush * yPush + zPush * zPush);
-        xPush *= f / norm;
-        yPush *= f / norm;
-        zPush *= f / norm;
-        entity.push(xPush, yPush, zPush);
+        EnchMod.LOGGER.info(item.owner().toString());
+        if (entity instanceof Projectile projectile) {
+            entity = projectile.getOwner();
+        }
+        if (entity != null) {
+            EnchMod.LOGGER.info(entity.toString());
+            float f = this.force.calculate(enchantmentLevel);
+            float yRot = entity.getYRot();
+            float xRot = entity.getXRot();
+            float xPush = -Mth.sin(yRot * ((float) Math.PI / 180F)) * Mth.cos(xRot * ((float) Math.PI / 180F));
+            float yPush = -Mth.sin(xRot * ((float) Math.PI / 180F));
+            float zPush = Mth.cos(yRot * ((float) Math.PI / 180F)) * Mth.cos(xRot * ((float) Math.PI / 180F));
+            float norm = Mth.sqrt(xPush * xPush + yPush * yPush + zPush * zPush);
+            xPush *= f / norm;
+            yPush *= f / norm;
+            zPush *= f / norm;
+
+            entity.push(xPush, yPush, zPush);
+            entity.hurtMarked = true;
+        }
     }
 
     public MapCodec<LaunchForward> codec() {
