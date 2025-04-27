@@ -19,10 +19,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.network.IContainerFactory;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.spongepowered.asm.mixin.gen.Accessor;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
@@ -30,6 +31,7 @@ import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.network.EnchantmentTableUpdateBricksPayload;
+import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
@@ -38,7 +40,7 @@ import team.lodestar.lodestone.helpers.RandomHelper;
 import javax.annotation.Nullable;
 import java.util.*;
 
-public class NewEnchantingTableMenu extends AbstractContainerMenu implements IContainerFactory<NewEnchantingTableMenu> {
+public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public static final int BRICK_SLOTS = 6;
 
@@ -58,25 +60,29 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
 
     public long mostRecentSound = 0;
 
-    @Override
-    public NewEnchantingTableMenu create(int windowId, Inventory inv, RegistryFriendlyByteBuf data) {
-        NewEnchantingTableMenu menu = new NewEnchantingTableMenu(windowId, inv);
-        menu.setBricks(EnchantmentBrick.STREAM_LIST_CODEC.decode(data));
-        return menu;
+    public static NewEnchantingTableMenu create(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf data) {
+        var blockPos = BlockPos.STREAM_CODEC.decode(data);
+        var bricks = EnchantmentBrick.STREAM_LIST_CODEC.decode(data);
+        return new NewEnchantingTableMenu(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL, blockPos, bricks);
     }
 
-    public NewEnchantingTableMenu(int containerId, Inventory playerInventory) {
-        this(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL, null);
+    public static void writeData(RegistryFriendlyByteBuf data, BlockPos pos, List<Optional<EnchantmentBrick>> bricks) {
+        BlockPos.STREAM_CODEC.encode(data, pos);
+        EnchantmentBrick.STREAM_LIST_CODEC.encode(data, bricks);
     }
 
-    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access, @Nullable BlockPos pos) {
+    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, EnchantingTableAccessor enchantingTable, ContainerLevelAccess access) {
+        this(containerId, playerInventory, enchantingTable.getItems(), access, ((EnchantingTableBlockEntity) enchantingTable).getBlockPos(), enchantingTable.getBricks());
+    }
+
+    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access, BlockPos pos, List<Optional<EnchantmentBrick>> bricks) {
         super(ModMenuTypes.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), containerId);
         this.access = access;
         this.player = playerInventory.player;
         this.pos = pos;
         this.random = player.getRandom();
         addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 102, true, stack -> stack.isEnchantable() || stack.isEnchanted(),
-                () -> toggleLapisSlot(true), () -> toggleLapisSlot(false)));
+                () -> moveItem(true), () -> moveItem(false)));
         addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 83, getEnchantItemSlot().hasItem(), stack -> stack.is(Items.LAPIS_LAZULI)));
 
         for (int l = 0; l < 3; l++)
@@ -85,6 +91,8 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
 
         for (int l = 0; l < 9; l++)
             addSlot(new Slot(playerInventory, l, 8 + l * 18, 218));
+
+        setBricks(bricks, false);
     }
 
     @Override
@@ -139,7 +147,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
         return movedStack;
     }
 
-    public void toggleLapisSlot(boolean value) {
+    public void moveItem(boolean value) {
         getLapisSlot().setActive(value);
         playSound(value ? ModSoundEvents.ENCHANTMENT_TABLE_OPEN : ModSoundEvents.ENCHANTMENT_TABLE_CLOSE);
         if (itemWasEnchanted) {
@@ -191,8 +199,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
             }
             newBricks.set(i, Optional.of(rollResult.removeLast()));
         }
-        setBricks(newBricks);
-        syncBricks();
+        setBricks(newBricks, true);
     }
 
     private void enchantmentBrickClicked(RegistryAccess registryAccess, int slot) {
@@ -224,13 +231,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
         getEnchantItemSlot().getItem().set(ModDataComponents.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
         bricks.set(slot, Optional.empty());
         itemWasEnchanted = true;
-        syncBricks();
-    }
-
-    public void syncBricks() {
-        if (player.level() instanceof ServerLevel serverLevel) {
-            PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpdateBricksPayload(pos, getBricks()));
-        }
+        setBricks(bricks, true);
     }
 
     public void playNoSound() {
@@ -254,12 +255,22 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu implements ICo
         }
     }
 
-    public void setBricks(List<Optional<EnchantmentBrick>> bricks) {
+    public void setBricks(List<Optional<EnchantmentBrick>> bricks, boolean update) {
         this.bricks = bricks;
+        if (update) {
+            getEnchantingTable().ifPresent(e -> e.setBricks(bricks));
+            if (player.level() instanceof ServerLevel serverLevel) {
+                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpdateBricksPayload(pos, getBricks()));
+            }
+        }
     }
 
     public List<Optional<EnchantmentBrick>> getBricks() {
         return bricks;
+    }
+
+    public Optional<EnchantingTableAccessor> getEnchantingTable() {
+        return Optional.ofNullable(player.level().getBlockEntity(pos) instanceof EnchantingTableAccessor enchantingTable ? enchantingTable : null);
     }
 
     public Slot getEnchantItemSlot() {

@@ -7,6 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
@@ -17,7 +18,7 @@ public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(BuiltInRegistries.MENU, EnchMod.MOD_ID);
     public static final DeferredHolder<MenuType<?>, MenuType<NewEnchantingTableMenu>> NEW_ENCHANTING_TABLE_MENU_TYPE = MENU_TYPES.register(
             "new_enchanting_menu",
-            () -> new MenuType<>(NewEnchantingTableMenu::new, FeatureFlags.DEFAULT_FLAGS)
+            () -> IMenuTypeExtension.create(NewEnchantingTableMenu::create)
     );
 
     @EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

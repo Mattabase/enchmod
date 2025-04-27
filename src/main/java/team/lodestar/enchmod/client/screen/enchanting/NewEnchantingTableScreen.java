@@ -56,16 +56,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private final List<AbstractWidget> bookGridWidgets = new ArrayList<>();
     private final Deque<AbstractWidget> lastClickedBricks = new ArrayDeque<>();
 
-    private final NewEnchantingTableMenu menu;
 
     private Runnable tooltipDraw;
 
-    public NewEnchantingTableScreen(NewEnchantingTableMenu container, Inventory inventory, Component title) {
-        super(container, inventory, Component.translatable("container.enchant"));
+    public NewEnchantingTableScreen(NewEnchantingTableMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
         imageWidth = 176;
         imageHeight = 242;
         inventoryLabelY = 149;
-        menu = container;
 
         upgradeButton = addRenderableWidget(new TooltipImageButton(
                 this,
@@ -88,6 +86,12 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 this::rerollButtonClicked
         ));
         containerTick(); // tick the screen once, otherwise we get a single frame where everything looks out of place
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        updateBricks(menu.getBricks());
     }
 
     @Override
@@ -231,7 +235,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     private void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {
         removeBookWidgets();
-
+        random.setSeed(bricks.hashCode());
         boolean[][] occupied = new boolean[3][6];
 
         for (int i = 0; i < bricks.size(); i++) {
@@ -260,6 +264,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     )
             );
         }
+        random.setSeed(Arrays.deepHashCode(occupied));
         fillWithScribbles(occupied);
 
         for (AbstractWidget widget : bookGridWidgets)
