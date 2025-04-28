@@ -94,10 +94,8 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentEffects.ON_SHOOT.get(),
-                                new LaunchForward(
-                                        new LevelBasedValue.Linear(-0.1F, -0.1F)
-                                )
+                                ModEnchantmentEffects.RECOIL.get(),
+                                new AddValue(new LevelBasedValue.Linear(1.5F, 1.5F))
                         )
         );
     }

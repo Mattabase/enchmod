@@ -4,14 +4,14 @@
     "translate": "enchantment.enchmod.recoil"
   },
   "effects": {
-    "enchmod:on_shoot": [
+    "enchmod:recoil": [
       {
         "effect": {
-          "type": "enchmod:launch_forward",
-          "force": {
+          "type": "minecraft:add",
+          "value": {
             "type": "minecraft:linear",
-            "base": -0.5,
-            "per_level_above_first": -0.5
+            "base": 1.5,
+            "per_level_above_first": 1.5
           }
         }
       }
