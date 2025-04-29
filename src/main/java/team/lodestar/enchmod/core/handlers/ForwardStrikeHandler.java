@@ -50,7 +50,7 @@ public class ForwardStrikeHandler {
                 var target = event.getEntity();
                 ModParticleEffectTypes.FORWARD_STRIKE.createEffect(target)
                         .originatesFrom(player)
-                        .forwardOffset(1.2f)
+                        .forwardOffset(3.2f)
                         .upwardOffset(-0.4f)
                         .spawn(player.serverLevel());
             }
