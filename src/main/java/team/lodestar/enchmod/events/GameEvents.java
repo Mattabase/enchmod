@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.events;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BowItem;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,7 +15,8 @@ import team.lodestar.enchmod.core.handlers.EnchantmentLookupHandler;
 import team.lodestar.enchmod.core.handlers.ForwardStrikeHandler;
 import team.lodestar.enchmod.core.handlers.ThornsHandler;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
-import team.lodestar.enchmod.enchantment.CustomEnchantmentHelper;
+import team.lodestar.enchmod.core.handlers.OnShootHandler;
+import team.lodestar.enchmod.core.handlers.RecoilHandler;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -53,9 +53,9 @@ public class GameEvents {
     @SubscribeEvent
     public static void arrowLoose(ArrowLooseEvent event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
-            CustomEnchantmentHelper.onShootItem(serverLevel, event.getBow(), event.getEntity(), (item) -> {});
+            OnShootHandler.onShootItem(serverLevel, event.getBow(), event.getEntity(), (item) -> {});
             if (!(event.getBow().getItem() instanceof BowItem) || event.getCharge() >= 20) {
-                CustomEnchantmentHelper.applyRecoil(serverLevel, event.getBow(), event.getEntity());
+                RecoilHandler.applyRecoil(serverLevel, event.getBow(), event.getEntity());
             }
         }
     }
