@@ -27,9 +27,9 @@ public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType<Th
 
     public static class ThornsRetaliationEffectData extends WeaponParticleEffectData {
         public static final Codec<ThornsRetaliationEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Vec3.CODEC.fieldOf("direction").forGetter(WeaponParticleEffectData::direction),
+                Vec3.CODEC.fieldOf("direction").forGetter(WeaponParticleEffectData::getDirection),
                 Codec.BOOL.fieldOf("mirror").forGetter(WeaponParticleEffectData::isMirrored),
-                Codec.FLOAT.fieldOf("slashRotation").forGetter(WeaponParticleEffectData::slashRotation),
+                Codec.FLOAT.fieldOf("slashRotation").forGetter(WeaponParticleEffectData::getSlashRotation),
                 Codec.INT.fieldOf("thornCount").forGetter(data -> data.thornCount)
         ).apply(instance, ThornsRetaliationEffectData::new));
 
@@ -45,7 +45,7 @@ public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType<Th
         }
 
         public ThornsRetaliationEffectData withThornCount(int thornCount) {
-            return new ThornsRetaliationEffectData(direction(), isMirrored(), slashRotation(), thornCount);
+            return new ThornsRetaliationEffectData(getDirection(), isMirrored(), getSlashRotation(), thornCount);
         }
 
         @Override
@@ -70,7 +70,7 @@ public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType<Th
 
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, ThornsRetaliationEffectData extraData) {
-        var direction = extraData.direction();
+        var direction = extraData.getDirection();
         float thornsCount = extraData.thornCount;
         float yRot = ((float) (Mth.atan2(direction.x, direction.z) * (double) (180F / (float) Math.PI)));
         float yaw = (float) Math.toRadians(yRot);
