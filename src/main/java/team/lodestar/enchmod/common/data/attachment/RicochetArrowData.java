@@ -44,6 +44,10 @@ public class RicochetArrowData {
         return ricochets < maxRicochets;
     }
 
+    public float getRicochetPercent() {
+        return (float) ricochets / maxRicochets;
+    }
+
     public boolean isDirty() {
         return isDirty;
     }
