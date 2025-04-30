@@ -21,9 +21,13 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
         add("enchantment.enchmod.forward_strike.subtext", "Jab thrice.");
 
-        add("enchantment.enchmod.recoil", "RecoilHandler");
+        add("enchantment.enchmod.recoil", "Recoil");
         add("enchantment.enchmod.recoil.desc", "Flings the holder in the opposite direction of the shot.");
         add("enchantment.enchmod.recoil.subtext", "Throw your weight around.");
+
+        add("enchantment.enchmod.ricochet", "Ricochet");
+        add("enchantment.enchmod.ricochet.desc", "Fired arrows from bows and crossbows bounce.");
+        add("enchantment.enchmod.ricochet.subtext", "Empowering bounces!");
 
 
         //Order; Protections, Lucks, Curses, Everything else

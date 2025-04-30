@@ -12,6 +12,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.enchantment.effects.AddRicochets;
 import team.lodestar.enchmod.enchantment.effects.LaunchForward;
 
 import java.util.List;
@@ -33,6 +34,7 @@ public class ModEnchantmentEffects {
     }
 
     public static final DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForward.CODEC);
+    public static final DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS = registerEntityEffect("add_ricochets", AddRicochets.CODEC);
 
     public static void register(IEventBus bus) {
         ENCHANTMENT_EFFECT_COMPONENTS.register(bus);

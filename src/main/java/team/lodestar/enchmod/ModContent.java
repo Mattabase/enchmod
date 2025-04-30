@@ -1,10 +1,7 @@
 package team.lodestar.enchmod;
 
 import net.neoforged.bus.api.IEventBus;
-import team.lodestar.enchmod.registry.ModDataComponents;
-import team.lodestar.enchmod.registry.ModEnchantmentEffects;
-import team.lodestar.enchmod.registry.ModMenuTypes;
-import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.client.ModParticleTypes;
 
 public class ModContent {
@@ -22,6 +19,7 @@ public class ModContent {
 //        CREATIVE_MODE_TABS.register(modEventBus);
 
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
+        ModAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);
         ModParticleTypes.PARTICLES.register(modEventBus);
         ModSoundEvents.SOUNDS.register(modEventBus);

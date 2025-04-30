@@ -6,17 +6,19 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.network.EnchantmentTableUpdateBricksPayload;
+import team.lodestar.enchmod.common.network.SyncRicochetArrowDataPayload;
 import team.lodestar.lodestone.registry.common.LodestoneNetworkPayloads;
 
 @EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public class ModPayloads {
 
-    public static LodestoneNetworkPayloads.PayloadRegistryHelper MALUM_CHANNEL = new LodestoneNetworkPayloads.PayloadRegistryHelper(EnchMod.MOD_ID);
+    public static LodestoneNetworkPayloads.PayloadRegistryHelper ENCHMOD_CHANNEL = new LodestoneNetworkPayloads.PayloadRegistryHelper(EnchMod.MOD_ID);
 
     @SubscribeEvent
     public static void registerNetworkStuff(RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar("1");
 
-        MALUM_CHANNEL.playToClient(registrar, "sync_bricks", EnchantmentTableUpdateBricksPayload.class, EnchantmentTableUpdateBricksPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "sync_bricks", EnchantmentTableUpdateBricksPayload.class, EnchantmentTableUpdateBricksPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "sync_ricochet_arrow_data", SyncRicochetArrowDataPayload.class, SyncRicochetArrowDataPayload::new);
     }
 }

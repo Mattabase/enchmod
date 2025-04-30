@@ -13,6 +13,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
     public static final ResourceKey<Enchantment> SNIPE = keyOf("snipe");
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
+    public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
 
     static ResourceKey<Enchantment> keyOf(String id) {
         return ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));

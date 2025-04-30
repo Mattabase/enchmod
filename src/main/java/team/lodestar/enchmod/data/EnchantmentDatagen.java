@@ -22,6 +22,7 @@ import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.enchantment.effects.AddRicochets;
 import team.lodestar.enchmod.enchantment.effects.LaunchForward;
 import team.lodestar.enchmod.registry.ModEnchantmentEffects;
 import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
@@ -95,7 +96,26 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 ModEnchantmentEffects.RECOIL.get(),
-                                new AddValue(new LevelBasedValue.Linear(1.5F, 1.5F))
+                                new AddValue(LevelBasedValue.perLevel(1.5F))
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.RICOCHET,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                                new AddRicochets(LevelBasedValue.perLevel(1.0f))
                         )
         );
     }

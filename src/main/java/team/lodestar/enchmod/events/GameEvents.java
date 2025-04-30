@@ -1,22 +1,33 @@
 package team.lodestar.enchmod.events;
 
+import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import team.lodestar.enchmod.core.handlers.EnchantmentLookupHandler;
-import team.lodestar.enchmod.core.handlers.ForwardStrikeHandler;
-import team.lodestar.enchmod.core.handlers.ThornsHandler;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.data.attachment.RicochetArrowData;
+import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
-import team.lodestar.enchmod.core.handlers.OnShootHandler;
-import team.lodestar.enchmod.core.handlers.RecoilHandler;
+import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -58,5 +69,19 @@ public class GameEvents {
                 RecoilHandler.applyRecoil(serverLevel, event.getBow(), event.getEntity());
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void entityJoin(EntityTickEvent.Post event) {
+        if (!event.getEntity().level().isClientSide()) {
+            if (event.getEntity() instanceof Projectile projectile) {
+                RicochetHandler.syncRicochetArrowData(projectile);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void projectileImpact(ProjectileImpactEvent event) {
+        RicochetHandler.handleRicochet(event);
     }
 }
