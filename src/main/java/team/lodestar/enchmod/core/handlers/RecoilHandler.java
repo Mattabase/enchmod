@@ -12,6 +12,7 @@ import org.apache.commons.lang3.mutable.MutableFloat;
 import team.lodestar.enchmod.effects.networked.RecoilPulseParticleEffect;
 import team.lodestar.enchmod.registry.ModEnchantmentEffects;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;
 
@@ -45,7 +46,7 @@ public class RecoilHandler {
         entity.push(xPush, yPush, zPush);
         entity.hurtMarked = true;
 
-        spawnParticle(level, entity, entity.getDeltaMovement().multiply(new Vec3(0.5f, 0.5f, 0.5f)));
+        spawnParticle(level, entity, entity.getDeltaMovement().multiply(new Vec3(-0.5f, -0.5f, -0.5f)));
     }
 
     public static float getRecoilValue(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {

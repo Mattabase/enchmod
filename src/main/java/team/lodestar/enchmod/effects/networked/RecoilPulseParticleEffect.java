@@ -10,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.client.ModParticleTypes;
+import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
@@ -49,26 +50,26 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
         Vec3 direction = velocity.normalize();
         Vec3 pos = positionData.getAsVector().subtract(velocity);
         WorldParticleBuilder.create(ModParticleTypes.RECOIL_PULSE)
-                .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
+                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                 .setColorData(colorData.getColor())
-                .setLifetime(10)
+                .setLifetime(5)
                 .enableNoClip()
                 .enableForcedSpawn()
                 .setMotion(velocity)
                 .setScaleData(GenericParticleData.create(1.0f).build())
-                .setTransparencyData(GenericParticleData.create(1.0f).build())
+                .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.QUAD_IN).build())
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .spawn(level, pos.x(), pos.y(), pos.z());
         var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.RECOIL_PULSE_SIDE)
-                .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
+                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                 .setColorData(colorData.getColor())
-                .setLifetime(10)
+                .setLifetime(5)
                 .enableNoClip()
                 .enableForcedSpawn()
                 .setMotion(velocity)
-                .setScaleData(GenericParticleData.create(0.5f).build())
-                .setTransparencyData(GenericParticleData.create(1.0f).build());
+                .setScaleData(GenericParticleData.create(1.0f).build())
+                .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.QUAD_IN).build());
         Vec3 backOffset = direction.multiply(-1, -1, -1);
         Vec3 ref = (Math.abs(backOffset.x) < 0.9f) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
         Vec3 u = backOffset.cross(ref);
@@ -80,8 +81,8 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
                     Math.cos(angle) * u.y + Math.sin(angle) * v.y,
                     Math.cos(angle) * u.z + Math.sin(angle) * v.z
             );
-            Vec3 pointOffset = backOffset.add(sideOffset.multiply(0.5f, 0.5f, 0.5f));
-            Vec3 fullOffset = backOffset.add(sideOffset);
+            Vec3 pointOffset = backOffset.add(sideOffset.multiply(0.25f, 0.25f, 0.25f));
+            Vec3 fullOffset = backOffset.multiply(0.5f, 0.5f, 0.5f).add(sideOffset.multiply(0.75f, 0.75f, 0.75f));
             Vec3 sidePos = pos.add(fullOffset);
             sideBuilder
                     .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointOffset))
