@@ -1,4 +1,4 @@
-// 1.21.1	2025-05-01T00:36:24.6153555	Registries
+// 1.21.1	2025-05-01T09:42:44.0669258	Registries
 b487f200974846cdd0f9d4f94d06b7e9be39b4f0 data/enchmod/damage_type/trident.json
 c3153c7362d8c209dce59d56be0c9d36d326c89a data/enchmod/enchantment/forward_strike.json
 611ebb919a528be44402c3f34a8c5bd29ce89c29 data/enchmod/enchantment/recoil.json
@@ -10,8 +10,10 @@ f16b0cd4b7424605e5fe9a20c4c69e9c718c0791 data/minecraft/enchantment/density.json
 0fb958c12585e48f966427269b03f893cbef1067 data/minecraft/enchantment/fire_protection.json
 db1de723b426ca3fc784a2dcfe477ff6ebe15599 data/minecraft/enchantment/knockback.json
 3fc40062477ae0dfb311c56c97880f220f72c933 data/minecraft/enchantment/multishot.json
+29ba8a87b1db752b5cffabb5ba27964022c31b6a data/minecraft/enchantment/piercing.json
 4846c2ff707af7eae9b030d669b376f484b9feab data/minecraft/enchantment/power.json
 ebd2752cb1a735e012a466d893fc8ddd8a58a284 data/minecraft/enchantment/projectile_protection.json
 68ec40f7da0fb47955bfc9f4608e0c8277a81d29 data/minecraft/enchantment/protection.json
 c2c6e9253f070bad9a37e781b4e21e852352b4de data/minecraft/enchantment/sharpness.json
 b5e4fad3d28a2d4b682c285d9340623e73c39d25 data/minecraft/enchantment/thorns.json
+762321b7c141b8da48cdad1663be3939db7c1ff0 data/minecraft/enchantment/wind_burst.json

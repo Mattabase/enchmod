@@ -6,6 +6,9 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import net.minecraft.advancements.critereon.EntityFlagsPredicate;
 import net.minecraft.world.entity.Entity;
+import net.neoforged.fml.*;
+import net.neoforged.neoforge.common.*;
+import net.neoforged.neoforge.data.loading.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,6 +28,9 @@ public class EntityFlagsPredicateMixin implements ExtendedEntityFlagsPredicate {
 
     @Inject(method = "<clinit>", at = @At("RETURN"))
     private static void enchmod$changeCodec(CallbackInfo ci) {
+        if (DatagenModLoader.isRunningDataGen()) {
+            return; //Changing the codec causes issues with data generation
+        }
         var codec = CODEC;
         CODEC = Codec.pair(codec, BedrockImpalingPredicate.CODEC).xmap(
                 p -> ((ExtendedEntityFlagsPredicate)(Object)p.getFirst()).enchmod$with(p.getSecond()),

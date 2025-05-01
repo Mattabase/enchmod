@@ -2,13 +2,13 @@ package team.lodestar.enchmod.data;
 
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.tags.EntityTypeTags;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -17,9 +17,12 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
+import net.minecraft.world.phys.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
 import team.lodestar.enchmod.enchantment.effects.AddRicochets;
@@ -27,20 +30,20 @@ import team.lodestar.enchmod.enchantment.effects.LaunchForward;
 import team.lodestar.enchmod.registry.ModEnchantmentEffects;
 import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
 
+import java.util.*;
+import java.util.function.*;
+
 import static net.minecraft.world.item.enchantment.Enchantments.*;
 
 public class EnchantmentDatagen {
 
     public static void bootstrap(BootstrapContext<Enchantment> context) {
-        HolderGetter<Item> items = context.lookup(Registries.ITEM);
-        HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
-        HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
-        newEnchantments(context, items, enchantments, damageTypes);
-        vanillaTweaks(context, items, enchantments, damageTypes);
-
+        newEnchantments(context);
+        vanillaTweaks(context);
     }
 
-    public static void newEnchantments(BootstrapContext<Enchantment> context, HolderGetter<Item> items, HolderGetter<Enchantment> enchantments, HolderGetter<DamageType> damageTypes) {
+    public static void newEnchantments(BootstrapContext<Enchantment> context) {
+        HolderGetter<Item> items = context.lookup(Registries.ITEM);
         register(
                 context,
                 ModEnchantmentKeys.FORWARD_STRIKE,
@@ -120,7 +123,12 @@ public class EnchantmentDatagen {
         );
     }
 
-    public static void vanillaTweaks(BootstrapContext<Enchantment> context, HolderGetter<Item> items, HolderGetter<Enchantment> enchantments, HolderGetter<DamageType> damageTypes) {
+    public static void vanillaTweaks(BootstrapContext<Enchantment> context) {
+        HolderGetter<Item> items = context.lookup(Registries.ITEM);
+        HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
+        HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
+        HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
+
         //Max level halved, Effectiveness doubled, added Contact Damage Requirement
         register(
                 context,
@@ -359,6 +367,24 @@ public class EnchantmentDatagen {
                         .withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(1.0F)))
                         .withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)))
         );
+        //Max level set to 5, up from 4, can also go on bows.
+        register(
+                context,
+                PIERCING,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        10,
+                                        5,
+                                        Enchantment.dynamicCost(1, 10),
+                                        Enchantment.constantCost(50),
+                                        1,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(EnchantmentEffectComponents.PROJECTILE_PIERCING, new AddValue(LevelBasedValue.perLevel(1.0F)))
+        );
+
         //Max level set to 3 down from 5, originally each level gave 50% extra damage per block, not the first gives 100% while the latter two grant 75%
         register(
                 context,
@@ -392,6 +418,46 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(EnchantmentEffectComponents.ARMOR_EFFECTIVENESS, new AddValue(LevelBasedValue.perLevel(-0.2f)))
+        );
+        //Effectiveness slightly lowered, similar to how it was before mojang buffed the hell out of it.
+        register(
+                context,
+                WIND_BURST,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ItemTags.MACE_ENCHANTABLE),
+                                        2,
+                                        3,
+                                        Enchantment.dynamicCost(15, 9),
+                                        Enchantment.dynamicCost(65, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.ATTACKER,
+                                new ExplodeEffect(
+                                        false,
+                                        Optional.empty(),
+                                        Optional.of(LevelBasedValue.lookup(List.of(1.2F, 1.6F, 2F), LevelBasedValue.perLevel(1.2F, 0.4F))),
+                                        blocks.get(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()),
+                                        Vec3.ZERO,
+                                        LevelBasedValue.constant(3.5F),
+                                        false,
+                                        Level.ExplosionInteraction.TRIGGER,
+                                        ParticleTypes.GUST_EMITTER_SMALL,
+                                        ParticleTypes.GUST_EMITTER_LARGE,
+                                        SoundEvents.WIND_CHARGE_BURST
+                                ),
+                                LootItemEntityPropertyCondition.hasProperties(
+                                        LootContext.EntityTarget.DIRECT_ATTACKER,
+                                        EntityPredicate.Builder.entity()
+                                                .flags(EntityFlagsPredicate.Builder.flags().setIsFlying(false))
+                                                .moving(MovementPredicate.fallDistance(MinMaxBounds.Doubles.atLeast(1.5)))
+                                )
+                        )
         );
     }
 
