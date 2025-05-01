@@ -3,7 +3,9 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -15,6 +17,7 @@ import team.lodestar.enchmod.common.network.SyncRicochetArrowDataPayload;
 import team.lodestar.enchmod.effects.networked.*;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.client.ModParticleTypes;
+import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
@@ -38,39 +41,55 @@ public class RicochetHandler {
     }
 
     public static void handleRicochet(ProjectileImpactEvent event) {
-        HitResult hitResult = event.getRayTraceResult();
-        if (event.getRayTraceResult().getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
-            Projectile projectile = event.getProjectile();
-            if (projectile.hasData(ModAttachmentTypes.RICOCHET_ARROW_DATA)) {
-                RicochetArrowData arrowData = projectile.getData(ModAttachmentTypes.RICOCHET_ARROW_DATA);
-                if (arrowData.canRicochet()) {
-                    Direction dir = blockHitResult.getDirection();
-                    Vec3 vel = projectile.getDeltaMovement();
+        Projectile projectile = event.getProjectile();
+        if (projectile.hasData(ModAttachmentTypes.RICOCHET_ARROW_DATA)) {
+            RicochetArrowData arrowData = projectile.getData(ModAttachmentTypes.RICOCHET_ARROW_DATA);
 
-                    if (dir.getStepX() != 0) {
-                        vel = new Vec3(-vel.x, vel.y, vel.z);
-                    } else if (dir.getStepY() != 0) {
-                        vel = new Vec3(vel.x, -vel.y, vel.z);
-                    } else if (dir.getStepZ() != 0) {
-                        vel = new Vec3(vel.x, vel.y, -vel.z);
-                    }
+            HitResult hitResult = event.getRayTraceResult();
+            boolean firstHit = true;
+            while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
+                Direction dir = blockHitResult.getDirection();
+                Vec3 vel = projectile.getDeltaMovement();
 
-                    arrowData.addRicochet();
-                    Vec3 loc = blockHitResult.getLocation();
-                    projectile.setPos(loc);
-                    projectile.setDeltaMovement(vel);
-                    event.setCanceled(true);
-
-                    if ((projectile.level() instanceof ServerLevel level)) {
-                        level.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, 1.0f + arrowData.getRicochetPercent());
-                        ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
-                                .customData(new RicochetBounceParticleEffect.RecoilRingParticleEffectData(dir))
-                                .color(new Color(0.0f, 1.0f, 0.5f))
-                                .spawn(level);
-
-                    }
+                if (dir.getStepX() != 0) {
+                    vel = new Vec3(-vel.x, vel.y, vel.z);
+                } else if (dir.getStepY() != 0) {
+                    vel = new Vec3(vel.x, -vel.y, vel.z);
+                } else if (dir.getStepZ() != 0) {
+                    vel = new Vec3(vel.x, vel.y, -vel.z);
                 }
+
+                arrowData.addRicochet();
+                Vec3 loc = blockHitResult.getLocation();
+                projectile.setPos(loc);
+                projectile.setDeltaMovement(vel);
+                event.setCanceled(true);
+
+                if ((projectile.level() instanceof ServerLevel level)) {
+                    if (firstHit) {
+                        level.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
+                    }
+                    ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
+                            .customData(new RicochetBounceParticleEffect.RecoilRingParticleEffectData(dir))
+                            .color(new Color(0.0f, 1.0f, 0.5f))
+                            .spawn(level);
+
+                }
+                else {
+                    double d0 = vel.horizontalDistance();
+                    projectile.setYRot((float)(Mth.atan2(vel.x, vel.z) * 180.0F / (float)Math.PI));
+                    projectile.setXRot((float)(Mth.atan2(vel.y, d0) * 180.0F / (float)Math.PI));
+                    projectile.yRotO = projectile.getYRot();
+                    projectile.xRotO = projectile.getXRot();
+                }
+
+                firstHit = false;
+                hitResult = projectile.level().clip(new ClipContext(projectile.position(), projectile.position().add(vel), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
             }
         }
+    }
+
+    public static void handleRicochetDamage() {
+
     }
 }

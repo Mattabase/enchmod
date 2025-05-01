@@ -18,6 +18,7 @@ import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -83,5 +84,20 @@ public class GameEvents {
     @SubscribeEvent
     public static void projectileImpact(ProjectileImpactEvent event) {
         RicochetHandler.handleRicochet(event);
+    }
+
+    @SubscribeEvent
+    public static void playerTick(LivingDamageEvent.Pre event) {
+        if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
+            RicochetArrowData data = projectile.getData(ModAttachmentTypes.RICOCHET_ARROW_DATA);
+            int ricochets = data.getRicochets();
+            if (ricochets > 0) {
+                float baseDamage = event.getOriginalDamage();
+                float flatBoost = Math.min(ricochets, 2);
+                float percentageBoost = Math.max(ricochets - 2, 0) * 0.1f;
+                float damage = baseDamage + flatBoost + (baseDamage * percentageBoost);
+                event.setNewDamage(damage);
+            }
+        }
     }
 }

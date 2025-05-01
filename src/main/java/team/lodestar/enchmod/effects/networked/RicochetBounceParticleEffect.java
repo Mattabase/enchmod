@@ -42,9 +42,12 @@ public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<Ri
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, RecoilRingParticleEffectData extraData) {
         Direction direction = extraData.direction();
         Vec3 offset = new Vec3(direction.getStepX(), direction.getStepY(), direction.getStepZ());
-        Vec3 pos = positionData.getAsVector().add(offset.scale(0.01f));
+        Vec3 pos = positionData.getAsVector();
+        pos = pos.scale(16f);
+        pos = new Vec3(Math.floor(pos.x()), Math.floor(pos.y()), Math.floor(pos.z()));
+        pos = pos.scale(1/16f).add(offset.scale(0.001f));
         WorldParticleBuilder.create(ModParticleTypes.RICOCHET_BOUNCE)
-                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
+                .setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
                 .setColorData(colorData.getColor())
                 .setLifetime(5)
                 .enableNoClip()
