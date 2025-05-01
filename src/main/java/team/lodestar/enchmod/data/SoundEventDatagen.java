@@ -25,6 +25,8 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, s -> definition(s).with(sound("ui/upgrade")));
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> definition(s).with(sounds("ui/close", 2)));
         this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
+
+        this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 4)));
     }
 
     protected SoundDefinition definition(SoundEvent soundEvent) {

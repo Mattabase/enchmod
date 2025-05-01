@@ -21,6 +21,9 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_CLOSE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_closed")));
     public static final DeferredHolder<SoundEvent, SoundEvent> NO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_denies_service")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> RICOCHET_BOUNCE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("arrow_bounces")));
+
+
 
     public static DeferredHolder<SoundEvent, SoundEvent> register(SoundEvent soundEvent) {
         return SOUNDS.register(soundEvent.getLocation().getPath(), () -> soundEvent);

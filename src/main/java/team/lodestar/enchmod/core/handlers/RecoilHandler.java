@@ -27,26 +27,29 @@ public class RecoilHandler {
     }
 
     public static void applyRecoil(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {
-        float f = (float) Math.sqrt(getRecoilValue(level, firedFromWeapon, entity)) * (-0.5F);
-        float yRot = entity.getYRot();
-        float xRot = entity.getXRot();
-        float xPush = -Mth.sin(yRot * ((float) Math.PI / 180F)) * Mth.cos(xRot * ((float) Math.PI / 180F));
-        float yPush = -Mth.sin(xRot * ((float) Math.PI / 180F));
-        float zPush = Mth.cos(yRot * ((float) Math.PI / 180F)) * Mth.cos(xRot * ((float) Math.PI / 180F));
-        float norm = Mth.sqrt(xPush * xPush + yPush * yPush + zPush * zPush);
-        xPush *= f / norm;
-        yPush *= f / norm;
-        zPush *= f / norm;
-        if (entity.onGround()) {
-            xPush *= 0.5F;
-            yPush *= 0.3F;
-            zPush *= 0.5F;
+        float recoilValue = getRecoilValue(level, firedFromWeapon, entity);
+        if (recoilValue > 0) {
+            float f = (float) Math.sqrt(recoilValue) * (-0.5F);
+            float yRot = entity.getYRot();
+            float xRot = entity.getXRot();
+            float xPush = -Mth.sin(yRot * ((float) Math.PI / 180F)) * Mth.cos(xRot * ((float) Math.PI / 180F));
+            float yPush = -Mth.sin(xRot * ((float) Math.PI / 180F));
+            float zPush = Mth.cos(yRot * ((float) Math.PI / 180F)) * Mth.cos(xRot * ((float) Math.PI / 180F));
+            float norm = Mth.sqrt(xPush * xPush + yPush * yPush + zPush * zPush);
+            xPush *= f / norm;
+            yPush *= f / norm;
+            zPush *= f / norm;
+            if (entity.onGround()) {
+                xPush *= 0.5F;
+                yPush *= 0.3F;
+                zPush *= 0.5F;
+            }
+
+            entity.push(xPush, yPush, zPush);
+            entity.hurtMarked = true;
+
+            spawnParticle(level, entity, entity.getDeltaMovement().multiply(new Vec3(-0.5f, -0.5f, -0.5f)));
         }
-
-        entity.push(xPush, yPush, zPush);
-        entity.hurtMarked = true;
-
-        spawnParticle(level, entity, entity.getDeltaMovement().multiply(new Vec3(-0.5f, -0.5f, -0.5f)));
     }
 
     public static float getRecoilValue(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {

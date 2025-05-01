@@ -65,7 +65,7 @@ public class GameEvents {
     public static void arrowLoose(ArrowLooseEvent event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
             OnShootHandler.onShootItem(serverLevel, event.getBow(), event.getEntity(), (item) -> {});
-            if (!(event.getBow().getItem() instanceof BowItem) || event.getCharge() >= 20) {
+            if (!(event.getBow().getItem() instanceof BowItem) || event.getCharge() >= 18) {
                 RecoilHandler.applyRecoil(serverLevel, event.getBow(), event.getEntity());
             }
         }

@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.*;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
@@ -11,7 +12,8 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.common.data.attachment.RicochetArrowData;
 import team.lodestar.enchmod.common.network.SyncRicochetArrowDataPayload;
-import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.enchmod.effects.networked.*;
+import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.client.ModParticleTypes;
 import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
@@ -59,28 +61,16 @@ public class RicochetHandler {
                     projectile.setDeltaMovement(vel);
                     event.setCanceled(true);
 
-                    if (event.getEntity().level().isClientSide()) {
-                        event.getEntity().level().playLocalSound(loc.x(), loc.y(), loc.z(), SoundEvents.ENDER_EYE_DEATH, event.getEntity().getSoundSource(), 1.0F, 1.0f + arrowData.getRicochetPercent(), false);
-                        spawnParticle(event.getEntity().level(), loc, dir);
+                    if ((projectile.level() instanceof ServerLevel level)) {
+                        level.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, 1.0f + arrowData.getRicochetPercent());
+                        ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
+                                .customData(new RicochetBounceParticleEffect.RecoilRingParticleEffectData(dir))
+                                .color(new Color(0.0f, 1.0f, 0.5f))
+                                .spawn(level);
+
                     }
                 }
             }
         }
-    }
-
-    public static void spawnParticle(Level level, Vec3 pos, Direction dir) {
-        Vec3 vecDir = new Vec3(dir.getStepX(), dir.getStepY(), dir.getStepZ());
-        pos = pos.add(vecDir.scale(0.01f));
-        WorldParticleBuilder.create(ModParticleTypes.RICOCHET_IMPACT)
-                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
-                .setColorData(ColorParticleData.create(new Color(0.0f, 1.0f, 0.5f)).build())
-                .setLifetime(5)
-                .enableNoClip()
-                .enableForcedSpawn()
-                .setScaleData(GenericParticleData.create(0.5f).build())
-                .setTransparencyData(GenericParticleData.create(0.75f, 0.25f).setEasing(Easing.QUAD_IN).build())
-                .setBehavior(DirectionalParticleBehavior.directional(vecDir))
-                .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
-                .spawn(level, pos.x(), pos.y(), pos.z());
     }
 }
