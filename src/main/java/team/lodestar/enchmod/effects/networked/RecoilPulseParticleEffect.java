@@ -27,9 +27,10 @@ import java.util.Optional;
 
 public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<RecoilPulseParticleEffect.RecoilRingParticleEffectData> {
 
-    public record RecoilRingParticleEffectData(Vec3 velocity) implements NetworkedParticleEffectExtraData {
+    public record RecoilRingParticleEffectData(Vec3 velocity, float alpha) implements NetworkedParticleEffectExtraData {
         public static final Codec<RecoilRingParticleEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Vec3.CODEC.fieldOf("velocity").forGetter(RecoilRingParticleEffectData::velocity)
+                Vec3.CODEC.fieldOf("velocity").forGetter(RecoilRingParticleEffectData::velocity),
+                Codec.FLOAT.fieldOf("alpha").forGetter(RecoilRingParticleEffectData::alpha)
         ).apply(instance, RecoilRingParticleEffectData::new));
 
         public static final StreamCodec<ByteBuf, RecoilRingParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -49,6 +50,8 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
         Vec3 velocity = extraData.velocity();
         Vec3 direction = velocity.normalize();
         Vec3 pos = positionData.getAsVector().subtract(velocity);
+        GenericParticleData scaleData = GenericParticleData.create(1.0f).build();
+        GenericParticleData transparencyData = GenericParticleData.create(extraData.alpha(), 0.5f * extraData.alpha()).setEasing(Easing.QUAD_IN).build();
         WorldParticleBuilder.create(ModParticleTypes.RECOIL_PULSE)
                 .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                 .setColorData(colorData.getColor())
@@ -56,8 +59,8 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
                 .enableNoClip()
                 .enableForcedSpawn()
                 .setMotion(velocity)
-                .setScaleData(GenericParticleData.create(1.0f).build())
-                .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.QUAD_IN).build())
+                .setScaleData(scaleData)
+                .setTransparencyData(transparencyData)
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .spawn(level, pos.x(), pos.y(), pos.z());
@@ -68,8 +71,8 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
                 .enableNoClip()
                 .enableForcedSpawn()
                 .setMotion(velocity)
-                .setScaleData(GenericParticleData.create(1.0f).build())
-                .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.QUAD_IN).build());
+                .setScaleData(scaleData)
+                .setTransparencyData(transparencyData);
         Vec3 backOffset = direction.multiply(-1, -1, -1);
         Vec3 ref = (Math.abs(backOffset.x) < 0.9f) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
         Vec3 u = backOffset.cross(ref);

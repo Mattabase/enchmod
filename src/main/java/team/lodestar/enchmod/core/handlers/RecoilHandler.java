@@ -18,11 +18,11 @@ import java.awt.*;
 
 public class RecoilHandler {
 
-    public static void spawnParticle(ServerLevel level, LivingEntity entity, Vec3 velocity) {
+    public static void spawnParticle(ServerLevel level, LivingEntity entity, Vec3 velocity, float alpha) {
         ModParticleEffectTypes.RECOIL_PULSE.createEffect(entity)
                 .at(entity.getEyePosition())
                 .color(Color.WHITE)
-                .customData(new RecoilPulseParticleEffect.RecoilRingParticleEffectData(velocity))
+                .customData(new RecoilPulseParticleEffect.RecoilRingParticleEffectData(velocity, alpha))
                 .spawn(level);
     }
 
@@ -48,7 +48,7 @@ public class RecoilHandler {
             entity.push(xPush, yPush, zPush);
             entity.hurtMarked = true;
 
-            spawnParticle(level, entity, entity.getDeltaMovement().multiply(new Vec3(-0.5f, -0.5f, -0.5f)));
+            spawnParticle(level, entity, entity.getDeltaMovement().multiply(new Vec3(-0.5f, -0.5f, -0.5f)), entity.onGround() ? 0.5f : 1.0f);
         }
     }
 

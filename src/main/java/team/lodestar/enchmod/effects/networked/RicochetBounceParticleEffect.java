@@ -14,11 +14,9 @@ import team.lodestar.lodestone.systems.network.particle.*;
 import team.lodestar.lodestone.systems.particle.*;
 import team.lodestar.lodestone.systems.particle.builder.*;
 import team.lodestar.lodestone.systems.particle.data.*;
-import team.lodestar.lodestone.systems.particle.data.color.*;
 import team.lodestar.lodestone.systems.particle.render_types.*;
 import team.lodestar.lodestone.systems.particle.world.behaviors.*;
 
-import java.awt.*;
 import java.util.*;
 
 public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<RicochetBounceParticleEffect.RecoilRingParticleEffectData> {
@@ -45,7 +43,7 @@ public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<Ri
         Direction direction = extraData.direction();
         Vec3 offset = new Vec3(direction.getStepX(), direction.getStepY(), direction.getStepZ());
         Vec3 pos = positionData.getAsVector().add(offset.scale(0.01f));
-        WorldParticleBuilder.create(ModParticleTypes.RICOCHET_IMPACT)
+        WorldParticleBuilder.create(ModParticleTypes.RICOCHET_BOUNCE)
                 .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                 .setColorData(colorData.getColor())
                 .setLifetime(5)
