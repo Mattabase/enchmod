@@ -88,17 +88,7 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void playerTick(LivingDamageEvent.Pre event) {
-        if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
-            RicochetArrowData data = projectile.getData(ModAttachmentTypes.RICOCHET_ARROW_DATA);
-            int ricochets = data.getRicochets();
-            if (ricochets > 0) {
-                float baseDamage = event.getOriginalDamage();
-                float flatBoost = Math.min(ricochets, 2);
-                float percentageBoost = Math.max(ricochets - 2, 0) * 0.1f;
-                float damage = baseDamage + flatBoost + (baseDamage * percentageBoost);
-                event.setNewDamage(damage);
-            }
-        }
+    public static void livingDamage(LivingDamageEvent.Pre event) {
+        RicochetHandler.handleRicochetDamage(event);
     }
 }

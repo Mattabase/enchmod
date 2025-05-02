@@ -11,6 +11,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.common.data.attachment.RicochetArrowData;
 import team.lodestar.enchmod.common.network.SyncRicochetArrowDataPayload;
@@ -46,7 +47,6 @@ public class RicochetHandler {
             RicochetArrowData arrowData = projectile.getData(ModAttachmentTypes.RICOCHET_ARROW_DATA);
 
             HitResult hitResult = event.getRayTraceResult();
-            boolean firstHit = true;
             while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
                 Direction dir = blockHitResult.getDirection();
                 Vec3 vel = projectile.getDeltaMovement();
@@ -66,9 +66,7 @@ public class RicochetHandler {
                 event.setCanceled(true);
 
                 if ((projectile.level() instanceof ServerLevel level)) {
-                    if (firstHit) {
-                        level.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
-                    }
+                    level.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
                             .customData(new RicochetBounceParticleEffect.RecoilRingParticleEffectData(dir))
                             .color(new Color(0.0f, 1.0f, 0.5f))
@@ -83,13 +81,22 @@ public class RicochetHandler {
                     projectile.xRotO = projectile.getXRot();
                 }
 
-                firstHit = false;
                 hitResult = projectile.level().clip(new ClipContext(projectile.position(), projectile.position().add(vel), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
             }
         }
     }
 
-    public static void handleRicochetDamage() {
-
+    public static void handleRicochetDamage(LivingDamageEvent.Pre event) {
+        if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
+            RicochetArrowData data = projectile.getData(ModAttachmentTypes.RICOCHET_ARROW_DATA);
+            int ricochets = data.getRicochets();
+            if (ricochets > 0) {
+                float baseDamage = event.getOriginalDamage();
+                float flatBoost = Math.min(ricochets, 2);
+                float percentageBoost = Math.max(ricochets - 2, 0) * 0.1f;
+                float damage = (baseDamage + flatBoost) * (1.0f + percentageBoost);
+                event.setNewDamage(damage);
+            }
+        }
     }
 }
