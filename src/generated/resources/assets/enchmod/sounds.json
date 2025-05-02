@@ -1,10 +1,7 @@
 {
   "arrow_bounces": {
     "sounds": [
-      "enchmod:enchant/ricochet/bounce1",
-      "enchmod:enchant/ricochet/bounce2",
-      "enchmod:enchant/ricochet/bounce3",
-      "enchmod:enchant/ricochet/bounce4"
+      "enchmod:enchant/ricochet/bounce1"
     ],
     "subtitle": "enchmod.subtitle.arrow_bounces"
   },

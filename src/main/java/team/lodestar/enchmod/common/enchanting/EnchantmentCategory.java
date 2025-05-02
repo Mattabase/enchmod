@@ -25,6 +25,21 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
     ).apply(instance, EnchantmentCategory::new));
 
 
+    public static ArrayList<EnchantmentCategory> getCategories(EnchantmentBrick brick) {
+        return getCategories(brick.enchantment().value());
+    }
+
+    public static ArrayList<EnchantmentCategory> getCategories(Enchantment enchantment) {
+        ArrayList<EnchantmentCategory> list = new ArrayList<>();
+        final Map<ResourceLocation, EnchantmentCategory> categoryData = EnchantmentCategoryDataReloadListener.CATEGORY_DATA;
+        for (EnchantmentCategory category : categoryData.values()) {
+            if (category.isValid(enchantment)) {
+                list.add(category);
+            }
+        }
+        return list;
+    }
+
     public boolean isValid(ItemStack stack) {
         return tags.stream().anyMatch(stack::is);
     }
@@ -40,6 +55,6 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
     }
 
     public ResourceLocation getTexture() {
-        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "textures/gui/enchantment_brick/" + id.getPath() + ".png");
+        return id.withPrefix("category/");
     }
 }

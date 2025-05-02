@@ -1,4 +1,4 @@
 {
   "id" : "enchmod:trident",
-  "tag" : ["c:tools/trident"]
+  "tags" : ["enchantable/trident"]
 }

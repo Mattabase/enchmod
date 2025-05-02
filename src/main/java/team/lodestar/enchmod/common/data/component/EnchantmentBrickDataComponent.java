@@ -66,50 +66,33 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
         return entries.stream().anyMatch(Optional::isPresent);
     }
 
+    public List<Optional<EnchantmentBrick>> getEntries() {
+        return entries;
+    }
     public Collection<EnchantmentBrick> getBricks() {
         return entries.stream().filter(Optional::isPresent).map(Optional::get).toList();
     }
 
     public EnchantmentBrickDataComponent increaseCapacity(int amount) {
-        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(entries);
-        newBricks.add(Optional.empty());
-
-        return new EnchantmentBrickDataComponent(Collections.unmodifiableList(newBricks), capacity + amount);
+        return new EnchantmentBrickDataComponent(List.copyOf(entries), capacity + amount);
     }
 
-    public EnchantmentBrickDataComponent withBrickRemoved(int index) {
-        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(entries);
-        newBricks.remove(index);
-
-        return new EnchantmentBrickDataComponent(Collections.unmodifiableList(newBricks), capacity);
+    /**
+     * Forcefully adds a brick onto the item stack, with some sort of functionality present for when it would exceed the capacity.
+     * @param brick The brick to add
+     */
+    public EnchantmentBrickDataComponent forceAddBrick(EnchantmentBrick brick, int level) {
+        EnchantmentBrickDataComponent component = this;
+        component = component.increaseCapacity(brick.shapeType().getWidthInSlots() * level);
+        for (int i = 0; i < level; i++) {
+            component = component.addBrick(brick);
+        }
+        return component;
     }
 
     public EnchantmentBrickDataComponent addBrick(EnchantmentBrick brick) {
         List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(entries);
-
-        outer:
-        for (int i = 0; i < entries.size(); i++) {
-            for (int j = i; j < i + brick.shapeType().getWidthInSlots(); j++) {
-                if (j >= entries.size() || entries.get(j).isPresent()) {
-                    i = j;
-                    continue outer;
-                }
-            }
-
-            for (int j = 0; j < brick.shapeType().getWidthInSlots(); j++)
-                newBricks.remove(i); // clear out empty slots
-
-            newBricks.add(i, Optional.of(brick));
-            break;
-        }
-
-        return new EnchantmentBrickDataComponent(Collections.unmodifiableList(newBricks), capacity);
-    }
-
-    public EnchantmentBrickDataComponent addBrickAt(EnchantmentBrick brick, int index) {
-        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(entries);
-        newBricks.add(index, Optional.of(brick));
-
+        newBricks.add(Optional.of(brick));
         return new EnchantmentBrickDataComponent(Collections.unmodifiableList(newBricks), capacity);
     }
 }

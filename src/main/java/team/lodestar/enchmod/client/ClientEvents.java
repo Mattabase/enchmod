@@ -10,13 +10,18 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 public class ClientEvents {
 
     @EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
     public static class GameEvents {
+
+        @SubscribeEvent
+        public static void onTooltipRenderEarly(RenderTooltipEvent.Pre event) {
+            ItemEnchantmentBricksTooltipComponent.setTooltipStackEarlyCache(event);
+        }
 
         @SubscribeEvent
         public static void onTooltipGatherComponents(RenderTooltipEvent.GatherComponents event) {

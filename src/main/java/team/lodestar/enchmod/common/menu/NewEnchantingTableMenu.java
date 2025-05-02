@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.spongepowered.asm.mixin.gen.Accessor;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
@@ -37,7 +36,6 @@ import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
 
-import javax.annotation.Nullable;
 import java.util.*;
 
 public class NewEnchantingTableMenu extends AbstractContainerMenu {

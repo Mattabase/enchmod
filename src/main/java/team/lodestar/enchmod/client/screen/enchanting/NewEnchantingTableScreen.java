@@ -3,7 +3,6 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -179,7 +178,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             graphics.blitSprite(texture, leftPos + 7 + i * 18, y, 18, 18);
         }
 
-        for (Optional<EnchantmentBrick> entry : bricks.entries()) {
+        for (Optional<EnchantmentBrick> entry : bricks.getEntries()) {
             if (entry.isEmpty()) {
                 slotX += 18;
                 continue;

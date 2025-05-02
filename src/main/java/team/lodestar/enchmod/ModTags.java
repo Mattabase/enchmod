@@ -11,6 +11,9 @@ import net.minecraft.world.item.Item;
 public class ModTags {
 
     public static class ItemTags {
+
+        public static final TagKey<Item> ENCHANTMENT_HOLDER = tag("enchantment_holder");
+
         public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = tag("enchantable/knockback");
         public static final TagKey<Item> RANGED_ENCHANTABLE = tag("enchantable/ranged");
 

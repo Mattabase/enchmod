@@ -1,4 +1,4 @@
 {
   "id" : "enchmod:elytra",
-  "tag" : ["c:elytra"]
+  "tags" : ["c:elytra", "aileron:elytra"]
 }

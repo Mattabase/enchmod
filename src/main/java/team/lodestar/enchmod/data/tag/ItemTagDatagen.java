@@ -23,6 +23,10 @@ public class ItemTagDatagen extends ItemTagsProvider {
     @SuppressWarnings("unchecked")
     @Override
     protected void addTags(Provider pProvider) {
+        tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
+                .add(Items.BOOK, Items.ENCHANTED_BOOK);
+
+
         tag(ModTags.ItemTags.KNOCKBACK_ENCHANTABLE)
                 .addTag(ItemTags.SWORD_ENCHANTABLE)
                 .add(Items.MACE, Items.TRIDENT);

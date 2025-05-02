@@ -1,3 +1,4 @@
-// 1.21.1	2025-04-21T18:22:57.2530936	Tags for minecraft:item mod id enchmod
+// 1.21.1	2025-05-02T12:33:34.9251883	Tags for minecraft:item mod id enchmod
 7368956062305e386a0a21876b51b0d208486b18 data/enchmod/tags/item/enchantable/knockback.json
 916f39963ce4f94b1a3bcdd9dc620598ef28b1f7 data/enchmod/tags/item/enchantable/ranged.json
+eeea42a32e357447c82a93a3a7e17ab028ce91a0 data/enchmod/tags/item/enchantment_holder.json
