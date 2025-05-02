@@ -29,7 +29,6 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
 
     public static final int MAX_WIDTH = 3;
 
-
     public static final Codec<Optional<EnchantmentBrick>> CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT).xmap(
             EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA::get,
             EnchantmentBrick::getKey));

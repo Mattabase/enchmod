@@ -22,7 +22,7 @@ import java.util.*;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
-    private static final ResourceLocation BACKGROUND_1_TEXTURE = EnchMod.path("textures/gui/container/new_enchantment_table_1.png");
+    private static final ResourceLocation BACKGROUND_1_TEXTURE = EnchMod.path("textures/gui/container/new_enchantment_table.png");
     private static final ResourceLocation LAPIS_SLOT_TEXTURE = EnchMod.path("lapis_slot");
     private static final ResourceLocation BOOK_CLOSED_TEXTURE = EnchMod.path("book_closed");
     private static final ResourceLocation BOOK_OPEN_TEXTURE = EnchMod.path("book_open");

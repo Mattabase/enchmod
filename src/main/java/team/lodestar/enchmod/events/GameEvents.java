@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.RicochetArrowData;
 import team.lodestar.enchmod.core.handlers.*;
-import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
+import team.lodestar.enchmod.core.listeners.*;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
@@ -36,6 +36,7 @@ public class GameEvents {
     @SubscribeEvent
     public static void registerListeners(AddReloadListenerEvent event) {
         EnchantmentBrickDataReloadListener.register(event);
+        EnchantmentCategoryDataReloadListener.register(event);
     }
 
     @SubscribeEvent

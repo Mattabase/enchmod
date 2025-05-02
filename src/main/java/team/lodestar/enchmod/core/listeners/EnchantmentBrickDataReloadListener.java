@@ -29,7 +29,7 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
     private static final Gson GSON = new GsonBuilder().create();
 
     public EnchantmentBrickDataReloadListener() {
-        super(GSON, "enchmod_data");
+        super(GSON, "enchmod_data/enchant");
     }
 
     public static void register(AddReloadListenerEvent event) {

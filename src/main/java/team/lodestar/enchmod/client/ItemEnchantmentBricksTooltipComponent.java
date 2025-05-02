@@ -4,6 +4,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 
@@ -21,7 +22,6 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
     public ItemEnchantmentBricksTooltipComponent(EnchantmentBrickDataComponent enchantmentBrickDataComponent) {
         this.enchantmentBrickDataComponent = enchantmentBrickDataComponent;
     }
-
     @Override
     public int getWidth(Font pFont) {
         return (NOTCH_SIZE + NOTCH_PADDING) * enchantmentBrickDataComponent.capacity();
