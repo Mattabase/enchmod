@@ -53,7 +53,7 @@ public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<Ri
                 .enableNoClip()
                 .enableForcedSpawn()
                 .setScaleData(GenericParticleData.create(0.5f).build())
-                .setTransparencyData(GenericParticleData.create(0.75f, 0.25f).setEasing(Easing.QUAD_IN).build())
+                .setTransparencyData(GenericParticleData.create(0.75f, 0.0f).setEasing(Easing.SINE_IN).build())
                 .setBehavior(DirectionalParticleBehavior.directional(offset))
                 .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .spawn(level, pos.x(), pos.y(), pos.z());

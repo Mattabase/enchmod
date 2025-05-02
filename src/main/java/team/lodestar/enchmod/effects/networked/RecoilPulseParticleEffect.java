@@ -27,10 +27,11 @@ import java.util.Optional;
 
 public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<RecoilPulseParticleEffect.RecoilRingParticleEffectData> {
 
-    public record RecoilRingParticleEffectData(Vec3 velocity, float alpha) implements NetworkedParticleEffectExtraData {
+    public record RecoilRingParticleEffectData(Vec3 velocity, float alpha, float power) implements NetworkedParticleEffectExtraData {
         public static final Codec<RecoilRingParticleEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Vec3.CODEC.fieldOf("velocity").forGetter(RecoilRingParticleEffectData::velocity),
-                Codec.FLOAT.fieldOf("alpha").forGetter(RecoilRingParticleEffectData::alpha)
+                Codec.FLOAT.fieldOf("alpha").forGetter(RecoilRingParticleEffectData::alpha),
+                Codec.FLOAT.fieldOf("power").forGetter(RecoilRingParticleEffectData::power)
         ).apply(instance, RecoilRingParticleEffectData::new));
 
         public static final StreamCodec<ByteBuf, RecoilRingParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -64,32 +65,35 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .spawn(level, pos.x(), pos.y(), pos.z());
-        var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.RECOIL_PULSE_SIDE)
-                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
-                .setColorData(colorData.getColor())
-                .setLifetime(5)
-                .enableNoClip()
-                .enableForcedSpawn()
-                .setMotion(velocity)
-                .setScaleData(scaleData)
-                .setTransparencyData(transparencyData);
-        Vec3 backOffset = direction.multiply(-1, -1, -1);
-        Vec3 ref = (Math.abs(backOffset.x) < 0.9f) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
-        Vec3 u = backOffset.cross(ref);
-        Vec3 v = backOffset.cross(u);
-        for (int i = 0; i < 8; i++) {
-            float angle = (float) (Math.PI * 2 * i / 8);
-            Vec3 sideOffset = new Vec3(
-                    Math.cos(angle) * u.x + Math.sin(angle) * v.x,
-                    Math.cos(angle) * u.y + Math.sin(angle) * v.y,
-                    Math.cos(angle) * u.z + Math.sin(angle) * v.z
-            );
-            Vec3 pointOffset = backOffset.add(sideOffset.multiply(0.25f, 0.25f, 0.25f));
-            Vec3 fullOffset = backOffset.multiply(0.5f, 0.5f, 0.5f).add(sideOffset.multiply(0.75f, 0.75f, 0.75f));
-            Vec3 sidePos = pos.add(fullOffset);
-            sideBuilder
-                    .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointOffset))
-                    .spawn(level, sidePos.x(), sidePos.y(), sidePos.z());
+        if (extraData.power() >= 2) {
+            var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.RECOIL_PULSE_SIDE)
+                    .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
+                    .setColorData(colorData.getColor())
+                    .setLifetime(5)
+                    .enableNoClip()
+                    .enableForcedSpawn()
+                    .setMotion(velocity)
+                    .setScaleData(scaleData)
+                    .setTransparencyData(transparencyData)
+                    .setLengthData(GenericParticleData.create((extraData.power() - 1.0f) * 0.5f).build());
+            Vec3 backOffset = direction.multiply(-1, -1, -1);
+            Vec3 ref = (Math.abs(backOffset.x) < 0.9f) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+            Vec3 u = backOffset.cross(ref);
+            Vec3 v = backOffset.cross(u);
+            for (int i = 0; i < 8; i++) {
+                float angle = (float) (Math.PI * 2 * i / 8);
+                Vec3 sideOffset = new Vec3(
+                        Math.cos(angle) * u.x + Math.sin(angle) * v.x,
+                        Math.cos(angle) * u.y + Math.sin(angle) * v.y,
+                        Math.cos(angle) * u.z + Math.sin(angle) * v.z
+                );
+                Vec3 pointOffset = backOffset.add(sideOffset.multiply(0.25f, 0.25f, 0.25f));
+                Vec3 fullOffset = backOffset.multiply(0.5f, 0.5f, 0.5f).add(sideOffset.multiply(0.75f, 0.75f, 0.75f));
+                Vec3 sidePos = pos.add(fullOffset);
+                sideBuilder
+                        .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointOffset))
+                        .spawn(level, sidePos.x(), sidePos.y(), sidePos.z());
+            }
         }
     }
 }

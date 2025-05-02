@@ -18,18 +18,18 @@ import java.awt.*;
 
 public class RecoilHandler {
 
-    public static void spawnParticle(ServerLevel level, LivingEntity entity, Vec3 velocity, float alpha) {
+    public static void spawnParticle(ServerLevel level, LivingEntity entity, Vec3 velocity, float alpha, float power) {
         ModParticleEffectTypes.RECOIL_PULSE.createEffect(entity)
                 .at(entity.getEyePosition())
                 .color(Color.WHITE)
-                .customData(new RecoilPulseParticleEffect.RecoilRingParticleEffectData(velocity, alpha))
+                .customData(new RecoilPulseParticleEffect.RecoilRingParticleEffectData(velocity, alpha, power))
                 .spawn(level);
     }
 
     public static void applyRecoil(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {
         float recoilValue = getRecoilValue(level, firedFromWeapon, entity);
         if (recoilValue > 0) {
-            float f = (float) Math.sqrt(recoilValue) * (-0.5F);
+            float f = (float) Math.sqrt(recoilValue * 1.5f) * (-0.5F);
             float yRot = entity.getYRot();
             float xRot = entity.getXRot();
             float xPush = -Mth.sin(yRot * ((float) Math.PI / 180F)) * Mth.cos(xRot * ((float) Math.PI / 180F));
@@ -48,7 +48,7 @@ public class RecoilHandler {
             entity.push(xPush, yPush, zPush);
             entity.hurtMarked = true;
 
-            spawnParticle(level, entity, entity.getDeltaMovement().multiply(new Vec3(-0.5f, -0.5f, -0.5f)), entity.onGround() ? 0.5f : 1.0f);
+            spawnParticle(level, entity, new Vec3( xPush * (-0.5f), yPush * (-0.5f), zPush * (-0.5f)), entity.onGround() ? 0.25f : 0.5f, recoilValue);
         }
     }
 
