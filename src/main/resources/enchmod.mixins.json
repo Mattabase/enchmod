@@ -3,10 +3,14 @@
   "package": "team.lodestar.enchmod.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "EnchantmentTableBlockEntityMixin",
     "EnchantingTableBlockMixin",
+    "EnchantmentTableBlockEntityMixin",
     "EntityFlagsPredicateMixin",
+    "ItemEntityMixin",
     "ItemStackMixin",
     "PlayerMixin"
+  ],
+  "client": [
+    "client.ItemEntityRendererMixin"
   ]
 }

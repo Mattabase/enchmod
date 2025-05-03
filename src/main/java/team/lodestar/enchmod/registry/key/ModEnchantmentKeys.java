@@ -10,6 +10,8 @@ import team.lodestar.enchmod.EnchMod;
 
 public class ModEnchantmentKeys {
 
+    public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
+
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
     public static final ResourceKey<Enchantment> SNIPE = keyOf("snipe");
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");

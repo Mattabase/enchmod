@@ -15,7 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
@@ -37,6 +37,11 @@ public class GameEvents {
     public static void registerListeners(AddReloadListenerEvent event) {
         EnchantmentBrickDataReloadListener.register(event);
         EnchantmentCategoryDataReloadListener.register(event);
+    }
+
+    @SubscribeEvent
+    public static void joinLevel(EntityJoinLevelEvent event) {
+        BubblePreservationHandler.testMethod(event);
     }
 
     @SubscribeEvent
