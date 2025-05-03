@@ -99,7 +99,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 ModEnchantmentEffects.RECOIL.get(),
-                                new AddValue(LevelBasedValue.perLevel(1.5F))
+                                new AddValue(LevelBasedValue.perLevel(1.0F))
                         )
         );
         register(
