@@ -12,6 +12,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.enchantment.effects.AddItemToBubble;
 import team.lodestar.enchmod.enchantment.effects.AddRicochets;
 import team.lodestar.enchmod.enchantment.effects.LaunchForward;
 
@@ -27,6 +28,9 @@ public class ModEnchantmentEffects {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT = ENCHANTMENT_EFFECT_COMPONENTS.register("on_shoot", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
             .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
             .build()));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> DROP_SPAWNED = ENCHANTMENT_EFFECT_COMPONENTS.register("drop_spawned", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
+            .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
+            .build()));
 
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENCHANTMENT_ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MOD_ID);
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
@@ -35,6 +39,7 @@ public class ModEnchantmentEffects {
 
     public static final DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForward.CODEC);
     public static final DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS = registerEntityEffect("add_ricochets", AddRicochets.CODEC);
+    public static final DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> ADD_ITEM_TO_BUBBLE = registerEntityEffect("add_item_to_bubble", AddItemToBubble.CODEC);
 
     public static void register(IEventBus bus) {
         ENCHANTMENT_EFFECT_COMPONENTS.register(bus);

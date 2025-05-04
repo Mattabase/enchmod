@@ -8,8 +8,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import org.apache.commons.lang3.mutable.MutableFloat;
 import team.lodestar.enchmod.effects.networked.RecoilPulseParticleEffect;
+import team.lodestar.enchmod.enchantment.effects.components.RecoilComponent;
 import team.lodestar.enchmod.registry.ModEnchantmentEffects;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
@@ -26,8 +28,12 @@ public class RecoilHandler {
                 .spawn(level);
     }
 
+    public static void handleRecoil(ArrowLooseEvent event) {
+
+    }
+
     public static void applyRecoil(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {
-        float recoilValue = getRecoilValue(level, firedFromWeapon, entity);
+        float recoilValue = RecoilComponent.getRecoilValue(level, firedFromWeapon, entity);
         if (recoilValue > 0) {
             float f = (float) Math.sqrt(recoilValue * 1.5f) * (-0.5F);
             float yRot = entity.getYRot();
@@ -50,15 +56,5 @@ public class RecoilHandler {
 
             spawnParticle(level, entity, new Vec3( xPush * (-0.5f), yPush * (-0.5f), zPush * (-0.5f)), entity.onGround() ? 0.25f : 0.5f, recoilValue);
         }
-    }
-
-    public static float getRecoilValue(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {
-        MutableFloat recoil = new MutableFloat(0);
-        EnchantmentHelper.runIterationOnItem(firedFromWeapon, (enchantment, enchantmentLevel) -> modifyRecoilValue(recoil, enchantment.value(), level, enchantmentLevel, firedFromWeapon, entity));
-        return recoil.getValue();
-    }
-
-    public static void modifyRecoilValue(MutableFloat recoil, Enchantment enchantment, ServerLevel level, int enchantmentLevel, ItemStack firedFromWeapon, Entity entity) {
-        Enchantment.applyEffects(enchantment.getEffects(ModEnchantmentEffects.RECOIL.get()), Enchantment.itemContext(level, enchantmentLevel, firedFromWeapon), (p_346231_) -> recoil.setValue(p_346231_.process(enchantmentLevel, entity.getRandom(), recoil.getValue())));
     }
 }

@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.core.handlers;
+package team.lodestar.enchmod.enchantment.effects.components;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -12,12 +12,13 @@ import team.lodestar.enchmod.registry.ModEnchantmentEffects;
 
 import java.util.function.Consumer;
 
-public class OnShootHandler {
+public class OnShootComponent {
     public static void onShootItem(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity, Consumer<Item> onBreak) {
         EnchantedItemInUse enchantediteminuse = new EnchantedItemInUse(firedFromWeapon, null, entity, onBreak);
-        EnchantmentHelper.runIterationOnItem(firedFromWeapon, (enchantment, enchantmentLevel) -> onShootItem(enchantment.value(), level, enchantmentLevel, enchantediteminuse, entity));
+        EnchantmentHelper.runIterationOnItem(firedFromWeapon, (enchantment, enchantmentLevel) -> onShootForEnchantment(enchantment.value(), level, enchantmentLevel, enchantediteminuse, entity));
     }
-    public static void onShootItem(Enchantment enchantment, ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity) {
+
+    private static void onShootForEnchantment(Enchantment enchantment, ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity) {
         Enchantment.applyEffects(enchantment.getEffects(ModEnchantmentEffects.ON_SHOOT.get()), Enchantment.entityContext(level, enchantmentLevel, entity, entity.position()), (p_346231_) -> p_346231_.apply(level, enchantmentLevel, item, entity, entity.position()));
     }
 }

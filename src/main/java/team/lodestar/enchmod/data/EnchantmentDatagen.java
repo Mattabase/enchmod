@@ -25,6 +25,7 @@ import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelP
 import net.minecraft.world.phys.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.enchantment.effects.AddItemToBubble;
 import team.lodestar.enchmod.enchantment.effects.AddRicochets;
 import team.lodestar.enchmod.enchantment.effects.LaunchForward;
 import team.lodestar.enchmod.registry.ModEnchantmentEffects;
@@ -119,6 +120,25 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                                 new AddRicochets(LevelBasedValue.perLevel(1.0f))
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.BUBBLE_PRESERVATION,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ItemTags.MINING_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentEffects.DROP_SPAWNED.get(),
+                                new AddItemToBubble(LevelBasedValue.perLevel(0.2f))
                         )
         );
     }

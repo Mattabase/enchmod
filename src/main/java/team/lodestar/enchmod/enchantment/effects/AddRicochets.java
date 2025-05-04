@@ -13,7 +13,7 @@ import team.lodestar.enchmod.common.data.attachment.RicochetArrowData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record AddRicochets(LevelBasedValue amount) implements EnchantmentEntityEffect {
-    public static final MapCodec<AddRicochets> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(LevelBasedValue.CODEC.fieldOf("force").forGetter(AddRicochets::force)).apply(instance, AddRicochets::new));
+    public static final MapCodec<AddRicochets> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(LevelBasedValue.CODEC.fieldOf("amount").forGetter(AddRicochets::force)).apply(instance, AddRicochets::new));
 
     public AddRicochets(LevelBasedValue amount) {
         this.amount = amount;

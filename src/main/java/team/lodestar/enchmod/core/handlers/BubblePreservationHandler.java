@@ -25,14 +25,14 @@ import java.util.*;
 
 public class BubblePreservationHandler {
 
-    public static void testMethod(EntityJoinLevelEvent event) {
-        if (event.getEntity() instanceof ItemEntity entity) {
-            addToBubble(entity, Minecraft.getInstance().player); //This is dangerous !!! Do ot ever do this !!!
+    public static void addToBubble(Entity entity, float bubblePower) {
+        if (entity instanceof ItemEntity itemEntity) {
+            addToBubbleWithOwner(itemEntity, Minecraft.getInstance().player, bubblePower); //TODO: Replace with owner search I guess
         }
     }
 
-    public static void addToBubble(ItemEntity entity, LivingEntity owner) {
-        entity.setData(ModAttachmentTypes.BUBBLE_ITEM_DATA, createBubbleData(owner, 1));
+    public static void addToBubbleWithOwner(ItemEntity entity, LivingEntity owner, float bubblePower) {
+        entity.setData(ModAttachmentTypes.BUBBLE_ITEM_DATA, createBubbleData(owner, bubblePower));
         entity.setNoGravity(true);
     }
 
@@ -58,7 +58,7 @@ public class BubblePreservationHandler {
         }
     }
 
-    public static BubbleItemData createBubbleData(LivingEntity owner, int enchantmentLevel) {
-        return new BubbleItemData(0, 600*enchantmentLevel, 0.08f * enchantmentLevel, owner.getUUID());
+    public static BubbleItemData createBubbleData(LivingEntity owner, float bubblePower) {
+        return new BubbleItemData(0, (int) (600*bubblePower), 0.08f * bubblePower, owner.getUUID());
     }
 }

@@ -19,10 +19,10 @@ public class EnchantmentTagDatagen extends EnchantmentTagsProvider {
     @Override
     protected void addTags(Provider pProvider) {
         tag(EnchantmentTags.NON_TREASURE).add(
-                ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.SNIPE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET
+                ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.SNIPE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.BUBBLE_PRESERVATION
         );
         tag(EnchantmentTags.IN_ENCHANTING_TABLE).add(
-                ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.SNIPE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET
+                ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.SNIPE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.BUBBLE_PRESERVATION
         );
     }
 }

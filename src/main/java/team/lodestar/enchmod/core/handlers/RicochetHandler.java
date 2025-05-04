@@ -12,6 +12,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.common.data.attachment.RicochetArrowData;
 import team.lodestar.enchmod.common.network.SyncRicochetArrowDataPayload;
@@ -30,6 +31,14 @@ import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParti
 import java.awt.*;
 
 public class RicochetHandler {
+
+    public static void handleRicochetAttachment(EntityTickEvent.Post event) {
+        if (!event.getEntity().level().isClientSide()) {
+            if (event.getEntity() instanceof Projectile projectile) {
+                RicochetHandler.syncRicochetArrowData(projectile);
+            }
+        }
+    }
 
     public static void syncRicochetArrowData(Projectile projectile) {
         if (projectile.hasData(ModAttachmentTypes.RICOCHET_ARROW_DATA)) {

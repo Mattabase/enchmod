@@ -1,8 +1,9 @@
-// 1.21.1	2025-05-02T20:36:39.5138178	Registries
+// 1.21.1	2025-05-04T01:44:28.3551553	Registries
 b487f200974846cdd0f9d4f94d06b7e9be39b4f0 data/enchmod/damage_type/trident.json
+c25f9f509112d6a04e00128d388dab0eb0db6632 data/enchmod/enchantment/bubble_preservation.json
 c3153c7362d8c209dce59d56be0c9d36d326c89a data/enchmod/enchantment/forward_strike.json
 cdaffcfefe5389e796d714a0d6c98021c1130b79 data/enchmod/enchantment/recoil.json
-45bc26e5fef0afe56db4998ac4144a2f44b87549 data/enchmod/enchantment/ricochet.json
+93483e9096ca325a39b58ee6abe073c3e7535a45 data/enchmod/enchantment/ricochet.json
 63d6bf5fe9420b46a581f9c6c9e4c3f0f69a5a95 data/enchmod/enchantment/snipe.json
 c361afb59da4c6d5e2c62395977336fbbb302505 data/minecraft/enchantment/blast_protection.json
 661cbd6c858787355c234000eeceb4353f949a66 data/minecraft/enchantment/breach.json

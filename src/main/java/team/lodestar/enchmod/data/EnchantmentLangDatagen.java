@@ -29,6 +29,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.ricochet.desc", "Fired arrows from bows and crossbows bounce.");
         add("enchantment.enchmod.ricochet.subtext", "Empowering bounces!");
 
+        add("enchantment.enchmod.bubble_preservation", "Bubble Preservation");
+        add("enchantment.enchmod.bubble_preservation.desc", "Block and mob drops are preserved in floating bubbles.");
+        add("enchantment.enchmod.bubble_preservation.subtext", "Keeps your drops safe.");
+
 
         //Order; Protections, Lucks, Curses, Everything else
         //Use order as defined in Enchantments.java

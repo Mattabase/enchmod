@@ -1,4 +1,7 @@
 {
+  "enchantment.enchmod.bubble_preservation": "Bubble Preservation",
+  "enchantment.enchmod.bubble_preservation.desc": "Block and mob drops are preserved in floating bubbles.",
+  "enchantment.enchmod.bubble_preservation.subtext": "Keeps your drops safe.",
   "enchantment.enchmod.forward_strike": "Forward Strike",
   "enchantment.enchmod.forward_strike.desc": "Causes damage to enemies behind the main target.",
   "enchantment.enchmod.forward_strike.subtext": "Jab thrice.",
