@@ -41,6 +41,10 @@ public class GameEvents {
         ForwardStrikeHandler.spawnParticle(event);
         ThornsHandler.spawnParticle(event);
     }
+    @SubscribeEvent
+    public static void entityJoinLevel(EntityJoinLevelEvent event) {
+        BubblePreservationHandler.syncBubble(event);
+    }
 
     @SubscribeEvent
     public static void getEnchantLevel(GetEnchantmentLevelEvent event) {

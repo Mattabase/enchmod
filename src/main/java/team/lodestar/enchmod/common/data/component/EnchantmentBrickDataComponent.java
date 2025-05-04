@@ -2,15 +2,24 @@ package team.lodestar.enchmod.common.data.component;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
+import it.unimi.dsi.fastutil.objects.*;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.network.chat.*;
+import net.minecraft.resources.*;
+import net.minecraft.tags.*;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 
 import java.util.*;
+import java.util.function.*;
 
-public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> entries, int capacity) implements TooltipComponent {
+public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> entries, int capacity) implements TooltipComponent, TooltipProvider {
 
     public static final Codec<EnchantmentBrickDataComponent> CODEC = RecordCodecBuilder.create(obj ->
             obj.group(
@@ -95,4 +104,43 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
         newBricks.add(Optional.of(brick));
         return new EnchantmentBrickDataComponent(Collections.unmodifiableList(newBricks), capacity);
     }
+
+    @Override
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+        HolderLookup.Provider holderlookup$provider = context.registries();
+        HolderSet<Enchantment> holderset = getTagOrEmpty(holderlookup$provider, Registries.ENCHANTMENT, EnchantmentTags.TOOLTIP_ORDER);
+
+        Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
+
+        for (EnchantmentBrick brick : getBricks()) {
+            enchantments.addTo(brick.enchantment(), 1);
+        }
+
+        for (Holder<Enchantment> holder : holderset) {
+            int i = enchantments.getInt(holder);
+            if (i > 0) {
+                tooltipAdder.accept(Enchantment.getFullname(holder, i));
+            }
+        }
+
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.object2IntEntrySet()) {
+            Holder<Enchantment> holder1 = entry.getKey();
+            if (!holderset.contains(holder1)) {
+                tooltipAdder.accept(Enchantment.getFullname(entry.getKey(), entry.getIntValue()));
+            }
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <T> HolderSet<T> getTagOrEmpty(@Nullable HolderLookup.@Nullable Provider provider, ResourceKey<Registry<T>> registryKey, TagKey<T> tag) {
+        if (provider != null) {
+            Optional<HolderSet.Named<T>> optional = provider.lookupOrThrow(registryKey).get(tag);
+            if (optional.isPresent()) {
+                return optional.get();
+            }
+        }
+
+        return HolderSet.direct(new Holder[0]);
+    }
+
 }

@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import team.lodestar.enchmod.core.handlers.ForwardStrikeHandler;
+import team.lodestar.enchmod.common.data.attachment.*;
+import team.lodestar.enchmod.core.handlers.*;
 
 import java.util.Optional;
 
@@ -19,18 +20,23 @@ import java.util.Optional;
 public class PlayerMixin {
 
     @Unique
-    private Entity enchmod$target;
+    private Entity enchMod$target;
 
     @Unique
-    private boolean enchmod$cancelParticle;
+    private boolean enchMod$cancelParticle;
+
+    @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
+    private void enchMod$aiStep(CallbackInfo ci) {
+        BubblePreservationHandler.markNearbyBubbles((Player) (Object) this);
+    }
 
     @Inject(method = "attack", at = @At(value = "HEAD"))
     private void enchMod$cacheTarget(Entity target, CallbackInfo ci) {
-        enchmod$target = target;
+        enchMod$target = target;
     }
 
     @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
-    private DamageSource malum$attack(DamageSource pSource) {
+    private DamageSource enchMod$attack(DamageSource pSource) {
         Player player = (Player) (Object) this;
         return ForwardStrikeHandler.modifyDamageSource(player, pSource);
     }
@@ -38,9 +44,9 @@ public class PlayerMixin {
     @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
     private AABB enchMod$modifySweepingRadius(AABB aabb) {
         Player player = (Player)((Object)this);
-        Optional<AABB> forwardStrike = ForwardStrikeHandler.modifySweepingArea(player, enchmod$target, aabb);
+        Optional<AABB> forwardStrike = ForwardStrikeHandler.modifySweepingArea(player, enchMod$target, aabb);
         if (forwardStrike.isPresent()) {
-            enchmod$cancelParticle = true;
+            enchMod$cancelParticle = true;
             return forwardStrike.get();
         }
         float scaleBonus = (float)player.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO)*4f;
@@ -49,8 +55,8 @@ public class PlayerMixin {
 
     @Inject(method = "sweepAttack", at = @At("HEAD"), cancellable = true)
     private void enchMod$cancelSweepParticle(CallbackInfo ci) {
-        if (enchmod$cancelParticle) {
-            enchmod$cancelParticle = false;
+        if (enchMod$cancelParticle) {
+            enchMod$cancelParticle = false;
             ci.cancel();
         }
     }

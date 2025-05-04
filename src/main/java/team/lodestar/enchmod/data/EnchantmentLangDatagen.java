@@ -17,9 +17,17 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
 
+        add("enchantment.enchmod.bubble_preservation", "Bubble Preservation");
+        add("enchantment.enchmod.bubble_preservation.desc", "Block and mob drops are preserved in floating bubbles.");
+        add("enchantment.enchmod.bubble_preservation.subtext", "Keeps your drops safe.");
+
         add("enchantment.enchmod.forward_strike", "Forward Strike");
         add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
         add("enchantment.enchmod.forward_strike.subtext", "Jab thrice.");
+
+        add("enchantment.enchmod.snipe", "Snipe");
+        add("enchantment.enchmod.snipe.desc", "");
+        add("enchantment.enchmod.snipe.subtext", "");
 
         add("enchantment.enchmod.recoil", "Recoil");
         add("enchantment.enchmod.recoil.desc", "Flings the holder in the opposite direction of the shot.");
@@ -28,10 +36,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.ricochet", "Ricochet");
         add("enchantment.enchmod.ricochet.desc", "Fired arrows from bows and crossbows bounce.");
         add("enchantment.enchmod.ricochet.subtext", "Empowering bounces!");
-
-        add("enchantment.enchmod.bubble_preservation", "Bubble Preservation");
-        add("enchantment.enchmod.bubble_preservation.desc", "Block and mob drops are preserved in floating bubbles.");
-        add("enchantment.enchmod.bubble_preservation.subtext", "Keeps your drops safe.");
 
 
         //Order; Protections, Lucks, Curses, Everything else

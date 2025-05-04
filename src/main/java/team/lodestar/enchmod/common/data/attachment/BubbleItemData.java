@@ -5,6 +5,8 @@ import com.mojang.serialization.codecs.*;
 import io.netty.buffer.*;
 import net.minecraft.core.*;
 import net.minecraft.network.codec.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.*;
 
 import java.util.*;
 
@@ -13,7 +15,7 @@ public class BubbleItemData {
             Codec.INT.fieldOf("duration").forGetter(c -> c.age),
             Codec.INT.fieldOf("lifetime").forGetter(c -> c.lifetime),
             Codec.FLOAT.fieldOf("velocity").forGetter(c -> c.velocity),
-            UUIDUtil.CODEC.fieldOf("owner").forGetter(c -> c.owner)
+            UUIDUtil.CODEC.optionalFieldOf("owner").forGetter(c -> Optional.ofNullable(c.owner))
     ).apply(obj, BubbleItemData::new));
 
     public static final StreamCodec<ByteBuf, BubbleItemData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -31,12 +33,17 @@ public class BubbleItemData {
         isBubbled = false;
     }
 
-    public BubbleItemData(int age, int lifetime, float velocity, UUID owner) {
+    public BubbleItemData(int age, int lifetime, float velocity) {
+        this(age, lifetime, velocity, Optional.empty());
+    }
+
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public BubbleItemData(int age, int lifetime, float velocity, Optional<UUID> owner) {
         isBubbled = true;
         this.age = age;
         this.lifetime = lifetime;
         this.velocity = velocity;
-        this.owner = owner;
+        this.owner = owner.orElse(null);
     }
 
     public void tick() {
@@ -64,6 +71,10 @@ public class BubbleItemData {
 
     public float getVelocity() {
         return velocity;
+    }
+
+    public void setOwner(UUID owner) {
+        this.owner = owner;
     }
 
     public UUID getOwner() {

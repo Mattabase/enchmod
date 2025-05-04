@@ -5,8 +5,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.network.EnchantmentTableUpdateBricksPayload;
-import team.lodestar.enchmod.common.network.SyncRicochetArrowDataPayload;
+import team.lodestar.enchmod.common.network.*;
 import team.lodestar.lodestone.registry.common.LodestoneNetworkPayloads;
 
 @EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
@@ -20,5 +19,6 @@ public class ModPayloads {
 
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_bricks", EnchantmentTableUpdateBricksPayload.class, EnchantmentTableUpdateBricksPayload::new);
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_ricochet_arrow_data", SyncRicochetArrowDataPayload.class, SyncRicochetArrowDataPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "sync_bubble_item_data", SyncBubbleItemDataPayload.class, SyncBubbleItemDataPayload::new);
     }
 }

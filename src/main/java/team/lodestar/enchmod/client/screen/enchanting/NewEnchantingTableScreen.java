@@ -214,15 +214,11 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     protected void renderTooltipLater(GuiGraphics guiGraphics, ItemStack stack, int x, int y) {
-        renderTooltipLater(guiGraphics, getTooltipFromContainerItem(stack), stack.getTooltipImage(), x, y);
+        tooltipDraw = () -> guiGraphics.renderTooltip(font, getTooltipFromContainerItem(stack), stack.getTooltipImage(), stack, x, y);
     }
 
     protected void renderTooltipLater(GuiGraphics guiGraphics, List<Component> components, int x, int y) {
-        renderTooltipLater(guiGraphics, components, Optional.empty(), x, y);
-    }
-
-    protected void renderTooltipLater(GuiGraphics guiGraphics, List<Component> components, Optional<TooltipComponent> tooltipComponent, int x, int y) {
-        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, tooltipComponent, x, y);
+        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, Optional.empty(), x, y);
     }
 
     private void removeBookWidgets() {

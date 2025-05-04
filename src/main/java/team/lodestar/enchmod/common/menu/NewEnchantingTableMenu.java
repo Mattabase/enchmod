@@ -90,7 +90,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         for (int l = 0; l < 9; l++)
             addSlot(new Slot(playerInventory, l, 8 + l * 18, 218));
 
-        setBricks(bricks, false);
+        setBricks(new ArrayList<>(bricks), false);
     }
 
     @Override

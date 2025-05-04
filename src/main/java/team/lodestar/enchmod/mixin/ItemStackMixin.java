@@ -2,7 +2,8 @@ package team.lodestar.enchmod.mixin;
 
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.*;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -14,6 +15,7 @@ import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import javax.annotation.*;
+import java.util.function.*;
 
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin {
@@ -40,5 +42,25 @@ public abstract class ItemStackMixin {
         var component = getComponents().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
         component = component.forceAddBrick(EnchantmentBrick.getEnchantmentBrick(enchantment), level);
         set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+    }
+
+    /**
+     * @author SammySemicolon
+     * @reason Instead of the game using the regular enchantments component, we redirect it to our own
+     */
+    @ModifyArg(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 3))
+    public DataComponentType<?> enchMod$replaceEnchantmentsTooltip(DataComponentType<?> component) {
+        return ModDataComponents.ENCHANTMENT_BRICKS.get();
+    }
+
+    /**
+     * @author SammySemicolon
+     * @reason Stored Enchantments as a concept is no longer relevant, just to prevent edge cases we'll be removing them from tooltip rendering
+     */
+    @Inject(method = "addToTooltip", at = @At("HEAD"), cancellable = true)
+    private void enchMod$replaceEnchantmentsTooltip(DataComponentType<?> component, Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, CallbackInfo ci)  {
+        if (component.equals(DataComponents.STORED_ENCHANTMENTS)) {
+            ci.cancel();
+        }
     }
 }

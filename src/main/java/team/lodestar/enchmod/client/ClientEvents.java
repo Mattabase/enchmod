@@ -2,6 +2,8 @@ package team.lodestar.enchmod.client;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.*;
+import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.api.distmarker.Dist;
@@ -12,6 +14,8 @@ import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
+
+import java.util.concurrent.atomic.*;
 
 public class ClientEvents {
 
@@ -29,12 +33,16 @@ public class ClientEvents {
                 return;
 
             EnchantmentBrickDataComponent slots = event.getItemStack().get(ModDataComponents.ENCHANTMENT_BRICKS.get());
-            event.getTooltipElements().add(1, Either.right(slots));
+            AtomicInteger index = new AtomicInteger(1);
+            for (Either<FormattedText, TooltipComponent> tooltipElement : event.getTooltipElements()) {
+                tooltipElement.left().ifPresent(text -> {
+                    if (text.toString().contains("itemGroup")) { //TODO: this really fuckign smells, need to figure out a better way to get the component's key
+                        index.getAndIncrement();
+                    }
+                });
+            }
 
-            ItemEnchantments enchantments = slots.asItemEnchantments();
-            int i = 2;
-            for (Holder<Enchantment> enchantment : enchantments.keySet())
-                event.getTooltipElements().add(i++, Either.left(Enchantment.getFullname(enchantment, enchantments.getLevel(enchantment))));
+            event.getTooltipElements().add(index.get(), Either.right(slots));
         }
     }
 
