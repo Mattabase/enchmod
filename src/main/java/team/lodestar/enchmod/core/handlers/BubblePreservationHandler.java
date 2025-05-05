@@ -33,6 +33,7 @@ public class BubblePreservationHandler {
         var data = createBubbleData(bubblePower);
         entity.setData(ModAttachmentTypes.BUBBLE_ITEM_DATA, data);
         entity.setNoGravity(true);
+        entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.3f, 1, 0.3f));
     }
 
     public static void syncBubble(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
@@ -85,7 +86,11 @@ public class BubblePreservationHandler {
         final BubbleItemData data = entity.getData(ModAttachmentTypes.BUBBLE_ITEM_DATA);
         if (data.isBubbled()) {
             data.tick();
-            entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.98f, 0.9f, 0.98f));
+            var movement = entity.getDeltaMovement();
+            double x = movement.x * 0.96f;
+            double y = (movement.y - 0.0002f) * 0.86f;
+            double z = movement.z * 0.96f;
+            entity.setDeltaMovement(new Vec3(x, y, z));
             if (entity.level() instanceof ServerLevel level) {
                 if (data.getOwner() != null) {
                     var owner = level.getEntity(data.getOwner());
