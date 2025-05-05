@@ -109,7 +109,7 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
     public EnchantmentBrickDataComponent forceAddBrick(EnchantmentBrick brick, int level) {
         EnchantmentBrickDataComponent component = this;
         int capacity = component.capacity();
-        int neededCapacity = component.occupiedCount() + brick.shapeType().getWidthInSlots();
+        int neededCapacity = component.occupiedCount() + brick.shapeType().getWidthInSlots() * level;
         if (capacity < neededCapacity) {
             int amount = neededCapacity - capacity;
             component = component.increaseCapacity(amount);
