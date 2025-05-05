@@ -12,6 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.registry.*;
+import team.lodestar.enchmod.registry.client.ModRenderTypes;
+import team.lodestar.enchmod.registry.client.ModShaders;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.registry.client.*;
 import team.lodestar.lodestone.systems.easing.*;
@@ -29,7 +31,7 @@ public class BubblePreservationRenderer {
             var minecraft = Minecraft.getInstance();
             var level = minecraft.level;
 
-            var bubble = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(BUBBLE);
+            var bubble = ModRenderTypes.CAMERA_OFFSET_ADDITIVE_TEXTURE.apply(BUBBLE);
 
             float gameTime = level.getGameTime() + partialTicks;
             double sine = Math.abs(((Math.sin((gameTime / 80f) % 360)) * 0.1f));
@@ -37,9 +39,10 @@ public class BubblePreservationRenderer {
             float scale = (float) ((0.35f + sine + bounce));
 
             poseStack.pushPose();
-            poseStack.translate(0, 0.2f, 0.2f);
+            poseStack.translate(0, 0.2f, 0.0f);
             poseStack.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());
-            poseStack.translate(0f, 0f, 0.2f);
+
+            ModShaders.CAMERA_OFFSET_TEXTURE.getInstance().get().safeGetUniform("VertexOffset").set(0.25f);
             BUILDER.setRenderType(bubble).renderQuad(poseStack, scale);
 
             poseStack.popPose();
