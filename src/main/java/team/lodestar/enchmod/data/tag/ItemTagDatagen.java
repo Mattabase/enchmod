@@ -26,10 +26,10 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
                 .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
+        tag(ModTags.ItemTags.BUBBLE_PRESERVATION_ENCHANTABLE)
+                .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.FORWARD_STRIKE_ENCHANTABLE)
                 .addTag(ItemTags.TRIDENT_ENCHANTABLE);
-        tag(ModTags.ItemTags.SNIPE_ENCHANTABLE)
-                .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.RECOIL_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.RICOCHET_ENCHANTABLE)

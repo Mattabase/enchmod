@@ -10,7 +10,7 @@
           "type": "enchmod:modify_projectile_gravity",
           "multiplier": {
             "type": "enchmod:exponentiation",
-            "base": 0.9,
+            "base": 0.86,
             "exponent": {
               "type": "minecraft:linear",
               "base": 1.0,

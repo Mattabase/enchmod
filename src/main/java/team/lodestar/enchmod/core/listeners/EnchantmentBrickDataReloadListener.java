@@ -53,7 +53,6 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
                 EnchMod.LOGGER.info("Could not parse Enchantment Brick Data: ", exception);
             }
         }
-
         populateUnknownEntries(getRegistryLookup());
     }
 

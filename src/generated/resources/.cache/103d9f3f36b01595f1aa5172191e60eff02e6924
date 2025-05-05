@@ -1,11 +1,10 @@
-// 1.21.1	2025-05-05T18:31:06.6924518	Registries
+// 1.21.1	2025-05-05T19:06:54.7848668	Registries
 b487f200974846cdd0f9d4f94d06b7e9be39b4f0 data/enchmod/damage_type/trident.json
-60bc7057a666174ba926e0ffeab51fc3f1596885 data/enchmod/enchantment/bubble_preservation.json
-f76c8da066acce9a1d2ca01b5a67f7e46e3f3b9b data/enchmod/enchantment/eagles_eye.json
-c3153c7362d8c209dce59d56be0c9d36d326c89a data/enchmod/enchantment/forward_strike.json
+71bc07bb89d0612b1fb27df01fa7e7f188947fad data/enchmod/enchantment/bubble_preservation.json
+cf73c213531bb10002dcd831e088181c5e09ba4c data/enchmod/enchantment/eagles_eye.json
+e9246dde748268874945bfd76d0a5d4f668618e3 data/enchmod/enchantment/forward_strike.json
 12af0195cbe0cefef022bcd93facc1aa66bc83c5 data/enchmod/enchantment/recoil.json
 372b4262e47599b513ef1a5f3e1e4eb934ef30dd data/enchmod/enchantment/ricochet.json
-c812e562ffb9eb77c1bc2899543aa3ac5fc12e9a data/enchmod/enchantment/snipe.json
 c361afb59da4c6d5e2c62395977336fbbb302505 data/minecraft/enchantment/blast_protection.json
 661cbd6c858787355c234000eeceb4353f949a66 data/minecraft/enchantment/breach.json
 f16b0cd4b7424605e5fe9a20c4c69e9c718c0791 data/minecraft/enchantment/density.json

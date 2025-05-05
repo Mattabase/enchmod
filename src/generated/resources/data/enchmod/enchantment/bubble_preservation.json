@@ -34,6 +34,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#minecraft:enchantable/mining",
+  "supported_items": "#enchmod:enchantable/bubble_preservation",
   "weight": 2
 }

@@ -46,12 +46,33 @@ public class EnchantmentDatagen {
 
     public static void newEnchantments(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
+
+        register(
+                context,
+                ModEnchantmentKeys.BUBBLE_PRESERVATION,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.BUBBLE_PRESERVATION_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentEffects.DROP_SPAWNED.get(),
+                                new AddItemInBubble(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
+                        )
+        );
+
         register(
                 context,
                 ModEnchantmentKeys.FORWARD_STRIKE,
                 Enchantment.enchantment(
                                 Enchantment.definition(
-                                        items.getOrThrow(ItemTags.TRIDENT_ENCHANTABLE),
+                                        items.getOrThrow(ModTags.ItemTags.FORWARD_STRIKE_ENCHANTABLE),
                                         2,
                                         3,
                                         Enchantment.dynamicCost(5, 9),
@@ -70,21 +91,8 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
-        register(
-                context,
-                ModEnchantmentKeys.SNIPE,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.SNIPE_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-        );
+
+
         register(
                 context,
                 ModEnchantmentKeys.RECOIL,
@@ -139,26 +147,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new ModifyArrowGravity(new ModLevelBasedValues.Exponentiation(LevelBasedValue.constant(0.9f), LevelBasedValue.perLevel(1.0f)))
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.BUBBLE_PRESERVATION,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.MINING_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentEffects.DROP_SPAWNED.get(),
-                                new AddItemInBubble(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
+                                new ModifyArrowGravity(new ModLevelBasedValues.Exponentiation(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                         )
         );
     }
