@@ -128,7 +128,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new AddRicochetsToProjectile(LevelBasedValue.perLevel(1.0f))
+                                new AddRicochetsToProjectile(LevelBasedValue.perLevel(1.0f, 2.0f))
                         )
         );
         register(
