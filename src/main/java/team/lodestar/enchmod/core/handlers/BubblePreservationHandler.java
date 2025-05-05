@@ -61,7 +61,7 @@ public class BubblePreservationHandler {
                         if (data.isBubbled()) {
                             if (data.getOwner() == null) {
                                 data.setOwner(player.getUUID());
-                                return;
+                                continue;
                             }
                             Entity owner = level.getEntity(data.getOwner());
                             if (owner != null && owner.isAlive()) {
