@@ -1,16 +1,11 @@
 package team.lodestar.enchmod.events;
 
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.item.BowItem;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
@@ -21,7 +16,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.*;
 import team.lodestar.enchmod.enchantment.effects.components.DropSpawnedComponent;
-import team.lodestar.enchmod.enchantment.effects.components.OnShootComponent;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -62,8 +56,8 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void entityJoin(EntityTickEvent.Post event) {
-        RicochetHandler.handleRicochetAttachment(event);
+    public static void entityTick(EntityTickEvent.Post event) {
+        RicochetHandler.syncRicochet(event);
     }
 
     @SubscribeEvent

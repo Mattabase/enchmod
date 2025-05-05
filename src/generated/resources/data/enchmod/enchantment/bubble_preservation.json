@@ -7,11 +7,16 @@
     "enchmod:drop_spawned": [
       {
         "effect": {
-          "type": "enchmod:add_item_to_bubble",
-          "bubble_power": {
+          "type": "enchmod:add_item_in_bubble",
+          "lifetime": {
             "type": "minecraft:linear",
-            "base": 0.2,
-            "per_level_above_first": 0.2
+            "base": 20.0,
+            "per_level_above_first": 20.0
+          },
+          "velocity": {
+            "type": "minecraft:linear",
+            "base": 0.02,
+            "per_level_above_first": 0.04
           }
         }
       }

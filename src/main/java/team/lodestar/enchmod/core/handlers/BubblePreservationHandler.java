@@ -29,8 +29,8 @@ import java.util.*;
 
 public class BubblePreservationHandler {
 
-    public static void addToBubble(ItemEntity entity, float bubblePower) {
-        var data = createBubbleData(bubblePower);
+    public static void addToBubble(ItemEntity entity, float lifetime, float velocity) {
+        var data = createBubbleData(lifetime, velocity);
         entity.setData(ModAttachmentTypes.BUBBLE_ITEM_DATA, data);
         entity.setNoGravity(true);
     }
@@ -103,7 +103,7 @@ public class BubblePreservationHandler {
         }
     }
 
-    public static BubbleItemData createBubbleData(float bubblePower) {
-        return new BubbleItemData(0, (int) (600 * bubblePower), 0.08f * bubblePower);
+    public static BubbleItemData createBubbleData(float lifetime, float velocity) {
+        return new BubbleItemData(0, (int) (20 * lifetime), velocity);
     }
 }
