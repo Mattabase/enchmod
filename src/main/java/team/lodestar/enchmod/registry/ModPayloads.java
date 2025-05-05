@@ -18,7 +18,8 @@ public class ModPayloads {
         final PayloadRegistrar registrar = event.registrar("1");
 
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_bricks", EnchantmentTableUpdateBricksPayload.class, EnchantmentTableUpdateBricksPayload::new);
-        ENCHMOD_CHANNEL.playToClient(registrar, "sync_ricochet_arrow_data", SyncRicochetArrowDataPayload.class, SyncRicochetArrowDataPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "sync_projectile_ricochet_data", SyncProjectileRicochetDataPayload.class, SyncProjectileRicochetDataPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "sync_arrow_gravity_data", SyncArrowGravityDataPayload.class, SyncArrowGravityDataPayload::new);
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_bubble_item_data", SyncBubbleItemDataPayload.class, SyncBubbleItemDataPayload::new);
     }
 }

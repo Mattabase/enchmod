@@ -37,6 +37,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.ricochet.desc", "Fired arrows from bows and crossbows bounce.");
         add("enchantment.enchmod.ricochet.subtext", "Empowering bounces!");
 
+        add("enchantment.enchmod.eagles_eye", "Eagle's Eye");
+        add("enchantment.enchmod.eagles_eye.desc", "Fired arrows have less gravity.");
+        add("enchantment.enchmod.eagles_eye.subtext", "Your arrows feel lighter.");
+
 
         //Order; Protections, Lucks, Curses, Everything else
         //Use order as defined in Enchantments.java

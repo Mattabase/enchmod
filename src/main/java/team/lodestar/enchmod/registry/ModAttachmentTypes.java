@@ -11,8 +11,11 @@ import java.util.function.Supplier;
 public class ModAttachmentTypes {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, EnchMod.MOD_ID);
 
-    public static final Supplier<AttachmentType<RicochetArrowData>> RICOCHET_ARROW_DATA = ATTACHMENT_TYPES.register(
-            "ricochet_arrow_data", () -> AttachmentType.builder(RicochetArrowData::new).serialize(RicochetArrowData.CODEC).build());
+    public static final Supplier<AttachmentType<ProjectileRicochetData>> PROJECTILE_RICOCHET_DATA = ATTACHMENT_TYPES.register(
+            "projectile_ricochet_data", () -> AttachmentType.builder(ProjectileRicochetData::new).serialize(ProjectileRicochetData.CODEC).build());
+
+    public static final Supplier<AttachmentType<ArrowGravityData>> ARROW_GRAVITY_DATA = ATTACHMENT_TYPES.register(
+            "arrow_gravity_data", () -> AttachmentType.builder(() -> new ArrowGravityData()).serialize(ArrowGravityData.CODEC).build());
 
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
             "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new).serialize(BubbleItemData.CODEC).build());

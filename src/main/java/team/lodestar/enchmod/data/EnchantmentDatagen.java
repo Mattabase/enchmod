@@ -25,10 +25,11 @@ import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelP
 import net.minecraft.world.phys.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
-import team.lodestar.enchmod.enchantment.effects.AddItemToBubble;
-import team.lodestar.enchmod.enchantment.effects.AddRicochets;
-import team.lodestar.enchmod.enchantment.effects.LaunchForward;
+import team.lodestar.enchmod.enchantment.effects.AddItemInBubble;
+import team.lodestar.enchmod.enchantment.effects.AddRicochetsToProjectile;
+import team.lodestar.enchmod.enchantment.effects.ModifyArrowGravity;
 import team.lodestar.enchmod.registry.ModEnchantmentEffects;
+import team.lodestar.enchmod.registry.ModLevelBasedValues;
 import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
 
 import java.util.*;
@@ -119,7 +120,26 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new AddRicochets(LevelBasedValue.perLevel(1.0f))
+                                new AddRicochetsToProjectile(LevelBasedValue.perLevel(1.0f))
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.EAGLES_EYE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                                new ModifyArrowGravity(new ModLevelBasedValues.Exponentiation(LevelBasedValue.constant(0.9f), LevelBasedValue.perLevel(1.0f)))
                         )
         );
         register(
@@ -138,7 +158,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 ModEnchantmentEffects.DROP_SPAWNED.get(),
-                                new AddItemToBubble(LevelBasedValue.perLevel(0.2f))
+                                new AddItemInBubble(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
                         )
         );
     }

@@ -23,6 +23,7 @@ public class ModContent {
         ModMenuTypes.MENU_TYPES.register(modEventBus);
         ModParticleTypes.PARTICLES.register(modEventBus);
         ModSoundEvents.SOUNDS.register(modEventBus);
+        ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);
         ModEnchantmentEffects.register(modEventBus);
     }
 }
