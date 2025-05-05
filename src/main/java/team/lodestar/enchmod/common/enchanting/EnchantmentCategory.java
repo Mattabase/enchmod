@@ -31,8 +31,11 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
 
     public static ArrayList<EnchantmentCategory> getCategories(Enchantment enchantment) {
         ArrayList<EnchantmentCategory> list = new ArrayList<>();
-        final Map<ResourceLocation, EnchantmentCategory> categoryData = EnchantmentCategoryDataReloadListener.CATEGORY_DATA;
-        for (EnchantmentCategory category : categoryData.values()) {
+        for (ResourceLocation order : EnchantmentCategoryDataReloadListener.CATEGORY_ORDER) {
+            EnchantmentCategory category = EnchantmentCategoryDataReloadListener.CATEGORY_DATA.get(order);
+            if (category == null) {
+                continue;
+            }
             if (category.isValid(enchantment)) {
                 list.add(category);
             }

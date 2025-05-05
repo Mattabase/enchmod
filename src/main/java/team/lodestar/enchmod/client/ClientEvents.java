@@ -1,15 +1,11 @@
 package team.lodestar.enchmod.client;
 
 import com.mojang.datafixers.util.Either;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.*;
 import net.minecraft.world.inventory.tooltip.*;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.*;
@@ -24,7 +20,7 @@ public class ClientEvents {
 
         @SubscribeEvent
         public static void onTooltipRenderEarly(RenderTooltipEvent.Pre event) {
-            ItemEnchantmentBricksTooltipComponent.setTooltipStackEarlyCache(event);
+            ItemEnchantmentBricksTooltipComponent.renderTooltipEarly(event);
         }
 
         @SubscribeEvent
@@ -43,15 +39,6 @@ public class ClientEvents {
             }
 
             event.getTooltipElements().add(index.get(), Either.right(slots));
-        }
-    }
-
-    @EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static class ModEvents {
-
-        @SubscribeEvent
-        public static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
-            event.register(EnchantmentBrickDataComponent.class, ItemEnchantmentBricksTooltipComponent::new);
         }
     }
 }

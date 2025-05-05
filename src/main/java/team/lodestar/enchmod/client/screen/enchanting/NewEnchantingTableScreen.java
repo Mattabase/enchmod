@@ -203,7 +203,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).capacity();
 
-        if (!menu.getEnchantItemSlot().hasItem() || slots == EnchantmentBrickDataComponent.MAX_SLOTS) {
+        if (!menu.getEnchantItemSlot().hasItem() || slots >= EnchantmentBrickDataComponent.MAX_SLOTS) {
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);
             return;
         }
