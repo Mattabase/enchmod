@@ -201,7 +201,8 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     private void enchantmentBrickClicked(RegistryAccess registryAccess, int slot) {
-        ItemStack heldItem = getEnchantItemSlot().getItem();
+        final ItemStack stack = getEnchantItemSlot().getItem();
+        ItemStack heldItem = stack;
         Optional<EnchantmentBrick> optional = getBricks().get(slot);
         if (optional.isEmpty()) {
             throw new UnsupportedOperationException("Somehow, a non-existent Enchantment Brick was clicked! Wow!");
@@ -213,7 +214,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             return;
         }
 
-        EnchantmentBrickDataComponent itemBricks = getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(new ArrayList<>(), 0));
+        EnchantmentBrickDataComponent itemBricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(new ArrayList<>(), 0));
 
         if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.capacity() - itemBricks.occupiedCount()) {
             playNoSound();
@@ -225,8 +226,10 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             return;
         }
 
-
-        getEnchantItemSlot().getItem().set(ModDataComponents.ENCHANTMENT_BRICKS, itemBricks.addBrick(enchantmentBrick));
+        // The method we're calling uses ItemStack#enchant, which we overwrite to call EnchantmentBrickDataComponent#forceAddBrick
+        // Ideally it'd just call EnchantmentBrickDataComponent#addBrick, but alas
+        ItemStack result = stack.getItem().applyEnchantments(stack, List.of(enchantmentBrick.asEnchantmentInstance(1)));
+        getEnchantItemSlot().set(result);
         bricks.set(slot, Optional.empty());
         itemWasEnchanted = true;
         setBricks(bricks, true);

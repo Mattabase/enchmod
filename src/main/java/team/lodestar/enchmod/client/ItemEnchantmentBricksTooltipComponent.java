@@ -1,25 +1,35 @@
 package team.lodestar.enchmod.client;
 
 import it.unimi.dsi.fastutil.objects.*;
+import net.minecraft.client.*;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.renderer.*;
 import net.minecraft.core.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.*;
+import net.minecraft.network.chat.*;
+import net.minecraft.resources.*;
+import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.neoforged.neoforge.client.event.*;
+import org.jetbrains.annotations.*;
+import org.joml.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.core.listeners.*;
 
+import java.lang.Math;
 import java.util.*;
 
 public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipComponent {
 
     private final EnchantmentBrickDataComponent enchantmentBrickDataComponent;
 
-    private static ItemStack tooltipStackEarlyCache = ItemStack.EMPTY;
+    private static ItemStack tooltipStackCache;
+    private static GuiGraphics guiGraphicsCache;
 
     private static final ResourceLocation NOTCH_EMPTY = EnchMod.path("notch_empty");
     private static final ResourceLocation NOTCH_FILLED = EnchMod.path("notch_filled");
@@ -28,42 +38,52 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
     private static final int NOTCH_SIZE = 4;
     private static final int NOTCH_PADDING = 1;
     private static final int CATEGORY_SIZE = 8;
-    private static final int CATEGORY_PADDING = 2;
+    private static final int CATEGORY_PADDING = 1;
+    private static final int CATEGORY_OFFSET = 4;
 
     public ItemEnchantmentBricksTooltipComponent(EnchantmentBrickDataComponent enchantmentBrickDataComponent) {
         this.enchantmentBrickDataComponent = enchantmentBrickDataComponent;
     }
 
-    public static void setTooltipStackEarlyCache(RenderTooltipEvent.Pre event) {
-        tooltipStackEarlyCache = event.getItemStack();
+    public static void renderTooltipEarly(RenderTooltipEvent.Pre event) {
+        tooltipStackCache = event.getItemStack();
+        guiGraphicsCache = event.getGraphics();
     }
 
     @Override
     public int getWidth(Font pFont) {
+        int notches = isHolder() ? 0 : (NOTCH_SIZE + NOTCH_PADDING) * enchantmentBrickDataComponent.capacity();
+        int categories = 0;
         if (isHolder()) {
-            return (CATEGORY_SIZE + CATEGORY_PADDING) * getCategories().size();
+            for (CategoryTooltipData tooltipData : getTooltipData()) {
+                int size = pFont.width(tooltipData.text) + (CATEGORY_SIZE + CATEGORY_PADDING) * tooltipData.categories.size();
+                if (categories < size) {
+                    categories = size;
+                }
+            }
         }
-        return (NOTCH_SIZE + NOTCH_PADDING) * enchantmentBrickDataComponent.capacity();
+        return Math.max(notches, categories+2);
     }
 
     @Override
     public int getHeight() {
-        if (isHolder()) {
-            return CATEGORY_SIZE + 5;
-        }
-        return NOTCH_SIZE + 5;
+        return isHolder() ? 0 : NOTCH_SIZE + 5;
     }
 
     @Override
-    public void renderImage(Font pFont, int pX, int pY, GuiGraphics pGuiGraphics) {
+    public void renderImage(Font font, int pX, int pY, GuiGraphics pGuiGraphics) {
         if (isHolder()) {
-            Set<EnchantmentCategory> categories = getCategories();
-            int i = 0;
-            for (EnchantmentCategory category : categories) {
-                int x = pX + i * (CATEGORY_SIZE + CATEGORY_PADDING);
-                ResourceLocation texture = category.getTexture();
-                pGuiGraphics.blitSprite(texture, x, pY, CATEGORY_SIZE, CATEGORY_SIZE);
-                i++;
+            var data = getTooltipData();
+            for (int i = 0; i < data.size(); i++) {
+                CategoryTooltipData tooltipData = data.get(i);
+                int start = pX + font.width(tooltipData.text) + CATEGORY_OFFSET;
+                for (int j = 0; j < tooltipData.categories.size(); j++) {
+                    EnchantmentCategory category = tooltipData.categories.get(j);
+                    int x = start + j * (CATEGORY_SIZE + CATEGORY_PADDING);
+                    int y = pY + i * (font.lineHeight+1);
+                    ResourceLocation texture = category.getTexture();
+                    pGuiGraphics.blitSprite(texture, x, y, CATEGORY_SIZE, CATEGORY_SIZE);
+                }
             }
             return;
         }
@@ -75,17 +95,53 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
         }
     }
 
-    public Set<EnchantmentCategory> getCategories() {
-        Set<EnchantmentCategory> categories = new HashSet<>();
+    @SuppressWarnings("unchecked")
+    public static <T> HolderSet<T> getTagOrEmpty(@Nullable HolderLookup.@Nullable Provider provider, ResourceKey<Registry<T>> registryKey, TagKey<T> tag) {
+        if (provider != null) {
+            Optional<HolderSet.Named<T>> optional = provider.lookupOrThrow(registryKey).get(tag);
+            if (optional.isPresent()) {
+                return optional.get();
+            }
+        }
+
+        return HolderSet.direct(new Holder[0]);
+    }
+
+    public List<CategoryTooltipData> getTooltipData() {
+        List<CategoryTooltipData> infoList = new ArrayList<>();
         var entries = enchantmentBrickDataComponent.getBricks();
 
+        Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
         for (EnchantmentBrick brick : entries) {
-            categories.addAll(EnchantmentCategory.getCategories(brick));
+            enchantments.addTo(brick.enchantment(), 1);
         }
-        return categories;
+        var holderlookup$provider = Minecraft.getInstance().level.registryAccess();
+        var holderset = getTagOrEmpty(holderlookup$provider, Registries.ENCHANTMENT, EnchantmentTags.TOOLTIP_ORDER);
+
+        //Adds enchantments in the order of the tooltip order tag
+        for (Holder<Enchantment> holder : holderset) {
+            int i = enchantments.getInt(holder);
+            if (i > 0) {
+                infoList.add(new CategoryTooltipData(holder, i));
+                enchantments.remove(holder, i);
+            }
+        }
+        //Adds the remaining enchantments in brick order to the list
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.object2IntEntrySet()) {
+            Holder<Enchantment> holder = entry.getKey();
+            infoList.add(new CategoryTooltipData(holder, entry.getIntValue()));
+        }
+        return infoList;
     }
 
     public boolean isHolder() {
-        return tooltipStackEarlyCache.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
+        return tooltipStackCache.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
+    }
+
+    public record CategoryTooltipData(Holder<Enchantment> enchantment, int level, Component text, List<EnchantmentCategory> categories) {
+
+        public CategoryTooltipData(Holder<Enchantment> enchantment, int level) {
+            this(enchantment, level, Enchantment.getFullname(enchantment, level), EnchantmentCategory.getCategories(enchantment.value()));
+        }
     }
 }

@@ -11,8 +11,7 @@ import net.minecraft.tags.*;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.enchantment.*;
 import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 
@@ -59,6 +58,22 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
         return enchantments.toImmutable();
     }
 
+    public List<EnchantmentInstance> asEnchantmentInstances() {
+        List<EnchantmentInstance> enchantments = new ArrayList<>();
+        Collection<EnchantmentBrick> bricks = getBricks();
+
+        if (bricks.isEmpty())
+            return Collections.emptyList();
+
+        Object2IntOpenHashMap<EnchantmentBrick> enchantmentsMap = new Object2IntOpenHashMap<>();
+        for (EnchantmentBrick brick : bricks) {
+            enchantmentsMap.addTo(brick, 1);
+        }
+        enchantmentsMap.forEach((brick, level) -> enchantments.add(brick.asEnchantmentInstance(level)));
+        return enchantments;
+    }
+
+
     public void fillIntoItemEnchantments(ItemEnchantments.Mutable enchantmentsMutable) {
         enchantmentsMutable.removeIf(e -> true);
         ItemEnchantments enchantments = asItemEnchantments();
@@ -86,13 +101,19 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
         return new EnchantmentBrickDataComponent(List.copyOf(entries), capacity + amount);
     }
 
+    //TODO: add the cheater's pips
     /**
      * Forcefully adds a brick onto the item stack, with some sort of functionality present for when it would exceed the capacity.
      * @param brick The brick to add
      */
     public EnchantmentBrickDataComponent forceAddBrick(EnchantmentBrick brick, int level) {
         EnchantmentBrickDataComponent component = this;
-        component = component.increaseCapacity(brick.shapeType().getWidthInSlots() * level);
+        int capacity = component.capacity();
+        int neededCapacity = component.occupiedCount() + brick.shapeType().getWidthInSlots();
+        if (capacity < neededCapacity) {
+            int amount = neededCapacity - capacity;
+            component = component.increaseCapacity(amount);
+        }
         for (int i = 0; i < level; i++) {
             component = component.addBrick(brick);
         }

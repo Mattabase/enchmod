@@ -103,6 +103,9 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         stack.enchant(enchantment, level);
         return stack;
     }
+    public EnchantmentInstance asEnchantmentInstance(int level) {
+        return new EnchantmentInstance(enchantment, level);
+    }
 
     public ResourceKey<Enchantment> getKey() {
         return enchantment().unwrapKey().orElseThrow();
