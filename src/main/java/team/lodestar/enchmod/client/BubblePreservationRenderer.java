@@ -7,6 +7,7 @@ import net.minecraft.client.resources.model.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.attachment.*;
@@ -36,9 +37,11 @@ public class BubblePreservationRenderer {
             float scale = (float) ((0.35f + sine + bounce));
 
             poseStack.pushPose();
-            poseStack.translate(0, 0.2f, 0);
+            poseStack.translate(0, 0.2f, 0.2f);
             poseStack.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());
+            poseStack.translate(0f, 0f, 0.2f);
             BUILDER.setRenderType(bubble).renderQuad(poseStack, scale);
+
             poseStack.popPose();
         }
     }

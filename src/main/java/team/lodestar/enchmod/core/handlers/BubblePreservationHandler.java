@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.client.*;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.server.level.*;
 import net.minecraft.tags.*;
 import net.minecraft.util.*;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.network.*;
+import net.neoforged.neoforge.network.bundle.*;
 import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.common.network.*;
@@ -33,13 +35,11 @@ public class BubblePreservationHandler {
         entity.setNoGravity(true);
     }
 
-    public static void syncBubble(EntityJoinLevelEvent event) {
-        if (event.getEntity() instanceof ItemEntity entity) {
-            if (entity.level() instanceof ServerLevel level) {
-                var data = entity.getData(ModAttachmentTypes.BUBBLE_ITEM_DATA);
-                if (data.isBubbled()) {
-                    PacketDistributor.sendToPlayersTrackingChunk(level, level.getChunk(entity.blockPosition()).getPos(), new SyncBubbleItemDataPayload(entity.getId(), data));
-                }
+    public static void syncBubble(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
+        if (entity instanceof ItemEntity) {
+            var data = entity.getData(ModAttachmentTypes.BUBBLE_ITEM_DATA);
+            if (data.isBubbled()) {
+                acceptor.accept(new SyncBubbleItemDataPayload(entity.getId(), data));
             }
         }
     }
