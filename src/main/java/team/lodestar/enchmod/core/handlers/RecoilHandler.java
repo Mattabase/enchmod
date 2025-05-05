@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -29,7 +30,11 @@ public class RecoilHandler {
     }
 
     public static void handleRecoil(ArrowLooseEvent event) {
-
+        if (event.getLevel() instanceof ServerLevel serverLevel) {
+            if (!(event.getBow().getItem() instanceof BowItem) || event.getCharge() >= 18) {
+                RecoilHandler.applyRecoil(serverLevel, event.getBow(), event.getEntity());
+            }
+        }
     }
 
     public static void applyRecoil(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {

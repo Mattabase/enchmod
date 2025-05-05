@@ -19,14 +19,14 @@ import team.lodestar.lodestone.systems.particle.world.behaviors.*;
 
 import java.util.*;
 
-public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<RicochetBounceParticleEffect.RecoilRingParticleEffectData> {
+public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<RicochetBounceParticleEffect.RicochetBounceParticleEffectData> {
 
-    public record RecoilRingParticleEffectData(Direction direction) implements NetworkedParticleEffectExtraData {
-        public static final Codec<RecoilRingParticleEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Direction.CODEC.fieldOf("direction").forGetter(RecoilRingParticleEffectData::direction)
-        ).apply(instance, RecoilRingParticleEffectData::new));
+    public record RicochetBounceParticleEffectData(Direction direction) implements NetworkedParticleEffectExtraData {
+        public static final Codec<RicochetBounceParticleEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Direction.CODEC.fieldOf("direction").forGetter(RicochetBounceParticleEffectData::direction)
+        ).apply(instance, RicochetBounceParticleEffectData::new));
 
-        public static final StreamCodec<ByteBuf, RecoilRingParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, RicochetBounceParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
     }
 
     public RicochetBounceParticleEffect(String id) {
@@ -35,11 +35,11 @@ public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<Ri
 
     @Override
     public Optional<StreamCodec<ByteBuf, ? extends NetworkedParticleEffectExtraData>> getExtraCodec() {
-        return Optional.of(RecoilRingParticleEffectData.STREAM_CODEC);
+        return Optional.of(RicochetBounceParticleEffectData.STREAM_CODEC);
     }
 
     @Override
-    public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, RecoilRingParticleEffectData extraData) {
+    public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, RicochetBounceParticleEffectData extraData) {
         Direction direction = extraData.direction();
         Vec3 offset = new Vec3(direction.getStepX(), direction.getStepY(), direction.getStepZ());
         Vec3 pos = positionData.getAsVector();
