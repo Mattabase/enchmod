@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.*;
 import team.lodestar.enchmod.enchantment.effects.components.DropSpawnedComponent;
+import team.lodestar.enchmod.enchantment.effects.components.OnShootComponent;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -52,6 +53,7 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void arrowLoose(ArrowLooseEvent event) {
+        OnShootComponent.handleOnShoot(event);
         RecoilHandler.handleRecoil(event);
     }
 

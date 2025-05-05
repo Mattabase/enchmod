@@ -63,7 +63,7 @@ public class RicochetHandler {
                 if ((projectile.level() instanceof ServerLevel level)) {
                     level.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
-                            .customData(new RicochetBounceParticleEffect.RecoilRingParticleEffectData(dir))
+                            .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
                             .color(new Color(0f, 0.86f, 0.82f))
                             .spawn(level);
 
