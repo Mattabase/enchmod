@@ -7,12 +7,19 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.*;
 
 public class ModTags {
 
     public static class ItemTags {
 
         public static final TagKey<Item> ENCHANTMENT_HOLDER = tag("enchantment_holder");
+
+        public static final TagKey<Item> FORWARD_STRIKE_ENCHANTABLE = tag("enchantable/forward_strike");
+        public static final TagKey<Item> SNIPE_ENCHANTABLE = tag("enchantable/snipe");
+        public static final TagKey<Item> RECOIL_ENCHANTABLE = tag("enchantable/recoil");
+        public static final TagKey<Item> RICOCHET_ENCHANTABLE = tag("enchantable/ricochet");
+        public static final TagKey<Item> EAGLES_EYE_ENCHANTABLE = tag("enchantable/eagles_eye");
 
         public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = tag("enchantable/knockback");
         public static final TagKey<Item> RANGED_ENCHANTABLE = tag("enchantable/ranged");

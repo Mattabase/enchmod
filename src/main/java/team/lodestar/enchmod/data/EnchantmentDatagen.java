@@ -75,7 +75,7 @@ public class EnchantmentDatagen {
                 ModEnchantmentKeys.SNIPE,
                 Enchantment.enchantment(
                                 Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        items.getOrThrow(ModTags.ItemTags.SNIPE_ENCHANTABLE),
                                         2,
                                         5,
                                         Enchantment.dynamicCost(5, 9),
@@ -90,7 +90,7 @@ public class EnchantmentDatagen {
                 ModEnchantmentKeys.RECOIL,
                 Enchantment.enchantment(
                                 Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        items.getOrThrow(ModTags.ItemTags.RECOIL_ENCHANTABLE),
                                         2,
                                         3,
                                         Enchantment.dynamicCost(5, 9),
@@ -109,7 +109,7 @@ public class EnchantmentDatagen {
                 ModEnchantmentKeys.RICOCHET,
                 Enchantment.enchantment(
                                 Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        items.getOrThrow(ModTags.ItemTags.RICOCHET_ENCHANTABLE),
                                         2,
                                         5,
                                         Enchantment.dynamicCost(5, 9),
@@ -128,7 +128,7 @@ public class EnchantmentDatagen {
                 ModEnchantmentKeys.EAGLES_EYE,
                 Enchantment.enchantment(
                                 Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        items.getOrThrow(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE),
                                         2,
                                         5,
                                         Enchantment.dynamicCost(5, 9),

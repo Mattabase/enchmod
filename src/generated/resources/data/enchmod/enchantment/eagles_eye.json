@@ -33,6 +33,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/ranged",
+  "supported_items": "#enchmod:enchantable/eagles_eye",
   "weight": 2
 }

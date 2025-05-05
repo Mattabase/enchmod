@@ -15,6 +15,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/ranged",
+  "supported_items": "#enchmod:enchantable/snipe",
   "weight": 2
 }

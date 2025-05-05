@@ -1,4 +1,9 @@
-// 1.21.1	2025-05-02T12:33:34.9251883	Tags for minecraft:item mod id enchmod
+// 1.21.1	2025-05-05T18:31:06.6909509	Tags for minecraft:item mod id enchmod
+7d2d2f86cd605599a8e45ba2260425594159cd93 data/enchmod/tags/item/enchantable/eagles_eye.json
+a74861020f386881dea481db1842a743b86e45e7 data/enchmod/tags/item/enchantable/forward_strike.json
 7368956062305e386a0a21876b51b0d208486b18 data/enchmod/tags/item/enchantable/knockback.json
 916f39963ce4f94b1a3bcdd9dc620598ef28b1f7 data/enchmod/tags/item/enchantable/ranged.json
+7d2d2f86cd605599a8e45ba2260425594159cd93 data/enchmod/tags/item/enchantable/recoil.json
+7d2d2f86cd605599a8e45ba2260425594159cd93 data/enchmod/tags/item/enchantable/ricochet.json
+7d2d2f86cd605599a8e45ba2260425594159cd93 data/enchmod/tags/item/enchantable/snipe.json
 eeea42a32e357447c82a93a3a7e17ab028ce91a0 data/enchmod/tags/item/enchantment_holder.json

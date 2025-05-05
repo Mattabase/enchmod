@@ -10,8 +10,8 @@
           "type": "minecraft:add",
           "value": {
             "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 1.0
+            "base": 2.0,
+            "per_level_above_first": 1.5
           }
         }
       }
@@ -21,7 +21,7 @@
     "base": 20,
     "per_level_above_first": 9
   },
-  "max_level": 5,
+  "max_level": 3,
   "min_cost": {
     "base": 5,
     "per_level_above_first": 9
@@ -29,6 +29,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/ranged",
+  "supported_items": "#enchmod:enchantable/recoil",
   "weight": 2
 }
