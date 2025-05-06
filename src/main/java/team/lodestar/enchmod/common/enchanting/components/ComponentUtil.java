@@ -32,17 +32,17 @@ public class ComponentUtil {
 //                (effect) -> effect.apply(level, enchantmentLevel, item, entity, entity.position()));
 //    }
 
-    private static <T extends EnchantmentEntityEffect> void applyEntityEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level, Entity entity, EnchantedItemInUse item, Enchantment enchantment, int enchantmentLevel) {
+    public static <T extends EnchantmentEntityEffect> void applyEntityEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level, Entity entity, EnchantedItemInUse item, Enchantment enchantment, int enchantmentLevel) {
         Consumer<T> applier = (effect) -> effect.apply(level, enchantmentLevel, item, entity, entity.position());
         applyEntityEffects(componentType, applier, level, entity, enchantment, enchantmentLevel);
     }
 
-    private static <T extends EnchantmentEntityEffect> void applyEntityEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, Consumer<T> applier, ServerLevel level, Entity entity, Enchantment enchantment, int enchantmentLevel) {
+    public static <T extends EnchantmentEntityEffect> void applyEntityEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, Consumer<T> applier, ServerLevel level, Entity entity, Enchantment enchantment, int enchantmentLevel) {
         var context = Enchantment.entityContext(level, enchantmentLevel, entity, entity.position());
         applyEffects(componentType, context, applier, enchantment);
     }
 
-    private static <T> void applyEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, LootContext context, Consumer<T> applier, Enchantment enchantment) {
+    public static <T> void applyEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, LootContext context, Consumer<T> applier, Enchantment enchantment) {
         Enchantment.applyEffects(enchantment.getEffects(componentType), context, applier);
     }
 }
