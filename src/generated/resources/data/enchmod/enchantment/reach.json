@@ -27,7 +27,7 @@
     "per_level_above_first": 9
   },
   "slots": [
-    "mainhand"
+    "armor"
   ],
   "supported_items": "#enchmod:enchantable/reach",
   "weight": 2

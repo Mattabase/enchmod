@@ -39,13 +39,11 @@ public class EnchantmentBeltWidget extends AbstractWidget {
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        scrollFac = Math.clamp((float) (mouseX - getX()) / getWidth(), 0f, 1f);
-        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
-    }
-
-    @Override
     protected void renderWidget(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
+        if (isHovered) {
+            scrollFac = Math.clamp((float) (pMouseX - getX()) / getWidth(), 0f, 1f);
+        }
+
         EnchantmentBrickDataComponent bricks = screen.getMenu().getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
 
         int leftEdge = getX();
@@ -80,7 +78,7 @@ public class EnchantmentBeltWidget extends AbstractWidget {
             int xPos = slotX + 1 - scroll;
             int yPos = getY() + 1;
             blitSpriteCropped(guiGraphics, enchantBrick.icon(), xPos, yPos, width, 16, leftEdge + 1, rightEdge - 1);
-            if (NewEnchantingTableScreen.isHovering(pMouseX, pMouseY, xPos, yPos, width, 16) && isMouseOver(pMouseX, pMouseY)) {
+            if (isHovered && NewEnchantingTableScreen.isHovering(pMouseX, pMouseY, xPos, yPos, width, 16)) {
                 ItemStack stack = enchantBrick.asEnchantmentBook(1);
                 screen.renderTooltipLater(guiGraphics, stack, pMouseX, pMouseY);
             }

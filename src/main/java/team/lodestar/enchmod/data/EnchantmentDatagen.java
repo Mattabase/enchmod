@@ -75,7 +75,7 @@ public class EnchantmentDatagen {
                                         Enchantment.dynamicCost(5, 9),
                                         Enchantment.dynamicCost(20, 9),
                                         4,
-                                        EquipmentSlotGroup.MAINHAND
+                                        EquipmentSlotGroup.ARMOR
                                 )
                         )
                         .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
