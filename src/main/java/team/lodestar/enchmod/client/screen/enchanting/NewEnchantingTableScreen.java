@@ -1,10 +1,13 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
+import net.darkhax.bookshelf.common.api.util.MathsHelper;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -54,6 +57,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private final Button rerollButton;
     private final List<AbstractWidget> bookGridWidgets = new ArrayList<>();
     private final Deque<AbstractWidget> lastClickedBricks = new ArrayDeque<>();
+
+    private float scrollFac = 0f;
+    private float smoothScrollFac = 0f;
+    private float prevSmoothScrollFac = 0f;
 
 
     private Runnable tooltipDraw;
@@ -140,6 +147,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         rerollButton.setX(leftPos + menu.getLapisSlot().x + 19);
         rerollButton.setY(topPos + menu.getLapisSlot().y);
 
+        prevSmoothScrollFac = smoothScrollFac;
+        smoothScrollFac = Mth.lerp(0.5f, smoothScrollFac, scrollFac);
     }
 
     public void updateBricks(List<Optional<EnchantmentBrick>> bricks) {
@@ -170,13 +179,32 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private void renderItemEnchantBricks(GuiGraphics graphics, int pMouseX, int pMouseY) {
         EnchantmentBrickDataComponent bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
 
-        int slotX = leftPos + 7;
+        int leftEdge = leftPos + 7;
+        int rightEdge = leftEdge + EnchantmentBrickDataComponent.MAX_SLOTS * 18;
+        int slotX = leftEdge;
         int y = topPos + menu.getEnchantItemSlot().y + 27;
 
-        for (int i = 0; i < EnchantmentBrickDataComponent.MAX_SLOTS; i++) {
-            ResourceLocation texture = i < bricks.capacity() ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
-            graphics.blitSprite(texture, leftPos + 7 + i * 18, y, 18, 18);
+        boolean mouseOnBelt = isHovering(pMouseX, pMouseY, leftEdge, y, 162, 16);
+
+        if (mouseOnBelt) {
+            scrollFac = Math.clamp((float) (pMouseX - leftEdge) / (rightEdge - leftEdge), 0f, 1f);
         }
+        float renderScrollFac = Mth.lerp(Minecraft.getInstance().timer.getGameTimeDeltaPartialTick(true), prevSmoothScrollFac, smoothScrollFac);
+
+        int fullWidth = 0;
+        for (Optional<EnchantmentBrick> entry : bricks.getEntries()) {
+            fullWidth += entry.map(enchantmentBrick -> enchantmentBrick.shapeType().getWidthInPixels() + 2).orElse(18);
+        }
+
+        int scroll = (int) (renderScrollFac * Math.max(fullWidth - (EnchantmentBrickDataComponent.MAX_SLOTS * 18), 0));
+
+        int scrollWrapped = scroll % 18;
+        for (int i = 1; i < EnchantmentBrickDataComponent.MAX_SLOTS; i++) {
+            ResourceLocation texture = i < bricks.capacity() ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
+            graphics.blitSprite(texture, leftEdge + i * 18 - scrollWrapped, y, 18, 18);
+        }
+        blitSpriteCropped(graphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge - scrollWrapped, y, 18, 18, leftEdge, rightEdge);
+        blitSpriteCropped(graphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge + EnchantmentBrickDataComponent.MAX_SLOTS * 18 - scrollWrapped, y, 18, 18, leftEdge, rightEdge);
 
         for (Optional<EnchantmentBrick> entry : bricks.getEntries()) {
             if (entry.isEmpty()) {
@@ -186,15 +214,20 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
             EnchantmentBrick enchantBrick = entry.get();
             int width = enchantBrick.shapeType().getWidthInPixels();
-            int xPos = slotX + 1;
+            int xPos = slotX + 1 - scroll;
             int yPos = y + 1;
-            graphics.blitSprite(enchantBrick.icon(), xPos, yPos, width, 16);
-            if (isHovering(pMouseX, pMouseY, xPos, yPos, width, 16)) {
+            blitSpriteCropped(graphics, enchantBrick.icon(), xPos, yPos, width, 16, leftEdge + 1, rightEdge - 1);
+            if (isHovering(pMouseX, pMouseY, xPos, yPos, width, 16) && mouseOnBelt) {
                 ItemStack stack = enchantBrick.asEnchantmentBook(1);
                 renderTooltipLater(graphics, stack, pMouseX, pMouseY);
             }
             slotX += width + 2;
         }
+    }
+
+    private void blitSpriteCropped(GuiGraphics graphics, ResourceLocation sprite, int x, int y, int width, int height, int min, int max) {
+        int renderWidth = Math.min(Math.min(width, max - x), (x + width) - min);
+        graphics.blitSprite(sprite, width, height, Math.max(0, min - x), 0, Math.max(x, min), y, renderWidth, height);
     }
 
     private void renderItemExperienceBar(GuiGraphics graphics) {
