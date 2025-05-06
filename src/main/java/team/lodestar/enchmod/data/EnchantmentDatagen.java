@@ -420,7 +420,7 @@ public class EnchantmentDatagen {
                         )
         );
 
-        //Max level set to 5, adds 1 projectile per, spread reduced to compensate
+        //Max level set to 5, spread reduced
         register(
                 context,
                 Enchantments.MULTISHOT,
@@ -435,7 +435,7 @@ public class EnchantmentDatagen {
                                         EquipmentSlotGroup.MAINHAND
                                 )
                         )
-                        .withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(1.0F)))
+                        .withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)))
                         .withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)))
         );
         //Max level set to 5, up from 4, can also go on bows.

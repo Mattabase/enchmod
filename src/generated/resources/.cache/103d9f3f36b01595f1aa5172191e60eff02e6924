@@ -1,4 +1,4 @@
-// 1.21.1	2025-05-06T13:02:48.9293793	Registries
+// 1.21.1	2025-05-06T13:33:29.9174786	Registries
 b487f200974846cdd0f9d4f94d06b7e9be39b4f0 data/enchmod/damage_type/trident.json
 0036bdf648f0e4008f374e072c5e68ea9938e9d8 data/enchmod/enchantment/arrow_recovery.json
 a152ff04bb5dc8b9d696941eda9f65dade3574cb data/enchmod/enchantment/bubble_preservation.json
@@ -12,7 +12,7 @@ c361afb59da4c6d5e2c62395977336fbbb302505 data/minecraft/enchantment/blast_protec
 f16b0cd4b7424605e5fe9a20c4c69e9c718c0791 data/minecraft/enchantment/density.json
 0fb958c12585e48f966427269b03f893cbef1067 data/minecraft/enchantment/fire_protection.json
 db1de723b426ca3fc784a2dcfe477ff6ebe15599 data/minecraft/enchantment/knockback.json
-3fc40062477ae0dfb311c56c97880f220f72c933 data/minecraft/enchantment/multishot.json
+d328c0c5dea532acabdcc1e6c209e24dfeaa3206 data/minecraft/enchantment/multishot.json
 29ba8a87b1db752b5cffabb5ba27964022c31b6a data/minecraft/enchantment/piercing.json
 4846c2ff707af7eae9b030d669b376f484b9feab data/minecraft/enchantment/power.json
 ebd2752cb1a735e012a466d893fc8ddd8a58a284 data/minecraft/enchantment/projectile_protection.json
