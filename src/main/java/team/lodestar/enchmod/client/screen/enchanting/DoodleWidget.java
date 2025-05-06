@@ -39,7 +39,8 @@ public class DoodleWidget extends AbstractWidget {
     }
 
     @Override
-    public void playDownSound(SoundManager pHandler) {
+    public boolean isValidClickButton(int button) {
+        return false;
     }
 
     @Override

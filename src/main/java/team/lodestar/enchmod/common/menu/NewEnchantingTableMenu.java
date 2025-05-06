@@ -79,7 +79,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         this.player = playerInventory.player;
         this.pos = pos;
         this.random = player.getRandom();
-        addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 102, true, stack -> stack.isEnchantable() || stack.isEnchanted(),
+        addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 93, true, stack -> stack.isEnchantable() || stack.isEnchanted(),
                 () -> moveItem(true), () -> moveItem(false)));
         addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 83, getEnchantItemSlot().hasItem(), stack -> stack.is(Items.LAPIS_LAZULI)));
 
