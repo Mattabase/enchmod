@@ -6,7 +6,7 @@ import net.minecraft.data.tags.*;
 import net.minecraft.tags.*;
 import net.neoforged.neoforge.common.data.*;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -19,10 +19,14 @@ public class EnchantmentTagDatagen extends EnchantmentTagsProvider {
     @Override
     protected void addTags(Provider pProvider) {
         tag(EnchantmentTags.NON_TREASURE).add(
-                ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE, ModEnchantmentKeys.BUBBLE_PRESERVATION
+                ModEnchantmentKeys.BUBBLE_PRESERVATION, ModEnchantmentKeys.REACH,
+                ModEnchantmentKeys.FORWARD_STRIKE,
+                ModEnchantmentKeys.ARROW_RECOVERY, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
         );
         tag(EnchantmentTags.IN_ENCHANTING_TABLE).add(
-                ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE, ModEnchantmentKeys.BUBBLE_PRESERVATION
+                ModEnchantmentKeys.BUBBLE_PRESERVATION, ModEnchantmentKeys.REACH,
+                ModEnchantmentKeys.FORWARD_STRIKE,
+                ModEnchantmentKeys.ARROW_RECOVERY, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
         );
     }
 }

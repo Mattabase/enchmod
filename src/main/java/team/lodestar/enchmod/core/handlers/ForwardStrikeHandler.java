@@ -14,13 +14,11 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
-import team.lodestar.enchmod.registry.key.ModDamageTypeKeys;
-import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
+import team.lodestar.enchmod.registry.ModDamageTypeKeys;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 
 import java.util.Optional;
-
-import static team.lodestar.enchmod.effects.networked.ThornsRetaliationParticleEffect.ThornsRetaliationEffectData.DEFAULT;
 
 public class ForwardStrikeHandler {
 

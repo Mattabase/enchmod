@@ -13,8 +13,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.common.data.attachment.ProjectileRicochetData;
-import team.lodestar.enchmod.common.network.SyncProjectileRicochetDataPayload;
-import team.lodestar.enchmod.effects.networked.*;
+import team.lodestar.enchmod.common.network.payloads.SyncProjectileRicochetDataPayload;
+import team.lodestar.enchmod.common.network.effects.*;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.RandomHelper;
 

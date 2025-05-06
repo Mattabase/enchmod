@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.enchantment.effects;
+package team.lodestar.enchmod.common.enchanting.effects;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,26 +12,22 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.data.attachment.ArrowGravityData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record ModifyArrowGravity(LevelBasedValue multiplier) implements EnchantmentEntityEffect {
-    public static final MapCodec<ModifyArrowGravity> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(LevelBasedValue.CODEC.fieldOf("multiplier").forGetter(ModifyArrowGravity::multiplier)).apply(instance, ModifyArrowGravity::new));
+public record ModifyArrowGravityEffect(LevelBasedValue multiplier) implements EnchantmentEntityEffect {
 
-    public ModifyArrowGravity(LevelBasedValue multiplier) {
-        this.multiplier = multiplier;
-    }
+    public static final MapCodec<ModifyArrowGravityEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("multiplier").forGetter(ModifyArrowGravityEffect::multiplier)
+    ).apply(obj, ModifyArrowGravityEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow) {
             ArrowGravityData gravityData = entity.getData(ModAttachmentTypes.ARROW_GRAVITY_DATA);
-            gravityData.addMultiplier(this.multiplier.calculate(enchantmentLevel));
+            gravityData.addMultiplier(multiplier.calculate(enchantmentLevel));
         }
     }
 
-    public MapCodec<ModifyArrowGravity> codec() {
+    @Override
+    public MapCodec<ModifyArrowGravityEffect> codec() {
         return CODEC;
-    }
-
-    public LevelBasedValue multiplier() {
-        return this.multiplier;
     }
 }

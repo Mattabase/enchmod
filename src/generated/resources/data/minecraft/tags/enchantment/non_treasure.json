@@ -1,6 +1,9 @@
 {
   "values": [
+    "enchmod:bubble_preservation",
+    "enchmod:reach",
     "enchmod:forward_strike",
+    "enchmod:arrow_recovery",
     "enchmod:recoil",
     "enchmod:ricochet",
     "enchmod:eagles_eye",

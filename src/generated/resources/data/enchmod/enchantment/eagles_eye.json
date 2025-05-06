@@ -9,7 +9,7 @@
         "effect": {
           "type": "enchmod:modify_projectile_gravity",
           "multiplier": {
-            "type": "enchmod:exponentiation",
+            "type": "enchmod:exponential",
             "base": 0.86,
             "exponent": {
               "type": "minecraft:linear",

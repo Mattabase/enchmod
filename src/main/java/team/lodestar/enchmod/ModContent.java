@@ -3,6 +3,7 @@ package team.lodestar.enchmod;
 import net.neoforged.bus.api.IEventBus;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.client.ModParticleTypes;
+import team.lodestar.enchmod.registry.enchant.*;
 
 public class ModContent {
 
@@ -24,6 +25,7 @@ public class ModContent {
         ModParticleTypes.PARTICLES.register(modEventBus);
         ModSoundEvents.SOUNDS.register(modEventBus);
         ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);
-        ModEnchantmentEffects.register(modEventBus);
+        ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
+        ModEnchantmentEffects.ENCHANTMENT_EFFECTS.register(modEventBus);
     }
 }

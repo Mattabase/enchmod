@@ -11,9 +11,9 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
-import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
-import static team.lodestar.enchmod.effects.networked.ThornsRetaliationParticleEffect.ThornsRetaliationEffectData.DEFAULT;
+import static team.lodestar.enchmod.common.network.effects.ThornsRetaliationParticleEffect.ThornsRetaliationEffectData.DEFAULT;
 
 public class ThornsHandler {
 

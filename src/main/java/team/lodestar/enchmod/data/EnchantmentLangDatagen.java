@@ -21,6 +21,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.bubble_preservation.desc", "Block and mob drops are preserved in floating bubbles.");
         add("enchantment.enchmod.bubble_preservation.subtext", "Keeps your drops safe.");
 
+        add("enchantment.enchmod.reach", "Reach");
+        add("enchantment.enchmod.reach.desc", "Increases block reach.");
+        add("enchantment.enchmod.reach.subtext", "Your hands reach further.");
+
         add("enchantment.enchmod.forward_strike", "Forward Strike");
         add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
         add("enchantment.enchmod.forward_strike.subtext", "Jab thrice.");

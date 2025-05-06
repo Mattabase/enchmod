@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.network;
+package team.lodestar.enchmod.common.network.payloads;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;

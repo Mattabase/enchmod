@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.enchantment.effects;
+package team.lodestar.enchmod.common.enchanting.effects;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,26 +12,22 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.data.attachment.ProjectileRicochetData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record AddRicochetsToProjectile(LevelBasedValue amount) implements EnchantmentEntityEffect {
-    public static final MapCodec<AddRicochetsToProjectile> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(LevelBasedValue.CODEC.fieldOf("amount").forGetter(AddRicochetsToProjectile::force)).apply(instance, AddRicochetsToProjectile::new));
+public record AddRicochetsToProjectileEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
 
-    public AddRicochetsToProjectile(LevelBasedValue amount) {
-        this.amount = amount;
-    }
+    public static final MapCodec<AddRicochetsToProjectileEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("amount").forGetter(AddRicochetsToProjectileEffect::force)
+    ).apply(obj, AddRicochetsToProjectileEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof Projectile) {
             ProjectileRicochetData ricochetData = entity.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
-            ricochetData.addMaxRicochets((int) this.amount.calculate(enchantmentLevel));
+            ricochetData.addMaxRicochets((int) force.calculate(enchantmentLevel));
         }
     }
 
-    public MapCodec<AddRicochetsToProjectile> codec() {
+    @Override
+    public MapCodec<AddRicochetsToProjectileEffect> codec() {
         return CODEC;
-    }
-
-    public LevelBasedValue force() {
-        return this.amount;
     }
 }

@@ -1,5 +1,5 @@
 {
   "enchantment" : "enchmod:arrow_recovery",
-  "size" : "medium",
-  "texture" : "enchmod:enchant/blast_protection"
+  "size" : "large",
+  "texture" : "enchmod:enchant/arrow_recovery"
 }

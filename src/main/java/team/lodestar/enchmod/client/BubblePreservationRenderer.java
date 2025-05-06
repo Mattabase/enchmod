@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.resources.model.*;
+import net.minecraft.core.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.item.*;
@@ -17,6 +18,7 @@ import team.lodestar.enchmod.registry.client.ModShaders;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.lodestone.registry.client.*;
 import team.lodestar.lodestone.systems.easing.*;
+import team.lodestar.lodestone.systems.particle.world.*;
 import team.lodestar.lodestone.systems.rendering.*;
 import team.lodestar.lodestone.systems.rendering.rendeertype.*;
 
@@ -43,7 +45,7 @@ public class BubblePreservationRenderer {
             poseStack.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());
 
             ModShaders.CAMERA_OFFSET_TEXTURE.getInstance().get().safeGetUniform("VertexOffset").set(0.25f);
-            BUILDER.setRenderType(bubble).renderQuad(poseStack, scale);
+            BUILDER.setRenderType(bubble).setLight(packedLight).renderQuad(poseStack, scale);
 
             poseStack.popPose();
         }

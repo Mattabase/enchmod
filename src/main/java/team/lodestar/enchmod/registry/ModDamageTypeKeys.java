@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.registry.key;
+package team.lodestar.enchmod.registry;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

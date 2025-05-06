@@ -3,7 +3,7 @@ package team.lodestar.enchmod.data;
 import net.minecraft.data.worldgen.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.damagesource.*;
-import team.lodestar.enchmod.registry.key.ModDamageTypeKeys;
+import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 
 public class DamageTypeDatagen {
 
