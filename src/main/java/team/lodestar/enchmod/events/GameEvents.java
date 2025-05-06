@@ -15,8 +15,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.*;
-import team.lodestar.enchmod.enchantment.effects.components.DropSpawnedComponent;
-import team.lodestar.enchmod.enchantment.effects.components.OnShootComponent;
+import team.lodestar.enchmod.common.enchanting.components.DropSpawnedComponent;
+import team.lodestar.enchmod.common.enchanting.components.OnShootComponent;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {

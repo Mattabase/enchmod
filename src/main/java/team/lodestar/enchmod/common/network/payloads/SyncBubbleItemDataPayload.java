@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.network;
+package team.lodestar.enchmod.common.network.payloads;
 
 import net.minecraft.network.*;
 import net.minecraft.world.entity.*;

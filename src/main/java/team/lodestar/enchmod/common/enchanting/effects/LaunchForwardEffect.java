@@ -1,29 +1,20 @@
-package team.lodestar.enchmod.enchantment.effects;
+package team.lodestar.enchmod.common.enchanting.effects;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.loading.FMLLoader;
-import team.lodestar.enchmod.EnchMod;
 
-public record LaunchForward(LevelBasedValue force) implements EnchantmentEntityEffect {
-    public static final MapCodec<LaunchForward> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(LevelBasedValue.CODEC.fieldOf("force").forGetter(LaunchForward::force)).apply(instance, LaunchForward::new));
+public record LaunchForwardEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
 
-    public LaunchForward(LevelBasedValue force) {
-        this.force = force;
-    }
+    public static final MapCodec<LaunchForwardEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("force").forGetter(LaunchForwardEffect::force)
+    ).apply(obj, LaunchForwardEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
@@ -42,11 +33,8 @@ public record LaunchForward(LevelBasedValue force) implements EnchantmentEntityE
         entity.hurtMarked = true;
     }
 
-    public MapCodec<LaunchForward> codec() {
+    @Override
+    public MapCodec<LaunchForwardEffect> codec() {
         return CODEC;
-    }
-
-    public LevelBasedValue force() {
-        return this.force;
     }
 }

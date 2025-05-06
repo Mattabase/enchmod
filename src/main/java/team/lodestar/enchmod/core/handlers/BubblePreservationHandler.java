@@ -1,29 +1,16 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.client.*;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.server.level.*;
-import net.minecraft.tags.*;
 import net.minecraft.util.*;
-import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.entity.player.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.event.entity.*;
-import net.neoforged.neoforge.event.entity.living.*;
-import net.neoforged.neoforge.event.entity.player.*;
-import net.neoforged.neoforge.network.*;
 import net.neoforged.neoforge.network.bundle.*;
 import team.lodestar.enchmod.common.data.attachment.*;
-import team.lodestar.enchmod.common.data.component.*;
-import team.lodestar.enchmod.common.network.*;
+import team.lodestar.enchmod.common.network.payloads.*;
 import team.lodestar.enchmod.registry.*;
-import team.lodestar.enchmod.registry.key.*;
-import team.lodestar.lodestone.helpers.*;
 
 import java.util.*;
 
@@ -33,9 +20,10 @@ public class BubblePreservationHandler {
         var data = createBubbleData(lifetime, velocity);
         entity.setData(ModAttachmentTypes.BUBBLE_ITEM_DATA, data);
         entity.setNoGravity(true);
-        entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.3f, 1, 0.3f));
+        entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.3f, 0.4f, 0.3f));
     }
 
+    @SuppressWarnings("UnstableApiUsage")
     public static void syncBubble(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
         if (entity instanceof ItemEntity) {
             var data = entity.getData(ModAttachmentTypes.BUBBLE_ITEM_DATA);

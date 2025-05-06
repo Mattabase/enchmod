@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.effects.client;
+package team.lodestar.enchmod.client;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -8,7 +8,6 @@ import team.lodestar.lodestone.systems.particle.ParticleEffectSpawner;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
-import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
 

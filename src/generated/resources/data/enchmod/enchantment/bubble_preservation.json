@@ -7,7 +7,7 @@
     "enchmod:drop_spawned": [
       {
         "effect": {
-          "type": "enchmod:add_item_in_bubble",
+          "type": "enchmod:put_item_in_bubble",
           "lifetime": {
             "type": "minecraft:linear",
             "base": 20.0,

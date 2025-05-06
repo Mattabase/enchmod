@@ -25,12 +25,9 @@ import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelP
 import net.minecraft.world.phys.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
-import team.lodestar.enchmod.enchantment.effects.AddItemInBubble;
-import team.lodestar.enchmod.enchantment.effects.AddRicochetsToProjectile;
-import team.lodestar.enchmod.enchantment.effects.ModifyArrowGravity;
-import team.lodestar.enchmod.registry.ModEnchantmentEffects;
-import team.lodestar.enchmod.registry.ModLevelBasedValues;
-import team.lodestar.enchmod.registry.key.ModEnchantmentKeys;
+import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.values.*;
+import team.lodestar.enchmod.registry.enchant.*;
 
 import java.util.*;
 import java.util.function.*;
@@ -62,8 +59,32 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentEffects.DROP_SPAWNED.get(),
-                                new AddItemInBubble(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
+                                ModEnchantmentComponents.DROP_SPAWNED.get(),
+                                new PutItemInBubbleEffect(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
+                        )
+        );
+
+        register(
+                context,
+                ModEnchantmentKeys.REACH,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.REACH_ENCHANTABLE),
+                                        2,
+                                        3,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        EnchMod.path("enchantment.reach"),
+                                        Attributes.BLOCK_INTERACTION_RANGE,
+                                        LevelBasedValue.perLevel(1F),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
                         )
         );
 
@@ -95,6 +116,27 @@ public class EnchantmentDatagen {
 
         register(
                 context,
+                ModEnchantmentKeys.ARROW_RECOVERY,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.ARROW_RECOVERY_ENCHANTABLE),
+                                        2,
+                                        1,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.DAMAGING_ENTITY,
+                                new DropArrowEffect(LevelBasedValue.constant(1f))
+                        )
+        );
+        register(
+                context,
                 ModEnchantmentKeys.RECOIL,
                 Enchantment.enchantment(
                                 Enchantment.definition(
@@ -108,7 +150,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentEffects.RECOIL.get(),
+                                ModEnchantmentComponents.RECOIL.get(),
                                 new AddValue(LevelBasedValue.perLevel(2f, 1.5F))
                         )
         );
@@ -119,7 +161,7 @@ public class EnchantmentDatagen {
                                 Enchantment.definition(
                                         items.getOrThrow(ModTags.ItemTags.RICOCHET_ENCHANTABLE),
                                         2,
-                                        5,
+                                        3,
                                         Enchantment.dynamicCost(5, 9),
                                         Enchantment.dynamicCost(20, 9),
                                         4,
@@ -128,7 +170,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new AddRicochetsToProjectile(LevelBasedValue.perLevel(1.0f, 2.0f))
+                                new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f))
                         )
         );
         register(
@@ -147,7 +189,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new ModifyArrowGravity(new ModLevelBasedValues.Exponentiation(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
+                                new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                         )
         );
     }
@@ -378,7 +420,7 @@ public class EnchantmentDatagen {
                         )
         );
 
-        //Max level set to 5, adds 1 projectile per, spread reduced to compensate
+        //Max level set to 5, spread reduced
         register(
                 context,
                 Enchantments.MULTISHOT,
@@ -393,7 +435,7 @@ public class EnchantmentDatagen {
                                         EquipmentSlotGroup.MAINHAND
                                 )
                         )
-                        .withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(1.0F)))
+                        .withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)))
                         .withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)))
         );
         //Max level set to 5, up from 4, can also go on bows.

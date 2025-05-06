@@ -1,6 +1,6 @@
 package team.lodestar.enchmod.registry;
 
-import team.lodestar.enchmod.effects.networked.*;
+import team.lodestar.enchmod.common.network.effects.*;
 
 public class ModParticleEffectTypes {
 

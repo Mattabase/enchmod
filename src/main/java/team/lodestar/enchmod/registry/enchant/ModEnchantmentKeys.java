@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.registry.key;
+package team.lodestar.enchmod.registry.enchant;
 
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -11,8 +11,11 @@ import team.lodestar.enchmod.EnchMod;
 public class ModEnchantmentKeys {
 
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
+    public static final ResourceKey<Enchantment> REACH = keyOf("reach");
 
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
+
+    public static final ResourceKey<Enchantment> ARROW_RECOVERY = keyOf("arrow_recovery");
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
     public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");

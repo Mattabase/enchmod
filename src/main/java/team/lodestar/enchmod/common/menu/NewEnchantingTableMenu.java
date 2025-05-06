@@ -29,7 +29,7 @@ import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
-import team.lodestar.enchmod.common.network.EnchantmentTableUpdateBricksPayload;
+import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpdateBricksPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
@@ -202,14 +202,13 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     private void enchantmentBrickClicked(RegistryAccess registryAccess, int slot) {
         final ItemStack stack = getEnchantItemSlot().getItem();
-        ItemStack heldItem = stack;
         Optional<EnchantmentBrick> optional = getBricks().get(slot);
         if (optional.isEmpty()) {
             throw new UnsupportedOperationException("Somehow, a non-existent Enchantment Brick was clicked! Wow!");
         }
         EnchantmentBrick enchantmentBrick = optional.get();
         Holder<Enchantment> enchantment = enchantmentBrick.enchantment();
-        if (heldItem.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel()) {
+        if (stack.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel()) {
             playNoSound();
             return;
         }
@@ -221,7 +220,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             return;
         }
 
-        if (!EnchantRollProvider.canBeApplied(registryAccess, heldItem, enchantment)) {
+        if (!EnchantRollProvider.canBeApplied(registryAccess, stack, enchantment)) {
             playNoSound();
             return;
         }

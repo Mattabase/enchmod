@@ -1,0 +1,28 @@
+package team.lodestar.enchmod.registry.enchant;
+
+import com.mojang.serialization.*;
+import net.minecraft.core.*;
+import net.minecraft.core.component.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.item.enchantment.effects.*;
+import net.minecraft.world.level.storage.loot.parameters.*;
+import net.neoforged.neoforge.registries.*;
+import team.lodestar.enchmod.*;
+import team.lodestar.enchmod.common.enchanting.effects.*;
+
+import java.util.*;
+
+public class ModEnchantmentComponents {
+    public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MOD_ID);
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL = ENCHANTMENT_COMPONENTS.register("recoil", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
+            .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
+            .build()));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT = ENCHANTMENT_COMPONENTS.register("on_shoot", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
+            .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
+            .build()));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> DROP_SPAWNED = ENCHANTMENT_COMPONENTS.register("drop_spawned", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
+            .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
+            .build()));
+}

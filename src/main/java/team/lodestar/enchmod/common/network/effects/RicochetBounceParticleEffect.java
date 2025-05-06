@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.effects.networked;
+package team.lodestar.enchmod.common.network.effects;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
