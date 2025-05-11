@@ -3,6 +3,7 @@ package team.lodestar.enchmod.events;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -13,6 +14,7 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.*;
 import team.lodestar.enchmod.common.enchanting.components.DropSpawnedComponent;
@@ -20,6 +22,11 @@ import team.lodestar.enchmod.common.enchanting.components.OnShootComponent;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
+
+    @SubscribeEvent
+    public static void modifyAttributes(ItemAttributeModifierEvent event) {
+        SlotBasedEnchantmentAttributeEffect.modifyAttributes(event);
+    }
 
     @SubscribeEvent
     public static void registerListeners(AddReloadListenerEvent event) {

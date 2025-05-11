@@ -6,6 +6,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import org.slf4j.Logger;
 
 @Mod(EnchMod.MOD_ID)
@@ -16,7 +17,8 @@ public class EnchMod
 
     public EnchMod(IEventBus modEventBus)
     {
-        //NeoForge.EVENT_BUS.register(this);
+        NeoForgeMod.enableMergedAttributeTooltips();
+
         ModContent.register(modEventBus);
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }

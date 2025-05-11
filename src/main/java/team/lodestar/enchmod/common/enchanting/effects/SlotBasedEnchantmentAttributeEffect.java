@@ -13,10 +13,15 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.enchantment.EnchantedItemInUse;
-import net.minecraft.world.item.enchantment.LevelBasedValue;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffect;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
+
+import java.util.Optional;
 
 /**
  * @author SammySemicolon
@@ -35,11 +40,35 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
                     .apply(obj, SlotBasedEnchantmentAttributeEffect::new)
     );
 
-    private ResourceLocation idForSlot(StringRepresentable slot) {
+    public static void modifyAttributes(ItemAttributeModifierEvent event) {
+        var stack = event.getItemStack();
+        EnchantmentHelper.runIterationOnItem(stack, (holder, level) -> {
+            Enchantment enchantment = holder.value();
+            enchantment.getEffects(ModEnchantmentComponents.ATTRIBUTES.get()).forEach((effect) -> {
+                EquipmentSlot equipmentSlot = stack.getEquipmentSlot();
+                if (equipmentSlot == null) {
+                    if (stack.getItem() instanceof ArmorItem armorItem) {
+                        equipmentSlot = armorItem.getEquipmentSlot();
+                    }
+                    else {
+                        equipmentSlot = EquipmentSlot.MAINHAND;
+                    }
+                }
+                EquipmentSlot finalEquipmentSlot = equipmentSlot;
+                if (enchantment.definition().slots().stream().anyMatch(g -> g.test(finalEquipmentSlot))) {
+                        EquipmentSlotGroup group = Optional.of(EquipmentSlotGroup.bySlot(equipmentSlot)).orElse(EquipmentSlotGroup.ANY);
+                        event.addModifier(effect.attribute(), effect.getModifier(level, equipmentSlot), group);
+                    }
+
+            });
+        });
+    }
+
+    private ResourceLocation idForSlot(EquipmentSlot slot) {
         return this.id.withSuffix("/" + slot.getSerializedName());
     }
 
-    public AttributeModifier getModifier(int enchantmentLevel, StringRepresentable slot) {
+    public AttributeModifier getModifier(int enchantmentLevel, EquipmentSlot slot) {
         return new AttributeModifier(idForSlot(slot), amount().calculate(enchantmentLevel), operation());
     }
 
@@ -58,16 +87,8 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
     }
 
     private HashMultimap<Holder<Attribute>, AttributeModifier> makeAttributeMap(int enchantmentLevel, EnchantedItemInUse item) {
-        StringRepresentable slot;
-        var stackSlot = item.itemStack().getEquipmentSlot();
-        if (stackSlot != null) {
-            slot = EquipmentSlotGroup.bySlot(stackSlot);
-        }
-        else {
-            slot = item.inSlot();
-        }
         HashMultimap<Holder<Attribute>, AttributeModifier> hashmultimap = HashMultimap.create();
-        hashmultimap.put(attribute, getModifier(enchantmentLevel, slot));
+        hashmultimap.put(attribute, getModifier(enchantmentLevel, item.inSlot()));
         return hashmultimap;
     }
 
@@ -75,4 +96,5 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
     public MapCodec<SlotBasedEnchantmentAttributeEffect> codec() {
         return CODEC;
     }
+
 }
