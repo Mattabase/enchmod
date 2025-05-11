@@ -26,6 +26,7 @@ public class ModContent {
         ModSoundEvents.SOUNDS.register(modEventBus);
         ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);
         ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
-        ModEnchantmentEffects.ENCHANTMENT_EFFECTS.register(modEventBus);
+        ModEnchantmentEffects.ENTITY_EFFECTS.register(modEventBus);
+        ModEnchantmentEffects.LOCATION_EFFECTS.register(modEventBus);
     }
 }

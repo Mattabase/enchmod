@@ -1,0 +1,34 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.enchmod.iron_stance"
+  },
+  "effects": {
+    "enchmod:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.25,
+          "per_level_above_first": 0.25
+        },
+        "attribute": "minecraft:generic.knockback_resistance",
+        "id": "enchmod:enchantment.iron_stance",
+        "operation": "add_value"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 9
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 9
+  },
+  "slots": [
+    "armor"
+  ],
+  "supported_items": "#enchmod:enchantable/iron_stance",
+  "weight": 2
+}

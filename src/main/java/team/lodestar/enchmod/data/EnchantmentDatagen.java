@@ -2,6 +2,7 @@ package team.lodestar.enchmod.data;
 
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -77,15 +78,36 @@ public class EnchantmentDatagen {
                                         4,
                                         EquipmentSlotGroup.ARMOR
                                 )
-                        )
-                        .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.reach"),
-                                        Attributes.BLOCK_INTERACTION_RANGE,
-                                        LevelBasedValue.perLevel(1F),
-                                        AttributeModifier.Operation.ADD_VALUE
+                        ),
+                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.reach"),
+                                Attributes.BLOCK_INTERACTION_RANGE,
+                                LevelBasedValue.perLevel(1F),
+                                AttributeModifier.Operation.ADD_VALUE
+                        ))
+        );
+        register(
+                context,
+                ModEnchantmentKeys.IRON_STANCE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.IRON_STANCE_ENCHANTABLE),
+                                        2,
+                                        1,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.ARMOR
                                 )
-                        )
+                        ),
+                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.iron_stance"),
+                                Attributes.KNOCKBACK_RESISTANCE,
+                                LevelBasedValue.perLevel(0.25F),
+                                AttributeModifier.Operation.ADD_VALUE
+                        ))
         );
 
         register(
@@ -530,6 +552,15 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
+    }
+    private static Enchantment.Builder withEffect(Enchantment.Builder builder, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>> componentType, SlotBasedEnchantmentAttributeEffect effect) {
+        builder.getEffectsList(componentType).add(effect);
+        return builder;
+    }
+
+    private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder, Consumer<Enchantment.Builder> builderConsumer) {
+        builderConsumer.accept(builder);
+        context.register(key, builder.build(key.location()));
     }
 
     private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder) {

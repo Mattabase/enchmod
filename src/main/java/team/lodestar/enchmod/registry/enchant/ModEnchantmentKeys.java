@@ -10,11 +10,17 @@ import team.lodestar.enchmod.EnchMod;
 
 public class ModEnchantmentKeys {
 
+    //Tool
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
-    public static final ResourceKey<Enchantment> REACH = keyOf("reach");
 
+    //Armor
+    public static final ResourceKey<Enchantment> REACH = keyOf("reach");
+    public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
+
+    //Trident
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
 
+    //Ranged
     public static final ResourceKey<Enchantment> ARROW_RECOVERY = keyOf("arrow_recovery");
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
