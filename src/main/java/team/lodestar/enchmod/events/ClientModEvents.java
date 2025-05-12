@@ -13,7 +13,7 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void registerParticleFactory(RegisterParticleProvidersEvent event) {
-        ModParticleTypes.registerParticleFactory(event);
+        ModParticleTypes.ClientOnly.registerParticleFactory(event);
     }
 
     @SubscribeEvent

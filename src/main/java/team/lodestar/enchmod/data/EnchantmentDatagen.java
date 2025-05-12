@@ -15,7 +15,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.*;
@@ -438,6 +438,23 @@ public class EnchantmentDatagen {
                                 new AddValue(LevelBasedValue.perLevel(0.5F)),
                                 LootItemEntityPropertyCondition.hasProperties(
                                         LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                                )
+                        )
+        );
+
+        //Can also go to crossbows, no longer exclusive with mending
+        register(
+                context,
+                INFINITY,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                        1,
+                                        1,
+                                        Enchantment.constantCost(20),
+                                        Enchantment.constantCost(50),
+                                        8,
+                                        EquipmentSlotGroup.MAINHAND
                                 )
                         )
         );

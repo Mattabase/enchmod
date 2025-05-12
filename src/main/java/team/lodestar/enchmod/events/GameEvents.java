@@ -6,8 +6,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.*;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
@@ -38,6 +37,12 @@ public class GameEvents {
     public static void sweepAttack(SweepAttackEvent event) {
         ForwardStrikeHandler.enableSweeping(event);
     }
+
+    @SubscribeEvent
+    public static void getProjectile(LivingGetProjectileEvent event) {
+        InfinityHandler.getProjectile(event);
+    }
+
     @SubscribeEvent
     public static void postDamage(LivingDamageEvent.Post event) {
         ForwardStrikeHandler.spawnParticle(event);
@@ -48,6 +53,7 @@ public class GameEvents {
     public static void getEnchantLevel(GetEnchantmentLevelEvent event) {
         EnchantmentLookupHandler.enchantmentInfoRequested(event);
     }
+
     @SubscribeEvent
     public static void enchantItemEvent(PlayerEnchantItemEvent event) {
         EnchantmentLookupHandler.redirectEnchantmentInfo(event);
