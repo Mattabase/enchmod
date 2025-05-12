@@ -16,13 +16,13 @@ public class InfinityHandler {
 
     public static Optional<InfinityArrow> createInfinityArrow(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit) {
         if (ammo.has(DataComponents.INTANGIBLE_PROJECTILE)) {
-            if (ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.INFINITY, weapon) > 0) {
+//            if (ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.INFINITY, weapon) > 0) {
                 InfinityArrow arrow = new InfinityArrow(level, shooter, ammo.copyWithCount(1), weapon);
                 if (isCrit) {
                     arrow.setCritArrow(true);
                 }
                 return Optional.of(arrow);
-            }
+//            }
         }
         return Optional.empty();
     }
