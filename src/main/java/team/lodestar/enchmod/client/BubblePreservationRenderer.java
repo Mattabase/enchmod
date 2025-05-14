@@ -39,9 +39,10 @@ public class BubblePreservationRenderer {
             double sine = Math.abs(((Math.sin((gameTime / 80f) % 360)) * 0.1f));
             float bounce = EasingHelper.weightedEasingLerp(Easing.BOUNCE_IN_OUT, (gameTime % 20) / 20f, 0.025f, 0.05f, 0.025f);
             float scale = (float) ((0.35f + sine + bounce));
+            float offset = entity.getItem().getItem() instanceof BlockItem ? 0.2f : 0.1f;
 
             poseStack.pushPose();
-            poseStack.translate(0, 0.2f, 0.0f);
+            poseStack.translate(0, offset, 0.0f);
             poseStack.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());
 
             ModShaders.CAMERA_OFFSET_TEXTURE.getInstance().get().safeGetUniform("VertexOffset").set(0.25f);

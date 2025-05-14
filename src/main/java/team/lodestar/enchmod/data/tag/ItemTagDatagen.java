@@ -28,7 +28,10 @@ public class ItemTagDatagen extends ItemTagsProvider {
 
         tag(ModTags.ItemTags.BUBBLE_PRESERVATION_ENCHANTABLE)
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
+
         tag(ModTags.ItemTags.REACH_ENCHANTABLE)
+                .addTags(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+        tag(ModTags.ItemTags.IRON_STANCE_ENCHANTABLE)
                 .addTags(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
 

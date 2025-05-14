@@ -25,6 +25,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.reach.desc", "Increases block reach.");
         add("enchantment.enchmod.reach.subtext", "Your hands reach further.");
 
+        add("enchantment.enchmod.iron_stance", "Iron Stance");
+        add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
+        add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");
+
         add("enchantment.enchmod.forward_strike", "Forward Strike");
         add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
         add("enchantment.enchmod.forward_strike.subtext", "Jab thrice.");
@@ -60,7 +64,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.luck_of_the_sea", "Luck");
 
         add("enchantment.minecraft.protection", "Contact Protection");
-        add("enchantment.minecraft.bane_of_arthropods", "Arthropods");
+        add("enchantment.minecraft.bane_of_arthropods", "Anthropaws");
         add("enchantment.minecraft.punch", "Knockback");
         add("enchantment.minecraft.flame", "Fire Aspect");
 

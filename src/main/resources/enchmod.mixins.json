@@ -10,6 +10,7 @@
     "ItemEntityMixin",
     "ItemStackMixin",
     "PlayerMixin",
+    "ProjectileWeaponItemMixin",
     "ServerEntityMixin"
   ],
   "client": [

@@ -4,7 +4,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.*;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -21,6 +21,8 @@ import team.lodestar.lodestone.helpers.RandomHelper;
 import java.awt.*;
 
 public class RicochetHandler {
+
+    private static final Color RICOCHET_COLOR = new Color(0, 219, 208);
 
     public static void syncRicochet(EntityTickEvent.Post event) {
         if (event.getEntity().level() instanceof ServerLevel) {
@@ -60,23 +62,24 @@ public class RicochetHandler {
                 projectile.setDeltaMovement(vel);
                 event.setCanceled(true);
 
-                if ((projectile.level() instanceof ServerLevel level)) {
-                    level.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
+                final Level level = projectile.level();
+                if ((level instanceof ServerLevel serverLevel)) {
+                    serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
+                    Color color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RICOCHET_COLOR;
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
                             .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
-                            .color(new Color(0f, 0.86f, 0.82f))
-                            .spawn(level);
+                            .color(color)
+                            .spawn(serverLevel);
 
-                }
-                else {
+                } else {
                     double d0 = vel.horizontalDistance();
-                    projectile.setYRot((float)(Mth.atan2(vel.x, vel.z) * 180.0F / (float)Math.PI));
-                    projectile.setXRot((float)(Mth.atan2(vel.y, d0) * 180.0F / (float)Math.PI));
+                    projectile.setYRot((float) (Mth.atan2(vel.x, vel.z) * 180.0F / (float) Math.PI));
+                    projectile.setXRot((float) (Mth.atan2(vel.y, d0) * 180.0F / (float) Math.PI));
                     projectile.yRotO = projectile.getYRot();
                     projectile.xRotO = projectile.getXRot();
                 }
 
-                hitResult = projectile.level().clip(new ClipContext(projectile.position(), projectile.position().add(vel), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
+                hitResult = level.clip(new ClipContext(projectile.position(), projectile.position().add(vel), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
             }
         }
     }

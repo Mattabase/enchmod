@@ -17,10 +17,11 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RECOIL_PULSE_SIDE = PARTICLES.register("recoil_pulse_side", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RICOCHET_BOUNCE = PARTICLES.register("ricochet_bounce", LodestoneWorldParticleType::new);
 
-
-    public static void registerParticleFactory(RegisterParticleProvidersEvent event) {
-        for (DeferredHolder<ParticleType<?>, ? extends ParticleType<?>> entry : PARTICLES.getEntries()) {
-            event.registerSpriteSet((LodestoneWorldParticleType)entry.get(), LodestoneWorldParticleType.Factory::new);
+    public static class ClientOnly {
+        public static void registerParticleFactory(RegisterParticleProvidersEvent event) {
+            for (DeferredHolder<ParticleType<?>, ? extends ParticleType<?>> entry : PARTICLES.getEntries()) {
+                event.registerSpriteSet((LodestoneWorldParticleType)entry.get(), LodestoneWorldParticleType.Factory::new);
+            }
         }
     }
 }

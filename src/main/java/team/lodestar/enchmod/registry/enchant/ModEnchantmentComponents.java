@@ -16,6 +16,10 @@ import java.util.*;
 public class ModEnchantmentComponents {
     public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MOD_ID);
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>>> ATTRIBUTES = ENCHANTMENT_COMPONENTS.register("attributes", () -> (DataComponentType.<List<SlotBasedEnchantmentAttributeEffect>>builder()
+            .persistent(SlotBasedEnchantmentAttributeEffect.CODEC.codec().listOf())
+            .build()));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL = ENCHANTMENT_COMPONENTS.register("recoil", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
             .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
             .build()));

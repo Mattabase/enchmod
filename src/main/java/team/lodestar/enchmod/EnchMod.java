@@ -6,7 +6,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import org.slf4j.Logger;
+import team.lodestar.enchmod.registry.*;
+import team.lodestar.enchmod.registry.client.*;
+import team.lodestar.enchmod.registry.enchant.*;
 
 @Mod(EnchMod.MOD_ID)
 public class EnchMod
@@ -16,8 +20,19 @@ public class EnchMod
 
     public EnchMod(IEventBus modEventBus)
     {
-        //NeoForge.EVENT_BUS.register(this);
-        ModContent.register(modEventBus);
+        NeoForgeMod.enableMergedAttributeTooltips();
+
+
+        ModAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
+        ModDataComponents.DATA_COMPONENTS.register(modEventBus);
+        ModEntityTypes.ENTITY_TYPES.register(modEventBus);
+        ModMenuTypes.MENU_TYPES.register(modEventBus);
+        ModParticleTypes.PARTICLES.register(modEventBus);
+        ModSoundEvents.SOUNDS.register(modEventBus);
+        ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);
+        ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
+        ModEnchantmentEffects.ENTITY_EFFECTS.register(modEventBus);
+        ModEnchantmentEffects.LOCATION_EFFECTS.register(modEventBus);
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 

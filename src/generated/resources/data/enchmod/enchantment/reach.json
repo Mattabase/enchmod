@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.reach"
   },
   "effects": {
-    "minecraft:attributes": [
+    "enchmod:attributes": [
       {
         "amount": {
           "type": "minecraft:linear",
