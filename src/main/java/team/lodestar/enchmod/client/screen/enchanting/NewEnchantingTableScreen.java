@@ -55,6 +55,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private final EnchantmentBeltWidget enchantmentBelt;
     private final EnchantmentBeltWidget cursedBelt;
 
+    public EnchantmentBrick heldBrick = null;
+    public BrickHolderWidget selectedHolder = null;
+
     private Runnable tooltipDraw;
 
     public NewEnchantingTableScreen(NewEnchantingTableMenu menu, Inventory inventory, Component title) {
@@ -65,13 +68,11 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(
                 this,
-                false,
                 0,
                 0
         ));
         cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(
                 this,
-                true,
                 0,
                 0)
         );
@@ -110,6 +111,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
         this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
+        if (heldBrick != null) {
+            int width = heldBrick.shapeType().getWidthInPixels();
+            graphics.blitSprite(heldBrick.icon(), pMouseX - (width / 2), pMouseY - 8, heldBrick.shapeType().getWidthInPixels(), 16);
+        }
         this.renderTooltip(graphics, pMouseX, pMouseY);
     }
 
