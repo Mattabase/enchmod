@@ -13,9 +13,16 @@ import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.*;
 
+import java.awt.*;
 import java.util.*;
 
 public class InfinityHandler {
+
+    public static final Color INFINITY_COLOR = new Color(197, 44, 221);
+
+    public static boolean isInfinityArrow(Projectile projectile) {
+        return projectile instanceof InfinityArrow;
+    }
 
     public static Optional<InfinityArrow> createInfinityArrow(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit) {
         if (ammo.has(DataComponents.INTANGIBLE_PROJECTILE)) {
