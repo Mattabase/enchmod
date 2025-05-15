@@ -6,7 +6,9 @@ import net.minecraft.network.chat.Component;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.*;
 
+import javax.annotation.*;
 import java.util.*;
+import java.util.concurrent.atomic.*;
 
 public abstract class BrickHolderWidget extends AbstractWidget {
 
@@ -25,23 +27,23 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         var data = screen.getMenu().getEnchantItemSlot().getItem().get(ModDataComponents.ENCHANTMENT_BRICKS);
         if (data != null) {
             var itemBricks = data.entries();
-            int slotX = getX();
+            AtomicInteger brickX = new AtomicInteger(getX());
+            AtomicInteger brickY = new AtomicInteger(getX());
+            EnchantmentBrick previousBrick = null;
             for (int i = 0; i < itemBricks.size(); i++) {
                 Optional<EnchantmentBrick> entry = itemBricks.get(i);
                 if (entry.isEmpty()) {
                     continue;
                 }
-                EnchantmentBrick brick = entry.get();
-                int width = brick.shapeType().getWidthInPixels();
-                int xPos = slotX + 1 + getBrickWidgetOffset();
-                int yPos = getY() + 1;
-                brickWidgets.add(Optional.of(new BrickWidget(brick, i, xPos, yPos)));
-                slotX += width + 2;
+                var brick = entry.get();
+                setBrickPosition(previousBrick, brickX, brickY, i);
+                brickWidgets.add(Optional.of(new BrickWidget(brick, i, brickX.get(), brickY.get())));
+                previousBrick = brick;
             }
         }
     }
 
-    public abstract int getBrickWidgetOffset();
+    public abstract void setBrickPosition(@Nullable EnchantmentBrick previousBrick, AtomicInteger x, AtomicInteger y, int index);
 
     public List<Optional<BrickWidget>> getBrickWidgets() {
         return brickWidgets;

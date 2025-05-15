@@ -184,7 +184,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             //TODO: we should keep a list of all BrickHolderWidgets and just iterate over it and call createBrickWidgets
             enchantmentBelt.createBrickWidgets();
             cursedBelt.createBrickWidgets();
-            if (oHeldItem.isEmpty()) {
+            if (oHeldItem.isEmpty()) { //TODO: replace this with a serverside packet behavior
                 createNewBookWidgets(menu.getBricks());
             }
         }

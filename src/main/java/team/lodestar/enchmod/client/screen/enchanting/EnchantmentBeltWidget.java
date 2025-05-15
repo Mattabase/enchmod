@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
@@ -13,6 +13,7 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.*;
 
 public class EnchantmentBeltWidget extends BrickHolderWidget {
 
@@ -39,8 +40,15 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     }
 
     @Override
-    public int getBrickWidgetOffset() {
-        return -getScroll();
+    public void setBrickPosition(@Nullable EnchantmentBrick previousBrick, AtomicInteger x, AtomicInteger y, int index) {
+        if (previousBrick != null) {
+            int width = previousBrick.shapeType().getWidthInPixels();
+            x.set(x.get() + width + 2);
+        }
+        else {
+            x.set(getX() + 1);
+            y.set(getY() + 1);
+        }
     }
 
     public void tick() {
