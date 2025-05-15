@@ -260,7 +260,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         if (update) {
             getEnchantingTable().ifPresent(e -> e.setBricks(bricks));
             if (player.level() instanceof ServerLevel serverLevel) {
-                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpdateBricksPayload(pos, getBricks()));
+                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpdateBricksPayload(pos, bricks));
             }
         }
     }

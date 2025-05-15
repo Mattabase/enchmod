@@ -55,8 +55,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private final EnchantmentBeltWidget enchantmentBelt;
     private final EnchantmentBeltWidget cursedBelt;
 
-    public EnchantmentBrick heldBrick = null;
-    public BrickHolderWidget selectedHolder = null;
+    protected ItemStack heldItem = ItemStack.EMPTY;
+
+    protected BrickHolderWidget.BrickWidget heldWidget = null;
+    protected BrickHolderWidget selectedHolder = null;
 
     private Runnable tooltipDraw;
 
@@ -98,22 +100,27 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 this::rerollButtonClicked
         ));
 
+        //TODO: this doesn't appear to work, at least not fully
         containerTick(); // tick the screen once, otherwise we get a single frame where everything looks out of place
     }
 
     @Override
     protected void init() {
         super.init();
-        updateBricks(menu.getBricks());
+        createNewBookWidgets(menu.getBricks());
     }
 
     @Override
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
         this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
-        if (heldBrick != null) {
-            int width = heldBrick.shapeType().getWidthInPixels();
-            graphics.blitSprite(heldBrick.icon(), pMouseX - (width / 2), pMouseY - 8, heldBrick.shapeType().getWidthInPixels(), 16);
+        if (heldWidget != null) {
+            var brick = heldWidget.brick();
+            int width = brick.shapeType().getWidthInPixels();
+            int x = pMouseX - (width / 2);
+            int y = pMouseY - 10;
+            graphics.blitSprite(brick.icon(), x, y, width, 16);
+            graphics.blitSprite(brick.shapeType().getHighlightTexture(), x, y, width, 16);
         }
         this.renderTooltip(graphics, pMouseX, pMouseY);
     }
@@ -145,7 +152,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     protected void containerTick() {
         menu.getLapisSlot().setActive(menu.getEnchantItemSlot().hasItem());
 
-        EnchantmentBrickDataComponent bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(null, 0));
+        var bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(null, 0));
         upgradeButton.setFocused(false);
         upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && bricks.capacity() < EnchantmentBrickDataComponent.MAX_SLOTS;
         upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
@@ -166,14 +173,21 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         cursedBelt.setX(leftPos + 7);
         cursedBelt.setY(topPos + menu.getEnchantItemSlot().y + 36);
         cursedBelt.tick();
+
+        updateBelts();
     }
 
-    public void updateBricks(List<Optional<EnchantmentBrick>> bricks) {
-        createNewBookWidgets(bricks);
-    }
-
-    private void onEnchantSuccess() {
-        removeWidget(lastClickedBricks.removeFirst());
+    public void updateBelts() {
+        var oHeldItem = heldItem;
+        heldItem = menu.getEnchantItemSlot().getItem();
+        if (heldItem != oHeldItem) {
+            //TODO: we should keep a list of all BrickHolderWidgets and just iterate over it and call createBrickWidgets
+            enchantmentBelt.createBrickWidgets();
+            cursedBelt.createBrickWidgets();
+            if (oHeldItem.isEmpty()) {
+                createNewBookWidgets(menu.getBricks());
+            }
+        }
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -224,7 +238,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         bookGridWidgets.clear();
     }
 
-    private void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {
+    public void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {
         removeBookWidgets();
         random.setSeed(bricks.hashCode());
         boolean[][] occupied = new boolean[3][6];

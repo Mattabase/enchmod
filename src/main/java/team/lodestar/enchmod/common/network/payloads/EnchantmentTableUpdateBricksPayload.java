@@ -38,7 +38,7 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
             accessor.setBricks(bricks);
         }
         if (Minecraft.getInstance().screen instanceof NewEnchantingTableScreen screen) {
-            screen.updateBricks(bricks);
+            screen.createNewBookWidgets(bricks);
         }
     }
 

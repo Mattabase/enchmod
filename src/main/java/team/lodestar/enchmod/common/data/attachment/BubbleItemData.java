@@ -50,6 +50,7 @@ public class BubbleItemData {
         age++;
         if (age >= lifetime) {
             shouldPop = true;
+            setDirty(true);
         }
     }
 
