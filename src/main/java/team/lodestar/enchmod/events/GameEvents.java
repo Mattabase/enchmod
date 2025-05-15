@@ -1,6 +1,6 @@
 package team.lodestar.enchmod.events;
 
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
@@ -49,12 +49,12 @@ public class GameEvents {
         ThornsHandler.spawnParticle(event);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void getEnchantLevel(GetEnchantmentLevelEvent event) {
         EnchantmentLookupHandler.enchantmentInfoRequested(event);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void enchantItemEvent(PlayerEnchantItemEvent event) {
         EnchantmentLookupHandler.redirectEnchantmentInfo(event);
     }
