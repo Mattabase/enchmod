@@ -30,7 +30,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     }
 
     private int getScroll() {
-        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaTicks();
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
         float scrollFac = Mth.lerp(partial, prevSmoothScrollFac, smoothScrollFac);
         int fullWidth = 0;
         for (Optional<BrickWidget> entry : getBrickWidgets()) {
@@ -76,10 +76,12 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge + getWidth() - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
 
         executeForEachBrick(b -> {
-            var brick = b.brick();
+            b.relativeX = -scroll;
+
+            var brick = b.brick;
             int width = brick.shapeType().getWidthInPixels();
-            int x = b.x();
-            int y = b.y();
+            int x = b.getX();
+            int y = b.getY();
             boolean isHeld = b.isHeld(this);
             boolean isFocused = b.isFocused(pMouseX, pMouseY);
             boolean canGrabBrick = screen.heldWidget == null;
@@ -99,25 +101,25 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             }
             return null;
         });
-        renderInsertionCursor(guiGraphics, pMouseX, pMouseY, partial);
+        renderInsertionCursor(guiGraphics, pMouseX, pMouseY, scroll);
     }
 
-    public void renderInsertionCursor(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
+    public void renderInsertionCursor(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, int scroll) {
         int insertionIndex = getInsertionIndex(pMouseX, pMouseY);
         if (insertionIndex == -1) {
             return;
         }
         if (isHoveredOrFocused() && screen.heldWidget != null) {
-            int cursorOffset = -7;
+            int cursorOffset = -8;
             for (Optional<BrickWidget> entry : getBrickWidgets()) {
                 if (entry.isPresent()) {
-                    if (entry.get().index() >= insertionIndex) {
+                    if (entry.get().index >= insertionIndex) {
                         break;
                     }
                 }
                 cursorOffset += entry.map(BrickWidget::getWidthAndOffset).orElse(0);
             }
-            guiGraphics.blitSprite(BRICK_INSERT_CURSOR, getX() + cursorOffset, getY() + 1, 16, 16);
+            guiGraphics.blitSprite(BRICK_INSERT_CURSOR, getX() + cursorOffset - scroll, getY() + 1, 16, 16);
         }
     }
 

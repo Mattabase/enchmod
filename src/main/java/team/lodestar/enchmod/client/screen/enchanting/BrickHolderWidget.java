@@ -63,7 +63,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public int getFocusedIndex(int mouseX, int mouseY) {
         return executeForEachBrick(b -> {
             if (b.isFocused(mouseX, mouseY)) {
-                return b.index();
+                return b.index;
             }
             return null;
         }).orElse(-1);
@@ -72,13 +72,13 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public int getInsertionIndex(int mouseX, int mouseY) {
         Optional<Integer> index = executeForEachBrick(b -> {
             if (b.isFocused(mouseX, mouseY, 8)) {
-                boolean right = mouseX > b.x + (b.brick().shapeType().getWidthInPixels() * 0.7f);
-                return b.index() + (right ? 1 : 0);
+                boolean right = mouseX > b.getX() + (b.brick.shapeType().getWidthInPixels() * 0.7f);
+                return b.index + (right ? 1 : 0);
             }
             return null;
         });
         if (index.isEmpty() && !getBrickWidgets().isEmpty()) {
-            index = getBrickWidgets().getLast().map(b -> b.index() +1);
+            index = getBrickWidgets().getLast().map(b -> b.index +1);
         }
         return index.orElse(-1);
     }
@@ -118,15 +118,29 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     }
 
     //Shhh, I'm not an actual Widget, but don't tell anyone okay?
-    public record BrickWidget(EnchantmentBrick brick, int index, int x, int y) {
+    public static class BrickWidget {
+
+        public final EnchantmentBrick brick;
+        public final int index;
+        private final int x;
+        private final int y;
+        public int relativeX = 0;
+        public int relativeY = 0;
+
+        public BrickWidget(EnchantmentBrick brick, int index, int x, int y) {
+            this.brick = brick;
+            this.index = index;
+            this.x = x;
+            this.y = y;
+        }
 
         public boolean isFocused(int mouseX, int mouseY) {
-            return NewEnchantingTableScreen.isHovering(mouseX, mouseY, x, y, brick.shapeType().getWidthInPixels(), 16);
+            return NewEnchantingTableScreen.isHovering(mouseX, mouseY, getX(), getY(), brick.shapeType().getWidthInPixels(), 16);
         }
 
         //This method could be more exact
         public boolean isFocused(int mouseX, int mouseY, int extraSpace) {
-            return NewEnchantingTableScreen.isHovering(mouseX, mouseY, x-extraSpace/2, y-4, brick.shapeType().getWidthInPixels()+extraSpace, 24);
+            return NewEnchantingTableScreen.isHovering(mouseX, mouseY, getX()-extraSpace/2, getY()-4, brick.shapeType().getWidthInPixels()+extraSpace, 24);
         }
 
         public boolean isHeld(EnchantmentBeltWidget widget) {
@@ -139,6 +153,14 @@ public abstract class BrickHolderWidget extends AbstractWidget {
 
         public int getWidthAndOffset() {
             return getWidth() + 2;
+        }
+
+        public int getX() {
+            return x + relativeX;
+        }
+
+        public int getY() {
+            return y + relativeY;
         }
     }
 }
