@@ -104,7 +104,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
     public void renderInsertionCursor(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
         int insertionIndex = getInsertionIndex(pMouseX, pMouseY);
-        if (insertionIndex == -1 || insertionIndex >= EnchantmentBrickDataComponent.MAX_SLOTS) {
+        if (insertionIndex == -1) {
             return;
         }
         if (isHoveredOrFocused() && screen.heldWidget != null) {
