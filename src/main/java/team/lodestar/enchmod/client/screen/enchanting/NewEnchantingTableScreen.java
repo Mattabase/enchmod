@@ -115,7 +115,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
         if (heldWidget != null) {
-            var brick = heldWidget.brick();
+            var brick = heldWidget.brick;
             int width = brick.shapeType().getWidthInPixels();
             int x = pMouseX - (width / 2);
             int y = pMouseY - 10;
