@@ -40,7 +40,13 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     }
 
     @Override
-    public void setBrickPosition(@Nullable EnchantmentBrick previousBrick, AtomicInteger x, AtomicInteger y, int index) {
+    public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
+        ItemStack stack = screen.getMenu().getEnchantItemSlot().getItem();
+        return stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY).entries();
+    }
+
+    @Override
+    public void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
         if (previousBrick != null) {
             int width = previousBrick.shapeType().getWidthInPixels();
             x.set(x.get() + width + 2);
@@ -75,6 +81,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
         blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge + getWidth() - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
 
+        //TODO: abstract this to a method in BrickHolderWidget
         executeForEachBrick(b -> {
             b.relativeX = -scroll;
 
@@ -87,9 +94,9 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             boolean canGrabBrick = screen.heldWidget == null;
 
             if (isHeld) {
-                y -= 3;
-            } else if (canGrabBrick && isFocused) {
                 y -= 2;
+            } else if (canGrabBrick && isFocused) {
+                y -= 1;
             }
             blitSpriteCropped(guiGraphics, brick.icon(), x, y, width, 16, leftEdge + 1, rightEdge - 1);
             if (isFocused && canGrabBrick) {

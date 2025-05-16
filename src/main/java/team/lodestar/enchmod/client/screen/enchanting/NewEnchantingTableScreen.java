@@ -5,7 +5,6 @@ import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import team.lodestar.enchmod.Config;
@@ -13,7 +12,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
-import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
+import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
@@ -45,15 +44,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             Component.translatable("enchmod.container.enchant.reroll"),
             Component.translatable("enchmod.container.enchant.reroll.bookshelves")
     );
-    private static final RandomSource random = RandomSource.create();
 
-    private final Button upgradeButton;
-    private final Button rerollButton;
-    private final List<AbstractWidget> bookGridWidgets = new ArrayList<>();
-    private final Deque<AbstractWidget> lastClickedBricks = new ArrayDeque<>();
 
-    private final EnchantmentBeltWidget enchantmentBelt;
-    private final EnchantmentBeltWidget cursedBelt;
+    private Button upgradeButton;
+    private Button rerollButton;
+
+    private EnchantmentBookWidget enchantmentBook;
+    private EnchantmentBeltWidget enchantmentBelt;
+    private EnchantmentBeltWidget cursedBelt;
 
     protected ItemStack heldItem = ItemStack.EMPTY;
 
@@ -67,23 +65,25 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         imageWidth = 176;
         imageHeight = 242;
         inventoryLabelY = 149;
+    }
 
-        enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(
-                this,
-                0,
-                0
-        ));
-        cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(
-                this,
-                0,
-                0)
-        );
+    @Override
+    protected void init() {
+        super.init();
+        var itemSlot = menu.getEnchantItemSlot();
+        var lapisSlot = menu.getLapisSlot();
+        int beltX = leftPos + 7;
+        int beltY = itemSlot.y;
+
+        enchantmentBook = addRenderableWidget(new EnchantmentBookWidget(this, leftPos + 22, topPos + 15));
+        enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, beltX, topPos + beltY + 18));
+        cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(this, beltX, topPos + beltY + 36));
 
         upgradeButton = addRenderableWidget(new TooltipImageButton(
                 this,
                 UPGRADE_SLOT_TOOLTIP,
                 0,
-                0,
+                topPos + itemSlot.y + 18,
                 18,
                 18,
                 UPGRADE_BUTTON_SPRITES,
@@ -92,22 +92,49 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         rerollButton = addRenderableWidget(new TooltipImageButton(
                 this,
                 REROLL_SLOT_TOOLTIP,
-                0,
-                0,
+                leftPos + lapisSlot.x + 19,
+                topPos + lapisSlot.y,
                 18,
                 18,
                 REROLL_BUTTON_SPRITES,
                 this::rerollButtonClicked
         ));
-
-        //TODO: this doesn't appear to work, at least not fully
-        containerTick(); // tick the screen once, otherwise we get a single frame where everything looks out of place
+        createNewBookWidgets(menu.getBricks());
+        containerTick();
     }
 
     @Override
-    protected void init() {
-        super.init();
-        createNewBookWidgets(menu.getBricks());
+    protected void containerTick() {
+        //TODO: This method is a mess! Sobs
+        var itemSlot = menu.getEnchantItemSlot();
+        var lapisSlot = menu.getLapisSlot();
+        boolean hasItem = itemSlot.hasItem();
+        boolean hasLapis = lapisSlot.hasItem();
+        lapisSlot.setActive(hasItem);
+
+        upgradeButton.setFocused(false);
+        rerollButton.setFocused(false);
+        enchantmentBook.setFocused(hasItem);
+        enchantmentBelt.setFocused(false);
+        cursedBelt.setFocused(false);
+
+        var bricks = itemSlot.getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        upgradeButton.active = hasItem && bricks.capacity() < EnchantmentBrickDataComponent.MAX_SLOTS;
+        upgradeButton.visible = upgradeButton.active;
+
+        upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
+
+        rerollButton.visible = hasLapis;
+
+        enchantmentBelt.tick();
+        cursedBelt.tick();
+
+        var oldHeldItem = heldItem;
+        heldItem = menu.getEnchantItemSlot().getItem();
+        if (heldItem != oldHeldItem) {
+            enchantmentBelt.updateBrickWidgets();
+            cursedBelt.updateBrickWidgets();
+        }
     }
 
     @Override
@@ -144,50 +171,11 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             graphics.blitSprite(BOOK_OPEN_TEXTURE, leftPos + 22, topPos + 15, 132, 69);
         } else {
             graphics.blitSprite(BOOK_CLOSED_TEXTURE, leftPos + 53, topPos + 17, 69, 71);
-            removeBookWidgets();
         }
     }
 
-    @Override
-    protected void containerTick() {
-        menu.getLapisSlot().setActive(menu.getEnchantItemSlot().hasItem());
-
-        var bricks = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(null, 0));
-        upgradeButton.setFocused(false);
-        upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && bricks.capacity() < EnchantmentBrickDataComponent.MAX_SLOTS;
-        upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
-        upgradeButton.setY(topPos + menu.getEnchantItemSlot().y + 18);
-
-        rerollButton.setFocused(false);
-        rerollButton.visible = menu.getLapisSlot().isActive();
-        rerollButton.active = rerollButton.visible && menu.getLapisSlot().hasItem();
-        rerollButton.setX(leftPos + menu.getLapisSlot().x + 19);
-        rerollButton.setY(topPos + menu.getLapisSlot().y);
-
-        enchantmentBelt.setFocused(false);
-        enchantmentBelt.setX(leftPos + 7);
-        enchantmentBelt.setY(topPos + menu.getEnchantItemSlot().y + 18);
-        enchantmentBelt.tick();
-
-        cursedBelt.setFocused(false);
-        cursedBelt.setX(leftPos + 7);
-        cursedBelt.setY(topPos + menu.getEnchantItemSlot().y + 36);
-        cursedBelt.tick();
-
-        updateBelts();
-    }
-
-    public void updateBelts() {
-        var oHeldItem = heldItem;
-        heldItem = menu.getEnchantItemSlot().getItem();
-        if (heldItem != oHeldItem) {
-            //TODO: we should keep a list of all BrickHolderWidgets and just iterate over it and call createBrickWidgets
-            enchantmentBelt.createBrickWidgets();
-            cursedBelt.createBrickWidgets();
-            if (oHeldItem.isEmpty()) { //TODO: replace this with a serverside packet behavior
-                createNewBookWidgets(menu.getBricks());
-            }
-        }
+    public void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {
+        enchantmentBook.setBricks(bricks);
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -198,13 +186,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     @SuppressWarnings("DataFlowIssue")
     private void rerollButtonClicked(Button button) {
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.REROLL_BUTTON);
-    }
-
-    @SuppressWarnings("DataFlowIssue")
-    private void enchantBrickClicked(int row, Button brickButton) {
-        // first 2 buttons are reserved, so handle 2 + row
-        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 2 + row);
-        lastClickedBricks.push(brickButton);
     }
 
     private void renderItemExperienceBar(GuiGraphics graphics) {
@@ -229,119 +210,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     public void renderTooltipLater(GuiGraphics guiGraphics, List<Component> components, int x, int y) {
         tooltipDraw = () -> guiGraphics.renderTooltip(font, components, Optional.empty(), x, y);
-    }
-
-    private void removeBookWidgets() {
-        for (AbstractWidget widget : bookGridWidgets)
-            removeWidget(widget);
-
-        bookGridWidgets.clear();
-    }
-
-    public void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {
-        removeBookWidgets();
-        random.setSeed(bricks.hashCode());
-        boolean[][] occupied = new boolean[3][6];
-
-        for (int i = 0; i < bricks.size(); i++) {
-            Optional<EnchantmentBrick> optional = bricks.get(i);
-            if (optional.isEmpty()) {
-                continue;
-            }
-            EnchantmentBrick enchantmentBrick = optional.get();
-            int x = leftPos + (i < 3 ? 29 : 95);
-            int y = topPos + 21 + (i % 3) * 18;
-
-            int offset = random.nextInt(0, 1 + (EnchantmentBrick.MAX_WIDTH - enchantmentBrick.shapeType().getWidthInSlots()));
-
-
-
-            for (int j = offset; j < offset + enchantmentBrick.shapeType().getWidthInSlots(); j++)
-                occupied[i % 3][j + (i < 3 ? 0 : 3)] = true;
-
-            x += 18 * offset;
-
-            int finalI = i;
-            bookGridWidgets.add(
-                    new EnchantmentBrickButton(
-                            this, enchantmentBrick, x, y,
-                            button -> enchantBrickClicked(finalI, button)
-                    )
-            );
-        }
-        random.setSeed(Arrays.deepHashCode(occupied));
-        fillWithScribbles(occupied);
-
-        for (AbstractWidget widget : bookGridWidgets)
-            addRenderableWidget(widget);
-    }
-
-    private void fillWithScribbles(boolean[][] occupied) {
-        int attempts = random.nextInt(15, 30);
-        boolean[] rowHasDoodle = new boolean[6];
-
-        outerLoop:
-        for (int i = 0; i < attempts; i++) {
-            int y = random.nextInt(3);
-            int roll = random.nextInt(10);
-
-            if (roll < 2) {
-                int width = random.nextInt(1, 3);
-                int x = switch (width) {
-                    case 1 -> new int[] { 0, 2, 3, 5 }[random.nextInt(4)];
-                    case 2 -> new int[] { 0, 1, 3, 4 }[random.nextInt(4)];
-                    case 3 -> random.nextBoolean() ? 0 : 3;
-                    default -> throw new IllegalStateException("Illegal width: " + width);
-                };
-
-                int doodleIndex = (x < 3 ? 0 : 3) + y;
-                if (rowHasDoodle[doodleIndex])
-                    continue;
-
-                for (int j = x; j < x + width; j++) {
-                    if (j >= 6 || occupied[y][j])
-                        continue outerLoop;
-                }
-
-                for (int j = x; j < x + width; j++)
-                    occupied[y][j] = true;
-
-                rowHasDoodle[doodleIndex] = true;
-                bookGridWidgets.add(new DoodleWidget(
-                    leftPos + (x < 3 ? 29 : 95) + (x % 3) * 18,
-                    topPos + 21 + y * 18,
-                    width * 18,
-                    16,
-                    width
-                ));
-            }
-            else {
-                int x = random.nextInt(6);
-                if (occupied[y][x])
-                    continue;
-
-                occupied[y][x] = true;
-
-                bookGridWidgets.add(new RuneScribbleWidget(
-                    leftPos + 1 + (x < 3 ? 29 : 95) + (x % 3) * 18,
-                    topPos + 22 + y * 18,
-                    width * 18,
-                    16
-                ));
-            }
-        }
-
-        for (int y = 0; y < occupied.length; y++) {
-            for (int x = 0; x < occupied[y].length; x++) {
-                if (occupied[y][x])
-                    continue;
-
-                ImageWidget empty = ImageWidget.sprite(16, 16, EMPTY_SCRIBBLE_TEXTURE);
-                empty.setX(leftPos + (x < 3 ? 29 : 95) + (x % 3) * 18);
-                empty.setY(topPos + 21 + y * 18);
-                bookGridWidgets.add(empty);
-            }
-        }
     }
 
     public static boolean isHovering(int mouseX, int mouseY, int posX, int posY, int width, int height) {

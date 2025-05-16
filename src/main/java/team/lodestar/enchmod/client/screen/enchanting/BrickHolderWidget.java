@@ -4,7 +4,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
-import team.lodestar.enchmod.registry.*;
 
 import javax.annotation.*;
 import java.util.*;
@@ -22,34 +21,37 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         this.screen = screen;
     }
 
-    public void createBrickWidgets() {
+    public void updateBrickWidgets() {
         brickWidgets.clear();
-        var data = screen.getMenu().getEnchantItemSlot().getItem().get(ModDataComponents.ENCHANTMENT_BRICKS);
-        if (data != null) {
-            var itemBricks = data.entries();
-            AtomicInteger brickX = new AtomicInteger(getX());
-            AtomicInteger brickY = new AtomicInteger(getX());
-            EnchantmentBrick previousBrick = null;
-            for (int i = 0; i < itemBricks.size(); i++) {
-                Optional<EnchantmentBrick> entry = itemBricks.get(i);
-                if (entry.isEmpty()) {
-                    continue;
-                }
-                var brick = entry.get();
-                setBrickPosition(previousBrick, brickX, brickY, i);
-                brickWidgets.add(Optional.of(new BrickWidget(brick, i, brickX.get(), brickY.get())));
-                previousBrick = brick;
+        var itemBricks = getEnchantmentBricks();
+        if (itemBricks.isEmpty()) {
+            return;
+        }
+        AtomicInteger brickX = new AtomicInteger(getX());
+        AtomicInteger brickY = new AtomicInteger(getX());
+        EnchantmentBrick previousBrick = null;
+        for (int i = 0; i < itemBricks.size(); i++) {
+            Optional<EnchantmentBrick> entry = itemBricks.get(i);
+            if (entry.isEmpty()) {
+                brickWidgets.add(Optional.empty());
+                continue;
             }
+            var brick = entry.get();
+            setBrickPosition(previousBrick, brick, brickX, brickY, i);
+            brickWidgets.add(Optional.of(new BrickWidget(brick, i, brickX.get(), brickY.get())));
+            previousBrick = brick;
         }
     }
 
-    public abstract void setBrickPosition(@Nullable EnchantmentBrick previousBrick, AtomicInteger x, AtomicInteger y, int index);
+    protected abstract List<Optional<EnchantmentBrick>> getEnchantmentBricks();
 
-    public List<Optional<BrickWidget>> getBrickWidgets() {
+    protected abstract void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index);
+
+    protected final List<Optional<BrickWidget>> getBrickWidgets() {
         return brickWidgets;
     }
 
-    public <R> Optional<R> executeForEachBrick(BrickAction<R> action) {
+    protected <R> Optional<R> executeForEachBrick(BrickAction<R> action) {
         List<Optional<BrickWidget>> bricks = getBrickWidgets();
         for (Optional<BrickWidget> storedBrick : bricks) {
             final Optional<R> result = storedBrick.map(action::apply);
@@ -69,7 +71,8 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         }).orElse(-1);
     }
 
-    public int getInsertionIndex(int mouseX, int mouseY) {
+    protected int getInsertionIndex(int mouseX, int mouseY) {
+        //TODO: this goes into the belt widget
         Optional<Integer> index = executeForEachBrick(b -> {
             if (b.isFocused(mouseX, mouseY, 8)) {
                 boolean right = mouseX > b.getX() + (b.brick.shapeType().getWidthInPixels() * 0.7f);
@@ -83,7 +86,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         return index.orElse(-1);
     }
 
-    public boolean trySelectBrick(int mouseX, int mouseY) {
+    protected boolean trySelectBrick(int mouseX, int mouseY) {
         int focusedBrick = getFocusedIndex(mouseX, mouseY);
         if (focusedBrick != -1) {
             selectBrick(focusedBrick);
@@ -92,7 +95,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         return false;
     }
 
-    public void selectBrick(int index) {
+    protected void selectBrick(int index) {
         if (index >= 0 && index < getBrickWidgets().size()) {
             selectedBrick = index;
             screen.heldWidget = getBrickWidgets().get(selectedBrick).orElse(null);
@@ -143,7 +146,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             return NewEnchantingTableScreen.isHovering(mouseX, mouseY, getX()-extraSpace/2, getY()-4, brick.shapeType().getWidthInPixels()+extraSpace, 24);
         }
 
-        public boolean isHeld(EnchantmentBeltWidget widget) {
+        public boolean isHeld(BrickHolderWidget widget) {
             return equals(widget.screen.heldWidget);
         }
 
