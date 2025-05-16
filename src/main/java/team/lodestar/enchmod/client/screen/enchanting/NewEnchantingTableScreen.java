@@ -117,7 +117,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         if (heldWidget != null) {
             var brick = heldWidget.brick;
             int width = brick.shapeType().getWidthInPixels();
-            int x = pMouseX - (width / 2);
+            int x = pMouseX - 8;
             int y = pMouseY - 10;
             graphics.blitSprite(brick.icon(), x, y, width, 16);
             graphics.blitSprite(brick.shapeType().getHighlightTexture(), x, y, width, 16);
@@ -156,7 +156,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         upgradeButton.setFocused(false);
         upgradeButton.active = upgradeButton.visible = menu.getEnchantItemSlot().hasItem() && bricks.capacity() < EnchantmentBrickDataComponent.MAX_SLOTS;
         upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
-        upgradeButton.setY(topPos + menu.getEnchantItemSlot().y + 27);
+        upgradeButton.setY(topPos + menu.getEnchantItemSlot().y + 18);
 
         rerollButton.setFocused(false);
         rerollButton.visible = menu.getLapisSlot().isActive();

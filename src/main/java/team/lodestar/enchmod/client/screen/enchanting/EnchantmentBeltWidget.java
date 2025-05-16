@@ -110,7 +110,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             return;
         }
         if (isHoveredOrFocused() && screen.heldWidget != null) {
-            int cursorOffset = -8;
+            int cursorOffset = -16;
             for (Optional<BrickWidget> entry : getBrickWidgets()) {
                 if (entry.isPresent()) {
                     if (entry.get().index >= insertionIndex) {
@@ -119,7 +119,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
                 }
                 cursorOffset += entry.map(BrickWidget::getWidthAndOffset).orElse(0);
             }
-            guiGraphics.blitSprite(BRICK_INSERT_CURSOR, getX() + cursorOffset - scroll, getY() + 1, 16, 16);
+            guiGraphics.blitSprite(BRICK_INSERT_CURSOR, getX() + cursorOffset - scroll, getY() - 7, 32, 32);
         }
     }
 
