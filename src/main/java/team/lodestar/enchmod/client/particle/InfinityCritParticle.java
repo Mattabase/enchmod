@@ -10,9 +10,10 @@ public class InfinityCritParticle extends CritParticle {
     protected InfinityCritParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
         float f = (float)(Math.random() * 0.2F + 0.8F);
-        this.rCol = f;
-        this.gCol = f;
-        this.bCol = f;
+        rCol = f;
+        gCol = f;
+        bCol = f;
+        alpha = 0.9f;
     }
 
 
@@ -24,6 +25,11 @@ public class InfinityCritParticle extends CritParticle {
         rCol = rCol * 0.94f;
         gCol = gColCache * 0.96f;
         bCol = bColCache;
+        alpha *= 0.92f;
+    }
+    @Override
+    public ParticleRenderType getRenderType() {
+        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
 
