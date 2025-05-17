@@ -1,5 +1,5 @@
 {
   "enchantment" : "enchmod:forward_strike",
-  "size" : "small",
+  "size" : "medium",
   "texture" : "enchmod:enchant/forward_strike"
 }

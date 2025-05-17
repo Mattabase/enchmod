@@ -27,6 +27,7 @@ public class EnchMod
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModEntityTypes.ENTITY_TYPES.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);
+        ModMobEffectTypes.EFFECT_TYPES.register(modEventBus);
         ModParticleTypes.PARTICLES.register(modEventBus);
         ModSoundEvents.SOUNDS.register(modEventBus);
         ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);

@@ -8,8 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import team.lodestar.enchmod.common.network.effects.RecoilPulseParticleEffect;
-import team.lodestar.enchmod.common.enchanting.components.RecoilComponent;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.enchant.*;
 
 import java.awt.*;
 
@@ -31,8 +31,8 @@ public class RecoilHandler {
         }
     }
 
-    public static void applyRecoil(ServerLevel level, ItemStack firedFromWeapon, LivingEntity entity) {
-        float recoilValue = RecoilComponent.getRecoilValue(level, firedFromWeapon, entity);
+    public static void applyRecoil(ServerLevel level, ItemStack bow, LivingEntity entity) {
+        float recoilValue = EnchantmentComponentHandler.collectEnchantmentValue(ModEnchantmentComponents.RECOIL.get(), level, entity, bow);
         if (recoilValue > 0) {
             float f = (float) Math.sqrt(recoilValue * 1.5f) * (-0.5F);
             float yRot = entity.getYRot();

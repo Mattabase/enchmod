@@ -67,7 +67,7 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
         if (definition.maxLevel() == 1)
             return unknownLarge(enchantment);
 
-        if (definition.weight() >= 5)
+        if (definition.maxLevel() >= 4)
             return unknownSmall(enchantment);
         else
             return unknownMedium(enchantment);

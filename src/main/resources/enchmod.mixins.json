@@ -11,7 +11,8 @@
     "ItemStackMixin",
     "PlayerMixin",
     "ProjectileWeaponItemMixin",
-    "ServerEntityMixin"
+    "ServerEntityMixin",
+    "ServerPlayerMixin"
   ],
   "client": [
     "client.ItemEntityRendererMixin"

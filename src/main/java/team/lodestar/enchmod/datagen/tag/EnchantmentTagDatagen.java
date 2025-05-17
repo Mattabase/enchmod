@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.data.tag;
+package team.lodestar.enchmod.datagen.tag;
 
 import net.minecraft.core.HolderLookup.*;
 import net.minecraft.data.*;
@@ -21,13 +21,13 @@ public class EnchantmentTagDatagen extends EnchantmentTagsProvider {
         tag(EnchantmentTags.NON_TREASURE).add(
                 ModEnchantmentKeys.BUBBLE_PRESERVATION,
                 ModEnchantmentKeys.REACH, ModEnchantmentKeys.IRON_STANCE,
-                ModEnchantmentKeys.FORWARD_STRIKE,
+                ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.FORWARD_STRIKE,
                 ModEnchantmentKeys.ARROW_RECOVERY, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
         );
         tag(EnchantmentTags.IN_ENCHANTING_TABLE).add(
                 ModEnchantmentKeys.BUBBLE_PRESERVATION,
                 ModEnchantmentKeys.REACH, ModEnchantmentKeys.IRON_STANCE,
-                ModEnchantmentKeys.FORWARD_STRIKE,
+                ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.FORWARD_STRIKE,
                 ModEnchantmentKeys.ARROW_RECOVERY, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
         );
     }

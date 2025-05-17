@@ -1,0 +1,15 @@
+package team.lodestar.enchmod.registry;
+
+import net.minecraft.core.registries.*;
+import net.minecraft.world.effect.*;
+import net.neoforged.neoforge.registries.*;
+import team.lodestar.enchmod.*;
+import team.lodestar.enchmod.common.effect.*;
+
+public class ModMobEffectTypes {
+
+    public static final DeferredRegister<MobEffect> EFFECT_TYPES = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, EnchMod.MOD_ID);
+
+    //Aura
+    public static final DeferredHolder<MobEffect, MobEffect> FRENZY = EFFECT_TYPES.register("frenzy", FrenzyEffect::new);
+}

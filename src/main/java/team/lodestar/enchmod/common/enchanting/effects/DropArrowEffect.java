@@ -2,16 +2,13 @@ package team.lodestar.enchmod.common.enchanting.effects;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
-import net.minecraft.core.component.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.entity.projectile.*;
-import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.phys.*;
-import team.lodestar.enchmod.common.enchanting.components.*;
 import team.lodestar.enchmod.core.handlers.*;
 
 public record DropArrowEffect(LevelBasedValue chance) implements EnchantmentEntityEffect {
@@ -31,7 +28,7 @@ public record DropArrowEffect(LevelBasedValue chance) implements EnchantmentEnti
                     var bow = arrow.firedFromWeapon;
                     if (arrow.getOwner() instanceof LivingEntity owner && bow != null) {
                         //Uniquely triggers the drop spawned component, activating effects such as Bubble Preservation
-                        DropSpawnedComponent.onDropSpawn(level, drop, owner, bow);
+                        EnchantmentComponentHandler.onDropSpawn(level, drop, owner, bow);
                     }
                     level.addFreshEntity(drop);
                 }

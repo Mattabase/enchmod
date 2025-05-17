@@ -7,17 +7,13 @@ import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.event.entity.living.*;
-import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
-import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
+import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.*;
-import team.lodestar.enchmod.common.enchanting.components.DropSpawnedComponent;
-import team.lodestar.enchmod.common.enchanting.components.OnShootComponent;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -45,7 +41,6 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void postDamage(LivingDamageEvent.Post event) {
-        ForwardStrikeHandler.spawnParticle(event);
         ThornsHandler.spawnParticle(event);
     }
 
@@ -55,7 +50,7 @@ public class GameEvents {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void enchantItemEvent(PlayerEnchantItemEvent event) {
+    public static void enchantItem(PlayerEnchantItemEvent event) {
         EnchantmentLookupHandler.redirectEnchantmentInfo(event);
     }
 
@@ -65,8 +60,13 @@ public class GameEvents {
     }
 
     @SubscribeEvent
+    public static void criticalHit(CriticalHitEvent event) {
+        EnchantmentComponentHandler.handleCrit(event);
+    }
+
+    @SubscribeEvent
     public static void arrowLoose(ArrowLooseEvent event) {
-        OnShootComponent.handleOnShoot(event);
+        EnchantmentComponentHandler.handleArrowLoose(event);
         RecoilHandler.handleRecoil(event);
     }
 
@@ -88,11 +88,11 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void blockDrops(BlockDropsEvent event) {
-        DropSpawnedComponent.handleBlockDropSpawn(event);
+        EnchantmentComponentHandler.handleBlockDrops(event);
     }
 
     @SubscribeEvent
     public static void livingDeath(LivingDropsEvent event) {
-        DropSpawnedComponent.handleMobDropSpawn(event);
+        EnchantmentComponentHandler.handleMobDrops(event);
     }
 }

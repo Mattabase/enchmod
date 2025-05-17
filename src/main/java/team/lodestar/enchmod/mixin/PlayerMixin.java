@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.mixin;
 
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -11,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.core.handlers.*;
 
 import java.util.Optional;
@@ -35,10 +33,10 @@ public class PlayerMixin {
         enchMod$target = target;
     }
 
-    @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
-    private DamageSource enchMod$attack(DamageSource pSource) {
+    @Inject(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getAttributeValue(Lnet/minecraft/core/Holder;)D", ordinal = 1))
+    private void enchMod$attack(Entity target, CallbackInfo ci) {
         Player player = (Player) (Object) this;
-        return ForwardStrikeHandler.modifyDamageSource(player, pSource);
+        ForwardStrikeHandler.spawnParticle(player, target);
     }
 
     @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))

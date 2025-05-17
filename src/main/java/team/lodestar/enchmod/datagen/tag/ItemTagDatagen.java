@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.data.tag;
+package team.lodestar.enchmod.datagen.tag;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
@@ -35,8 +35,11 @@ public class ItemTagDatagen extends ItemTagsProvider {
                 .addTags(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
 
+        tag(ModTags.ItemTags.FRENZY_ENCHANTABLE)
+                .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
+                .addTag(ItemTags.AXES);
         tag(ModTags.ItemTags.FORWARD_STRIKE_ENCHANTABLE)
-                .addTag(ItemTags.TRIDENT_ENCHANTABLE);
+                .addTag(ItemTags.SWORD_ENCHANTABLE).addTag(ItemTags.TRIDENT_ENCHANTABLE);
 
 
         tag(ModTags.ItemTags.ARROW_RECOVERY_ENCHANTABLE)

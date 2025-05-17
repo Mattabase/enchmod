@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.data;
+package team.lodestar.enchmod.datagen;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;

@@ -1,11 +1,12 @@
 package team.lodestar.enchmod.registry.client;
 
-import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.particle.*;
 import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
 
 public class ModParticleTypes {
@@ -17,11 +18,20 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RECOIL_PULSE_SIDE = PARTICLES.register("recoil_pulse_side", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RICOCHET_BOUNCE = PARTICLES.register("ricochet_bounce", LodestoneWorldParticleType::new);
 
+    public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit", false);
+
+    private static DeferredHolder<ParticleType<?>, SimpleParticleType> register(String key, boolean overrideLimiter) {
+        return PARTICLES.register(key, ()->new SimpleParticleType(overrideLimiter));
+    }
+
     public static class ClientOnly {
         public static void registerParticleFactory(RegisterParticleProvidersEvent event) {
             for (DeferredHolder<ParticleType<?>, ? extends ParticleType<?>> entry : PARTICLES.getEntries()) {
-                event.registerSpriteSet((LodestoneWorldParticleType)entry.get(), LodestoneWorldParticleType.Factory::new);
+                if (entry.get() instanceof LodestoneWorldParticleType worldParticleType) {
+                    event.registerSpriteSet(worldParticleType, LodestoneWorldParticleType.Factory::new);
+                }
             }
+            event.registerSpriteSet(FRENZY_CRIT.get(), FrenzyCritParticle.Provider::new);
         }
     }
 }

@@ -1,4 +1,5 @@
 {
+  "effect.enchmod.frenzy": "Frenzy",
   "enchantment.enchmod.arrow_recovery": "Snipe",
   "enchantment.enchmod.arrow_recovery.desc": "Arrows that hit a mob are returned to you.",
   "enchantment.enchmod.arrow_recovery.subtext": "Don’t miss.",
@@ -10,7 +11,10 @@
   "enchantment.enchmod.eagles_eye.subtext": "Your arrows feel lighter.",
   "enchantment.enchmod.forward_strike": "Forward Strike",
   "enchantment.enchmod.forward_strike.desc": "Causes damage to enemies behind the main target.",
-  "enchantment.enchmod.forward_strike.subtext": "Jab thrice.",
+  "enchantment.enchmod.forward_strike.subtext": "Jab, not sweep.",
+  "enchantment.enchmod.frenzy": "Frenzy",
+  "enchantment.enchmod.frenzy.desc": "Critical Strikes grant a burst of movement speed.",
+  "enchantment.enchmod.frenzy.subtext": "Feel the flow of combat.",
   "enchantment.enchmod.iron_stance": "Iron Stance",
   "enchantment.enchmod.iron_stance.desc": "Knockback taken is reduced.",
   "enchantment.enchmod.iron_stance.subtext": "Stand your ground.",
@@ -90,5 +94,11 @@
   "enchantment.minecraft.wind_burst.subtext": "Lift-off!",
   "enchmod.container.enchant.reroll": "Stocks new Enchantments to pick from",
   "enchmod.container.enchant.reroll.bookshelves": "Bookshelves Stock More",
-  "enchmod.container.enchant.upgrade": "Adds Enchantment Capacity and Durability"
+  "enchmod.container.enchant.upgrade": "Adds Enchantment Capacity and Durability",
+  "enchmod.subtitle.arrow_bounces": "Arrow bounces",
+  "enchmod.subtitle.enchantment_table_closed": "Enchantment table closed",
+  "enchmod.subtitle.enchantment_table_denies_service": "Enchantment table denies service",
+  "enchmod.subtitle.enchantment_table_opened": "Enchantment table opened",
+  "enchmod.subtitle.enchantments_rerolled": "Enchantments rerolled",
+  "enchmod.subtitle.item_enchantments_upgraded": "Item enchantments upgraded"
 }

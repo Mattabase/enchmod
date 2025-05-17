@@ -1,6 +1,6 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -33,24 +33,15 @@ public class ForwardStrikeHandler {
         }
     }
 
-    public static void spawnParticle(LivingDamageEvent.Post event) {
-        DamageSource source = event.getSource();
-        if (source.getEntity() instanceof ServerPlayer player) {
-            if (player.getAttackStrengthScale(0) <= 0.9f) {
-                return;
-            }
-            Level level = player.level();
+    public static void spawnParticle(Player player, Entity target) {
+        if (player.level() instanceof ServerLevel level) {
             ItemStack weaponItem = player.getWeaponItem();
-            if (!source.is(ModDamageTypeKeys.TRIDENT)) {
-                return;
-            }
             if (getForwardStrikeLevel(level, weaponItem) > 0) {
-                var target = event.getEntity();
                 ModParticleEffectTypes.FORWARD_STRIKE.createEffect(target)
                         .originatesFrom(player)
                         .forwardOffset(3.2f)
                         .upwardOffset(-0.4f)
-                        .spawn(player.serverLevel());
+                        .spawn(level);
             }
         }
     }
@@ -59,10 +50,10 @@ public class ForwardStrikeHandler {
         if (getForwardStrikeLevel(player.level(), player.getWeaponItem()) == 0) {
             return Optional.empty();
         }
-        float scaleBonus = 0.7f + (float)player.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO);
+        float scaleBonus = 0.7f + (float) player.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO);
         var lookAngle = player.getLookAngle();
         var forwardsOffset = lookAngle.scale(scaleBonus);
-        var targetPosition = target.position().add(0, target.getBbHeight()/2f, 0);
+        var targetPosition = target.position().add(0, target.getBbHeight() / 2f, 0);
         var bottomLeft = targetPosition.subtract(1, 1, 1);
         var topRight = targetPosition.add(1, 1, 1);
         AABB forwardStrikeRadius = new AABB(bottomLeft, topRight)
@@ -71,20 +62,7 @@ public class ForwardStrikeHandler {
         return Optional.of(forwardStrikeRadius);
     }
 
-    public static DamageSource modifyDamageSource(Player player, DamageSource source) {
-        if (player.getMainHandItem().is(ItemTags.TRIDENT_ENCHANTABLE)) {
-            return DamageTypeHelper.create(player.level(), ModDamageTypeKeys.TRIDENT, player);
-        }
-        return source;
-    }
-
     public static int getForwardStrikeLevel(Level level, ItemStack stack) {
-        if (stack.is(ItemTags.TRIDENT_ENCHANTABLE)) {
-            EnchantmentBrickDataComponent data = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
-            if (data != null) {
-                return ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.FORWARD_STRIKE, stack);
-            }
-        }
-        return 0;
+        return ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.FORWARD_STRIKE, stack);
     }
 }

@@ -1,8 +1,13 @@
-package team.lodestar.enchmod.data;
+package team.lodestar.enchmod.datagen;
 
+import net.minecraft.core.registries.*;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.registry.*;
+import team.lodestar.lodestone.helpers.*;
+
+import java.util.*;
 
 public class EnchantmentLangDatagen extends LanguageProvider {
 
@@ -12,6 +17,20 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        var sounds = new HashSet<>(ModSoundEvents.SOUNDS.getEntries());
+        var effects = new HashSet<>(ModMobEffectTypes.EFFECT_TYPES.getEntries());
+        sounds.forEach(s -> {
+            String name = correctSoundName(s.getId().getPath()).replaceAll("_", " ");
+            name = name.substring(0, 1).toUpperCase() + name.substring(1);
+            add(EnchMod.MOD_ID + ".subtitle." + s.getId().getPath(), name);
+        });
+
+        effects.forEach(e -> {
+            var name = DataHelper.toTitleCase(makeProperEnglish(e.getId().getPath()), "_");
+            add("effect." + EnchMod.MOD_ID + "." + e.getId().getPath(), name);
+        });
+
+
         add("enchmod.container.enchant.upgrade", "Adds Enchantment Capacity and Durability");
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
@@ -29,9 +48,13 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
         add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");
 
+        add("enchantment.enchmod.frenzy", "Frenzy");
+        add("enchantment.enchmod.frenzy.desc", "Critical Strikes grant a burst of movement speed.");
+        add("enchantment.enchmod.frenzy.subtext", "Feel the flow of combat.");
+
         add("enchantment.enchmod.forward_strike", "Forward Strike");
         add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
-        add("enchantment.enchmod.forward_strike.subtext", "Jab thrice.");
+        add("enchantment.enchmod.forward_strike.subtext", "Jab, not sweep.");
 
         add("enchantment.enchmod.arrow_recovery", "Snipe");
         add("enchantment.enchmod.arrow_recovery.desc", "Arrows that hit a mob are returned to you.");
@@ -132,5 +155,34 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.breach.subtext", "Shatter defences.");
         add("enchantment.minecraft.wind_burst.subtext", "Lift-off!");
         add("enchantment.minecraft.mending.subtext", "Gradual reinforcement.");
+    }
+
+    public String correctSoundName(String name) {
+        if ((name.endsWith("_step"))) {
+            return "footsteps";
+        }
+        if ((name.endsWith("_place"))) {
+            return "block_placed";
+        }
+        if ((name.endsWith("_break"))) {
+            return "block_broken";
+        }
+        if ((name.endsWith("_hit"))) {
+            return "block_breaking";
+        }
+        return name;
+    }
+
+    public String makeProperEnglish(String name) {
+        String[] replacements = new String[]{"ns_", "rs_", "ts_"};
+        String properName = name;
+        for (String replacement : replacements) {
+            int index = properName.indexOf(replacement);
+            if (index != -1) {
+                properName = properName.replaceFirst("s_", "'s_");
+                break;
+            }
+        }
+        return properName;
     }
 }

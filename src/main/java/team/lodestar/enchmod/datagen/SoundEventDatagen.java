@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.data;
+package team.lodestar.enchmod.datagen;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;

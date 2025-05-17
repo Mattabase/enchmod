@@ -17,7 +17,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> REACH = keyOf("reach");
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
 
-    //Trident
+
+    //Weapons
+    public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
 
     //Ranged

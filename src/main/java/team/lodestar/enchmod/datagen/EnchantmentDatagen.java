@@ -1,7 +1,7 @@
-package team.lodestar.enchmod.data;
+package team.lodestar.enchmod.datagen;
 
 import net.minecraft.advancements.critereon.*;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.Registries;
@@ -28,6 +28,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.ModTags;
 import team.lodestar.enchmod.common.enchanting.effects.*;
 import team.lodestar.enchmod.common.enchanting.values.*;
+import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.*;
 
 import java.util.*;
@@ -108,6 +109,31 @@ public class EnchantmentDatagen {
                                 LevelBasedValue.perLevel(0.25F),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
+        );
+
+        register(
+                context,
+                ModEnchantmentKeys.FRENZY,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.FRENZY_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.CRITICAL_HIT.get(),
+                                new ApplyMobEffect(
+                                        HolderSet.direct(ModMobEffectTypes.FRENZY),
+                                        LevelBasedValue.constant(1F),
+                                        LevelBasedValue.perLevel(1F, 0.5F),
+                                        LevelBasedValue.constant(0.0F),
+                                        LevelBasedValue.constant(0.0F)
+                                ))
         );
 
         register(

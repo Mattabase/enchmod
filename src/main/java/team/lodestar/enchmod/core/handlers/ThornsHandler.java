@@ -24,7 +24,7 @@ public class ThornsHandler {
             if (!source.is(DamageTypes.THORNS)) {
                 return;
             }
-            int thornsLevel = getThornsLevel(level, player.getItemBySlot(EquipmentSlot.CHEST));
+            int thornsLevel = ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.THORNS, player.getItemBySlot(EquipmentSlot.CHEST));
             if (thornsLevel > 0) {
                 var target = event.getEntity();
                 ModParticleEffectTypes.THORN.createEffect(target)
@@ -36,13 +36,5 @@ public class ThornsHandler {
                         .spawn(player.serverLevel());
             }
         }
-    }
-
-    public static int getThornsLevel(Level level, ItemStack stack) {
-        EnchantmentBrickDataComponent data = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
-        if (data != null) {
-            return ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.THORNS, stack);
-        }
-        return 0;
     }
 }
