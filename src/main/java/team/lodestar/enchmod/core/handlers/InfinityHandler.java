@@ -3,6 +3,7 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.core.component.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.*;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
@@ -26,15 +27,14 @@ public class InfinityHandler {
 
     public static Optional<InfinityArrow> createInfinityArrow(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit) {
         if (ammo.has(DataComponents.INTANGIBLE_PROJECTILE)) {
-            //TODO: The Infinity check should be present here but only when a config option is enabled and whatnot
-            // Add that config option basically
-//            if (ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.INFINITY, weapon) > 0) {
-                InfinityArrow arrow = new InfinityArrow(level, shooter, ammo.copyWithCount(1), weapon);
-                if (isCrit) {
-                    arrow.setCritArrow(true);
-                }
-                return Optional.of(arrow);
-//            }
+            if (shooter instanceof Player player && player.isCreative()) {
+                return Optional.empty();
+            }
+            InfinityArrow arrow = new InfinityArrow(level, shooter, ammo.copyWithCount(1), weapon);
+            if (isCrit) {
+                arrow.setCritArrow(true);
+            }
+            return Optional.of(arrow);
         }
         return Optional.empty();
     }

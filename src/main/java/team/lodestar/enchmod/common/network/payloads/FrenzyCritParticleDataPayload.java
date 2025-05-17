@@ -5,7 +5,7 @@ import net.minecraft.network.*;
 import net.minecraft.world.entity.*;
 import net.neoforged.api.distmarker.*;
 import net.neoforged.neoforge.network.handling.*;
-import team.lodestar.enchmod.registry.client.*;
+import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.systems.network.*;
 
 public class FrenzyCritParticleDataPayload extends OneSidedPayloadData {

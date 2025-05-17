@@ -1,5 +1,6 @@
-package team.lodestar.enchmod.registry.client;
+package team.lodestar.enchmod.registry;
 
+import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -19,6 +20,7 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RICOCHET_BOUNCE = PARTICLES.register("ricochet_bounce", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit", false);
+    public static DeferredHolder<ParticleType<?>, SimpleParticleType> INFINITY_CRIT = register("infinity_crit", false);
 
     private static DeferredHolder<ParticleType<?>, SimpleParticleType> register(String key, boolean overrideLimiter) {
         return PARTICLES.register(key, ()->new SimpleParticleType(overrideLimiter));
@@ -31,7 +33,8 @@ public class ModParticleTypes {
                     event.registerSpriteSet(worldParticleType, LodestoneWorldParticleType.Factory::new);
                 }
             }
-            event.registerSpriteSet(FRENZY_CRIT.get(), FrenzyCritParticle.Provider::new);
+            event.registerSpriteSet(FRENZY_CRIT.get(), CritParticle.Provider::new);
+            event.registerSpriteSet(INFINITY_CRIT.get(), InfinityCritParticle.Provider::new);
         }
     }
 }

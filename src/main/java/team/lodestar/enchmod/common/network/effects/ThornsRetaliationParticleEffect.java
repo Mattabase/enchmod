@@ -10,7 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.client.WeaponParticleEffects;
-import team.lodestar.enchmod.registry.client.ModParticleTypes;
+import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;

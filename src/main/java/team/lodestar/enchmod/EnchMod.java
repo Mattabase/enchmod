@@ -9,7 +9,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.slf4j.Logger;
 import team.lodestar.enchmod.registry.*;
-import team.lodestar.enchmod.registry.client.*;
 import team.lodestar.enchmod.registry.enchant.*;
 
 @Mod(EnchMod.MOD_ID)

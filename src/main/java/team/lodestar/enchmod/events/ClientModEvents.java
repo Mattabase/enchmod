@@ -6,7 +6,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import team.lodestar.enchmod.client.*;
 import team.lodestar.enchmod.common.data.component.*;
-import team.lodestar.enchmod.registry.client.ModParticleTypes;
+import team.lodestar.enchmod.registry.ModParticleTypes;
 
 @EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class ClientModEvents {

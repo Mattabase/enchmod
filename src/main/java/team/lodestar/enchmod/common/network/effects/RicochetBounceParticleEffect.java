@@ -8,7 +8,7 @@ import net.minecraft.network.codec.*;
 import net.minecraft.util.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
-import team.lodestar.enchmod.registry.client.*;
+import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.systems.easing.*;
 import team.lodestar.lodestone.systems.network.particle.*;
 import team.lodestar.lodestone.systems.particle.*;

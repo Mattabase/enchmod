@@ -6,10 +6,26 @@ import net.minecraft.core.particles.*;
 import net.neoforged.api.distmarker.*;
 
 @OnlyIn(Dist.CLIENT)
-public class FrenzyCritParticle extends CritParticle {
-    protected FrenzyCritParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+public class InfinityCritParticle extends CritParticle {
+    protected InfinityCritParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
+        float f = (float)(Math.random() * 0.2F + 0.8F);
+        this.rCol = f;
+        this.gCol = f;
+        this.bCol = f;
     }
+
+
+    @Override
+    public void tick() {
+        float gColCache = gCol;
+        float bColCache = bCol;
+        super.tick();
+        rCol = rCol * 0.94f;
+        gCol = gColCache * 0.96f;
+        bCol = bColCache;
+    }
+
 
     @OnlyIn(Dist.CLIENT)
     public static class Provider implements ParticleProvider<SimpleParticleType> {
@@ -29,7 +45,7 @@ public class FrenzyCritParticle extends CritParticle {
                 double ySpeed,
                 double zSpeed
         ) {
-            FrenzyCritParticle particle = new FrenzyCritParticle(level, x, y, z, xSpeed, ySpeed, zSpeed);
+            InfinityCritParticle particle = new InfinityCritParticle(level, x, y, z, xSpeed, ySpeed, zSpeed);
             particle.pickSprite(this.sprite);
             return particle;
         }
