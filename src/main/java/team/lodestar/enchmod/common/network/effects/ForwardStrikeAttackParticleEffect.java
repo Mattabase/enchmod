@@ -25,7 +25,7 @@ public class ForwardStrikeAttackParticleEffect extends WeaponParticleEffectType<
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, WeaponParticleEffectData extraData) {
         var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.FORWARD_STRIKE, colorData);
         slash.getBuilder()
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1f, 1.5f)).build())
+                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.75f)).build())
                 .setMotion(extraData.getDirection().scale(RandomHelper.randomBetween(random, 0.5f, 0.7f)))
                 .setBehavior(SparkParticleBehavior.sparkBehavior());
         slash.spawnParticles();

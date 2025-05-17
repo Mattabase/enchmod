@@ -39,8 +39,8 @@ public class ForwardStrikeHandler {
             if (getForwardStrikeLevel(level, weaponItem) > 0) {
                 ModParticleEffectTypes.FORWARD_STRIKE.createEffect(target)
                         .originatesFrom(player)
-                        .forwardOffset(3.2f)
-                        .upwardOffset(-0.4f)
+                        .forwardOffset(2.6f)
+                        .upwardOffset(-0.2f)
                         .spawn(level);
             }
         }
