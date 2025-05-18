@@ -77,7 +77,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.eagles_eye.subtext", "Your arrows feel lighter.");
 
 
-        //Order; Protections, Lucks, Curses, Everything else
+        //Order; Protections, Lucks, Merged Enchantments, Curses, Everything else
         //Use order as defined in Enchantments.java
         //This is important
 
@@ -106,6 +106,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.bane_of_arthropods.desc", "Kills spawn friendly silverfishes :)");
         add("enchantment.minecraft.sweeping_edge.desc", "Increases the damage and radius of sweeping attacks.");
         add("enchantment.minecraft.impaling.desc", "Increases damage to wet targets.");
+
         add("enchantment.minecraft.punch.desc", "Increases the knockback strength of the weapon.");
         add("enchantment.minecraft.flame.desc", "Causes additional fire damage when used to attack an enemy.");
 
@@ -119,9 +120,14 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.fortune.subtext", "Is on your side.");
         add("enchantment.minecraft.luck_of_the_sea.subtext", "Is on your side.");
 
+        add("enchantment.minecraft.fire_aspect.subtext", "IT BURNS.");
+        add("enchantment.minecraft.flame.subtext", "IT BURNS.");
+
+        add("enchantment.minecraft.knockback.subtext", "Blunt force trauma.");
+        add("enchantment.minecraft.punch.subtext", "Blunt force trauma.");
+
         add("enchantment.minecraft.binding_curse.subtext", "Binding chains.");
         add("enchantment.minecraft.vanishing_curse.subtext", "Forever gone.");
-
 
         add("enchantment.minecraft.feather_falling.subtext", "Softens the fall.");
         add("enchantment.minecraft.respiration.subtext", "Gills.");
@@ -134,15 +140,11 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.sharpness.subtext", "Deep cut.");
         add("enchantment.minecraft.smite.subtext", "Needs a sub.");
         add("enchantment.minecraft.bane_of_arthropods.subtext", "Bugs.");
-        add("enchantment.minecraft.knockback.subtext", "Blunt force trauma.");
-        add("enchantment.minecraft.fire_aspect.subtext", "IT BURNS.");
         add("enchantment.minecraft.sweeping_edge.subtext", "Crowd control.");
         add("enchantment.minecraft.efficiency.subtext", "Swiftier swinging.");
         add("enchantment.minecraft.silk_touch.subtext", "Extract and preserve.");
         add("enchantment.minecraft.unbreaking.subtext", "Maintenance.");
         add("enchantment.minecraft.power.subtext", "Sharper arrows.");
-        add("enchantment.minecraft.punch.subtext", "Blunt force trauma.");
-        add("enchantment.minecraft.flame.subtext", "IT BURNS.");
         add("enchantment.minecraft.infinity.subtext", "Fills the empty quiver.");
         add("enchantment.minecraft.lure.subtext", "Magic bait.");
         add("enchantment.minecraft.loyalty.subtext", "Bound by chain.");
