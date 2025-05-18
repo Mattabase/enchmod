@@ -23,6 +23,7 @@ public class GrudgeHandler {
         int maxAmplifier = maxStacks - 1;
         var effect = entity.getEffect(ModMobEffectTypes.GRUDGE);
         if (effect != null) {
+            //TODO: once we write a proper potion effect manager type thing in Lodestone, update this to use that
             effect.duration = 200;
             effect.amplifier += amount;
             if (effect.amplifier > maxAmplifier && effect.amplifier - amount <= maxAmplifier) {
@@ -31,6 +32,7 @@ public class GrudgeHandler {
             else if (effect.amplifier < 0) {
                 entity.removeEffect(ModMobEffectTypes.GRUDGE);
             }
+            EntityHelper.syncEffect(effect, entity);
         }
         else if (amount > 0) {
             effect = new MobEffectInstance(ModMobEffectTypes.GRUDGE, 200, amount - 1);

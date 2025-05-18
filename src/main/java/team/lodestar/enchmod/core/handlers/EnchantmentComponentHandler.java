@@ -76,21 +76,6 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static <T extends EnchantmentValueEffect> float collectEnchantmentValue(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level, Entity entity, ItemStack stack) {
-        MutableFloat value = new MutableFloat(0);
-        EnchantmentHelper.runIterationOnItem(stack, ((enchantment, enchantmentLevel) ->
-                applyEffects(
-                        componentType,
-                        Enchantment.itemContext(level, enchantmentLevel, stack),
-                        (effect) -> value.setValue(effect.process(enchantmentLevel, entity.getRandom(), value.getValue())),
-                        enchantment.value())));
-        return value.getValue();
-    }
-
-    public static <T> void applyEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, LootContext context, Consumer<T> applier, Enchantment enchantment) {
-        Enchantment.applyEffects(enchantment.getEffects(componentType), context, applier);
-    }
-
     public static <T> EnchantmentActivator<T> createEffectActivator(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level) {
         return new EnchantmentActivator<>(Either.left(componentType), level);
     }

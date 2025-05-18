@@ -12,6 +12,7 @@ import java.util.*;
 
 public class BubbleItemData {
     public static final Codec<BubbleItemData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
+            Codec.BOOL.fieldOf("isBubbled").forGetter(c -> c.isBubbled),
             Codec.INT.fieldOf("duration").forGetter(c -> c.age),
             Codec.INT.fieldOf("lifetime").forGetter(c -> c.lifetime),
             Codec.FLOAT.fieldOf("velocity").forGetter(c -> c.velocity),
@@ -34,12 +35,12 @@ public class BubbleItemData {
     }
 
     public BubbleItemData(int age, int lifetime, float velocity) {
-        this(age, lifetime, velocity, Optional.empty());
+        this(true, age, lifetime, velocity, Optional.empty());
     }
 
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    public BubbleItemData(int age, int lifetime, float velocity, Optional<UUID> owner) {
-        isBubbled = true;
+    public BubbleItemData(boolean isBubbled, int age, int lifetime, float velocity, Optional<UUID> owner) {
+        this.isBubbled = isBubbled;
         this.age = age;
         this.lifetime = lifetime;
         this.velocity = velocity;

@@ -1,9 +1,8 @@
 {
   "effect.enchmod.frenzy": "Frenzy",
   "effect.enchmod.grudge": "Grudge",
-  "enchantment.enchmod.arrow_recovery": "Arrow Recovery",
   "effect.enchmod.stunned": "Stunned",
-  "enchantment.enchmod.arrow_recovery": "Snipe",
+  "enchantment.enchmod.arrow_recovery": "Arrow Recovery",
   "enchantment.enchmod.arrow_recovery.desc": "Arrows that hit a mob are returned to you.",
   "enchantment.enchmod.arrow_recovery.subtext": "Don’t miss.",
   "enchantment.enchmod.bubble_preservation": "Bubble Preservation",

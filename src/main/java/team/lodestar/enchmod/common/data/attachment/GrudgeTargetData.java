@@ -45,9 +45,8 @@ public class GrudgeTargetData {
 
     public void applyGrudge(LivingEntity target, int maxStacks) {
         onCooldown = true;
-
         if (target.level() instanceof ServerLevel level) {
-            if (!target.getUUID().equals(this.lastTarget)) {
+            if (!target.getUUID().equals(lastTarget)) {
                 if (level.getEntity(lastTarget) instanceof LivingEntity lastTargetEntity) {
                     GrudgeHandler.addGrudgeEffect(lastTargetEntity, -stacks, maxStacks);
                 }
