@@ -19,4 +19,7 @@ public class ModAttachmentTypes {
 
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
             "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new).serialize(BubbleItemData.CODEC).build());
+
+    public static final Supplier<AttachmentType<GrudgeTargetData>> GRUDGE_TARGET_DATA = ATTACHMENT_TYPES.register(
+            "grudge_target_data", () -> AttachmentType.builder(() -> new GrudgeTargetData()).serialize(GrudgeTargetData.CODEC).build());
 }

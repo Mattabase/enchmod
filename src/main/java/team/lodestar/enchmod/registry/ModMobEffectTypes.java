@@ -13,4 +13,6 @@ public class ModMobEffectTypes {
     //Aura
     public static final DeferredHolder<MobEffect, MobEffect> FRENZY = EFFECT_TYPES.register("frenzy", FrenzyEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECT_TYPES.register("stunned", StunnedEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> GRUDGE = EFFECT_TYPES.register("grudge", GrudgeEffect::new);
 }

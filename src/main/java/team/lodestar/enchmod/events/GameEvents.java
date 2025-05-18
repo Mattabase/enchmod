@@ -11,6 +11,7 @@ import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.*;
@@ -90,5 +91,10 @@ public class GameEvents {
     @SubscribeEvent
     public static void livingDeath(LivingDropsEvent event) {
         EnchantmentComponentHandler.handleMobDrops(event);
+    }
+
+    @SubscribeEvent
+    public static void playerTick(PlayerTickEvent.Pre event) {
+        GrudgeHandler.resetCooldown(event);
     }
 }

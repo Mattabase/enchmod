@@ -56,13 +56,17 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
         add("enchantment.enchmod.forward_strike.subtext", "Jab, not sweep.");
 
-        add("enchantment.enchmod.arrow_recovery", "Snipe");
+        add("enchantment.enchmod.grudge", "Grudge");
+        add("enchantment.enchmod.grudge.desc", "Hitting the same target empowers the damage of the next strike that hits it. Hitting any different target resets the buff.");
+        add("enchantment.enchmod.grudge.subtext", "Focusing a target amplifies damage dealt to it. Don’t switch.");
+
+        add("enchantment.enchmod.arrow_recovery", "Arrow Recovery");
         add("enchantment.enchmod.arrow_recovery.desc", "Arrows that hit a mob are returned to you.");
         add("enchantment.enchmod.arrow_recovery.subtext", "Don’t miss.");
 
         add("enchantment.enchmod.snipe", "Snipe");
         add("enchantment.enchmod.snipe.desc", "Fired arrows have less gravity.");
-        add("enchantment.enchmod.snipe.subtext", "Your arrows feel lighter");
+        add("enchantment.enchmod.snipe.subtext", "Your arrows feel lighter.");
 
         add("enchantment.enchmod.recoil", "Recoil");
         add("enchantment.enchmod.recoil.desc", "Flings the holder in the opposite direction of the shot.");
