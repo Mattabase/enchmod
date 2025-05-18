@@ -240,6 +240,27 @@ public class EnchantmentDatagen {
                                 new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                         )
         );
+        register(
+                context,
+                ModEnchantmentKeys.GRUDGE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.GRUDGE_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.VICTIM,
+                                new ApplyGrudgeEffect(LevelBasedValue.perLevel(1.0f))
+                        )
+        );
     }
 
     public static void vanillaTweaks(BootstrapContext<Enchantment> context) {

@@ -22,6 +22,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForwardEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS_TO_PROJECTILE = registerEntityEffect("add_ricochets_to_projectile", AddRicochetsToProjectileEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_GRUDGE_EFFECT = registerEntityEffect("apply_grudge_effect", ApplyGrudgeEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
         return ENTITY_EFFECTS.register(name, () -> entityEffect);

@@ -21,6 +21,7 @@ public class ModEnchantmentKeys {
     //Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
+    public static final ResourceKey<Enchantment> GRUDGE = keyOf("grudge");
 
     //Ranged
     public static final ResourceKey<Enchantment> ARROW_RECOVERY = keyOf("arrow_recovery");
