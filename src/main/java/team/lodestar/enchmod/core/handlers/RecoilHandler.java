@@ -13,6 +13,8 @@ import team.lodestar.enchmod.registry.enchant.*;
 
 import java.awt.*;
 
+import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
+
 public class RecoilHandler {
 
     public static void spawnParticle(ServerLevel level, LivingEntity entity, Vec3 velocity, float alpha, float power) {
@@ -32,7 +34,9 @@ public class RecoilHandler {
     }
 
     public static void applyRecoil(ServerLevel level, ItemStack bow, LivingEntity entity) {
-        float recoilValue = EnchantmentComponentHandler.collectEnchantmentValue(ModEnchantmentComponents.RECOIL.get(), level, entity, bow);
+        float recoilValue = createEffectActivator(ModEnchantmentComponents.RECOIL.get(), level)
+                .setItemContext(bow)
+                .countValue(bow, entity);
         if (recoilValue > 0) {
             float f = (float) Math.sqrt(recoilValue * 1.5f) * (-0.5F);
             float yRot = entity.getYRot();

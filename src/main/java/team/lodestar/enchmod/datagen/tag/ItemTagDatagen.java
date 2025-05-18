@@ -39,7 +39,10 @@ public class ItemTagDatagen extends ItemTagsProvider {
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
                 .addTag(ItemTags.AXES);
         tag(ModTags.ItemTags.FORWARD_STRIKE_ENCHANTABLE)
-                .addTag(ItemTags.SWORD_ENCHANTABLE).addTag(ItemTags.TRIDENT_ENCHANTABLE);
+                .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+        tag(ModTags.ItemTags.SKULL_BREAKER_ENCHANTABLE)
+                .addTag(ItemTags.MACE_ENCHANTABLE)
+                .addTag(ItemTags.AXES);
 
 
         tag(ModTags.ItemTags.ARROW_RECOVERY_ENCHANTABLE)

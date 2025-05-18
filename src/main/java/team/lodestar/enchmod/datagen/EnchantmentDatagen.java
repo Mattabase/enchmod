@@ -127,6 +127,8 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 ModEnchantmentComponents.CRITICAL_HIT.get(),
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.ATTACKER,
                                 new ApplyMobEffect(
                                         HolderSet.direct(ModMobEffectTypes.FRENZY),
                                         LevelBasedValue.constant(1F),
@@ -159,6 +161,40 @@ public class EnchantmentDatagen {
                                         AttributeModifier.Operation.ADD_VALUE
                                 )
                         )
+        );
+
+        register(
+                context,
+                ModEnchantmentKeys.SKULL_BREAKER,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.SKULL_BREAKER_ENCHANTABLE),
+                                        2,
+                                        1,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.CRITICAL_HIT.get(),
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.VICTIM,
+                                new ApplyMobEffect(
+                                        HolderSet.direct(ModMobEffectTypes.STUNNED),
+                                        LevelBasedValue.constant(1F),
+                                        LevelBasedValue.perLevel(1F, 0.5F),
+                                        LevelBasedValue.constant(0.0F),
+                                        LevelBasedValue.constant(0.0F)
+                                ))
+                        .withEffect(
+                                ModEnchantmentComponents.CRITICAL_HIT.get(),
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.VICTIM,
+                                new RadialKnockbackEffect(
+                                        LevelBasedValue.constant(5F)
+                                ))
         );
 
 

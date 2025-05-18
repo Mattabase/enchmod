@@ -29,7 +29,7 @@ public class ModEnchantmentComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> DROP_SPAWNED = ENCHANTMENT_COMPONENTS.register("drop_spawned", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
             .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
             .build()));
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> CRITICAL_HIT = ENCHANTMENT_COMPONENTS.register("critical_hit", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
-            .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> CRITICAL_HIT = ENCHANTMENT_COMPONENTS.register("critical_hit", () -> (DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
+            .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
             .build()));
 }

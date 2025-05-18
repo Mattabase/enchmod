@@ -1,15 +1,18 @@
 package team.lodestar.enchmod.core.handlers;
 
+import com.mojang.datafixers.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.server.level.*;
+import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.*;
-import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.storage.loot.*;
+import net.minecraft.world.level.storage.loot.parameters.*;
+import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.*;
@@ -47,57 +50,154 @@ public class EnchantmentComponentHandler {
         if (event.getLevel() instanceof ServerLevel level) {
             var bow = event.getBow();
             var entity = event.getEntity();
-            EnchantedItemInUse item = EnchantmentComponentHandler.getEnchantedItemInUse(bow, entity);
-            EnchantmentHelper.runIterationOnItem(bow, ((enchantment, enchantmentLevel) ->
-                    EnchantmentComponentHandler.applyEntityEffects(ModEnchantmentComponents.ON_SHOOT.get(), level, entity, item, enchantment, enchantmentLevel)));
-        }
-    }
-
-    public static void handleCrit(CriticalHitEvent event) {
-        var entity = event.getEntity();
-        if (entity.level() instanceof ServerLevel level) {
-            if (event.isCriticalHit()) {
-                var bow = entity.getWeaponItem();
-                EnchantedItemInUse item = EnchantmentComponentHandler.getEnchantedItemInUse(bow, entity);
-                EnchantmentHelper.runIterationOnItem(bow, ((enchantment, enchantmentLevel) ->
-                        EnchantmentComponentHandler.applyEntityEffects(ModEnchantmentComponents.CRITICAL_HIT.get(), level, entity, item, enchantment, enchantmentLevel)));
-            }
+            createEffectActivator(ModEnchantmentComponents.ON_SHOOT.get(), level)
+                    .setEntityContext(level, entity)
+                    .triggerEntityEffects(bow, entity);
         }
     }
 
     public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
-        EnchantedItemInUse item = getEnchantedItemInUse(tool, owner);
-        EnchantmentHelper.runIterationOnItem(tool, ((enchantment, enchantmentLevel) ->
-                applyEntityEffects(ModEnchantmentComponents.DROP_SPAWNED.get(), level, itemEntity, item, enchantment, enchantmentLevel)));
+        createEffectActivator(ModEnchantmentComponents.DROP_SPAWNED.get(), level)
+                .setEntityContext(level, itemEntity)
+                .triggerEntityEffects(tool, owner, itemEntity);
+    }
+
+    public static void handleCrit(CriticalHitEvent event) {
+        var attacker = event.getEntity();
+        if (attacker.level() instanceof ServerLevel level) {
+            if (event.isCriticalHit()) {
+                var weapon = attacker.getWeaponItem();
+                var target = event.getTarget();
+                var damageSource = attacker.damageSources().playerAttack(attacker); //TODO: this should be the DamageSource local variable defined in Player#attack
+                createTargetedEffectActivator(ModEnchantmentComponents.CRITICAL_HIT.get(), level)
+                        .setDamageContext(level, target, damageSource)
+                        .triggerEntityEffects(weapon, attacker, target);
+            }
+        }
     }
 
     public static <T extends EnchantmentValueEffect> float collectEnchantmentValue(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level, Entity entity, ItemStack stack) {
         MutableFloat value = new MutableFloat(0);
-        EnchantmentHelper.runIterationOnItem(stack, ((enchantment, enchantmentLevel) -> collectEnchantmentValue(value, componentType, level, entity, stack, enchantment, enchantmentLevel)));
+        EnchantmentHelper.runIterationOnItem(stack, ((enchantment, enchantmentLevel) ->
+                applyEffects(
+                        componentType,
+                        Enchantment.itemContext(level, enchantmentLevel, stack),
+                        (effect) -> value.setValue(effect.process(enchantmentLevel, entity.getRandom(), value.getValue())),
+                        enchantment.value())));
         return value.getValue();
-    }
-
-    private static <T extends EnchantmentValueEffect> void collectEnchantmentValue(MutableFloat value, DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level, Entity entity, ItemStack stack, Holder<Enchantment> enchantment, int enchantmentLevel) {
-        Consumer<T> applier = (effect) -> value.setValue(effect.process(enchantmentLevel, entity.getRandom(), value.getValue()));
-        applyEffects(componentType, Enchantment.itemContext(level, enchantmentLevel, stack), applier, enchantment.value());
-    }
-
-    public static <T extends EnchantmentEntityEffect> void applyEntityEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level, Entity entity, EnchantedItemInUse item, Holder<Enchantment> enchantment, int enchantmentLevel) {
-        Consumer<T> applier = (effect) -> effect.apply(level, enchantmentLevel, item, entity, entity.position());
-        applyEntityEffects(componentType, applier, level, entity, enchantment, enchantmentLevel);
-    }
-
-    public static <T extends EnchantmentEntityEffect> void applyEntityEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, Consumer<T> applier, ServerLevel level, Entity entity, Holder<Enchantment> enchantment, int enchantmentLevel) {
-        var context = Enchantment.entityContext(level, enchantmentLevel, entity, entity.position());
-        applyEffects(componentType, context, applier, enchantment.value());
     }
 
     public static <T> void applyEffects(DataComponentType<List<ConditionalEffect<T>>> componentType, LootContext context, Consumer<T> applier, Enchantment enchantment) {
         Enchantment.applyEffects(enchantment.getEffects(componentType), context, applier);
     }
 
-    public static EnchantedItemInUse getEnchantedItemInUse(ItemStack stack, LivingEntity entity) {
-        return new EnchantedItemInUse(stack, null, entity, (item) -> {
-        });
+    public static <T> EnchantmentActivator<T> createEffectActivator(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level) {
+        return new EnchantmentActivator<>(Either.left(componentType), level);
+    }
+
+    public static <T> EnchantmentActivator<T> createTargetedEffectActivator(DataComponentType<List<TargetedConditionalEffect<T>>> componentType, ServerLevel level) {
+        return new EnchantmentActivator<>(Either.right(componentType), level);
+    }
+
+    //TODO: move this to lodestone
+    public static class EnchantmentActivator<T> {
+
+        private final Either<DataComponentType<List<ConditionalEffect<T>>>, DataComponentType<List<TargetedConditionalEffect<T>>>> componentType;
+        private final ServerLevel level;
+
+        private ContextSupplier contextSupplier;
+
+        private EnchantmentActivator(Either<DataComponentType<List<ConditionalEffect<T>>>, DataComponentType<List<TargetedConditionalEffect<T>>>> componentType, ServerLevel level) {
+            this.componentType = componentType;
+            this.level = level;
+        }
+
+        public EnchantmentActivator<T> setItemContext(ItemStack enchantedItem) {
+            return setContext((enchantmentLevel -> Enchantment.itemContext(level, enchantmentLevel, enchantedItem)));
+        }
+        public EnchantmentActivator<T> setDamageContext(ServerLevel level, Entity entity, DamageSource damageSource) {
+            return setContext((enchantmentLevel -> Enchantment.damageContext(level, enchantmentLevel, entity, damageSource)));
+        }
+        public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity) {
+            return setEntityContext(level, entity, entity.position());
+        }
+        public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity, Vec3 origin) {
+            return setContext((enchantmentLevel -> Enchantment.entityContext(level, enchantmentLevel, entity, origin)));
+        }
+        public EnchantmentActivator<T> setContext(ContextSupplier contextSupplier) {
+            this.contextSupplier = contextSupplier;
+            return this;
+        }
+
+        public void triggerEntityEffects(ItemStack enchantedItem, LivingEntity target) {
+            triggerEntityEffects(enchantedItem, target, target);
+        }
+
+        public void triggerEntityEffects(ItemStack enchantedItem, LivingEntity enchanted, Entity target) {
+            triggerEntityEffects(new EnchantedItemInUse(enchantedItem, null, enchanted, (item) -> {
+            }), target);
+        }
+
+        public void triggerEntityEffects(EnchantedItemInUse enchantedItem, Entity target) {
+            applyEffects((effect, entity, enchantmentLevel) -> {
+                if (effect instanceof EnchantmentEntityEffect entityEffect) {
+                    entityEffect.apply(level, enchantmentLevel, enchantedItem, entity, entity.position());
+                }
+            }, enchantedItem.itemStack(), target);
+        }
+
+        public float countValue(ItemStack enchantedItem, Entity target) {
+            MutableFloat value = new MutableFloat(0);
+            applyEffects((effect, entity, enchantmentLevel) -> {
+                if (effect instanceof EnchantmentValueEffect valueEffect) {
+                    value.setValue(valueEffect.process(enchantmentLevel, level.getRandom(), value.getValue()));
+                }
+            }, enchantedItem, target);
+            return value.getValue();
+        }
+
+        public void applyEffects(EnchantmentApplier<T> applier, ItemStack enchantedItem, Entity target) {
+            if (contextSupplier == null) {
+                throw new IllegalStateException("Context is not set");
+            }
+
+            EnchantmentHelper.runIterationOnItem(enchantedItem, ((enchantment, enchantmentLevel) -> {
+                LootContext context = contextSupplier.getContext(enchantmentLevel);
+                componentType.ifLeft(componentType -> {
+                    for (ConditionalEffect<T> effect : enchantment.value().getEffects(componentType)) {
+                        if (effect.matches(context)) {
+                            applier.apply(effect.effect(), target, enchantmentLevel);
+                        }
+                    }
+                });
+                componentType.ifRight(componentType -> {
+                    for (TargetedConditionalEffect<T> effect : enchantment.value().getEffects(componentType)) {
+                        if (effect.matches(context)) {
+                            DamageSource source = context.getParam(LootContextParams.DAMAGE_SOURCE);
+                            Entity entity = switch (effect.affected()) {
+                                case ATTACKER -> source.getEntity();
+                                case DAMAGING_ENTITY -> source.getDirectEntity();
+                                case VICTIM -> target;
+                            };
+                            if (entity != null) {
+                                applier.apply(effect.effect(), entity, enchantmentLevel);
+                            }
+                        }
+                    }
+                });
+            }));
+        }
+
+        public interface ContextSupplier {
+            LootContext getContext(int enchantmentLevel);
+        }
+
+        public interface EnchantmentApplier<T> {
+            default void apply(T effect, int enchantmentLevel) {
+                apply(effect, null, enchantmentLevel);
+            }
+
+            void apply(T effect, Entity target, int enchantmentLevel);
+        }
     }
 }

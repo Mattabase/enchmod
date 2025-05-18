@@ -128,7 +128,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
 
-        rerollButton.visible = rerollButton.active = hasItem;
+        rerollButton.visible = rerollButton.active = hasLapis && hasItem;
 
         enchantmentBelt.tick();
         cursedBelt.tick();
