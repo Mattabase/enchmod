@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.*;
+import org.lwjgl.opengl.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
@@ -14,6 +15,8 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.*;
+
+import static org.lwjgl.opengl.GL11C.GL_SCISSOR_TEST;
 
 public class EnchantmentBeltWidget extends BrickHolderWidget {
 
@@ -27,39 +30,6 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
     public EnchantmentBeltWidget(NewEnchantingTableScreen screen, int x, int y) {
         super(screen, x, y, EnchantmentBrickDataComponent.MAX_SLOTS * 18, 18);
-    }
-
-    private int getScroll() {
-        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
-        float scrollFac = Mth.lerp(partial, prevSmoothScrollFac, smoothScrollFac);
-        int fullWidth = 0;
-        for (Optional<BrickWidget> entry : getBrickWidgets()) {
-            fullWidth += entry.map(BrickWidget::getWidthAndOffset).orElse(18);
-        }
-        return (int) (scrollFac * Math.max(fullWidth - getWidth(), 0));
-    }
-
-    @Override
-    public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
-        ItemStack stack = screen.getMenu().getEnchantItemSlot().getItem();
-        return stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY).entries();
-    }
-
-    @Override
-    public void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
-        if (previousBrick != null) {
-            int width = previousBrick.shapeType().getWidthInPixels();
-            x.set(x.get() + width + 2);
-        }
-        else {
-            x.set(getX() + 1);
-            y.set(getY() + 1);
-        }
-    }
-
-    public void tick() {
-        prevSmoothScrollFac = smoothScrollFac;
-        smoothScrollFac = Mth.lerp(0.5f, smoothScrollFac, scrollFac);
     }
 
     @Override
@@ -81,34 +51,58 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
         blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge + getWidth() - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
 
-        //TODO: abstract this to a method in BrickHolderWidget
+        applyScissorCut();
         executeForEachBrick(b -> {
             b.relativeX = -scroll;
-
-            var brick = b.brick;
-            int width = brick.shapeType().getWidthInPixels();
-            int x = b.getX();
-            int y = b.getY();
-            boolean isHeld = b.isHeld(this);
-            boolean isFocused = b.isFocused(pMouseX, pMouseY);
-            boolean canGrabBrick = screen.heldWidget == null;
-
-            if (isHeld) {
-                y -= 2;
-            } else if (canGrabBrick && isFocused) {
-                y -= 1;
-            }
-            blitSpriteCropped(guiGraphics, brick.icon(), x, y, width, 16, leftEdge + 1, rightEdge - 1);
-            if (isFocused && canGrabBrick) {
-                ItemStack stack = brick.asEnchantmentBook(1);
-                screen.renderTooltipLater(guiGraphics, stack, pMouseX, pMouseY);
-            }
-            if (isHeld || canGrabBrick && isFocused) {
-                blitSpriteCropped(guiGraphics, brick.shapeType().getHighlightTexture(), x, y, width, 16, leftEdge + 1, rightEdge - 1);
-            }
             return null;
         });
+        super.renderWidget(guiGraphics, pMouseX, pMouseY, partial);
+        GL11.glDisable(GL_SCISSOR_TEST);
         renderInsertionCursor(guiGraphics, pMouseX, pMouseY, scroll);
+    }
+
+    @Override
+    public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
+        ItemStack stack = screen.getMenu().getEnchantItemSlot().getItem();
+        return stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY).entries();
+    }
+
+    @Override
+    public void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
+        if (previousBrick != null) {
+            int width = previousBrick.shapeType().getWidthInPixels();
+            x.set(x.get() + width + 2);
+        }
+        else {
+            x.set(getX() + 1);
+            y.set(getY() + 1);
+        }
+    }
+
+    private void applyScissorCut() {
+        GL11.glEnable(GL_SCISSOR_TEST);
+        var minecraft = Minecraft.getInstance();
+        int scale = (int) minecraft.getWindow().getGuiScale();
+        int cutY = minecraft.getWindow().getHeight() - (getY() + 18) * scale;
+        int cutX = (getX() + 1) * scale;
+        int cutWidth = (18 * EnchantmentBrickDataComponent.MAX_SLOTS - 2) * scale;
+        int cutHeight = 18 * scale;
+        GL11.glScissor(cutX, cutY, cutWidth, cutHeight);
+    }
+
+    private int getScroll() {
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        float scrollFac = Mth.lerp(partial, prevSmoothScrollFac, smoothScrollFac);
+        int fullWidth = 0;
+        for (Optional<BrickWidget> entry : getBrickWidgets()) {
+            fullWidth += entry.map(BrickWidget::getWidthAndOffset).orElse(18);
+        }
+        return (int) (scrollFac * Math.max(fullWidth - getWidth(), 0));
+    }
+
+    public void tick() {
+        prevSmoothScrollFac = smoothScrollFac;
+        smoothScrollFac = Mth.lerp(0.5f, smoothScrollFac, scrollFac);
     }
 
     public void renderInsertionCursor(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, int scroll) {

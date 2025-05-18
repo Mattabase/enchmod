@@ -1,8 +1,10 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
+import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 
 import javax.annotation.*;
@@ -19,6 +21,31 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public BrickHolderWidget(NewEnchantingTableScreen screen, int x, int y, int width, int height) {
         super(x, y, width, height, Component.empty());
         this.screen = screen;
+    }
+
+    protected abstract List<Optional<EnchantmentBrick>> getEnchantmentBricks();
+
+    protected abstract void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index);
+
+    @Override
+    protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        executeForEachBrick(b -> {
+            screen.renderBrick(guiGraphics, b, true, mouseX, mouseY);
+            return null;
+        });
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (screen.heldWidget == null) {
+            return trySelectBrick((int) mouseX, (int) mouseY);
+        } else {
+            return false;
+        }
+    }
+
+    @Override
+    protected final void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
     }
 
     public void updateBrickWidgets() {
@@ -42,10 +69,6 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             previousBrick = brick;
         }
     }
-
-    protected abstract List<Optional<EnchantmentBrick>> getEnchantmentBricks();
-
-    protected abstract void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index);
 
     protected final List<Optional<BrickWidget>> getBrickWidgets() {
         return brickWidgets;
@@ -102,19 +125,6 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         }
     }
 
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (screen.heldWidget == null) {
-            return trySelectBrick((int) mouseX, (int) mouseY);
-        } else {
-            return false;
-        }
-    }
-
-    @Override
-    protected final void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
-    }
-
     @FunctionalInterface
     public interface BrickAction<R> {
         R apply(BrickWidget brick);
@@ -147,7 +157,11 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         }
 
         public boolean isHeld(BrickHolderWidget widget) {
-            return equals(widget.screen.heldWidget);
+            return isHeld(widget.screen);
+        }
+
+        public boolean isHeld(NewEnchantingTableScreen screen) {
+            return equals(screen.heldWidget);
         }
 
         public int getWidth() {

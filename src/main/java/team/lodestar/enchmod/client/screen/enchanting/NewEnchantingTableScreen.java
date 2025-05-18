@@ -6,6 +6,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ItemStack;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
@@ -110,13 +111,16 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         var lapisSlot = menu.getLapisSlot();
         boolean hasItem = itemSlot.hasItem();
         boolean hasLapis = lapisSlot.hasItem();
+
         lapisSlot.setActive(hasItem);
 
         upgradeButton.setFocused(false);
         rerollButton.setFocused(false);
-        enchantmentBook.setFocused(hasItem);
+        enchantmentBook.setFocused(false);
         enchantmentBelt.setFocused(false);
         cursedBelt.setFocused(false);
+
+        enchantmentBook.setOpen(hasItem);
 
         var bricks = itemSlot.getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
         upgradeButton.active = hasItem && bricks.capacity() < EnchantmentBrickDataComponent.MAX_SLOTS;
@@ -124,7 +128,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
 
-        rerollButton.visible = hasLapis;
+        rerollButton.visible = rerollButton.active = hasItem;
 
         enchantmentBelt.tick();
         cursedBelt.tick();
@@ -143,11 +147,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
         if (heldWidget != null) {
             var brick = heldWidget.brick;
-            int width = brick.shapeType().getWidthInPixels();
             int x = pMouseX - 8;
             int y = pMouseY - 10;
-            graphics.blitSprite(brick.icon(), x, y, width, 16);
-            graphics.blitSprite(brick.shapeType().getHighlightTexture(), x, y, width, 16);
+            renderBrick(graphics, brick, x, y, true, false, pMouseX, pMouseY);
         }
         this.renderTooltip(graphics, pMouseX, pMouseY);
     }
@@ -204,12 +206,44 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (itemXp / neededXp * 162), 5);
     }
 
-    public void renderTooltipLater(GuiGraphics guiGraphics, ItemStack stack, int x, int y) {
-        tooltipDraw = () -> guiGraphics.renderTooltip(font, getTooltipFromContainerItem(stack), stack.getTooltipImage(), stack, x, y);
+    public void renderBrick(GuiGraphics guiGraphics, BrickHolderWidget.BrickWidget widget, boolean hasTooltip, int pMouseX, int pMouseY) {
+        boolean isHeld = widget.isHeld(this);
+        boolean isFocused = widget.isFocused(pMouseX, pMouseY);
+        boolean canGrabBrick = heldWidget == null;
+        int x = widget.getX();
+        int y = widget.getY();
+
+        if (isHeld) {
+            y -= 2;
+        } else if (canGrabBrick && isFocused) {
+            y -= 1;
+        }
+        renderBrick(guiGraphics, widget.brick, x, y, isFocused || isHeld, hasTooltip, pMouseX, pMouseY);
     }
 
-    public void renderTooltipLater(GuiGraphics guiGraphics, List<Component> components, int x, int y) {
-        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, Optional.empty(), x, y);
+    public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay, boolean hasTooltip, int pMouseX, int pMouseY) {
+        boolean canGrabBrick = heldWidget == null;
+        int width = brick.shapeType().getWidthInPixels();
+
+        guiGraphics.blitSprite(brick.icon(), x, y, width, 16);
+        if (hasOverlay) {
+            if (hasTooltip && canGrabBrick) {
+                renderTooltip(guiGraphics, brick, pMouseX, pMouseY);
+            }
+            guiGraphics.blitSprite(brick.shapeType().getHighlightTexture(), x, y, width, 16);
+        }
+    }
+
+    public void renderTooltip(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y) {
+        renderTooltip(guiGraphics, brick.getEnchantmentBrickTooltip(1), x, y);
+    }
+
+    public void renderTooltip(GuiGraphics guiGraphics, List<Component> components, int x, int y) {
+        renderTooltip(guiGraphics, components, Optional.empty(), x, y);
+    }
+
+    public void renderTooltip(GuiGraphics guiGraphics, List<Component> components, Optional<TooltipComponent> visualTooltipComponent, int x, int y) {
+        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, visualTooltipComponent, x, y);
     }
 
     public static boolean isHovering(int mouseX, int mouseY, int posX, int posY, int width, int height) {

@@ -3,17 +3,19 @@ package team.lodestar.enchmod.common.enchanting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.*;
+import net.minecraft.client.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.*;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import org.jetbrains.annotations.NotNull;
@@ -21,9 +23,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
+import java.util.*;
 
 public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, ResourceLocation icon) {
 
@@ -97,12 +97,30 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         return EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA.get(key);
     }
 
-
     public ItemStack asEnchantmentBook(int level) {
         ItemStack stack = Items.ENCHANTED_BOOK.getDefaultInstance();
         stack.enchant(enchantment, level);
         return stack;
     }
+
+    public List<Component> getEnchantmentBrickTooltip(int index) {
+        var id = getKey().location();
+        var key = "enchantment." + id.getNamespace() + "." + id.getPath();
+
+        List<Component> tooltip = new ArrayList<>();
+        var level = CommonComponents.space().append(Component.translatable("enchantment.level." + index).withStyle(ChatFormatting.YELLOW));
+        var separator = Component.literal("/").withStyle(ChatFormatting.DARK_GRAY);
+        var maxLevel = Component.translatable("enchantment.level." + enchantment.value().getMaxLevel()).withStyle(ChatFormatting.DARK_GRAY);
+        var header = Component.translatable(key).withStyle(ChatFormatting.YELLOW).append(level).append(separator).append(maxLevel);
+        var subtext = Component.translatable(key + ".subtext").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
+        var description = Component.translatable(key + ".desc").withStyle(ChatFormatting.DARK_GRAY);
+
+        tooltip.add(header);
+        tooltip.add(subtext);
+        tooltip.add(description);
+        return tooltip;
+    }
+
     public EnchantmentInstance asEnchantmentInstance(int level) {
         return new EnchantmentInstance(enchantment, level);
     }

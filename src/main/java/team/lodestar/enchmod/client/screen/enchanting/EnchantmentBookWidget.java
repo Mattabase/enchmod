@@ -18,8 +18,10 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     private static final RandomSource RANDOM = RandomSource.create();
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
-    private final boolean[][] occupied = new boolean[3][6];
     private final List<BookDecal> decals = new ArrayList<>();
+    private final boolean[][] occupied = new boolean[3][6];
+
+    private boolean isOpen = false;
 
     public EnchantmentBookWidget(NewEnchantingTableScreen screen, int x, int y) {
         super(screen, x, y, 69, 71);
@@ -34,6 +36,10 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         decals.clear();
         updateBrickWidgets();
         fillWithScribbles();
+    }
+
+    public void setOpen(boolean open) {
+        this.isOpen = open;
     }
 
     @Override
@@ -54,36 +60,12 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
     @Override
     protected void renderWidget(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
-        if (isFocused()) {
+        if (isOpen) {
             guiGraphics.blitSprite(BOOK_OPEN_TEXTURE, getX(), getY(), 132, 69);
-            //TODO: abstract this to a method in BrickHolderWidget
-            executeForEachBrick(b -> {
-                var brick = b.brick;
-                int width = brick.shapeType().getWidthInPixels();
-                int x = b.getX();
-                int y = b.getY();
-                boolean isHeld = b.isHeld(this);
-                boolean isFocused = b.isFocused(pMouseX, pMouseY);
-                boolean canGrabBrick = screen.heldWidget == null;
-
-                if (isHeld) {
-                    y -= 2;
-                } else if (canGrabBrick && isFocused) {
-                    y -= 1;
-                }
-                guiGraphics.blitSprite(brick.icon(), x, y, width, 16);
-                if (isFocused && canGrabBrick) {
-                    ItemStack stack = brick.asEnchantmentBook(1);
-                    screen.renderTooltipLater(guiGraphics, stack, pMouseX, pMouseY);
-                }
-                if (isHeld || canGrabBrick && isFocused) {
-                    guiGraphics.blitSprite(brick.shapeType().getHighlightTexture(), x, y, width, 16);
-                }
-                return null;
-            });
             for (BookDecal decal : decals) {
                 decal.render(guiGraphics);
             }
+            super.renderWidget(guiGraphics, pMouseX, pMouseY, partial);
         } else {
             guiGraphics.blitSprite(BOOK_CLOSED_TEXTURE, getX() + 31, getY() + 2, 69, 71);
         }

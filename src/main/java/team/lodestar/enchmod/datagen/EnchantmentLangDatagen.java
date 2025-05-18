@@ -102,6 +102,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.luck_of_the_sea.desc", "Grants extra loot from various sources.");
 
         add("enchantment.minecraft.thorns.desc", "Causes damage to direct attackers.");
+        add("enchantment.minecraft.smite.desc", "Needs a description.");
         add("enchantment.minecraft.bane_of_arthropods.desc", "Kills spawn friendly silverfishes :)");
         add("enchantment.minecraft.sweeping_edge.desc", "Increases the damage and radius of sweeping attacks.");
         add("enchantment.minecraft.impaling.desc", "Increases damage to wet targets.");
@@ -131,7 +132,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.soul_speed.subtext", "Dead run.");
         add("enchantment.minecraft.swift_sneak.subtext", "Sneaky.");
         add("enchantment.minecraft.sharpness.subtext", "Deep cut.");
-        add("enchantment.minecraft.smite.subtext", "Needs a description.");
+        add("enchantment.minecraft.smite.subtext", "Needs a sub.");
         add("enchantment.minecraft.bane_of_arthropods.subtext", "Bugs.");
         add("enchantment.minecraft.knockback.subtext", "Blunt force trauma.");
         add("enchantment.minecraft.fire_aspect.subtext", "IT BURNS.");
