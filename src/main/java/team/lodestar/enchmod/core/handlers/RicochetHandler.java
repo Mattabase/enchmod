@@ -3,9 +3,13 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.*;
 import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
@@ -22,7 +26,7 @@ import java.awt.*;
 
 public class RicochetHandler {
 
-    private static final Color RICOCHET_COLOR = new Color(0, 219, 208);
+    public static final Color RICOCHET_COLOR = new Color(0, 219, 208);
 
     public static void syncRicochet(EntityTickEvent.Post event) {
         if (event.getEntity().level() instanceof ServerLevel) {
@@ -38,13 +42,18 @@ public class RicochetHandler {
         }
     }
 
-    public static void handleRicochet(ProjectileImpactEvent event) {
-        Projectile projectile = event.getProjectile();
+    public static boolean handleRicochet(Projectile projectile) {
+        boolean ricochet = false;
+
+        Level level = projectile.level();
+        projectile.getDeltaMovement();
         if (projectile.hasData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA)) {
             ProjectileRicochetData arrowData = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
 
-            HitResult hitResult = event.getRayTraceResult();
+            HitResult hitResult = getHitResult(projectile);
             while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
+                ricochet = true;
+
                 Direction dir = blockHitResult.getDirection();
                 Vec3 vel = projectile.getDeltaMovement();
 
@@ -60,12 +69,10 @@ public class RicochetHandler {
                 Vec3 loc = blockHitResult.getLocation();
                 projectile.setPos(loc);
                 projectile.setDeltaMovement(vel);
-                event.setCanceled(true);
 
-                final Level level = projectile.level();
                 if ((level instanceof ServerLevel serverLevel)) {
                     serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
-                    Color color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RICOCHET_COLOR;
+                    Color color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
                             .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
                             .color(color)
@@ -79,9 +86,14 @@ public class RicochetHandler {
                     projectile.xRotO = projectile.getXRot();
                 }
 
-                hitResult = level.clip(new ClipContext(projectile.position(), projectile.position().add(vel), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
+                hitResult = getHitResult(projectile);
             }
         }
+        return ricochet;
+    }
+
+    private static HitResult getHitResult(Projectile projectile) {
+        return projectile.level().clip(new ClipContext(projectile.position(), projectile.position().add(projectile.getDeltaMovement()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
     }
 
     public static void handleRicochetDamage(LivingDamageEvent.Pre event) {

@@ -77,11 +77,6 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void projectileImpact(ProjectileImpactEvent event) {
-        RicochetHandler.handleRicochet(event);
-    }
-
-    @SubscribeEvent
     public static void livingDamage(LivingDamageEvent.Pre event) {
         RicochetHandler.handleRicochetDamage(event);
         InfinityHandler.handleInfinityDamage(event);
