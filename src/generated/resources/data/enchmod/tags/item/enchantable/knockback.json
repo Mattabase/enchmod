@@ -1,7 +1,8 @@
 {
   "values": [
     "#minecraft:enchantable/sword",
-    "minecraft:mace",
-    "minecraft:trident"
+    "#enchmod:enchantable/axes",
+    "#minecraft:enchantable/trident",
+    "#minecraft:enchantable/mace"
   ]
 }

@@ -1,0 +1,92 @@
+package team.lodestar.enchmod.common.enchanting.effects;
+
+import com.mojang.serialization.*;
+import com.mojang.serialization.codecs.*;
+import net.minecraft.network.protocol.game.*;
+import net.minecraft.server.level.*;
+import net.minecraft.tags.*;
+import net.minecraft.world.damagesource.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.decoration.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.item.enchantment.effects.*;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.common.*;
+import org.apache.commons.lang3.mutable.*;
+import team.lodestar.enchmod.common.effect.*;
+
+import java.util.function.*;
+
+public record SkullBreakerEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
+
+    public static final MapCodec<SkullBreakerEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("force").forGetter(SkullBreakerEffect::force)
+    ).apply(obj, SkullBreakerEffect::new));
+
+
+    @Override
+    public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
+        LivingEntity attacker = item.owner();
+        if (attacker == null) {
+            return;
+        }
+//        level.levelEvent(2013, entity.getOnPos(), 750);
+        var area = entity.getBoundingBox().inflate(1.5f);
+        DamageSource source = attacker.damageSources().mobAttack(attacker);
+        level.getEntitiesOfClass(LivingEntity.class, area, knockbackPredicate(attacker, entity))
+                .forEach(target -> {
+                    Vec3 power = getKnockbackPower(attacker, target, source);
+                    if (power.length() > 0.0) {
+                        if (item.itemStack().is(ItemTags.MACE_ENCHANTABLE) && MaceItem.canSmashAttack(attacker)) {
+                            StunnedEffect.applyStun(target, power.add(0, 0.4f, 0), 6);
+                        }
+                        else {
+                            target.push(power.add(0, 0.4f, 0));
+                        }
+                    }
+                });
+        if (entity instanceof LivingEntity target) {
+            Vec3 power = getKnockbackPower(attacker, target, source);
+            if (power.length() > 0.0) {
+                StunnedEffect.applyStun(target, power.add(0, 0.2f, 0), 6);
+            }
+        }
+
+    }
+
+    @Override
+    public MapCodec<SkullBreakerEffect> codec() {
+        return CODEC;
+    }
+
+    private static Vec3 getKnockbackPower(LivingEntity attacker, LivingEntity target, DamageSource source) {
+        Vec3 distance = target.position().subtract(attacker.position());
+        double power = (1.0 - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * (0.6f + attacker.getKnockback(target, source) * 0.2f);
+        var lookAngle = attacker.getLookAngle();
+        return distance.normalize().lerp(new Vec3(lookAngle.x, 0, lookAngle.z), 0.5f).scale(power);
+    }
+
+    private static Predicate<LivingEntity> knockbackPredicate(LivingEntity attacker, Entity target) {
+        return entity -> {
+            if (entity.isSpectator()) {
+                return false;
+            }
+            if (entity == attacker || entity == target) {
+                return false;
+            }
+            if (attacker.isAlliedTo(entity)) {
+                return false;
+            }
+            if (entity instanceof TamableAnimal tamableanimal && tamableanimal.isTame() && attacker.getUUID().equals(tamableanimal.getOwnerUUID())) {
+                return false;
+            }
+            if (entity instanceof ArmorStand armorstand && armorstand.isMarker()) {
+                return false;
+            }
+            return target.distanceTo(entity) <= 3.5;
+        };
+    }
+}
+

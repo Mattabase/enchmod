@@ -184,7 +184,7 @@ public class EnchantmentDatagen {
                                 new ApplyMobEffect(
                                         HolderSet.direct(ModMobEffectTypes.STUNNED),
                                         LevelBasedValue.constant(1F),
-                                        LevelBasedValue.perLevel(1F, 0.5F),
+                                        LevelBasedValue.constant(1F),
                                         LevelBasedValue.constant(0.0F),
                                         LevelBasedValue.constant(0.0F)
                                 ))
@@ -192,7 +192,7 @@ public class EnchantmentDatagen {
                                 ModEnchantmentComponents.CRITICAL_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
-                                new RadialKnockbackEffect(
+                                new SkullBreakerEffect(
                                         LevelBasedValue.constant(5F)
                                 ))
         );
@@ -484,7 +484,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(EnchantmentEffectComponents.DAMAGE, new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F)))
         );
-        //Can now go on tridents and maces, 25% more effective
+        //Can now go on tridents, axes and maces, 25% more effective
         register(
                 context,
                 KNOCKBACK,

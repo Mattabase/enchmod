@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import team.lodestar.enchmod.common.effect.*;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.*;
@@ -75,12 +76,14 @@ public class GameEvents {
     @SubscribeEvent
     public static void entityTick(EntityTickEvent.Post event) {
         RicochetHandler.syncRicochet(event);
+        StunnedEffect.tickStun(event);
     }
 
     @SubscribeEvent
     public static void livingDamage(LivingDamageEvent.Pre event) {
         RicochetHandler.handleRicochetDamage(event);
         InfinityHandler.handleInfinityDamage(event);
+        EnchantmentComponentHandler.handleArrowCrit(event);
     }
 
     @SubscribeEvent

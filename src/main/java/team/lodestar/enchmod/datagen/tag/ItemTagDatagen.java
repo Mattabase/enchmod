@@ -34,18 +34,14 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.IRON_STANCE_ENCHANTABLE)
                 .addTags(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
-
         tag(ModTags.ItemTags.FRENZY_ENCHANTABLE)
-                .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
-                .addTag(ItemTags.AXES);
+                .addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.FORWARD_STRIKE_ENCHANTABLE)
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         tag(ModTags.ItemTags.SKULL_BREAKER_ENCHANTABLE)
-                .addTag(ItemTags.MACE_ENCHANTABLE)
-                .addTag(ItemTags.AXES);
+                .addTags(ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
         tag(ModTags.ItemTags.GRUDGE_ENCHANTABLE)
-                .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.AXES, ItemTags.TRIDENT_ENCHANTABLE);
-
+                .addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
         tag(ModTags.ItemTags.ARROW_RECOVERY_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
@@ -56,10 +52,11 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
-
         tag(ModTags.ItemTags.KNOCKBACK_ENCHANTABLE)
-                .addTag(ItemTags.SWORD_ENCHANTABLE)
-                .add(Items.MACE, Items.TRIDENT);
+                .addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
+
+        tag(ModTags.ItemTags.AXE_ENCHANTABLE)
+                .addTags(ItemTags.AXES);
         tag(ModTags.ItemTags.RANGED_ENCHANTABLE)
                 .addTags(ItemTags.CROSSBOW_ENCHANTABLE, ItemTags.BOW_ENCHANTABLE);
     }
