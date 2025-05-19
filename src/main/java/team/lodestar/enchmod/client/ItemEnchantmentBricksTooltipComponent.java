@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.client;
 
 import it.unimi.dsi.fastutil.objects.*;
+import net.minecraft.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -22,13 +23,15 @@ import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.core.listeners.*;
 
 import java.lang.Math;
+import java.time.format.*;
 import java.util.*;
+import java.util.function.*;
 
 public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipComponent {
 
     private final EnchantmentBrickDataComponent enchantmentBrickDataComponent;
 
-    private static ItemStack tooltipStackCache;
+    private static ItemStack tooltipStackCache = ItemStack.EMPTY;
     private static GuiGraphics guiGraphicsCache;
 
     private static final ResourceLocation NOTCH_EMPTY = EnchMod.path("notch_empty");
@@ -50,6 +53,36 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
         guiGraphicsCache = event.getGraphics();
     }
 
+    public static void addToTooltip(EnchantmentBrickDataComponent component, Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+        HolderLookup.Provider holderlookup$provider = context.registries();
+        HolderSet<Enchantment> holderset = getTagOrEmpty(holderlookup$provider, Registries.ENCHANTMENT, EnchantmentTags.TOOLTIP_ORDER);
+
+        Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
+
+        for (EnchantmentBrick brick : component.getBricks()) {
+            enchantments.addTo(brick.enchantment(), 1);
+        }
+
+        for (Holder<Enchantment> holder : holderset) {
+            int i = enchantments.getInt(holder);
+            if (i > 0) {
+                tooltipAdder.accept(Enchantment.getFullname(holder, i));
+                if (tooltipStackCache.is(ModTags.ItemTags.ENCHANTMENT_HOLDER)) {
+                    tooltipAdder.accept(EnchantmentBrick.getEnchantmentDescription(holder));
+                }
+            }
+        }
+
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.object2IntEntrySet()) {
+            Holder<Enchantment> holder1 = entry.getKey();
+            if (!holderset.contains(holder1)) {
+                tooltipAdder.accept(Enchantment.getFullname(entry.getKey(), entry.getIntValue()));
+                if (tooltipStackCache.is(ModTags.ItemTags.ENCHANTMENT_HOLDER)) {
+                    tooltipAdder.accept(EnchantmentBrick.getEnchantmentDescription(entry.getKey()));
+                }
+            }
+        }
+    }
     @Override
     public int getWidth(Font pFont) {
         int notches = isHolder() ? 0 : (NOTCH_SIZE + NOTCH_PADDING) * enchantmentBrickDataComponent.capacity();

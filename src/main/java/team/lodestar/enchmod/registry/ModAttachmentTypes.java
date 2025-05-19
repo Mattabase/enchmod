@@ -17,6 +17,9 @@ public class ModAttachmentTypes {
     public static final Supplier<AttachmentType<ArrowGravityData>> ARROW_GRAVITY_DATA = ATTACHMENT_TYPES.register(
             "arrow_gravity_data", () -> AttachmentType.builder(() -> new ArrowGravityData()).serialize(ArrowGravityData.CODEC).build());
 
+    public static final Supplier<AttachmentType<ArrowShapeData>> ARROW_SHAPE_DATA = ATTACHMENT_TYPES.register(
+            "arrow_shape_data", () -> AttachmentType.builder(ArrowShapeData::new).serialize(ArrowShapeData.CODEC).build());
+
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
             "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new).serialize(BubbleItemData.CODEC).build());
 

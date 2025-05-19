@@ -33,13 +33,14 @@ public record SkullBreakerEffect(LevelBasedValue force) implements EnchantmentEn
             return;
         }
 //        level.levelEvent(2013, entity.getOnPos(), 750);
-        var area = entity.getBoundingBox().inflate(1.5f);
+        boolean canSmash = item.itemStack().is(ItemTags.MACE_ENCHANTABLE) && MaceItem.canSmashAttack(attacker);
+        var area = entity.getBoundingBox().inflate(canSmash ? 3.5f : 1.5f);
         DamageSource source = attacker.damageSources().mobAttack(attacker);
         level.getEntitiesOfClass(LivingEntity.class, area, knockbackPredicate(attacker, entity))
                 .forEach(target -> {
                     Vec3 power = getKnockbackPower(attacker, target, source);
                     if (power.length() > 0.0) {
-                        if (item.itemStack().is(ItemTags.MACE_ENCHANTABLE) && MaceItem.canSmashAttack(attacker)) {
+                        if (canSmash) {
                             StunnedEffect.applyStun(target, power.add(0, 0.4f, 0), 6);
                         }
                         else {

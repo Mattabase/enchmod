@@ -39,11 +39,11 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
     public static final StreamCodec<ByteBuf, List<Optional<EnchantmentBrick>>> STREAM_LIST_CODEC = ByteBufCodecs.fromCodec(LIST_CODEC);
 
     public static Codec<EnchantmentBrick> DIRECT_CODEC = RecordCodecBuilder.create(
-        instance -> instance.group(
-            Enchantment.CODEC.fieldOf("enchantment").forGetter(EnchantmentBrick::enchantment),
-            StringRepresentable.fromEnum(Type::values).fieldOf("size").forGetter(EnchantmentBrick::shapeType),
-            ResourceLocation.CODEC.fieldOf("texture").forGetter(EnchantmentBrick::icon)
-        ).apply(instance, EnchantmentBrick::new)
+            instance -> instance.group(
+                    Enchantment.CODEC.fieldOf("enchantment").forGetter(EnchantmentBrick::enchantment),
+                    StringRepresentable.fromEnum(Type::values).fieldOf("size").forGetter(EnchantmentBrick::shapeType),
+                    ResourceLocation.CODEC.fieldOf("texture").forGetter(EnchantmentBrick::icon)
+            ).apply(instance, EnchantmentBrick::new)
     );
 
     /**
@@ -73,6 +73,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
     public static EnchantmentBrick getEnchantmentBrick(EnchantmentInstance instance) {
         return getEnchantmentBrick(instance.enchantment);
     }
+
     /**
      * @author SammySemicolon
      * Returns an EnchantmentBrick tied based Enchantment Holder
@@ -119,6 +120,18 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         tooltip.add(subtext);
         tooltip.add(description);
         return tooltip;
+    }
+
+    public static Component getEnchantmentDescription(Holder<Enchantment> enchantment) {
+        var id = enchantment.getKey().location();
+        var key = "enchantment." + id.getNamespace() + "." + id.getPath();
+        return Component.translatable(key + ".desc").withStyle(ChatFormatting.DARK_GRAY);
+    }
+
+    public static Component getEnchantmentSubtext(Holder<Enchantment> enchantment) {
+        var id = enchantment.getKey().location();
+        var key = "enchantment." + id.getNamespace() + "." + id.getPath();
+        return Component.translatable(key + ".subtext").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
     }
 
     public EnchantmentInstance asEnchantmentInstance(int level) {
