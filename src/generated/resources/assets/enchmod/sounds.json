@@ -42,5 +42,16 @@
       "enchmod:ui/upgrade"
     ],
     "subtitle": "enchmod.subtitle.item_enchantments_upgraded"
+  },
+  "skull_breaker": {
+    "sounds": [
+      "enchmod:enchant/skull_breaker/stun1",
+      "enchmod:enchant/skull_breaker/stun2",
+      "enchmod:enchant/skull_breaker/stun3",
+      "enchmod:enchant/skull_breaker/stun4",
+      "enchmod:enchant/skull_breaker/stun5",
+      "enchmod:enchant/skull_breaker/stun6"
+    ],
+    "subtitle": "enchmod.subtitle.skull_breaker"
   }
 }

@@ -132,7 +132,7 @@ public class EnchantmentDatagen {
                                 new ApplyMobEffect(
                                         HolderSet.direct(ModMobEffectTypes.FRENZY),
                                         LevelBasedValue.constant(1F),
-                                        LevelBasedValue.perLevel(1F, 0.5F),
+                                        LevelBasedValue.lookup(List.of(1f, 2f, 3f, 3.5f, 4f), LevelBasedValue.perLevel(1f)),
                                         LevelBasedValue.constant(0.0F),
                                         LevelBasedValue.constant(0.0F)
                                 ))

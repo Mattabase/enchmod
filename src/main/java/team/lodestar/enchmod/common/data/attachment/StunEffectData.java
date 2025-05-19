@@ -8,6 +8,7 @@ import net.minecraft.network.codec.*;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.network.*;
 import team.lodestar.enchmod.common.network.payloads.*;
@@ -18,31 +19,41 @@ import java.util.*;
 public class StunEffectData {
     public static final Codec<StunEffectData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             Codec.BOOL.fieldOf("wasNoAi").forGetter(c -> c.wasNoAi),
-            Vec3.CODEC.fieldOf("velocity").forGetter(c -> c.velocity),
+            Codec.BOOL.fieldOf("lockedVelocity").forGetter(c -> c.lockedVelocity),
             Codec.INT.fieldOf("duration").forGetter(c -> c.duration)
     ).apply(obj, StunEffectData::new));
 
     public static final StreamCodec<ByteBuf, StunEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     private boolean wasNoAi;
-    private Vec3 velocity = Vec3.ZERO;
+    private boolean lockedVelocity;
     private int duration;
 
     public StunEffectData() {
 
     }
-    public StunEffectData(boolean wasNoAi, Vec3 velocity, int duration) {
+    public StunEffectData(boolean wasNoAi, boolean lockedVelocity, int duration) {
         this.wasNoAi = wasNoAi;
+        this.lockedVelocity = lockedVelocity;
         this.duration = duration;
-        this.velocity = velocity;
     }
 
     public void tick(LivingEntity entity) {
         if (duration > 0) {
+            if (entity instanceof Mob mob && !wasNoAi) {
+                mob.setNoAi(false);
+                final Vec3 velocity = entity.getDeltaMovement();
+                if (lockedVelocity) {
+                    entity.setDeltaMovement(velocity.multiply(0.1f, velocity.y > 0 ? 0.2f : 1, 0.1f));
+                }
+                entity.travel(velocity);
+                if (entity instanceof Creeper creeper) {
+                    creeper.setSwellDir(0);
+                }
+                mob.setNoAi(true);
+            }
             if (entity.isDeadOrDying()) {
-                Vec3 velocity = entity.getDeltaMovement();
                 removeStun(entity);
-                entity.setDeltaMovement(velocity);
                 return;
             }
             duration--;
@@ -57,11 +68,14 @@ public class StunEffectData {
     }
 
     public void applyStun(LivingEntity entity, Vec3 velocity, int duration) {
-        this.velocity = velocity;
+        this.lockedVelocity = velocity.length() == 0;
         this.duration = duration;
+        entity.push(velocity);
         if (entity instanceof Mob mob) {
+            if (mob.isBaby()) {
+                this.duration *= 3;
+            }
             wasNoAi = mob.isNoAi();
-            mob.setDeltaMovement(Vec3.ZERO);
             mob.setNoAi(true);
             if (!entity.level().isClientSide) {
                 sync(entity);
@@ -72,11 +86,10 @@ public class StunEffectData {
     }
 
     public void removeStun(LivingEntity entity) {
-        entity.push(velocity);
+        entity.hasImpulse = true;
         if (entity instanceof ServerPlayer serverplayer) {
             serverplayer.connection.send(new ClientboundSetEntityMotionPacket(serverplayer));
         }
-        velocity = Vec3.ZERO;
         if (entity instanceof Mob mob) {
             mob.setNoAi(wasNoAi);
         }
