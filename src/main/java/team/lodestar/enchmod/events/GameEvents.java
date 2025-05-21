@@ -92,9 +92,4 @@ public class GameEvents {
     public static void livingDeath(LivingDropsEvent event) {
         EnchantmentComponentHandler.handleMobDrops(event);
     }
-
-    @SubscribeEvent
-    public static void playerTick(PlayerTickEvent.Pre event) {
-        GrudgeHandler.resetCooldown(event);
-    }
 }

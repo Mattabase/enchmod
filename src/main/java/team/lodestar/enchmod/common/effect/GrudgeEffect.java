@@ -9,7 +9,7 @@ import team.lodestar.lodestone.helpers.ColorHelper;
 
 public class GrudgeEffect extends MobEffect {
     public GrudgeEffect() {
-        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(32, 64 ,127));
+        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(151, 47, 47));
         var id = EnchMod.path("grudge");
         addAttributeModifier(Attributes.GRAVITY, id, 0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }

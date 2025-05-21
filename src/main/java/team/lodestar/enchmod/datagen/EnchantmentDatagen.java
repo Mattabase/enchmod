@@ -291,7 +291,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
+                                ModEnchantmentComponents.DIRECT_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
                                 new ApplyGrudgeEffect(LevelBasedValue.perLevel(1.0f))

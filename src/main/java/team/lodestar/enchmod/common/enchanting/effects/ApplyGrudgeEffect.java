@@ -10,6 +10,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.core.handlers.GrudgeHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record ApplyGrudgeEffect(LevelBasedValue maxStacks) implements EnchantmentEntityEffect {
@@ -23,8 +24,7 @@ public record ApplyGrudgeEffect(LevelBasedValue maxStacks) implements Enchantmen
         if (entity instanceof LivingEntity livingEntity) {
             LivingEntity attacker = item.owner();
             if (attacker != null) {
-                var targetData = attacker.getData(ModAttachmentTypes.GRUDGE_TARGET_DATA);
-                targetData.applyGrudge(livingEntity, (int) maxStacks.calculate(enchantmentLevel));
+                GrudgeHandler.applyGrudge(attacker, livingEntity, (int) maxStacks.calculate(enchantmentLevel));
             }
         }
     }

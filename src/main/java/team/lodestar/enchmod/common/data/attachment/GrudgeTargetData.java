@@ -15,24 +15,21 @@ import java.util.UUID;
 public class GrudgeTargetData {
     public static final Codec<GrudgeTargetData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             UUIDUtil.CODEC.fieldOf("last_target").forGetter(c -> c.lastTarget),
-            Codec.INT.fieldOf("stacks").forGetter(c -> c.stacks),
-            Codec.BOOL.fieldOf("on_cooldown").forGetter(c -> c.onCooldown)
+            Codec.INT.fieldOf("stacks").forGetter(c -> c.stacks)
     ).apply(obj, GrudgeTargetData::new));
 
     public static final StreamCodec<ByteBuf, GrudgeTargetData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     private UUID lastTarget;
     private int stacks;
-    private boolean onCooldown;
 
     public GrudgeTargetData() {
 
     }
 
-    public GrudgeTargetData(UUID lastTarget, int stacks, boolean onCooldown) {
+    public GrudgeTargetData(UUID lastTarget, int stacks) {
         this.lastTarget = lastTarget;
         this.stacks = stacks;
-        this.onCooldown = onCooldown;
     }
 
     public UUID getLastTarget() {
@@ -43,25 +40,8 @@ public class GrudgeTargetData {
         return stacks;
     }
 
-    public void applyGrudge(LivingEntity target, int maxStacks) {
-        onCooldown = true;
-        if (target.level() instanceof ServerLevel level) {
-            if (!target.getUUID().equals(lastTarget)) {
-                if (level.getEntity(lastTarget) instanceof LivingEntity lastTargetEntity) {
-                    GrudgeHandler.addGrudgeEffect(lastTargetEntity, -stacks, maxStacks);
-                }
-                this.lastTarget = target.getUUID();
-                stacks = 0;
-            }
-            GrudgeHandler.addGrudgeEffect(target, 1, maxStacks);
-            stacks++;
-            if (stacks > maxStacks) {
-                stacks = maxStacks;
-            }
-        }
-    }
-
-    public void resetCooldown() {
-        onCooldown = false;
+    public void updateData(UUID lastTarget, int stacks) {
+        this.lastTarget = lastTarget;
+        this.stacks = stacks;
     }
 }

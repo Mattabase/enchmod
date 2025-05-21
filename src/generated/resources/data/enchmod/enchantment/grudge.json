@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.grudge"
   },
   "effects": {
-    "minecraft:post_attack": [
+    "enchmod:direct_hit": [
       {
         "affected": "victim",
         "effect": {
