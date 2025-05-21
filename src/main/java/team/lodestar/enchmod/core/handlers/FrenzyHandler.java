@@ -21,6 +21,8 @@ public class FrenzyHandler {
         return false;
     }
 
+
+
     public static void enableSprintCrit(CriticalHitEvent event) {
         Player entity = event.getEntity();
         Entity target = event.getTarget();

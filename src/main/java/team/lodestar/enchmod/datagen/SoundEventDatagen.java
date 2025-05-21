@@ -27,6 +27,7 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
 
         this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
+        this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
     }
 
     protected SoundDefinition definition(SoundEvent soundEvent) {

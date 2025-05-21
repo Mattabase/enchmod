@@ -31,6 +31,7 @@ public class ModTags {
         public static final TagKey<Item> EAGLES_EYE_ENCHANTABLE = tag("enchantable/eagles_eye");
 
         public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = tag("enchantable/knockback");
+        public static final TagKey<Item> AXE_ENCHANTABLE = tag("enchantable/axes");
         public static final TagKey<Item> RANGED_ENCHANTABLE = tag("enchantable/ranged");
 
         private static TagKey<Item> modTag(String path) {

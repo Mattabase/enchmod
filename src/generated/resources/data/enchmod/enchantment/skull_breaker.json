@@ -10,11 +10,7 @@
         "effect": {
           "type": "minecraft:apply_mob_effect",
           "max_amplifier": 0.0,
-          "max_duration": {
-            "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 0.5
-          },
+          "max_duration": 1.0,
           "min_amplifier": 0.0,
           "min_duration": 1.0,
           "to_apply": "enchmod:stunned"

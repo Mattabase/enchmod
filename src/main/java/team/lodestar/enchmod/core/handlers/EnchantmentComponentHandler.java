@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.core.handlers;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
@@ -9,6 +8,7 @@ import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
@@ -58,12 +58,6 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
-        createEffectActivator(ModEnchantmentComponents.DROP_SPAWNED.get(), level)
-                .setEntityContext(level, itemEntity)
-                .triggerEntityEffects(tool, owner, itemEntity);
-    }
-
     public static void handleCrit(CriticalHitEvent event) {
         var attacker = event.getEntity();
         if (attacker.level() instanceof ServerLevel level) {
@@ -71,11 +65,36 @@ public class EnchantmentComponentHandler {
                 var weapon = attacker.getWeaponItem();
                 var target = event.getTarget();
                 var damageSource = attacker.damageSources().playerAttack(attacker); //TODO: this should be the DamageSource local variable defined in Player#attack
-                createTargetedEffectActivator(ModEnchantmentComponents.CRITICAL_HIT.get(), level)
-                        .setDamageContext(level, target, damageSource)
-                        .triggerEntityEffects(weapon, attacker, target);
+                onCrit(level, attacker, target, damageSource, weapon);
             }
         }
+    }
+
+    public static void handleArrowCrit(LivingDamageEvent.Pre event) {
+        var target = event.getEntity();
+        if (target.level() instanceof ServerLevel level) {
+            if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
+                if (arrow.isCritArrow() && arrow.firedFromWeapon != null) {
+                    if (arrow.getOwner() instanceof LivingEntity attacker) {
+                        DamageSource source = event.getSource();
+                        onCrit(level, attacker, target, source, arrow.firedFromWeapon);
+                    }
+                }
+            }
+        }
+    }
+
+    public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
+        createEffectActivator(ModEnchantmentComponents.DROP_SPAWNED.get(), level)
+                .setEntityContext(level, itemEntity)
+                .triggerEntityEffects(tool, owner, itemEntity);
+    }
+
+    public static void onCrit(ServerLevel level, LivingEntity attacker, Entity target, DamageSource source, ItemStack weapon) {
+        createTargetedEffectActivator(ModEnchantmentComponents.CRITICAL_HIT.get(), level)
+                .setDamageContext(level, target, source)
+                .triggerEntityEffects(weapon, attacker, target);
+
     }
 
     public static void handleDirectHit(Player attacker, Entity target, ItemStack weapon, DamageSource damageSource) {

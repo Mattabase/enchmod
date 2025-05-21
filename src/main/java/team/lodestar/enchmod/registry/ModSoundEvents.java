@@ -20,6 +20,7 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> NO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_denies_service")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> RICOCHET_BOUNCE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("arrow_bounces")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SKULL_BREAKER = register(SoundEvent.createVariableRangeEvent(EnchMod.path("skull_breaker")));
 
 
 

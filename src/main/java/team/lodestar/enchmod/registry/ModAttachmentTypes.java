@@ -17,9 +17,15 @@ public class ModAttachmentTypes {
     public static final Supplier<AttachmentType<ArrowGravityData>> ARROW_GRAVITY_DATA = ATTACHMENT_TYPES.register(
             "arrow_gravity_data", () -> AttachmentType.builder(() -> new ArrowGravityData()).serialize(ArrowGravityData.CODEC).build());
 
+    public static final Supplier<AttachmentType<ArrowShapeData>> ARROW_SHAPE_DATA = ATTACHMENT_TYPES.register(
+            "arrow_shape_data", () -> AttachmentType.builder(ArrowShapeData::new).serialize(ArrowShapeData.CODEC).build());
+
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
             "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new).serialize(BubbleItemData.CODEC).build());
 
     public static final Supplier<AttachmentType<GrudgeTargetData>> GRUDGE_TARGET_DATA = ATTACHMENT_TYPES.register(
             "grudge_target_data", () -> AttachmentType.builder(GrudgeTargetData::new).serialize(GrudgeTargetData.CODEC).build());
+
+    public static final Supplier<AttachmentType<StunEffectData>> STUN_EFFECT_DATA = ATTACHMENT_TYPES.register(
+            "stun_effect_data", () -> AttachmentType.builder(StunEffectData::new).serialize(StunEffectData.CODEC).build());
 }

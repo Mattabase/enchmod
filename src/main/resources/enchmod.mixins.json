@@ -9,6 +9,7 @@
     "EntityFlagsPredicateMixin",
     "ItemEntityMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
     "PlayerMixin",
     "ProjectileMixin",
     "ProjectileWeaponItemMixin",

@@ -9,6 +9,6 @@ public class FrenzyEffect extends MobEffect {
     public FrenzyEffect() {
         super(MobEffectCategory.BENEFICIAL, ColorHelper.getColor(255, 0 ,0));
         var id = EnchMod.path("frenzy");
-        addAttributeModifier(Attributes.MOVEMENT_SPEED, id, 0.4f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(Attributes.MOVEMENT_SPEED, id, 0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 }
