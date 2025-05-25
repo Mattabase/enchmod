@@ -101,7 +101,7 @@ public class RicochetHandler {
             ProjectileRicochetData data = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
             int ricochets = data.getRicochets();
             if (ricochets > 0) {
-                float baseDamage = event.getOriginalDamage();
+                float baseDamage = event.getNewDamage();
                 float flatBoost = Math.min(ricochets, 2);
                 float percentageBoost = Math.max(ricochets - 2, 0) * 0.1f;
                 float damage = (baseDamage + flatBoost) * (1.0f + percentageBoost);

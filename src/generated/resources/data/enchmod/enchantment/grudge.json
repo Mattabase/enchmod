@@ -11,11 +11,19 @@
           "type": "enchmod:apply_grudge_effect",
           "max_stacks": {
             "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 1.0
+            "base": 5.0,
+            "per_level_above_first": 5.0
           }
         },
         "enchanted": "attacker"
+      }
+    ],
+    "enchmod:grudge_damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": 1.0
+        }
       }
     ]
   },

@@ -294,7 +294,11 @@ public class EnchantmentDatagen {
                                 ModEnchantmentComponents.DIRECT_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
-                                new ApplyGrudgeEffect(LevelBasedValue.perLevel(1.0f))
+                                new ApplyGrudgeEffect(LevelBasedValue.perLevel(5.0f))
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
+                                new AddValue(LevelBasedValue.constant(1.0F))
                         )
         );
     }

@@ -42,7 +42,7 @@ public class PlayerMixin {
         ForwardStrikeHandler.spawnParticle(player, target);
     }
 
-    @Inject(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", ordinal = 0))
+    @Inject(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", ordinal = 0, shift = At.Shift.AFTER))
     private void enchMod$attackDirect(Entity target, CallbackInfo ci, @Local ItemStack weapon, @Local DamageSource damageSource) {
         Player player = (Player) (Object) this;
         EnchantmentComponentHandler.handleDirectHit(player, target, weapon, damageSource);

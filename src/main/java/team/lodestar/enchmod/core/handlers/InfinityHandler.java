@@ -55,7 +55,7 @@ public class InfinityHandler {
     public static void handleInfinityDamage(LivingDamageEvent.Pre event) {
         if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
             if (arrow.getPickupItem().has(DataComponents.INTANGIBLE_PROJECTILE)) {
-                event.setNewDamage(event.getOriginalDamage() * 0.9f);
+                event.setNewDamage(event.getNewDamage() * 0.9f);
             }
         }
     }
