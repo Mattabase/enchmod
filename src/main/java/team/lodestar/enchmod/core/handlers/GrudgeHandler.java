@@ -1,18 +1,39 @@
 package team.lodestar.enchmod.core.handlers;
 
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
+import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
+import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.chunk.ChunkSource;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.GrudgeTargetData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
+import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.EntityHelper;
+import team.lodestar.lodestone.registry.common.particle.LodestoneParticleTypes;
+import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
+import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
+import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
+import team.lodestar.lodestone.systems.particle.world.behaviors.BillboardParticleBehavior;
 
+import java.awt.*;
 import java.util.UUID;
 
 import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
@@ -55,12 +76,24 @@ public class GrudgeHandler {
             }
             else if (effect.amplifier < 0) {
                 entity.removeEffect(ModMobEffectTypes.GRUDGE);
+                sendForAllPlayerTrackingEntity(entity, new ClientboundRemoveMobEffectPacket(entity.getId(), ModMobEffectTypes.GRUDGE));
+                return;
             }
-            EntityHelper.syncEffect(effect, entity);
         }
         else if (amount > 0) {
             effect = new MobEffectInstance(ModMobEffectTypes.GRUDGE, 600, amount - 1);
             entity.addEffect(effect);
+        }
+        if (effect != null) {
+        sendForAllPlayerTrackingEntity(entity, new ClientboundUpdateMobEffectPacket(entity.getId(), effect, false));
+        }
+    }
+
+    private static void sendForAllPlayerTrackingEntity(LivingEntity entity, Packet<ClientGamePacketListener> packet) {
+        ChunkSource chunkSource = entity.level().getChunkSource();
+        if (chunkSource instanceof ServerChunkCache) {
+            ServerChunkCache chunkCache = (ServerChunkCache)chunkSource;
+            chunkCache.broadcast(entity, packet);
         }
     }
 
