@@ -77,8 +77,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int beltY = itemSlot.y;
 
         enchantmentBook = addRenderableWidget(new EnchantmentBookWidget(this, leftPos + 22, topPos + 15));
-        enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, beltX, topPos + beltY + 18));
-        cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(this, beltX, topPos + beltY + 36));
+        enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, false, beltX, topPos + beltY + 18));
+        cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(this, true, beltX, topPos + beltY + 36));
 
         upgradeButton = addRenderableWidget(new TooltipImageButton(
                 this,
@@ -123,10 +123,11 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         enchantmentBook.setOpen(hasItem);
 
         var bricks = itemSlot.getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        upgradeButton.active = hasItem && bricks.capacity() < EnchantmentBrickDataComponent.MAX_SLOTS;
+        int capacity = bricks.enchantmentBelt().getCapacity();
+        upgradeButton.active = hasItem && capacity < EnchantmentBrickDataComponent.MAX_SLOTS;
         upgradeButton.visible = upgradeButton.active;
 
-        upgradeButton.setX(leftPos + 7 + bricks.capacity() * 18);
+        upgradeButton.setX(leftPos + 7 + capacity * 18);
 
         rerollButton.visible = rerollButton.active = hasLapis && hasItem;
 
@@ -194,7 +195,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int x = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 39;
         float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
-        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).capacity();
+        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).getEnchantmentCapacity();
 
         if (!menu.getEnchantItemSlot().hasItem() || slots >= EnchantmentBrickDataComponent.MAX_SLOTS) {
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);

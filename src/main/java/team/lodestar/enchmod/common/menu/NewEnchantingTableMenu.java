@@ -24,8 +24,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.Config;
-import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
@@ -157,7 +156,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     private void upgradeButtonClicked(Player player) {
         ItemStack heldItem = getEnchantItemSlot().getItem();
         EnchantmentBrickDataComponent itemBricks = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        int unlockedSlots = itemBricks.capacity();
+        int unlockedSlots = itemBricks.enchantmentBelt().getCapacity();
         int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
         int playerXp = ModUtils.getTotalExperience(player);
@@ -166,7 +165,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             player.giveExperiencePoints(-neededXp);
             itemXp = 0;
             playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
-            heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(1));
+            heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(false, 1));
         } else {
             itemXp += playerXp;
             player.giveExperiencePoints(-playerXp);
@@ -213,9 +212,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             return;
         }
 
-        EnchantmentBrickDataComponent itemBricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent(new ArrayList<>(), 0));
+        EnchantmentBrickDataComponent itemBricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent());
 
-        if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.capacity() - itemBricks.occupiedCount()) {
+        if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.enchantmentBelt().getCapacity() - itemBricks.getOccupiedSlotCount()) {
             playNoSound();
             return;
         }

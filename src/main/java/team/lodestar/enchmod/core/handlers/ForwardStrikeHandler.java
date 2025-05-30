@@ -37,7 +37,7 @@ public class ForwardStrikeHandler {
         if (player.level() instanceof ServerLevel level) {
             ItemStack weaponItem = player.getWeaponItem();
             if (getForwardStrikeLevel(level, weaponItem) > 0) {
-                ModParticleEffectTypes.FORWARD_STRIKE.createEffect(target)
+                ModParticleEffectTypes.FORWARD_STRIKE.createEffect()
                         .originatesFrom(player)
                         .forwardOffset(2.6f)
                         .upwardOffset(-0.2f)
@@ -54,8 +54,9 @@ public class ForwardStrikeHandler {
         var lookAngle = player.getLookAngle();
         var forwardsOffset = lookAngle.scale(scaleBonus);
         var targetPosition = target.position().add(0, target.getBbHeight() / 2f, 0);
-        var bottomLeft = targetPosition.subtract(1, 1, 1);
-        var topRight = targetPosition.add(1, 1, 1);
+        float offset = 0.6f + scaleBonus * 0.5f;
+        var bottomLeft = targetPosition.subtract(offset, offset, offset);
+        var topRight = targetPosition.add(offset, offset, offset);
         AABB forwardStrikeRadius = new AABB(bottomLeft, topRight)
                 .move(forwardsOffset)
                 .expandTowards(forwardsOffset.scale(0.5f));

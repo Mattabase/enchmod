@@ -53,7 +53,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.frenzy.subtext", "Feel the flow of combat.");
 
         add("enchantment.enchmod.forward_strike", "Forward Strike");
-        add("enchantment.enchmod.forward_strike.desc", "Causes damage to enemies behind the main target.");
+        add("enchantment.enchmod.forward_strike.desc", "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.");
         add("enchantment.enchmod.forward_strike.subtext", "Jab, not sweep.");
 
         add("enchantment.enchmod.grudge", "Grudge");

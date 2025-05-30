@@ -4,12 +4,11 @@ import net.minecraft.client.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.*;
 import org.lwjgl.opengl.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.List;
@@ -24,12 +23,15 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     private static final ResourceLocation ENCHANT_SLOT_EMPTY_TEXTURE = EnchMod.path("enchant_slot_empty");
     private static final ResourceLocation BRICK_INSERT_CURSOR = EnchMod.path("brick_insert_cursor");
 
+    private final boolean isCursed;
+
     private float scrollFac = 0f;
     private float smoothScrollFac = 0f;
     private float prevSmoothScrollFac = 0f;
 
-    public EnchantmentBeltWidget(NewEnchantingTableScreen screen, int x, int y) {
+    public EnchantmentBeltWidget(NewEnchantingTableScreen screen, boolean isCursed, int x, int y) {
         super(screen, x, y, EnchantmentBrickDataComponent.MAX_SLOTS * 18, 18);
+        this.isCursed = isCursed;
     }
 
     @Override
@@ -38,14 +40,14 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             scrollFac = Math.clamp((float) (pMouseX - getX()) / getWidth(), 0f, 1f);
         }
         var bricks = screen.getMenu().getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-
+        int capacity = isCursed ? bricks.getCurseCapacity() : bricks.getEnchantmentCapacity();
         int leftEdge = getX();
         int rightEdge = leftEdge + getWidth();
 
         int scroll = getScroll();
         int scrollWrapped = scroll % 18;
         for (int i = 1; i < EnchantmentBrickDataComponent.MAX_SLOTS; i++) {
-            ResourceLocation texture = i < bricks.capacity() ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
+            ResourceLocation texture = i < capacity ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
             guiGraphics.blitSprite(texture, leftEdge + i * 18 - scrollWrapped, getY(), 18, 18);
         }
         blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
@@ -61,16 +63,19 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         renderInsertionCursor(guiGraphics, pMouseX, pMouseY, scroll);
     }
 
+
     @Override
-    public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
-        ItemStack stack = screen.getMenu().getEnchantItemSlot().getItem();
-        return stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY).entries();
+    public List<Optional<StoredEnchantmentBrick>> getStoredEnchantmentBricks() {
+        var stack = screen.getMenu().getEnchantItemSlot().getItem();
+        var bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        var belt = (isCursed ? bricks.cursedBelt() : bricks.enchantmentBelt());
+        return belt.getStoredEnchantments();
     }
 
     @Override
-    public void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
+    public void setBrickPosition(@Nullable StoredEnchantmentBrick previousBrick, StoredEnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
         if (previousBrick != null) {
-            int width = previousBrick.shapeType().getWidthInPixels();
+            int width = previousBrick.getShapeType().getWidthInPixels();
             x.set(x.get() + width + 2);
         }
         else {

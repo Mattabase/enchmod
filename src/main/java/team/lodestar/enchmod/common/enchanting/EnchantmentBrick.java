@@ -14,6 +14,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.*;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -96,6 +97,10 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
      */
     public static EnchantmentBrick getEnchantmentBrick(ResourceKey<Enchantment> key) {
         return EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA.get(key);
+    }
+
+    public boolean isCurse() {
+        return enchantment.is(EnchantmentTags.CURSE);
     }
 
     public ItemStack asEnchantmentBook(int level) {

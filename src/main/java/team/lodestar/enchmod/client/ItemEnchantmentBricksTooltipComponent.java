@@ -1,12 +1,10 @@
 package team.lodestar.enchmod.client;
 
 import it.unimi.dsi.fastutil.objects.*;
-import net.minecraft.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
@@ -16,14 +14,11 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.neoforged.neoforge.client.event.*;
 import org.jetbrains.annotations.*;
-import org.joml.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
-import team.lodestar.enchmod.core.listeners.*;
 
 import java.lang.Math;
-import java.time.format.*;
 import java.util.*;
 import java.util.function.*;
 
@@ -59,7 +54,7 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
 
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
 
-        for (EnchantmentBrick brick : component.getBricks()) {
+        for (EnchantmentBrick brick : component.getAllBricks()) {
             enchantments.addTo(brick.enchantment(), 1);
         }
 
@@ -83,9 +78,10 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
             }
         }
     }
+
     @Override
     public int getWidth(Font pFont) {
-        int notches = isHolder() ? 0 : (NOTCH_SIZE + NOTCH_PADDING) * enchantmentBrickDataComponent.capacity();
+        int notches = isHolder() ? 0 : (NOTCH_SIZE + NOTCH_PADDING) * enchantmentBrickDataComponent.getTotalCapacity();
         int categories = 0;
         if (isHolder()) {
             for (CategoryTooltipData tooltipData : getTooltipData()) {
@@ -95,7 +91,7 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
                 }
             }
         }
-        return Math.max(notches, categories+2);
+        return Math.max(notches, categories + 2);
     }
 
     @Override
@@ -113,7 +109,7 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
                 for (int j = 0; j < tooltipData.categories.size(); j++) {
                     EnchantmentCategory category = tooltipData.categories.get(j);
                     int x = start + j * (CATEGORY_SIZE + CATEGORY_PADDING);
-                    int y = pY + i * (font.lineHeight+1);
+                    int y = pY + i * (font.lineHeight + 1);
                     ResourceLocation texture = category.getTexture();
                     pGuiGraphics.blitSprite(texture, x, y, CATEGORY_SIZE, CATEGORY_SIZE);
                 }
@@ -121,9 +117,16 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
             return;
         }
 
-        for (int i = 0; i < enchantmentBrickDataComponent.capacity(); i++) {
+        int regularNotches = enchantmentBrickDataComponent.enchantmentBelt().getCapacity();
+        int totalNotches = enchantmentBrickDataComponent.getTotalCapacity();
+        for (int i = 0; i < totalNotches; i++) {
             int x = pX + i * (NOTCH_SIZE + NOTCH_PADDING);
-            ResourceLocation texture = i < enchantmentBrickDataComponent.occupiedCount() ? NOTCH_FILLED : NOTCH_EMPTY;
+            ResourceLocation texture;
+            if (i >= regularNotches) {
+                texture = (i-regularNotches) < enchantmentBrickDataComponent.getCursedOccupiedSlotCount() ? NOTCH_CURSED_FILLED : NOTCH_CURSED_EMPTY;
+            } else {
+                texture = i < enchantmentBrickDataComponent.getOccupiedSlotCount() ? NOTCH_FILLED : NOTCH_EMPTY;
+            }
             pGuiGraphics.blitSprite(texture, x, pY, NOTCH_SIZE, NOTCH_SIZE);
         }
     }
@@ -142,7 +145,7 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
 
     public List<CategoryTooltipData> getTooltipData() {
         List<CategoryTooltipData> infoList = new ArrayList<>();
-        var entries = enchantmentBrickDataComponent.getBricks();
+        var entries = enchantmentBrickDataComponent.getAllBricks();
 
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
         for (EnchantmentBrick brick : entries) {

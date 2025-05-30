@@ -12,7 +12,7 @@
   "enchantment.enchmod.eagles_eye.desc": "Fired arrows have less gravity.",
   "enchantment.enchmod.eagles_eye.subtext": "Your arrows feel lighter.",
   "enchantment.enchmod.forward_strike": "Forward Strike",
-  "enchantment.enchmod.forward_strike.desc": "Causes damage to enemies behind the main target.",
+  "enchantment.enchmod.forward_strike.desc": "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.",
   "enchantment.enchmod.forward_strike.subtext": "Jab, not sweep.",
   "enchantment.enchmod.frenzy": "Frenzy",
   "enchantment.enchmod.frenzy.desc": "Critical Strikes grant a burst of movement speed.",

@@ -505,6 +505,32 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(EnchantmentEffectComponents.KNOCKBACK, new AddValue(LevelBasedValue.perLevel(1.25F)))
         );
+        //Max level is now 5, effect scaling adjusted accordingly
+        register(
+                context,
+                SWEEPING_EDGE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ItemTags.SWORD_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        ResourceLocation.withDefaultNamespace("enchantment.sweeping_edge"),
+                                        Attributes.SWEEPING_DAMAGE_RATIO,
+                                        new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(1.0F, 0.75F)),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        )
+        );
+
         //Max level reduced by 2, can also go to crossbows
         register(
                 context,

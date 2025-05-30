@@ -3,7 +3,6 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.gui.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
-import net.minecraft.world.item.*;
 import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.enchanting.*;
@@ -43,18 +42,18 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     @Override
-    public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
-        return bricks;
+    public List<Optional<StoredEnchantmentBrick>> getStoredEnchantmentBricks() {
+        return bricks.stream().map(o -> o.map(StoredEnchantmentBrick::new)).toList();
     }
 
     @Override
-    public void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
+    public void setBrickPosition(@Nullable StoredEnchantmentBrick previousBrick, StoredEnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
         RANDOM.setSeed(Objects.hash(brick, index));
-        int offset = RANDOM.nextInt(0, 1 + (EnchantmentBrick.MAX_WIDTH - brick.shapeType().getWidthInSlots()));
+        int offset = RANDOM.nextInt(0, 1 + (EnchantmentBrick.MAX_WIDTH - brick.getShapeType().getWidthInSlots()));
         x.set(getX() + (index < 3 ? 6 : 74) + offset * 18);
         y.set(getY() + 6 + (index % 3) * 18);
 
-        for (int j = offset; j < offset + brick.shapeType().getWidthInSlots(); j++)
+        for (int j = offset; j < offset + brick.getShapeType().getWidthInSlots(); j++)
             occupied[index % 3][j + (index < 3 ? 0 : 3)] = true;
     }
 

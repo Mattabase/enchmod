@@ -4,50 +4,35 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.*;
-import net.minecraft.tags.*;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.level.*;
-import net.neoforged.api.distmarker.*;
-import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.client.*;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.*;
 
 import java.util.*;
 import java.util.function.*;
 
-public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> entries, int capacity) implements TooltipComponent, TooltipProvider {
+public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBelt, StoredEnchantmentBelt cursedBelt) implements TooltipComponent, TooltipProvider {
 
     public static final Codec<EnchantmentBrickDataComponent> CODEC = RecordCodecBuilder.create(obj ->
             obj.group(
-                    EnchantmentBrick.LIST_CODEC.fieldOf("entries").forGetter(EnchantmentBrickDataComponent::entries),
-                    Codec.INT.fieldOf("capacity").forGetter(EnchantmentBrickDataComponent::capacity)
+                    StoredEnchantmentBelt.CODEC.fieldOf("enchantmentBelt").forGetter(EnchantmentBrickDataComponent::enchantmentBelt),
+                    StoredEnchantmentBelt.CODEC.fieldOf("cursedBelt").forGetter(EnchantmentBrickDataComponent::cursedBelt)
             ).apply(obj, EnchantmentBrickDataComponent::new));
 
     public static final int MAX_SLOTS = 9;
-    public static final EnchantmentBrickDataComponent EMPTY = new EnchantmentBrickDataComponent(Collections.emptyList(), 0);
+    public static final EnchantmentBrickDataComponent EMPTY = new EnchantmentBrickDataComponent(StoredEnchantmentBelt.EMPTY, StoredEnchantmentBelt.EMPTY);
 
-    public int occupiedCount() {
-        return entries.stream().filter(Optional::isPresent).map(o -> o.get().shapeType().getWidthInSlots()).reduce(0, Integer::sum);
-    }
-
-    public int getEnchantmentLevel(Holder<Enchantment> enchantment) {
-        return asItemEnchantments().getLevel(enchantment);
-    }
-
-    public boolean hasEnchantment(Holder<Enchantment> enchantment) {
-        return getEnchantmentLevel(enchantment) > 0;
+    public EnchantmentBrickDataComponent() {
+        this(StoredEnchantmentBelt.EMPTY, StoredEnchantmentBelt.EMPTY);
     }
 
     public ItemEnchantments asItemEnchantments() {
         ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        Collection<EnchantmentBrick> bricks = getBricks();
-
+        Collection<EnchantmentBrick> bricks = getAllBricks();
         if (bricks.isEmpty())
             return enchantments.toImmutable();
 
@@ -63,8 +48,7 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
 
     public List<EnchantmentInstance> asEnchantmentInstances() {
         List<EnchantmentInstance> enchantments = new ArrayList<>();
-        Collection<EnchantmentBrick> bricks = getBricks();
-
+        Collection<EnchantmentBrick> bricks = getAllBricks();
         if (bricks.isEmpty())
             return Collections.emptyList();
 
@@ -85,37 +69,87 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
             enchantmentsMutable.set(key, enchantments.getLevel(key));
     }
 
+    public int getOccupiedSlotCount() {
+        return enchantmentBelt.getOccupiedSlots();
+    }
+
+    public int getCursedOccupiedSlotCount() {
+        return cursedBelt.getOccupiedSlots();
+    }
+
+    public int getEnchantmentLevel(Holder<Enchantment> enchantment) {
+        return asItemEnchantments().getLevel(enchantment);
+    }
+
+    public int getTotalCapacity() {
+        return enchantmentBelt.getCapacity() + cursedBelt.getCapacity();
+    }
+
+    public int getEnchantmentCapacity() {
+        return enchantmentBelt.getCapacity();
+    }
+
+    public int getCurseCapacity() {
+        return cursedBelt.getCapacity();
+    }
+
     public boolean isEmpty() {
-        return occupiedCount() == 0;
+        return getOccupiedSlotCount() == 0;
+    }
+
+    public boolean hasEnchantment(Holder<Enchantment> enchantment) {
+        return getEnchantmentLevel(enchantment) > 0;
     }
 
     public boolean hasEnchantments() {
-        return entries.stream().anyMatch(Optional::isPresent);
+        return !getEnchantmentBricks().isEmpty();
     }
 
-    public List<Optional<EnchantmentBrick>> getEntries() {
-        return entries;
-    }
-    public Collection<EnchantmentBrick> getBricks() {
-        return entries.stream().filter(Optional::isPresent).map(Optional::get).toList();
+    public List<EnchantmentBrick> getEnchantmentBricks() {
+        return enchantmentBelt.getEnchantmentBricks();
     }
 
-    public EnchantmentBrickDataComponent increaseCapacity(int amount) {
-        return new EnchantmentBrickDataComponent(List.copyOf(entries), capacity + amount);
+    public boolean hasCurses() {
+        return !getCursedBricks().isEmpty();
+    }
+
+    public List<EnchantmentBrick> getCursedBricks() {
+        return enchantmentBelt.getCurseBricks();
+    }
+
+    public List<EnchantmentBrick> getAllBricks() {
+        Collection<EnchantmentBrick> bricks = new ArrayList<>(getEnchantmentBricks());
+        bricks.addAll(getCursedBricks());
+        return new ArrayList<>(bricks);
+    }
+
+    public EnchantmentBrickDataComponent increaseCapacity(boolean isCurse, int amount) {
+        var enchantmentBelt = this.enchantmentBelt;
+        var cursedBelt = this.cursedBelt;
+        if (isCurse) {
+            cursedBelt = cursedBelt.increaseCapacity(amount);
+        } else {
+            enchantmentBelt = enchantmentBelt.increaseCapacity(amount);
+        }
+        return new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt);
     }
 
     //TODO: add the cheater's pips
+
     /**
      * Forcefully adds a brick onto the item stack, with some sort of functionality present for when it would exceed the capacity.
+     *
      * @param brick The brick to add
      */
     public EnchantmentBrickDataComponent forceAddBrick(EnchantmentBrick brick, int level) {
         EnchantmentBrickDataComponent component = this;
-        int capacity = component.capacity();
-        int neededCapacity = component.occupiedCount() + brick.shapeType().getWidthInSlots() * level;
+        boolean isCurse = brick.isCurse();
+        int capacity = isCurse ? cursedBelt.getCapacity() : enchantmentBelt.getCapacity();
+        int occupied = isCurse ? component.getCursedOccupiedSlotCount() : component.getOccupiedSlotCount();
+        int neededCapacity = occupied + brick.shapeType().getWidthInSlots() * level;
         if (capacity < neededCapacity) {
             int amount = neededCapacity - capacity;
-            component = component.increaseCapacity(amount);
+            component = component.increaseCapacity(isCurse, amount);
         }
         for (int i = 0; i < level; i++) {
             component = component.addBrick(brick);
@@ -124,9 +158,10 @@ public record EnchantmentBrickDataComponent(List<Optional<EnchantmentBrick>> ent
     }
 
     public EnchantmentBrickDataComponent addBrick(EnchantmentBrick brick) {
-        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(entries);
-        newBricks.add(Optional.of(brick));
-        return new EnchantmentBrickDataComponent(Collections.unmodifiableList(newBricks), capacity);
+        if (brick.isCurse()) {
+            return new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt.addBrick(brick));
+        }
+        return new EnchantmentBrickDataComponent(enchantmentBelt.addBrick(brick), cursedBelt);
     }
 
     @Override

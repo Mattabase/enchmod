@@ -4,8 +4,7 @@ import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.*;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.common.enchanting.*;
 
 import javax.annotation.*;
 import java.util.*;
@@ -23,9 +22,9 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         this.screen = screen;
     }
 
-    protected abstract List<Optional<EnchantmentBrick>> getEnchantmentBricks();
+    protected abstract List<Optional<StoredEnchantmentBrick>> getStoredEnchantmentBricks();
 
-    protected abstract void setBrickPosition(@Nullable EnchantmentBrick previousBrick, EnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index);
+    protected abstract void setBrickPosition(@Nullable StoredEnchantmentBrick previousBrick, StoredEnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index);
 
     @Override
     protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
@@ -50,22 +49,36 @@ public abstract class BrickHolderWidget extends AbstractWidget {
 
     public void updateBrickWidgets() {
         brickWidgets.clear();
-        var itemBricks = getEnchantmentBricks();
+        var itemBricks = getStoredEnchantmentBricks();
         if (itemBricks.isEmpty()) {
             return;
         }
         AtomicInteger brickX = new AtomicInteger(getX());
         AtomicInteger brickY = new AtomicInteger(getX());
-        EnchantmentBrick previousBrick = null;
+        StoredEnchantmentBrick previousBrick = null;
         for (int i = 0; i < itemBricks.size(); i++) {
-            Optional<EnchantmentBrick> entry = itemBricks.get(i);
+            Optional<StoredEnchantmentBrick> entry = itemBricks.get(i);
             if (entry.isEmpty()) {
                 brickWidgets.add(Optional.empty());
                 continue;
             }
             var brick = entry.get();
+            if (brick.isEmpty()) {
+                brickWidgets.add(Optional.empty());
+                continue;
+            }
+            var enchantment = brick.getEnchantment();
+            var curse = brick.getCurse();
+
             setBrickPosition(previousBrick, brick, brickX, brickY, i);
-            brickWidgets.add(Optional.of(new BrickWidget(brick, i, brickX.get(), brickY.get())));
+            if (enchantment.isPresent()) {
+                BrickWidget widget = new BrickWidget(enchantment.get(), i, brickX.get(), brickY.get());
+                curse.ifPresent(widget::addCurse);
+                brickWidgets.add(Optional.of(widget));
+            }
+            else if (curse.isPresent()) {
+                brickWidgets.add(Optional.of(new BrickWidget(curse.get(), i, brickX.get(), brickY.get())));
+            }
             previousBrick = brick;
         }
     }
@@ -95,7 +108,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     }
 
     protected int getInsertionIndex(int mouseX, int mouseY) {
-        //TODO: this goes into the belt widget
+        //TODO: this goes into the enchantmentBelt widget
         Optional<Integer> index = executeForEachBrick(b -> {
             if (b.isFocused(mouseX, mouseY, 8)) {
                 boolean right = mouseX > b.getX() + (b.brick.shapeType().getWidthInPixels() * 0.7f);
@@ -134,6 +147,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public static class BrickWidget {
 
         public final EnchantmentBrick brick;
+        public EnchantmentBrick curse;
         public final int index;
         private final int x;
         private final int y;
@@ -145,6 +159,11 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             this.index = index;
             this.x = x;
             this.y = y;
+        }
+
+        public BrickWidget addCurse(EnchantmentBrick curse) {
+            this.curse = curse;
+            return this;
         }
 
         public boolean isFocused(int mouseX, int mouseY) {
