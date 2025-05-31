@@ -25,12 +25,11 @@ public record ApplyGrudgeEffect(LevelBasedValue maxStacks) implements Enchantmen
         if (entity instanceof LivingEntity livingEntity) {
             LivingEntity attacker = item.owner();
             if (attacker != null) {
-                boolean increment = true;
                 if (attacker instanceof Player player) {
                     if (player.getAttackStrengthScale(0.5F) <= 0.9F)
-                        increment = false;
+                        return;
                 }
-                GrudgeHandler.applyGrudge(attacker, livingEntity, (int) maxStacks.calculate(enchantmentLevel), increment);
+                GrudgeHandler.addGrudgeEffect(livingEntity, 1, (int) maxStacks.calculate(enchantmentLevel));
             }
         }
     }

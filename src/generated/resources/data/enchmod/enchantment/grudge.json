@@ -4,7 +4,15 @@
     "translate": "enchantment.enchmod.grudge"
   },
   "effects": {
-    "enchmod:direct_hit": [
+    "enchmod:grudge_damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": 1.0
+        }
+      }
+    ],
+    "minecraft:post_attack": [
       {
         "affected": "victim",
         "effect": {
@@ -16,14 +24,6 @@
           }
         },
         "enchanted": "attacker"
-      }
-    ],
-    "enchmod:grudge_damage": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": 1.0
-        }
       }
     ]
   },
