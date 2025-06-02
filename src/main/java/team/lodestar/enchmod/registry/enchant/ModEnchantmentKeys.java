@@ -12,6 +12,7 @@ public class ModEnchantmentKeys {
 
     //Tool
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
+    public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
 
     //Armor
     public static final ResourceKey<Enchantment> REACH = keyOf("reach");
