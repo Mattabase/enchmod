@@ -46,14 +46,11 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
         int scroll = getScroll();
         int scrollWrapped = scroll % 18;
-        for (int i = 1; i < EnchantmentBrickDataComponent.MAX_SLOTS; i++) {
+        applyScissorCut();
+        for (int i = 0; i <= EnchantmentBrickDataComponent.MAX_SLOTS; i++) {
             ResourceLocation texture = i < capacity ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
             guiGraphics.blitSprite(texture, leftEdge + i * 18 - scrollWrapped, getY(), 18, 18);
         }
-        blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
-        blitSpriteCropped(guiGraphics, ENCHANT_SLOT_EMPTY_TEXTURE, leftEdge + getWidth() - scrollWrapped, getY(), 18, 18, leftEdge, rightEdge);
-
-        applyScissorCut();
         executeForEachBrick(b -> {
             b.relativeX = -scroll;
             return null;
@@ -89,8 +86,8 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         var minecraft = Minecraft.getInstance();
         int scale = (int) minecraft.getWindow().getGuiScale();
         int cutY = minecraft.getWindow().getHeight() - (getY() + 18) * scale;
-        int cutX = (getX() + 1) * scale;
-        int cutWidth = (18 * EnchantmentBrickDataComponent.MAX_SLOTS - 2) * scale;
+        int cutX = getX() * scale;
+        int cutWidth = (18 * EnchantmentBrickDataComponent.MAX_SLOTS) * scale;
         int cutHeight = 18 * scale;
         GL11.glScissor(cutX, cutY, cutWidth, cutHeight);
     }
@@ -127,10 +124,5 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             }
             guiGraphics.blitSprite(BRICK_INSERT_CURSOR, getX() + cursorOffset - scroll, getY() - 7, 32, 32);
         }
-    }
-
-    private void blitSpriteCropped(GuiGraphics graphics, ResourceLocation sprite, int x, int y, int width, int height, int min, int max) {
-        int renderWidth = Math.min(Math.min(width, max - x), (x + width) - min);
-        graphics.blitSprite(sprite, width, height, Math.max(0, min - x), 0, Math.max(x, min), y, renderWidth, height);
     }
 }
