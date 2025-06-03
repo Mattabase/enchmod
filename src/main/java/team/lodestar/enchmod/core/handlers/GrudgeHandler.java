@@ -48,26 +48,23 @@ public class GrudgeHandler {
             effect.amplifier += amount;
             if (effect.amplifier > maxAmplifier && effect.amplifier - amount <= maxAmplifier) {
                 effect.amplifier = maxAmplifier;
-            }
-            else if (effect.amplifier < 0) {
+            } else if (effect.amplifier < 0) {
                 entity.removeEffect(ModMobEffectTypes.GRUDGE);
                 sendForAllPlayerTrackingEntity(entity, new ClientboundRemoveMobEffectPacket(entity.getId(), ModMobEffectTypes.GRUDGE));
                 return;
             }
-        }
-        else if (amount > 0) {
+        } else if (amount > 0) {
             effect = new MobEffectInstance(ModMobEffectTypes.GRUDGE, 600, amount - 1);
             entity.addEffect(effect);
         }
         if (effect != null) {
-        sendForAllPlayerTrackingEntity(entity, new ClientboundUpdateMobEffectPacket(entity.getId(), effect, false));
+            sendForAllPlayerTrackingEntity(entity, new ClientboundUpdateMobEffectPacket(entity.getId(), effect, false));
         }
     }
 
     private static void sendForAllPlayerTrackingEntity(LivingEntity entity, Packet<ClientGamePacketListener> packet) {
         ChunkSource chunkSource = entity.level().getChunkSource();
-        if (chunkSource instanceof ServerChunkCache) {
-            ServerChunkCache chunkCache = (ServerChunkCache)chunkSource;
+        if (chunkSource instanceof ServerChunkCache chunkCache) {
             chunkCache.broadcast(entity, packet);
         }
     }
@@ -80,13 +77,12 @@ public class GrudgeHandler {
                     MobEffectInstance grudgeEffect = target.getEffect(ModMobEffectTypes.GRUDGE);
                     if (grudgeEffect != null) {
                         ItemStack weapon = damageSource.getWeaponItem();
-                        float grudgeDamageMult = createEffectActivator(ModEnchantmentComponents.GRUDGE_DAMAGE.get(), serverLevel)
+                        float multiplier = createEffectActivator(ModEnchantmentComponents.GRUDGE_DAMAGE.get(), serverLevel)
                                 .setItemContext(weapon)
                                 .countValue(weapon, attacker);
                         int grudgeStacks = grudgeEffect.getAmplifier() + 1;
-
-                        float grudgeDamage = (Math.min(grudgeStacks, 5) * 0.5f) + (Math.max(grudgeStacks - 5, 0) * 0.25f);
-                        event.setNewDamage(event.getNewDamage() + (grudgeDamageMult * grudgeDamage));
+                        float grudgeDamage = Math.min(grudgeStacks, 5) * 0.5f + Math.max(grudgeStacks - 5, 0) * 0.25f;
+                        event.setNewDamage(event.getNewDamage() + (multiplier * grudgeDamage));
                         EnchMod.LOGGER.info("Damage applied: {} ", event.getNewDamage());
                     }
                 }

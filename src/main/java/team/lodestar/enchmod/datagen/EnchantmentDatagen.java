@@ -306,7 +306,7 @@ public class EnchantmentDatagen {
                 ModEnchantmentKeys.WIND_UP,
                 Enchantment.enchantment(
                                 Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.GRUDGE_ENCHANTABLE),
+                                        items.getOrThrow(ModTags.ItemTags.WIND_UP_ENCHANTABLE),
                                         2,
                                         5,
                                         Enchantment.dynamicCost(5, 9),
