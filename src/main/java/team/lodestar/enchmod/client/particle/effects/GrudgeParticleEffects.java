@@ -23,20 +23,22 @@ public class GrudgeParticleEffects {
             var rand = livingEntity.level().getRandom();
             WorldParticleBuilder.create(LodestoneParticleTypes.SMOKE_PARTICLE)
                     .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
-                    .setColorData(ColorParticleData.create(new Color(30, 17, 17), new Color(250, 63, 63)).build())
+                    .setColorData(ColorParticleData.create(new Color(30, 17, 17), new Color(250, 63, 63)).setEasing(Easing.EXPO_IN).build())
                     .setLifetime(20)
                     .enableNoClip()
                     .enableForcedSpawn()
                     .setBehavior(BillboardParticleBehavior.INSTANCE)
                     .addRenderActor(particle -> {
                         if (!livingEntity.dead) {
-                            Vec3 vecToCamera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(livingEntity.getEyePosition()).normalize();
-                            Vec3 eyePos = livingEntity.getEyePosition().subtract(vecToCamera.scale((float) particle.age * 0.02f + 0.25f));
+                            Vec3 vecToCamera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                                    .subtract(livingEntity.getEyePosition()).normalize();
+                            Vec3 eyePos = livingEntity.getEyePosition()
+                                    .subtract(vecToCamera.scale((float) particle.age * 0.02f + 0.25f));
                             particle.setPos(eyePos.x, eyePos.y, eyePos.z);
                         }
                     })
-                    .setScaleData(GenericParticleData.create(0.5f, 2.0f).setEasing(Easing.QUAD_IN).build())
-                    .setTransparencyData(GenericParticleData.create(0.0f, 1.0f, 0.0f).build())
+                    .setScaleData(GenericParticleData.create(0.5f, 1.5f).setEasing(Easing.QUAD_IN).build())
+                        .setTransparencyData(GenericParticleData.create(1.0f, 0.6f).build())
                     .setSpinData(SpinParticleData
                             .create(rand.nextFloat() * 0.1f - 0.05f)
                             .setSpinOffset(rand.nextFloat() * (float) Math.PI * 2)

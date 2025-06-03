@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:enchantable/sword",
+    "#enchmod:enchantable/axes",
+    "#minecraft:enchantable/trident",
+    "#minecraft:pickaxes",
+    "#minecraft:axes",
+    "#minecraft:shovels"
+  ]
+}

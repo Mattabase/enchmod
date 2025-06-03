@@ -20,7 +20,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.GrudgeTargetData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModParticleTypes;
@@ -39,30 +38,6 @@ import java.util.UUID;
 import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
 
 public class GrudgeHandler {
-
-    public static void applyGrudge(LivingEntity attacker, LivingEntity target, int maxStacks, boolean increment) {
-        if (target.level() instanceof ServerLevel level) {
-            GrudgeTargetData grudgeData = attacker.getData(ModAttachmentTypes.GRUDGE_TARGET_DATA);
-            UUID lastTarget = grudgeData.getLastTarget();
-            int stacks = grudgeData.getStacks();
-            if (!target.getUUID().equals(lastTarget)) {
-                if (level.getEntity(lastTarget) instanceof LivingEntity lastTargetEntity) {
-                    addGrudgeEffect(lastTargetEntity, -stacks, maxStacks);
-                }
-                lastTarget = target.getUUID();
-                stacks = 0;
-            }
-            if (increment) {
-                int amount = (target.getMaxHealth() > 20.0f) ? 1 : 2;
-                addGrudgeEffect(target, amount, maxStacks);
-                stacks += amount;
-                if (stacks > maxStacks) {
-                    stacks = maxStacks;
-                }
-            }
-            grudgeData.updateData(increment ? lastTarget : null, stacks);
-        }
-    }
 
     public static void addGrudgeEffect(LivingEntity entity, int amount, int maxStacks) {
         int maxAmplifier = maxStacks - 1;

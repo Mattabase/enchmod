@@ -16,6 +16,7 @@ public class ModTags {
         public static final TagKey<Item> ENCHANTMENT_HOLDER = tag("enchantment_holder");
 
         public static final TagKey<Item> BUBBLE_PRESERVATION_ENCHANTABLE = tag("enchantable/bubble_preservation");
+        public static final TagKey<Item> WIND_UP_ENCHANTABLE = tag("enchantable/wind_up");
 
         public static final TagKey<Item> REACH_ENCHANTABLE = tag("enchantable/reach");
         public static final TagKey<Item> IRON_STANCE_ENCHANTABLE = tag("enchantable/iron_stance");

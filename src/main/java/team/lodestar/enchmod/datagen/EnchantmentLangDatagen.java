@@ -40,6 +40,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.bubble_preservation.desc", "Block and mob drops are preserved in floating bubbles.");
         add("enchantment.enchmod.bubble_preservation.subtext", "Keeps your drops safe.");
 
+        add("enchantment.enchmod.wind_up", "Wind Up");
+        add("enchantment.enchmod.wind_up.desc", "An unused item winds up over time. On wind up completion, the item empowers.\n");
+        add("enchantment.enchmod.wind_up.subtext", "Unused gear is empowered.");
+
         add("enchantment.enchmod.reach", "Reach");
         add("enchantment.enchmod.reach.desc", "Increases block reach.");
         add("enchantment.enchmod.reach.subtext", "Your hands reach further.");

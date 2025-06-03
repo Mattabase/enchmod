@@ -291,7 +291,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.DIRECT_HIT.get(),
+                                EnchantmentEffectComponents.POST_ATTACK,
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
                                 new ApplyGrudgeEffect(LevelBasedValue.perLevel(5.0f))
@@ -299,6 +299,21 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
                                 new AddValue(LevelBasedValue.constant(1.0F))
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.WIND_UP,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.GRUDGE_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
                         )
         );
     }
