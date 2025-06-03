@@ -214,7 +214,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
         EnchantmentBrickDataComponent itemBricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent());
 
-        if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.enchantmentBelt().getCapacity() - itemBricks.getOccupiedSlotCount()) {
+        if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.enchantmentBelt().getCapacity() - itemBricks.getOccupiedEnchantmentSlotCount()) {
             playNoSound();
             return;
         }

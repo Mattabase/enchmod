@@ -283,7 +283,7 @@ public class EnchantmentDatagen {
                                 Enchantment.definition(
                                         items.getOrThrow(ModTags.ItemTags.GRUDGE_ENCHANTABLE),
                                         2,
-                                        5,
+                                        3,
                                         Enchantment.dynamicCost(5, 9),
                                         Enchantment.dynamicCost(20, 9),
                                         4,
