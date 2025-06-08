@@ -117,15 +117,15 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
             return;
         }
 
-        int regularNotches = enchantmentBrickDataComponent.enchantmentBelt().getCapacity();
+        int regularNotches = enchantmentBrickDataComponent.getEnchantmentCapacity();
         int totalNotches = enchantmentBrickDataComponent.getTotalCapacity();
         for (int i = 0; i < totalNotches; i++) {
             int x = pX + i * (NOTCH_SIZE + NOTCH_PADDING);
             ResourceLocation texture;
             if (i >= regularNotches) {
-                texture = (i-regularNotches) < enchantmentBrickDataComponent.getCursedOccupiedSlotCount() ? NOTCH_CURSED_FILLED : NOTCH_CURSED_EMPTY;
+                texture = (i-regularNotches) < enchantmentBrickDataComponent.getOccupiedCursedSlotCount() ? NOTCH_CURSED_FILLED : NOTCH_CURSED_EMPTY;
             } else {
-                texture = i < enchantmentBrickDataComponent.getOccupiedSlotCount() ? NOTCH_FILLED : NOTCH_EMPTY;
+                texture = i < enchantmentBrickDataComponent.getOccupiedEnchantmentSlotCount() ? NOTCH_FILLED : NOTCH_EMPTY;
             }
             pGuiGraphics.blitSprite(texture, x, pY, NOTCH_SIZE, NOTCH_SIZE);
         }

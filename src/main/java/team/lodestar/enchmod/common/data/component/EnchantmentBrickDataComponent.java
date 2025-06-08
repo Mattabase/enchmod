@@ -69,11 +69,19 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
             enchantmentsMutable.set(key, enchantments.getLevel(key));
     }
 
-    public int getOccupiedSlotCount() {
-        return enchantmentBelt.getOccupiedSlots();
+    public StoredEnchantmentBelt getEnchantmentBelt() {
+        return enchantmentBelt;
     }
 
-    public int getCursedOccupiedSlotCount() {
+    public StoredEnchantmentBelt getCursedBelt() {
+        return cursedBelt;
+    }
+
+    public int getOccupiedEnchantmentSlotCount() {
+        return getEnchantmentBelt().getOccupiedSlots();
+    }
+
+    public int getOccupiedCursedSlotCount() {
         return cursedBelt.getOccupiedSlots();
     }
 
@@ -94,7 +102,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     }
 
     public boolean isEmpty() {
-        return getOccupiedSlotCount() == 0;
+        return getOccupiedEnchantmentSlotCount() == 0;
     }
 
     public boolean hasEnchantment(Holder<Enchantment> enchantment) {
@@ -124,8 +132,8 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     }
 
     public EnchantmentBrickDataComponent increaseCapacity(boolean isCurse, int amount) {
-        var enchantmentBelt = this.enchantmentBelt;
-        var cursedBelt = this.cursedBelt;
+        var enchantmentBelt = getEnchantmentBelt();
+        var cursedBelt = getCursedBelt();
         if (isCurse) {
             cursedBelt = cursedBelt.increaseCapacity(amount);
         } else {
@@ -144,8 +152,8 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     public EnchantmentBrickDataComponent forceAddBrick(EnchantmentBrick brick, int level) {
         EnchantmentBrickDataComponent component = this;
         boolean isCurse = brick.isCurse();
-        int capacity = isCurse ? cursedBelt.getCapacity() : enchantmentBelt.getCapacity();
-        int occupied = isCurse ? component.getCursedOccupiedSlotCount() : component.getOccupiedSlotCount();
+        int capacity = isCurse ? getCursedBelt().getCapacity() : getEnchantmentBelt().getCapacity();
+        int occupied = isCurse ? component.getOccupiedCursedSlotCount() : component.getOccupiedEnchantmentSlotCount();
         int neededCapacity = occupied + brick.shapeType().getWidthInSlots() * level;
         if (capacity < neededCapacity) {
             int amount = neededCapacity - capacity;
@@ -159,9 +167,9 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
 
     public EnchantmentBrickDataComponent addBrick(EnchantmentBrick brick) {
         if (brick.isCurse()) {
-            return new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt.addBrick(brick));
+            return new EnchantmentBrickDataComponent(getEnchantmentBelt(), getCursedBelt().addBrick(brick));
         }
-        return new EnchantmentBrickDataComponent(enchantmentBelt.addBrick(brick), cursedBelt);
+        return new EnchantmentBrickDataComponent(getEnchantmentBelt().addBrick(brick), getCursedBelt());
     }
 
     @Override
