@@ -56,7 +56,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     protected ItemStack heldItem = ItemStack.EMPTY;
 
-    protected BrickHolderWidget.BrickWidget heldWidget = null;
+    protected EnchantmentBrick heldBrick = null;
     protected BrickHolderWidget selectedHolder = null;
 
     private Runnable tooltipDraw;
@@ -137,8 +137,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         var oldHeldItem = heldItem;
         heldItem = menu.getEnchantItemSlot().getItem();
         if (heldItem != oldHeldItem) {
-            enchantmentBelt.updateBrickWidgets();
-            cursedBelt.updateBrickWidgets();
+            enchantmentBelt.updateBricks();
+            cursedBelt.updateBricks();
         }
     }
 
@@ -146,11 +146,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
         this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
-        if (heldWidget != null) {
-            var brick = heldWidget.brick;
+        if (heldBrick != null) {
             int x = pMouseX - 8;
             int y = pMouseY - 10;
-            renderBrick(graphics, brick, x, y, true, false, pMouseX, pMouseY);
+            renderBrick(graphics, heldBrick, x, y, true, false, pMouseX, pMouseY);
         }
         this.renderTooltip(graphics, pMouseX, pMouseY);
     }
@@ -207,23 +206,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (itemXp / neededXp * 162), 5);
     }
 
-    public void renderBrick(GuiGraphics guiGraphics, BrickHolderWidget.BrickWidget widget, boolean hasTooltip, int pMouseX, int pMouseY) {
-        boolean isHeld = widget.isHeld(this);
-        boolean isFocused = widget.isFocused(pMouseX, pMouseY);
-        boolean canGrabBrick = heldWidget == null;
-        int x = widget.getX();
-        int y = widget.getY();
-
-        if (isHeld) {
-            y -= 2;
-        } else if (canGrabBrick && isFocused) {
-            y -= 1;
-        }
-        renderBrick(guiGraphics, widget.brick, x, y, isFocused || isHeld, hasTooltip, pMouseX, pMouseY);
-    }
-
     public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay, boolean hasTooltip, int pMouseX, int pMouseY) {
-        boolean canGrabBrick = heldWidget == null;
+        boolean canGrabBrick = heldBrick == null;
         int width = brick.shapeType().getWidthInPixels();
 
         guiGraphics.blitSprite(brick.icon(), x, y, width, 16);

@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.*;
+import org.joml.Vector2i;
 import org.lwjgl.opengl.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
@@ -13,7 +14,6 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.*;
 
 import static org.lwjgl.opengl.GL11C.GL_SCISSOR_TEST;
 
@@ -51,10 +51,6 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             ResourceLocation texture = i < capacity ? ENCHANT_SLOT_EMPTY_TEXTURE : ENCHANT_SLOT_DISABLED_TEXTURE;
             guiGraphics.blitSprite(texture, leftEdge + i * 18 - scrollWrapped, getY(), 18, 18);
         }
-        executeForEachBrick(b -> {
-            b.relativeX = -scroll;
-            return null;
-        });
         super.renderWidget(guiGraphics, pMouseX, pMouseY, partial);
         GL11.glDisable(GL_SCISSOR_TEST);
         renderInsertionCursor(guiGraphics, pMouseX, pMouseY, scroll);
@@ -70,15 +66,24 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     }
 
     @Override
-    public void setBrickPosition(@Nullable StoredEnchantmentBrick previousBrick, StoredEnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
-        if (previousBrick != null) {
-            int width = previousBrick.getShapeType().getWidthInPixels();
-            x.set(x.get() + width + 2);
+    public Vector2i getSlotPosition(int index) {
+        return new Vector2i(getX() + index * 18 + 1 - getScroll(), getY() + 1);
+    }
+
+    @Override
+    public int getFocusedSlotIndex(int mouseX, int mouseY) {
+        if (!this.isHoveredOrFocused()) {
+            return -1;
         }
-        else {
-            x.set(getX() + 1);
-            y.set(getY() + 1);
+        return (mouseX - getX() + getScroll()) / 18;
+    }
+
+    @Override
+    public int getInsertionIndex(int mouseX, int mouseY) {
+        if (!this.isHoveredOrFocused()) {
+            return -1;
         }
+        return -1;
     }
 
     private void applyScissorCut() {
@@ -95,10 +100,12 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     private int getScroll() {
         float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
         float scrollFac = Mth.lerp(partial, prevSmoothScrollFac, smoothScrollFac);
-        int fullWidth = 0;
-        for (Optional<BrickWidget> entry : getBrickWidgets()) {
-            fullWidth += entry.map(BrickWidget::getWidthAndOffset).orElse(18);
+        List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
+        if (enchantmentBricks.isEmpty()) {
+            return 0;
         }
+        int lastBrickSlots = enchantmentBricks.getLast().map(brick -> brick.shapeType().getWidthInSlots()).orElse(1);
+        int fullWidth = (enchantmentBricks.size() - 1 + lastBrickSlots) * 18;
         return (int) (scrollFac * Math.max(fullWidth - getWidth(), 0));
     }
 
@@ -112,16 +119,8 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         if (insertionIndex == -1) {
             return;
         }
-        if (isHoveredOrFocused() && screen.heldWidget != null) {
-            int cursorOffset = -16;
-            for (Optional<BrickWidget> entry : getBrickWidgets()) {
-                if (entry.isPresent()) {
-                    if (entry.get().index >= insertionIndex) {
-                        break;
-                    }
-                }
-                cursorOffset += entry.map(BrickWidget::getWidthAndOffset).orElse(0);
-            }
+        if (isHoveredOrFocused() && screen.heldBrick != null) {
+            int cursorOffset = insertionIndex * 18;
             guiGraphics.blitSprite(BRICK_INSERT_CURSOR, getX() + cursorOffset - scroll, getY() - 7, 32, 32);
         }
     }

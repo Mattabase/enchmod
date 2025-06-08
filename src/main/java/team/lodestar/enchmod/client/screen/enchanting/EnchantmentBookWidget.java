@@ -4,11 +4,12 @@ import net.minecraft.client.gui.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import org.jetbrains.annotations.*;
+import org.joml.Vector2i;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.lodestone.helpers.RandomHelper;
 
 import java.util.*;
-import java.util.concurrent.atomic.*;
 
 public class EnchantmentBookWidget extends BrickHolderWidget {
 
@@ -26,14 +27,30 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         super(screen, x, y, 69, 71);
     }
 
-    public void setBricks(List<Optional<EnchantmentBrick>> bricks) {
-        this.bricks = bricks;
+    public void setBricks(List<Optional<EnchantmentBrick>> rowBricks) {
+        bricks = new ArrayList<>(18);
+        for (int i = 0; i < 18; i++) {
+            bricks.add(Optional.empty());
+        }
+
+        int seed = rowBricks.stream()
+                .map(opt -> opt.map(Object::hashCode).orElse(0))
+                .reduce(1, (a, b) -> 31 * a + b);
+
+        for (int row = 0; row < rowBricks.size(); row++) {
+            if (rowBricks.get(row).isPresent()) {
+                EnchantmentBrick brick = rowBricks.get(row).get();
+                RANDOM.setSeed(Objects.hash(seed, row));
+                int column = RandomHelper.randomBetween(RANDOM, 0, 3 - brick.shapeType().getWidthInSlots());
+                bricks.set(row * 3 + column, Optional.of(brick));
+            }
+        }
 
         for (boolean[] booleans : occupied) {
             Arrays.fill(booleans, false);
         }
         decals.clear();
-        updateBrickWidgets();
+        updateBricks();
         fillWithScribbles();
     }
 
@@ -47,14 +64,50 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     @Override
-    public void setBrickPosition(@Nullable StoredEnchantmentBrick previousBrick, StoredEnchantmentBrick brick, AtomicInteger x, AtomicInteger y, int index) {
-        RANDOM.setSeed(Objects.hash(brick, index));
-        int offset = RANDOM.nextInt(0, 1 + (EnchantmentBrick.MAX_WIDTH - brick.getShapeType().getWidthInSlots()));
-        x.set(getX() + (index < 3 ? 6 : 74) + offset * 18);
-        y.set(getY() + 6 + (index % 3) * 18);
+    public Vector2i getSlotPosition(int index) {
+        int row = index / 3;
+        int column = index % 3;
+        var pos = new Vector2i(getX() + 6 + column * 18, getY() + 6 + row * 18);
+        if (row >= 3) {
+            pos.add(68, -54);
+        }
+        return pos;
+    }
 
-        for (int j = offset; j < offset + brick.getShapeType().getWidthInSlots(); j++)
-            occupied[index % 3][j + (index < 3 ? 0 : 3)] = true;
+    @Override
+    public int getFocusedSlotIndex(int mouseX, int mouseY) {
+        int localX = mouseX - (getX() + 6);
+        int localY = mouseY - (getY() + 6);
+
+        if (localY > 54) {
+            return -1;
+        }
+        else if (localX >= 68) {
+            localX -= 68;
+            localY += 54;
+        }
+
+        int column = localX / 18;
+        int row = localY / 18;
+
+        if (column < 0 || column >= 3 || row < 0 || row >= 6) {
+            return -1;
+        }
+
+        int index = row * 3 + column;
+
+        int slotX = column * 18;
+        int slotY = row * 18;
+        if (localX >= slotX && localX < slotX + 18 && localY >= slotY && localY < slotY + 18) {
+            return index;
+        }
+
+        return -1;
+    }
+
+    @Override
+    public int getInsertionIndex(int mouseX, int mouseY) {
+        return -1;
     }
 
     @Override
