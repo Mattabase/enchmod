@@ -6,6 +6,7 @@ import net.minecraft.util.*;
 import org.jetbrains.annotations.*;
 import org.joml.Vector2i;
 import team.lodestar.enchmod.*;
+import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.lodestone.helpers.RandomHelper;
 
@@ -79,7 +80,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         int localX = mouseX - (getX() + 6);
         int localY = mouseY - (getY() + 6);
 
-        if (localY > 54) {
+        if (localY >= 54) {
             return -1;
         }
         else if (localX >= 68) {
@@ -108,6 +109,24 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     @Override
     public int getInsertionIndex(int mouseX, int mouseY) {
         return -1;
+    }
+
+    @Override
+    public boolean canInsertBrick(int slot, int width) {
+        if (slot < 0 || slot >= 18) {
+            return false;
+        }
+        int row = slot / 3;
+
+        List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
+        boolean canInsert = true;
+        for (int i = slot; i < slot + width; i++) {
+            if (i >= 18 || enchantmentBricks.get(i).isPresent() || row != i / 3) {
+                canInsert = false;
+                break;
+            }
+        }
+        return canInsert;
     }
 
     @Override

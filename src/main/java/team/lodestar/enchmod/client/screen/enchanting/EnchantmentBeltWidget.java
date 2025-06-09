@@ -86,6 +86,25 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         return -1;
     }
 
+    @Override
+    public boolean canInsertBrick(int slot, int width) {
+        List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
+
+        if (slot < 0) {
+            return false;
+        }
+
+        boolean canInsert = true;
+        int slotCount = Math.max(enchantmentBricks.size(), EnchantmentBrickDataComponent.MAX_SLOTS);
+        for (int i = slot; i < slot + width; i++) {
+            if (i >= slotCount || (i < enchantmentBricks.size() && enchantmentBricks.get(i).isPresent())) {
+                canInsert = false;
+                break;
+            }
+        }
+        return canInsert;
+    }
+
     private void applyScissorCut() {
         GL11.glEnable(GL_SCISSOR_TEST);
         var minecraft = Minecraft.getInstance();
