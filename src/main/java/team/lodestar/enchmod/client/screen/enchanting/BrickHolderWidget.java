@@ -137,9 +137,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     protected void selectBrick(int index) {
         if (index >= 0 && index < getEnchantmentBricks().size()) {
             selectedBrick = index;
-            //This is very ugly but we basically wanna remove all empty bricks and then use the index of the selected brick from that list as our held brick slot
-            //Also this breaks when there are multiple bricks of the same enchantment type or if there are gaps in between the slots
-            screen.heldBrickSlot = getEnchantmentBricks().stream().filter(Optional::isPresent).toList().indexOf(getEnchantmentBricks().get(index));
+            screen.heldBrickSlot = index / 3; // This only works for the book !!!!!
             screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
         }
     }

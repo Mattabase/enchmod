@@ -77,13 +77,27 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                 //TODO
                 return switch (location) {
                     case BOOK -> accessor.enchmod$getBricks().get(slot).orElseThrow();
-                    case BELT -> component.getEnchantmentBelt().getEnchantmentBricks().get(slot);
-                    case CURSED_BELT_CURSE -> component.getCursedBelt().getCurseBricks().get(slot);
-                    case CURSED_BELT_ENCHANTMENT -> component.getCursedBelt().getEnchantmentBricks().get(slot);
+                    case BELT -> getBrickFromBelt(component.getEnchantmentBelt(), slot, false);
+                    case CURSED_BELT_CURSE -> getBrickFromBelt(component.getCursedBelt(), slot, true);
+                    case CURSED_BELT_ENCHANTMENT -> getBrickFromBelt(component.getCursedBelt(), slot, false);
                 };
             }
         }
         return null;
+    }
+
+    @SuppressWarnings("OptionalGetWithoutIsPresent")
+    public EnchantmentBrick getBrickFromBelt(StoredEnchantmentBelt belt, int index, boolean curse) {
+        final Optional<StoredEnchantmentBrick> optional = belt.getStoredEnchantments().get(index);
+        if (optional.isEmpty()) {
+            throw new IllegalStateException("No enchantment brick found at index " + index + " in the belt: " + belt);
+        }
+        final StoredEnchantmentBrick storedBrick = optional.get();
+        if (storedBrick.isEmpty()) {
+            throw new IllegalStateException("Stored enchantment brick at index " + index + " in the belt is reserving the slot for another brick: " + belt);
+        }
+        Optional<EnchantmentBrick> brick = (curse ? storedBrick.getCurse() : storedBrick.getEnchantment());
+        return brick.get();
     }
 
     public void setBrickAtLocation(Player player, Level level, EnchantmentBrick brick, BrickLocation location, int slot) {
