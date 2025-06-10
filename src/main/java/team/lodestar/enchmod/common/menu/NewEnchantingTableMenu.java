@@ -44,7 +44,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     private final ContainerLevelAccess access;
 
     private final Player player;
-    private final BlockPos pos;
+    private final BlockPos enchantingTablePos;
     private final RandomSource random;
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
@@ -69,14 +69,14 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     public NewEnchantingTableMenu(int containerId, Inventory playerInventory, EnchantingTableAccessor enchantingTable, ContainerLevelAccess access) {
-        this(containerId, playerInventory, enchantingTable.getItems(), access, ((EnchantingTableBlockEntity) enchantingTable).getBlockPos(), enchantingTable.getBricks());
+        this(containerId, playerInventory, enchantingTable.enchmod$getItems(), access, ((EnchantingTableBlockEntity) enchantingTable).getBlockPos(), enchantingTable.enchmod$getBricks());
     }
 
-    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access, BlockPos pos, List<Optional<EnchantmentBrick>> bricks) {
+    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access, BlockPos enchantingTablePos, List<Optional<EnchantmentBrick>> bricks) {
         super(ModMenuTypes.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), containerId);
         this.access = access;
         this.player = playerInventory.player;
-        this.pos = pos;
+        this.enchantingTablePos = enchantingTablePos;
         this.random = player.getRandom();
         addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 93, true, stack -> stack.isEnchantable() || stack.isEnchanted(),
                 () -> moveItem(true), () -> moveItem(false)));
@@ -257,9 +257,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     public void setBricks(List<Optional<EnchantmentBrick>> bricks, boolean update) {
         this.bricks = bricks;
         if (update) {
-            getEnchantingTable().ifPresent(e -> e.setBricks(bricks));
+            getEnchantingTable().ifPresent(e -> e.enchmod$setBricks(bricks));
             if (player.level() instanceof ServerLevel serverLevel) {
-                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpdateBricksPayload(pos, bricks));
+                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(getEnchantingTablePos()).getPos(), new EnchantmentTableUpdateBricksPayload(getEnchantingTablePos(), bricks));
             }
         }
     }
@@ -269,7 +269,11 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     public Optional<EnchantingTableAccessor> getEnchantingTable() {
-        return Optional.ofNullable(player.level().getBlockEntity(pos) instanceof EnchantingTableAccessor enchantingTable ? enchantingTable : null);
+        return Optional.ofNullable(player.level().getBlockEntity(getEnchantingTablePos()) instanceof EnchantingTableAccessor enchantingTable ? enchantingTable : null);
+    }
+
+    public BlockPos getEnchantingTablePos() {
+        return enchantingTablePos;
     }
 
     public Slot getEnchantItemSlot() {

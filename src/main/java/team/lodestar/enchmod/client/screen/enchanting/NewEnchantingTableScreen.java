@@ -3,20 +3,25 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.*;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.menu.*;
+import team.lodestar.enchmod.common.network.payloads.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
+
+import static team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload.BrickLocation.*;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
@@ -57,6 +62,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     protected ItemStack heldItem = ItemStack.EMPTY;
 
     protected EnchantmentBrick heldBrick = null;
+    protected int heldBrickSlot = -1;
     protected BrickHolderWidget selectedHolder = null;
 
     private Runnable tooltipDraw;
@@ -155,6 +161,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (heldBrick != null) {
+            moveBrick(heldBrick, heldBrickSlot);
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
     protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
         super.renderTooltip(guiGraphics, x, y);
         if (tooltipDraw != null) {
@@ -174,6 +188,16 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         } else {
             graphics.blitSprite(BOOK_CLOSED_TEXTURE, leftPos + 53, topPos + 17, 69, 71);
         }
+    }
+
+    public void moveBrick(EnchantmentBrick brick, int oldSlot) {
+        BlockPos pos = menu.getEnchantingTablePos();
+        PacketDistributor.sendToServer(new EnchantmentTableMoveBrickPayload(pos, brick, oldSlot, BOOK, 0, BELT));
+    }
+
+    public void confirmMove() {
+        heldBrick = null;
+        heldBrickSlot = -1;
     }
 
     public void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {

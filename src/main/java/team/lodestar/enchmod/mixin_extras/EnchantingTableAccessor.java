@@ -10,13 +10,13 @@ import java.util.Optional;
 public interface EnchantingTableAccessor {
 
 
-    IItemHandler getItems();
+    IItemHandler enchmod$getItems();
 
-    List<Optional<EnchantmentBrick>> getBricks();
+    List<Optional<EnchantmentBrick>> enchmod$getBricks();
 
-    void setBricks(List<Optional<EnchantmentBrick>> bricks);
+    void enchmod$setBricks(List<Optional<EnchantmentBrick>> bricks);
 
-    EnchantmentTableInfo getInfo();
+    EnchantmentTableInfo enchmod$getInfo();
 
-    void setInfo(EnchantmentTableInfo info);
+    void enchmod$setInfo(EnchantmentTableInfo info);
 }

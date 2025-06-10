@@ -35,7 +35,7 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
     public void handle(IPayloadContext iPayloadContext) {
         Level level = iPayloadContext.player().level();
         if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
-            accessor.setBricks(bricks);
+            accessor.enchmod$setBricks(bricks);
         }
         if (Minecraft.getInstance().screen instanceof NewEnchantingTableScreen screen) {
             screen.createNewBookWidgets(bricks);

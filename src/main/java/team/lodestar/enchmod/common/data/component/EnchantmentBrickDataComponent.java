@@ -172,6 +172,14 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return new EnchantmentBrickDataComponent(getEnchantmentBelt().addBrick(brick), getCursedBelt());
     }
 
+    public EnchantmentBrickDataComponent removeBrick(boolean cursed, int slot) {
+        if (cursed) {
+            return new EnchantmentBrickDataComponent(getEnchantmentBelt(), getCursedBelt().removeBrick(slot));
+        }
+        return new EnchantmentBrickDataComponent(getEnchantmentBelt().removeBrick(slot), getCursedBelt());
+    }
+
+
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
         var level = context.level();

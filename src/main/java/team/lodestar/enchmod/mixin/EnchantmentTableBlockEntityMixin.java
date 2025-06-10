@@ -1,11 +1,9 @@
 package team.lodestar.enchmod.mixin;
 
-import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -25,16 +23,15 @@ import java.util.List;
 import java.util.Optional;
 
 import static net.minecraft.nbt.Tag.TAG_COMPOUND;
-import static net.minecraft.nbt.Tag.TAG_LIST;
 
 @Mixin(EnchantingTableBlockEntity.class)
 public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity implements EnchantingTableAccessor {
 
     @Unique
-    private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
+    private List<Optional<EnchantmentBrick>> enchmod$bricks = new ArrayList<>();
 
     @Unique
-    private final ItemStackHandler items = new ItemStackHandler(2) {
+    private final ItemStackHandler enchmod$items = new ItemStackHandler(2) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
@@ -42,31 +39,31 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     };
 
     @Unique
-    private EnchantmentTableInfo info = EnchantmentTableInfo.DEFAULT;
+    private EnchantmentTableInfo enchmod$info = EnchantmentTableInfo.DEFAULT;
 
     @Override
-    public ItemStackHandler getItems() {
-        return items;
+    public ItemStackHandler enchmod$getItems() {
+        return enchmod$items;
     }
 
     @Override
-    public List<Optional<EnchantmentBrick>> getBricks() {
-        return bricks;
+    public List<Optional<EnchantmentBrick>> enchmod$getBricks() {
+        return enchmod$bricks;
     }
 
     @Override
-    public void setBricks(List<Optional<EnchantmentBrick>> bricks) {
-        this.bricks = bricks;
+    public void enchmod$setBricks(List<Optional<EnchantmentBrick>> bricks) {
+        this.enchmod$bricks = bricks;
     }
 
     @Override
-    public EnchantmentTableInfo getInfo() {
-        return info;
+    public EnchantmentTableInfo enchmod$getInfo() {
+        return enchmod$info;
     }
 
     @Override
-    public void setInfo(EnchantmentTableInfo info) {
-        this.info = info;
+    public void enchmod$setInfo(EnchantmentTableInfo info) {
+        this.enchmod$info = info;
     }
 
     public EnchantmentTableBlockEntityMixin(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
@@ -75,15 +72,15 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
 
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void enchMod$saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
-        pTag.put("items", items.serializeNBT(pRegistries));
-        pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, getBricks()).getOrThrow());
-        pTag.put("info", EnchantmentTableInfo.CODEC.encodeStart(NbtOps.INSTANCE, info).getOrThrow());
+        pTag.put("items", enchmod$items.serializeNBT(pRegistries));
+        pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, enchmod$getBricks()).getOrThrow());
+        pTag.put("info", EnchantmentTableInfo.CODEC.encodeStart(NbtOps.INSTANCE, enchmod$info).getOrThrow());
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void enchMod$loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
-        items.deserializeNBT(pRegistries, pTag.getCompound("items"));
-        bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
-        info = EnchantmentTableInfo.CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("info")).result().orElse(EnchantmentTableInfo.DEFAULT);
+        enchmod$items.deserializeNBT(pRegistries, pTag.getCompound("items"));
+        enchmod$bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
+        enchmod$info = EnchantmentTableInfo.CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("info")).result().orElse(EnchantmentTableInfo.DEFAULT);
     }
 }

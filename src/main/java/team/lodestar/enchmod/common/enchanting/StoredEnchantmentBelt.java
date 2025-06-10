@@ -96,4 +96,13 @@ public class StoredEnchantmentBelt {
         }
         return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
     }
+
+    public StoredEnchantmentBelt removeBrick(int slot) {
+        ArrayList<Optional<StoredEnchantmentBrick>> newBricks = new ArrayList<>(enchantments);
+        if (slot < 0 || slot >= newBricks.size()) {
+            return this; // Invalid slot, return unchanged
+        }
+        newBricks.set(slot, Optional.empty());
+        return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
+    }
 }

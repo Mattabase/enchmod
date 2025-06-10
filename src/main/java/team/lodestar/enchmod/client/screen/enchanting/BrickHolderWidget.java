@@ -8,6 +8,7 @@ import org.joml.Vector2i;
 import team.lodestar.enchmod.common.enchanting.*;
 
 import java.util.*;
+import java.util.stream.*;
 
 public abstract class BrickHolderWidget extends AbstractWidget {
 
@@ -125,9 +126,9 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     }
 
     protected boolean trySelectBrick(int mouseX, int mouseY) {
-        int focusedBrick = getFocusedBrickIndex(mouseX, mouseY);
-        if (focusedBrick != -1) {
-            selectBrick(focusedBrick);
+        int index = getFocusedBrickIndex(mouseX, mouseY);
+        if (index != -1) {
+            selectBrick(index);
             return true;
         }
         return false;
@@ -136,6 +137,9 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     protected void selectBrick(int index) {
         if (index >= 0 && index < getEnchantmentBricks().size()) {
             selectedBrick = index;
+            //This is very ugly but we basically wanna remove all empty bricks and then use the index of the selected brick from that list as our held brick slot
+            //Also this breaks when there are multiple bricks of the same enchantment type or if there are gaps in between the slots
+            screen.heldBrickSlot = getEnchantmentBricks().stream().filter(Optional::isPresent).toList().indexOf(getEnchantmentBricks().get(index));
             screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
         }
     }

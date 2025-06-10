@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EnchantingTableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
@@ -52,7 +51,7 @@ public abstract class EnchantingTableBlockMixin extends Block {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
                 MenuProvider menuProvider = state.getMenuProvider(level, pos);
-                serverPlayer.openMenu(menuProvider, d -> NewEnchantingTableMenu.writeData(d, pos, accessor.getBricks()));
+                serverPlayer.openMenu(menuProvider, d -> NewEnchantingTableMenu.writeData(d, pos, accessor.enchmod$getBricks()));
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -61,8 +60,8 @@ public abstract class EnchantingTableBlockMixin extends Block {
     @Override
     protected void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pMovedByPiston) {
         if (pLevel.getBlockEntity(pPos) instanceof EnchantingTableAccessor accessor) {
-            for (int i = 0; i < accessor.getItems().getSlots(); i++)
-                Containers.dropItemStack(pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), accessor.getItems().getStackInSlot(i));
+            for (int i = 0; i < accessor.enchmod$getItems().getSlots(); i++)
+                Containers.dropItemStack(pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), accessor.enchmod$getItems().getStackInSlot(i));
         }
         super.onRemove(pState, pLevel, pPos, pNewState, pMovedByPiston);
     }

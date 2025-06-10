@@ -11,7 +11,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
@@ -49,7 +48,7 @@ public class EnchantmentLookupHandler {
         }
         var enchantingTable = optional.get();
         var accessor = ((EnchantingTableAccessor)enchantingTable);
-        var oldInfo = accessor.getInfo();
+        var oldInfo = accessor.enchmod$getInfo();
         var newInfo = EnchantmentTableInfo.getNearbyInfo(event.getLevel(), enchantingTable.getBlockPos());
         int oldBookshelves = oldInfo.bookshelfCount();
         int newBookshelves = newInfo.bookshelfCount();
@@ -61,6 +60,6 @@ public class EnchantmentLookupHandler {
             }
             i+= EnchantRollProvider.BOOKSHELVES_PER_ROLL;
         }
-        accessor.setInfo(newInfo);
+        accessor.enchmod$setInfo(newInfo);
     }
 }
