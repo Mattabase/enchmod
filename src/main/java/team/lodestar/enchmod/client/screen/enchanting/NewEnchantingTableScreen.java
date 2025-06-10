@@ -192,7 +192,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     public void moveBrick(EnchantmentBrick brick, int oldSlot) {
         BlockPos pos = menu.getEnchantingTablePos();
-        PacketDistributor.sendToServer(new EnchantmentTableMoveBrickPayload(pos, brick, oldSlot, BOOK, 0, BELT));
+        PacketDistributor.sendToServer(new EnchantmentTableMoveBrickPayload(pos, brick, oldSlot, BELT, 1, BELT));
     }
 
     public void confirmMove() {

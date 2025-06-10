@@ -115,7 +115,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                     }
                     case BELT -> {
                         if (brick != null) {
-                            component = component.addBrick(brick);
+                            component = component.wedgeBrick(brick, slot);
                         }
                         else {
                             component = component.removeBrick(false, slot);
@@ -124,7 +124,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                     // I am so sleepy both the cursed belt ones need to be actually properly written.
                     case CURSED_BELT_CURSE -> {
                         if (brick != null) {
-                            component = component.addBrick(brick);
+                            component = component.wedgeBrick(brick, slot);
                         }
                         else {
                             component = component.removeBrick(true, slot);
@@ -132,7 +132,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                     }
                     case CURSED_BELT_ENCHANTMENT -> {
                         if (brick != null) {
-                            component = component.addBrick(brick);
+                            component = component.wedgeBrick(brick, slot);
                         }
                         else {
                             component = component.removeBrick(true, slot);

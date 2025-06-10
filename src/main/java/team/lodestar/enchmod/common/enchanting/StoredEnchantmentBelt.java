@@ -89,10 +89,14 @@ public class StoredEnchantmentBelt {
     }
 
     public StoredEnchantmentBelt addBrick(EnchantmentBrick brick) {
+        return wedgeBrick(brick, enchantments.size());
+    }
+
+    public StoredEnchantmentBelt wedgeBrick(EnchantmentBrick brick, int slot) {
         ArrayList<Optional<StoredEnchantmentBrick>> newBricks = new ArrayList<>(enchantments);
         newBricks.add(Optional.of(brick.isCurse() ? StoredEnchantmentBrick.curse(brick) : StoredEnchantmentBrick.enchantment(brick)));
         for (int i = 1; i < brick.shapeType().getWidthInSlots(); i++) {
-            newBricks.add(Optional.empty());
+            newBricks.add(slot, Optional.empty());
         }
         return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
     }
@@ -102,7 +106,10 @@ public class StoredEnchantmentBelt {
         if (slot < 0 || slot >= newBricks.size()) {
             return this; // Invalid slot, return unchanged
         }
-        newBricks.set(slot, Optional.empty());
+        var shape = newBricks.get(slot).map(StoredEnchantmentBrick::getShapeType).orElseThrow();
+        for (int i = 0; i < shape.getWidthInSlots(); i++) {
+            newBricks.remove(slot);
+        }
         return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
     }
 }

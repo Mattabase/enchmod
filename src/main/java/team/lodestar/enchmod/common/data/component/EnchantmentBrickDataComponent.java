@@ -172,6 +172,13 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return new EnchantmentBrickDataComponent(getEnchantmentBelt().addBrick(brick), getCursedBelt());
     }
 
+    public EnchantmentBrickDataComponent wedgeBrick(EnchantmentBrick brick, int slot) {
+        if (brick.isCurse()) {
+            return new EnchantmentBrickDataComponent(getEnchantmentBelt(), getCursedBelt().wedgeBrick(brick, slot));
+        }
+        return new EnchantmentBrickDataComponent(getEnchantmentBelt().wedgeBrick(brick, slot), getCursedBelt());
+    }
+
     public EnchantmentBrickDataComponent removeBrick(boolean cursed, int slot) {
         if (cursed) {
             return new EnchantmentBrickDataComponent(getEnchantmentBelt(), getCursedBelt().removeBrick(slot));

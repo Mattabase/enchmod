@@ -105,6 +105,13 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         return canInsert;
     }
 
+    @Override
+    protected void selectBrick(int index) {
+        selectedBrick = index;
+        screen.heldBrickSlot = index;
+        screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
+    }
+
     private void applyScissorCut() {
         GL11.glEnable(GL_SCISSOR_TEST);
         var minecraft = Minecraft.getInstance();

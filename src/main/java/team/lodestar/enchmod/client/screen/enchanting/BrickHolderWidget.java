@@ -62,6 +62,8 @@ public abstract class BrickHolderWidget extends AbstractWidget {
 
     public abstract boolean canInsertBrick(int slot, int width);
 
+    protected abstract void selectBrick(int index);
+
     public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
         return bricks;
     }
@@ -128,18 +130,12 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     protected boolean trySelectBrick(int mouseX, int mouseY) {
         int index = getFocusedBrickIndex(mouseX, mouseY);
         if (index != -1) {
-            selectBrick(index);
-            return true;
+            if (index >= 0 && index < getEnchantmentBricks().size()) {
+                selectBrick(index);
+                return true;
+            }
         }
         return false;
-    }
-
-    protected void selectBrick(int index) {
-        if (index >= 0 && index < getEnchantmentBricks().size()) {
-            selectedBrick = index;
-            screen.heldBrickSlot = index / 3; // This only works for the book !!!!!
-            screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
-        }
     }
 
     @FunctionalInterface

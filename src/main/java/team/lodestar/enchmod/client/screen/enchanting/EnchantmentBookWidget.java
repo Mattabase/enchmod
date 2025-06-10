@@ -130,6 +130,13 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     @Override
+    protected void selectBrick(int index) {
+        selectedBrick = index;
+        screen.heldBrickSlot = index / 3;
+        screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
+    }
+
+    @Override
     protected void renderWidget(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
         if (isOpen) {
             guiGraphics.blitSprite(BOOK_OPEN_TEXTURE, getX(), getY(), 132, 69);
