@@ -46,6 +46,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     private final Player player;
     private final BlockPos enchantingTablePos;
     private final RandomSource random;
+    private final RandomSource brickRandom = RandomSource.create();
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
     private boolean itemWasEnchanted = false;
@@ -179,9 +180,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         }
         playSound(ModSoundEvents.ENCHANTMENT_TABLE_REROLL);
         RegistryAccess registryAccess = player.registryAccess();
-        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>();
+        List<Optional<EnchantmentBrick>> rowBricks = new ArrayList<>();
         for (int i = 0; i < BRICK_SLOTS; i++) {
-            newBricks.add(Optional.empty());
+            rowBricks.add(Optional.empty());
         }
 
         List<EnchantmentBrick> rollResult = access.evaluate(
@@ -191,11 +192,30 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
         while (!rollResult.isEmpty()) {
             int i = random.nextInt(BRICK_SLOTS);
-            if (newBricks.get(i).isPresent()) {
+            if (rowBricks.get(i).isPresent()) {
                 continue;
             }
-            newBricks.set(i, Optional.of(rollResult.removeLast()));
+            rowBricks.set(i, Optional.of(rollResult.removeLast()));
         }
+
+        int seed = rowBricks.stream()
+                .map(opt -> opt.map(Object::hashCode).orElse(0))
+                .reduce(1, (a, b) -> 31 * a + b);
+
+        List<Optional<EnchantmentBrick>> newBricks = new ArrayList<>(18);
+        for (int i = 0; i < 18; i++) {
+            newBricks.add(Optional.empty());
+        }
+
+        for (int row = 0; row < rowBricks.size(); row++) {
+            if (rowBricks.get(row).isPresent()) {
+                EnchantmentBrick brick = rowBricks.get(row).get();
+                brickRandom.setSeed(Objects.hash(seed, row));
+                int column = RandomHelper.randomBetween(brickRandom, 0, 3 - brick.shapeType().getWidthInSlots());
+                newBricks.set(row * 3 + column, Optional.of(brick));
+            }
+        }
+
         setBricks(newBricks, true);
     }
 
@@ -256,6 +276,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public void setBricks(List<Optional<EnchantmentBrick>> bricks, boolean update) {
         this.bricks = bricks;
+
         if (update) {
             getEnchantingTable().ifPresent(e -> e.enchmod$setBricks(bricks));
             if (player.level() instanceof ServerLevel serverLevel) {

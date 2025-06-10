@@ -5,7 +5,9 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import org.joml.Vector2i;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
 
 import java.util.*;
 import java.util.stream.*;
@@ -44,7 +46,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         if (screen.heldBrick == null) {
             return trySelectBrick((int) mouseX, (int) mouseY);
         } else {
-            return false;
+            return tryPutBrick((int) mouseX, (int) mouseY, screen.heldBrick);
         }
     }
 
@@ -62,7 +64,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
 
     public abstract boolean canInsertBrick(int slot, int width);
 
-    protected abstract void selectBrick(int index);
+    public abstract EnchantmentTableMoveBrickPayload.BrickLocation getBrickLocation();
 
     public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
         return bricks;
@@ -136,6 +138,32 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             }
         }
         return false;
+    }
+
+    protected boolean tryPutBrick(int mouseX, int mouseY, EnchantmentBrick brick) {
+        int index = getFocusedSlotIndex(mouseX, mouseY);
+        if (index != -1 && canInsertBrick(index, brick.shapeType().getWidthInSlots())) {
+            putBrick(index, brick);
+            return true;
+        }
+        return false;
+    }
+
+    protected void selectBrick(int index) {
+        if (index >= 0 && index < getEnchantmentBricks().size()) {
+            selectedBrick = index;
+            screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
+            screen.heldBrickSlot = index;
+            screen.heldBrickLocation = getBrickLocation();
+        }
+    }
+
+    protected void putBrick(int index, EnchantmentBrick brick) {
+        screen.moveBrick(brick, screen.heldBrickSlot, screen.heldBrickLocation, index, getBrickLocation());
+        selectedBrick = -1;
+        screen.heldBrick = null;
+        screen.heldBrickSlot = -1;
+        screen.heldBrickLocation = null;
     }
 
     @FunctionalInterface

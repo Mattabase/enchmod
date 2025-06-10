@@ -10,6 +10,7 @@ import org.lwjgl.opengl.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.List;
@@ -90,7 +91,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     public boolean canInsertBrick(int slot, int width) {
         List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
 
-        if (slot < 0) {
+        if (slot < 0 || getBrickIndexFromSlot(slot) != -1) {
             return false;
         }
 
@@ -106,10 +107,8 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     }
 
     @Override
-    protected void selectBrick(int index) {
-        selectedBrick = index;
-        screen.heldBrickSlot = index;
-        screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
+    public EnchantmentTableMoveBrickPayload.BrickLocation getBrickLocation() {
+        return EnchantmentTableMoveBrickPayload.BrickLocation.BELT;
     }
 
     private void applyScissorCut() {

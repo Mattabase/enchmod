@@ -20,8 +20,7 @@ import team.lodestar.enchmod.common.network.payloads.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
-
-import static team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload.BrickLocation.*;
+import java.util.logging.Logger;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
@@ -63,6 +62,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     protected EnchantmentBrick heldBrick = null;
     protected int heldBrickSlot = -1;
+    protected EnchantmentTableMoveBrickPayload.BrickLocation heldBrickLocation;
     protected BrickHolderWidget selectedHolder = null;
 
     private Runnable tooltipDraw;
@@ -162,9 +162,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (heldBrick != null) {
-            moveBrick(heldBrick, heldBrickSlot);
-        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
@@ -190,9 +187,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
     }
 
-    public void moveBrick(EnchantmentBrick brick, int oldSlot) {
+    public void moveBrick(EnchantmentBrick brick, int oldSlot, EnchantmentTableMoveBrickPayload.BrickLocation oldLocation, int newSlot, EnchantmentTableMoveBrickPayload.BrickLocation newLocation) {
         BlockPos pos = menu.getEnchantingTablePos();
-        PacketDistributor.sendToServer(new EnchantmentTableMoveBrickPayload(pos, brick, oldSlot, BELT, 1, BELT));
+        EnchMod.LOGGER.info("Moving brick {} from slot {} at {} to slot {} at {}", brick.enchantment().getRegisteredName(), oldSlot, oldLocation, newSlot, newLocation);
+        PacketDistributor.sendToServer(new EnchantmentTableMoveBrickPayload(pos, brick, oldSlot, oldLocation, newSlot, newLocation));
     }
 
     public void confirmMove() {

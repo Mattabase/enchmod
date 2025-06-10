@@ -11,6 +11,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.neoforged.neoforge.network.*;
 import net.neoforged.neoforge.network.handling.*;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.menu.*;

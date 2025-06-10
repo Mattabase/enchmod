@@ -8,6 +8,7 @@ import org.joml.Vector2i;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
 import team.lodestar.lodestone.helpers.RandomHelper;
 
 import java.util.*;
@@ -28,24 +29,8 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         super(screen, x, y, 69, 71);
     }
 
-    public void setBricks(List<Optional<EnchantmentBrick>> rowBricks) {
-        bricks = new ArrayList<>(18);
-        for (int i = 0; i < 18; i++) {
-            bricks.add(Optional.empty());
-        }
-
-        int seed = rowBricks.stream()
-                .map(opt -> opt.map(Object::hashCode).orElse(0))
-                .reduce(1, (a, b) -> 31 * a + b);
-
-        for (int row = 0; row < rowBricks.size(); row++) {
-            if (rowBricks.get(row).isPresent()) {
-                EnchantmentBrick brick = rowBricks.get(row).get();
-                RANDOM.setSeed(Objects.hash(seed, row));
-                int column = RandomHelper.randomBetween(RANDOM, 0, 3 - brick.shapeType().getWidthInSlots());
-                bricks.set(row * 3 + column, Optional.of(brick));
-            }
-        }
+    public void setBricks(List<Optional<EnchantmentBrick>> bricks) {
+        this.bricks = bricks;
 
         for (boolean[] booleans : occupied) {
             Arrays.fill(booleans, false);
@@ -113,7 +98,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
     @Override
     public boolean canInsertBrick(int slot, int width) {
-        if (slot < 0 || slot >= 18) {
+        if (slot < 0 || slot >= 18 || getBrickIndexFromSlot(slot) != -1) {
             return false;
         }
         int row = slot / 3;
@@ -130,10 +115,8 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     @Override
-    protected void selectBrick(int index) {
-        selectedBrick = index;
-        screen.heldBrickSlot = index / 3;
-        screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
+    public EnchantmentTableMoveBrickPayload.BrickLocation getBrickLocation() {
+        return EnchantmentTableMoveBrickPayload.BrickLocation.BOOK;
     }
 
     @Override
