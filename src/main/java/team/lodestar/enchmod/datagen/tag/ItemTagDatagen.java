@@ -38,12 +38,14 @@ public class ItemTagDatagen extends ItemTagsProvider {
 
         tag(ModTags.ItemTags.FRENZY_ENCHANTABLE)
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        tag(ModTags.ItemTags.SOUL_EATER_ENCHANTABLE)
+                .addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         tag(ModTags.ItemTags.FORWARD_STRIKE_ENCHANTABLE)
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
-        tag(ModTags.ItemTags.SKULL_BREAKER_ENCHANTABLE)
-                .addTags(ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
         tag(ModTags.ItemTags.GRUDGE_ENCHANTABLE)
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+        tag(ModTags.ItemTags.SKULL_BREAKER_ENCHANTABLE)
+                .addTags(ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
 
         tag(ModTags.ItemTags.ARROW_RECOVERY_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
