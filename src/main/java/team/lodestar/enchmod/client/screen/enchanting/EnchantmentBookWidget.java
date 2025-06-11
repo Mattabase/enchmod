@@ -99,7 +99,9 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     @Override
-    public boolean canInsertBrick(int slot, int width) {
+    public boolean canInsertBrick(int slot, EnchantmentBrick brick) {
+        int width = brick.shapeType().getWidthInSlots();
+
         if (slot < 0 || slot >= 18 || getBrickIndexFromSlot(slot) != -1) {
             return false;
         }

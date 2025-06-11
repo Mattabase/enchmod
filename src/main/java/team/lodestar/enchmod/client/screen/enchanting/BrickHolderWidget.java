@@ -38,7 +38,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         });
         if (focusedBrick == -1 && screen.heldBrick != null) {
             int focusedSlot = getFocusedSlotIndex(mouseX, mouseY);
-            if (canInsertBrick(focusedSlot, screen.heldBrick.shapeType().getWidthInSlots())) {
+            if (canInsertBrick(focusedSlot, screen.heldBrick)) {
                 Vector2i pos = getSlotPosition(focusedSlot);
                 guiGraphics.blitSprite(screen.heldBrick.shapeType().getHighlightTexture(), pos.x, pos.y, screen.heldBrick.shapeType().getWidthInPixels(), 16);
             }
@@ -66,7 +66,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
 
     public abstract int getInsertionIndex(int mouseX, int mouseY);
 
-    public abstract boolean canInsertBrick(int slot, int width);
+    public abstract boolean canInsertBrick(int slot, EnchantmentBrick brick);
 
     public abstract EnchantmentTableMoveBrickPayload.BrickLocation getBrickLocation();
 
@@ -146,7 +146,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
 
     protected boolean tryPutBrick(int mouseX, int mouseY, EnchantmentBrick brick) {
         int index = getFocusedSlotIndex(mouseX, mouseY);
-        if (index != -1 && canInsertBrick(index, brick.shapeType().getWidthInSlots())) {
+        if (index != -1 && canInsertBrick(index, brick)) {
             putBrick(index, brick);
             return true;
         }

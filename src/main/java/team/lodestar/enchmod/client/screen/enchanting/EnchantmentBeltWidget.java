@@ -2,8 +2,11 @@ package team.lodestar.enchmod.client.screen.enchanting;
 
 import net.minecraft.client.*;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.*;
 import org.joml.Vector2i;
 import org.lwjgl.opengl.*;
@@ -88,10 +91,21 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     }
 
     @Override
-    public boolean canInsertBrick(int slot, int width) {
+    public boolean canInsertBrick(int slot, EnchantmentBrick brick) {
+        int width = brick.shapeType().getWidthInSlots();
+
         List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
 
         if (slot < 0 || getBrickIndexFromSlot(slot) != -1) {
+            return false;
+        }
+
+        final ItemStack stack = screen.heldItem;
+        Holder<Enchantment> enchantment = brick.enchantment();
+        if (stack.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel()) {
+            return false;
+        }
+        if (!EnchantRollProvider.canBeApplied(screen.getMenu().getRegistryAccess(), screen.heldItem, brick.enchantment())) {
             return false;
         }
 

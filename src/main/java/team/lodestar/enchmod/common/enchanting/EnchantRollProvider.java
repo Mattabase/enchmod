@@ -7,6 +7,7 @@ import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
@@ -55,15 +56,16 @@ public class EnchantRollProvider {
     }
 
     public static boolean canBeApplied(RegistryAccess access, ItemStack stack, Holder<Enchantment> enchantment) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        if (!stack.supportsEnchantment(enchantment)) {
+            return false;
+        }
         var enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);
         var existingEnchantments = stack.getAllEnchantments(enchantmentRegistry.asLookup());
-        for (Holder<Enchantment> existingEnchantment : existingEnchantments.keySet()) {
-            if (existingEnchantment.equals(enchantment)) {
-                continue;
-            }
-            if (!Enchantment.areCompatible(existingEnchantment, enchantment)) {
-                return false;
-            }
+        if (!EnchantmentHelper.isEnchantmentCompatible(existingEnchantments.keySet(), enchantment)) {
+            return false;
         }
         return true;
     }

@@ -50,7 +50,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     private final RandomSource brickRandom = RandomSource.create();
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
-    private boolean itemWasEnchanted = false;
 
     public static final int ITEM_SLOT = 0;
     public static final int LAPIS_SLOT = 1;
@@ -147,10 +146,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     public void moveItem(boolean value) {
         getLapisSlot().setActive(value);
         playSound(value ? ModSoundEvents.ENCHANTMENT_TABLE_OPEN : ModSoundEvents.ENCHANTMENT_TABLE_CLOSE);
-        if (itemWasEnchanted) {
-            itemWasEnchanted = false;
-            access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS));
-        }
     }
 
     private void upgradeButtonClicked(Player player) {
@@ -223,41 +218,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         setBricks(newBricks, true);
     }
 
-    // TODO: Remove this
-    private void enchantmentBrickClicked(RegistryAccess registryAccess, int slot) {
-        final ItemStack stack = getEnchantItemSlot().getItem();
-        Optional<EnchantmentBrick> optional = getBricks().get(slot);
-        if (optional.isEmpty()) {
-            throw new UnsupportedOperationException("Somehow, a non-existent Enchantment Brick was clicked! Wow!");
-        }
-        EnchantmentBrick enchantmentBrick = optional.get();
-        Holder<Enchantment> enchantment = enchantmentBrick.enchantment();
-        if (stack.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel()) {
-            playNoSound();
-            return;
-        }
-
-        EnchantmentBrickDataComponent itemBricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, new EnchantmentBrickDataComponent());
-
-        if (enchantmentBrick.shapeType().getWidthInSlots() > itemBricks.enchantmentBelt().getCapacity() - itemBricks.getOccupiedEnchantmentSlotCount()) {
-            playNoSound();
-            return;
-        }
-
-        if (!EnchantRollProvider.canBeApplied(registryAccess, stack, enchantment)) {
-            playNoSound();
-            return;
-        }
-
-        // The method we're calling uses ItemStack#enchant, which we overwrite to call EnchantmentBrickDataComponent#forceAddBrick
-        // Ideally it'd just call EnchantmentBrickDataComponent#addBrick, but alas
-        ItemStack result = stack.getItem().applyEnchantments(stack, List.of(enchantmentBrick.asEnchantmentInstance(1)));
-        getEnchantItemSlot().set(result);
-        bricks.set(slot, Optional.empty());
-        itemWasEnchanted = true;
-        setBricks(bricks, true);
-    }
-
     public void playNoSound() {
         playSound(ModSoundEvents.NO);
     }
@@ -313,5 +273,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public ModularSlotItemHandler getLapisSlot() {
         return (ModularSlotItemHandler) slots.get(LAPIS_SLOT);
+    }
+
+    public RegistryAccess getRegistryAccess() {
+        return player.registryAccess();
     }
 }
