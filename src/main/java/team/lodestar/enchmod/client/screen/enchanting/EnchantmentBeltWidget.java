@@ -115,10 +115,10 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         GL11.glEnable(GL_SCISSOR_TEST);
         var minecraft = Minecraft.getInstance();
         int scale = (int) minecraft.getWindow().getGuiScale();
-        int cutY = minecraft.getWindow().getHeight() - (getY() + 18) * scale;
+        int cutY = 0;
         int cutX = getX() * scale;
         int cutWidth = (18 * EnchantmentBrickDataComponent.MAX_SLOTS) * scale;
-        int cutHeight = 18 * scale;
+        int cutHeight = minecraft.getWindow().getHeight();
         GL11.glScissor(cutX, cutY, cutWidth, cutHeight);
     }
 

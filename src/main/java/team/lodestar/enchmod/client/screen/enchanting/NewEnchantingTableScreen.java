@@ -17,6 +17,7 @@ import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.common.network.payloads.*;
+import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
@@ -189,7 +190,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     public void moveBrick(EnchantmentBrick brick, int oldSlot, EnchantmentTableMoveBrickPayload.BrickLocation oldLocation, int newSlot, EnchantmentTableMoveBrickPayload.BrickLocation newLocation) {
         BlockPos pos = menu.getEnchantingTablePos();
-        EnchMod.LOGGER.info("Moving brick {} from slot {} at {} to slot {} at {}", brick.enchantment().getRegisteredName(), oldSlot, oldLocation, newSlot, newLocation);
         PacketDistributor.sendToServer(new EnchantmentTableMoveBrickPayload(pos, brick, oldSlot, oldLocation, newSlot, newLocation));
     }
 
@@ -199,7 +199,12 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     public void createNewBookWidgets(List<Optional<EnchantmentBrick>> bricks) {
-        enchantmentBook.setBricks(bricks);
+        Optional<EnchantingTableAccessor> table = getMenu().getEnchantingTable();
+        int scribbleSeed = 0;
+        if (table.isPresent()) {
+            scribbleSeed = table.get().enchmod$getScribbleSeed();
+        }
+        enchantmentBook.setBricks(bricks, scribbleSeed);
     }
 
     @SuppressWarnings("DataFlowIssue")

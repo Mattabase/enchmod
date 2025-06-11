@@ -34,6 +34,7 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.helpers.block.BlockStateHelper;
 
 import java.util.*;
 
@@ -98,11 +99,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         switch (pId) {
             case UPGRADE_BUTTON -> upgradeButtonClicked(pPlayer);
             case REROLL_BUTTON -> rerollButtonClicked(pPlayer);
-            // otherwise, a rune brick was clicked
-            default -> {
-                int slot = pId - 2;
-                enchantmentBrickClicked(pPlayer.registryAccess(), slot);
-            }
         }
 
         return super.clickMenuButton(pPlayer, pId);
@@ -216,6 +212,11 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             }
         }
 
+        getEnchantingTable().ifPresent(e -> {
+            e.enchmod$setScribbleSeed(random.nextInt());
+            BlockStateHelper.updateAndNotifyState(player.level(), getEnchantingTablePos());
+        });
+
         setBricks(newBricks, true);
     }
 
@@ -278,9 +279,14 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         this.bricks = bricks;
 
         if (update) {
-            getEnchantingTable().ifPresent(e -> e.enchmod$setBricks(bricks));
+            Optional<EnchantingTableAccessor> enchantingTable = getEnchantingTable();
+            enchantingTable.ifPresent(e -> e.enchmod$setBricks(bricks));
             if (player.level() instanceof ServerLevel serverLevel) {
-                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(getEnchantingTablePos()).getPos(), new EnchantmentTableUpdateBricksPayload(getEnchantingTablePos(), bricks));
+                int scribbleSeed = 0;
+                if (enchantingTable.isPresent()) {
+                    scribbleSeed = enchantingTable.get().enchmod$getScribbleSeed();
+                }
+                PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(getEnchantingTablePos()).getPos(), new EnchantmentTableUpdateBricksPayload(getEnchantingTablePos(), bricks, scribbleSeed));
             }
         }
     }

@@ -9,6 +9,7 @@ import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
+import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.lodestone.helpers.RandomHelper;
 
 import java.util.*;
@@ -18,6 +19,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     private static final ResourceLocation BOOK_CLOSED_TEXTURE = EnchMod.path("book_closed");
     private static final ResourceLocation BOOK_OPEN_TEXTURE = EnchMod.path("book_open");
     private static final RandomSource RANDOM = RandomSource.create();
+    private static final RandomSource SCRIBLE_RANDOM = RandomSource.create();
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
     private final List<BookDecal> decals = new ArrayList<>();
@@ -29,7 +31,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         super(screen, x, y, 69, 71);
     }
 
-    public void setBricks(List<Optional<EnchantmentBrick>> bricks) {
+    public void setBricks(List<Optional<EnchantmentBrick>> bricks, int scribbleSeed) {
         this.bricks = bricks;
 
         for (boolean[] booleans : occupied) {
@@ -37,7 +39,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         }
         decals.clear();
         updateBricks();
-        fillWithScribbles();
+        fillWithScribbles(scribbleSeed);
     }
 
     public void setOpen(boolean open) {
@@ -76,7 +78,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         int column = localX / 18;
         int row = localY / 18;
 
-        if (column < 0 || column >= 3 || row < 0 || row >= 6) {
+        if (column < 0 || column >= 3 || row < 0) {
             return -1;
         }
 
@@ -104,6 +106,10 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         int row = slot / 3;
 
         List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
+        if (enchantmentBricks.isEmpty()) {
+            return false;
+        }
+
         boolean canInsert = true;
         for (int i = slot; i < slot + width; i++) {
             if (i >= 18 || enchantmentBricks.get(i).isPresent() || row != i / 3) {
@@ -132,7 +138,8 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         }
     }
 
-    private void fillWithScribbles() {
+    private void fillWithScribbles(int scribbleSeed) {
+        RANDOM.setSeed(scribbleSeed);
         int attempts = RANDOM.nextInt(15, 30);
         boolean[] rowHasDoodle = new boolean[6];
 

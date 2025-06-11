@@ -28,7 +28,11 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         int focusedBrick = getFocusedBrickIndex(mouseX, mouseY);
         executeForEachBrick((b, i) -> {
             boolean focused = focusedBrick == i;
+            boolean selected = selectedBrick == i;
             Vector2i pos = getSlotPosition(i);
+            if (selected) {
+                pos.add(0, -2);
+            }
             screen.renderBrick(guiGraphics, b, pos.x, pos.y, focused, focused, mouseX, mouseY);
             return null;
         });

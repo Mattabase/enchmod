@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
@@ -41,6 +42,9 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     @Unique
     private EnchantmentTableInfo enchmod$info = EnchantmentTableInfo.DEFAULT;
 
+    @Unique
+    private int enchmod$scribbleSeed = 0;
+
     @Override
     public ItemStackHandler enchmod$getItems() {
         return enchmod$items;
@@ -66,6 +70,16 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         this.enchmod$info = info;
     }
 
+    @Override
+    public int enchmod$getScribbleSeed() {
+        return enchmod$scribbleSeed;
+    }
+
+    @Override
+    public void enchmod$setScribbleSeed(int seed) {
+        this.enchmod$scribbleSeed = seed;
+    }
+
     public EnchantmentTableBlockEntityMixin(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
@@ -75,6 +89,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         pTag.put("items", enchmod$items.serializeNBT(pRegistries));
         pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, enchmod$getBricks()).getOrThrow());
         pTag.put("info", EnchantmentTableInfo.CODEC.encodeStart(NbtOps.INSTANCE, enchmod$info).getOrThrow());
+        pTag.putInt("scribbleSeed", enchmod$scribbleSeed);
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
@@ -82,5 +97,6 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         enchmod$items.deserializeNBT(pRegistries, pTag.getCompound("items"));
         enchmod$bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
         enchmod$info = EnchantmentTableInfo.CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("info")).result().orElse(EnchantmentTableInfo.DEFAULT);
+        enchmod$scribbleSeed = pTag.getInt("scribbleSeed");
     }
 }

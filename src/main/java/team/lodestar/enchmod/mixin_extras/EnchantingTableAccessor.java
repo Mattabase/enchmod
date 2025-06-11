@@ -19,4 +19,8 @@ public interface EnchantingTableAccessor {
     EnchantmentTableInfo enchmod$getInfo();
 
     void enchmod$setInfo(EnchantmentTableInfo info);
+
+    int enchmod$getScribbleSeed();
+
+    void enchmod$setScribbleSeed(int seed);
 }

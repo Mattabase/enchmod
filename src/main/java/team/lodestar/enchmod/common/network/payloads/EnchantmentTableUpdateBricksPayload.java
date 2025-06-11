@@ -19,15 +19,18 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
 
     private final BlockPos pos;
     private final List<Optional<EnchantmentBrick>> bricks;
+    private final int scribbleSeed;
 
-    public EnchantmentTableUpdateBricksPayload(BlockPos pos, List<Optional<EnchantmentBrick>> bricks) {
+    public EnchantmentTableUpdateBricksPayload(BlockPos pos, List<Optional<EnchantmentBrick>> bricks, int scribbleSeed) {
         this.pos = pos;
         this.bricks = bricks;
+        this.scribbleSeed = scribbleSeed;
     }
 
     public EnchantmentTableUpdateBricksPayload(FriendlyByteBuf buf) {
         this.pos = BlockPos.STREAM_CODEC.decode(buf);
         this.bricks = EnchantmentBrick.STREAM_LIST_CODEC.decode(buf);
+        this.scribbleSeed = buf.readInt();
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -35,6 +38,7 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
     public void handle(IPayloadContext iPayloadContext) {
         Level level = iPayloadContext.player().level();
         if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
+            accessor.enchmod$setScribbleSeed(scribbleSeed);
             accessor.enchmod$setBricks(bricks);
         }
         if (Minecraft.getInstance().screen instanceof NewEnchantingTableScreen screen) {
@@ -46,5 +50,6 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
     public void serialize(FriendlyByteBuf buf) {
         BlockPos.STREAM_CODEC.encode(buf, pos);
         EnchantmentBrick.STREAM_LIST_CODEC.encode(buf, bricks);
+        buf.writeInt(scribbleSeed);
     }
 }
