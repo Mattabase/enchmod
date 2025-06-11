@@ -51,7 +51,7 @@ public abstract class EnchantingTableBlockMixin extends Block {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
                 MenuProvider menuProvider = state.getMenuProvider(level, pos);
-                serverPlayer.openMenu(menuProvider, d -> NewEnchantingTableMenu.writeData(d, pos, accessor.enchmod$getBricks()));
+                serverPlayer.openMenu(menuProvider, d -> NewEnchantingTableMenu.writeData(d, pos, accessor.enchmod$getBricks(), accessor.enchmod$getScribbleSeed()));
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

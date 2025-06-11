@@ -62,19 +62,21 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     public static NewEnchantingTableMenu create(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf data) {
         var blockPos = BlockPos.STREAM_CODEC.decode(data);
         var bricks = EnchantmentBrick.STREAM_LIST_CODEC.decode(data);
-        return new NewEnchantingTableMenu(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL, blockPos, bricks);
+        var scribbleSeed = data.readInt();
+        return new NewEnchantingTableMenu(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL, blockPos, bricks, scribbleSeed);
     }
 
-    public static void writeData(RegistryFriendlyByteBuf data, BlockPos pos, List<Optional<EnchantmentBrick>> bricks) {
+    public static void writeData(RegistryFriendlyByteBuf data, BlockPos pos, List<Optional<EnchantmentBrick>> bricks, int scribbleSeed) {
         BlockPos.STREAM_CODEC.encode(data, pos);
         EnchantmentBrick.STREAM_LIST_CODEC.encode(data, bricks);
+        data.writeInt(scribbleSeed);
     }
 
     public NewEnchantingTableMenu(int containerId, Inventory playerInventory, EnchantingTableAccessor enchantingTable, ContainerLevelAccess access) {
-        this(containerId, playerInventory, enchantingTable.enchmod$getItems(), access, ((EnchantingTableBlockEntity) enchantingTable).getBlockPos(), enchantingTable.enchmod$getBricks());
+        this(containerId, playerInventory, enchantingTable.enchmod$getItems(), access, ((EnchantingTableBlockEntity) enchantingTable).getBlockPos(), enchantingTable.enchmod$getBricks(), enchantingTable.enchmod$getScribbleSeed());
     }
 
-    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access, BlockPos enchantingTablePos, List<Optional<EnchantmentBrick>> bricks) {
+    public NewEnchantingTableMenu(int containerId, Inventory playerInventory, IItemHandler inventory, ContainerLevelAccess access, BlockPos enchantingTablePos, List<Optional<EnchantmentBrick>> bricks, int scribbleSeed) {
         super(ModMenuTypes.NEW_ENCHANTING_TABLE_MENU_TYPE.get(), containerId);
         this.access = access;
         this.player = playerInventory.player;
@@ -91,6 +93,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         for (int l = 0; l < 9; l++)
             addSlot(new Slot(playerInventory, l, 8 + l * 18, 218));
 
+        getEnchantingTable().ifPresent(e -> e.enchmod$setScribbleSeed(scribbleSeed));
         setBricks(new ArrayList<>(bricks), false);
     }
 
@@ -220,6 +223,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         setBricks(newBricks, true);
     }
 
+    // TODO: Remove this
     private void enchantmentBrickClicked(RegistryAccess registryAccess, int slot) {
         final ItemStack stack = getEnchantItemSlot().getItem();
         Optional<EnchantmentBrick> optional = getBricks().get(slot);
