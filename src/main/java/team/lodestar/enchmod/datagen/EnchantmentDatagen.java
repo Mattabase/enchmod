@@ -65,6 +65,21 @@ public class EnchantmentDatagen {
                                 new PutItemInBubbleEffect(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
                         )
         );
+        register(
+                context,
+                ModEnchantmentKeys.WIND_UP,
+                Enchantment.enchantment(
+                        Enchantment.definition(
+                                items.getOrThrow(ModTags.ItemTags.WIND_UP_ENCHANTABLE),
+                                2,
+                                5,
+                                Enchantment.dynamicCost(5, 9),
+                                Enchantment.dynamicCost(20, 9),
+                                4,
+                                EquipmentSlotGroup.MAINHAND
+                        )
+                )
+        );
 
         register(
                 context,
@@ -137,6 +152,22 @@ public class EnchantmentDatagen {
                                         LevelBasedValue.constant(0.0F)
                                 ))
         );
+        register(
+                context,
+                ModEnchantmentKeys.SOUL_EATER,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.SOUL_EATER_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+
+        );
 
         register(
                 context,
@@ -162,7 +193,31 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
-
+        register(
+                context,
+                ModEnchantmentKeys.GRUDGE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.GRUDGE_ENCHANTABLE),
+                                        2,
+                                        3,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.VICTIM,
+                                new ApplyGrudgeEffect(LevelBasedValue.perLevel(5.0f))
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
+                                new AddValue(LevelBasedValue.constant(1.0F))
+                        )
+        );
         register(
                 context,
                 ModEnchantmentKeys.SKULL_BREAKER,
@@ -274,46 +329,6 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                                 new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.GRUDGE,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.GRUDGE_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.VICTIM,
-                                new ApplyGrudgeEffect(LevelBasedValue.perLevel(5.0f))
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
-                                new AddValue(LevelBasedValue.constant(1.0F))
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.WIND_UP,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.WIND_UP_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
                         )
         );
     }

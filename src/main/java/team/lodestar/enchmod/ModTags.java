@@ -22,9 +22,10 @@ public class ModTags {
         public static final TagKey<Item> IRON_STANCE_ENCHANTABLE = tag("enchantable/iron_stance");
 
         public static final TagKey<Item> FRENZY_ENCHANTABLE = tag("enchantable/frenzy");
+        public static final TagKey<Item> SOUL_EATER_ENCHANTABLE = tag("enchantable/soul_eater");
         public static final TagKey<Item> FORWARD_STRIKE_ENCHANTABLE = tag("enchantable/forward_strike");
-        public static final TagKey<Item> SKULL_BREAKER_ENCHANTABLE = tag("enchantable/skull_breaker");
         public static final TagKey<Item> GRUDGE_ENCHANTABLE = tag("enchantable/grudge");
+        public static final TagKey<Item> SKULL_BREAKER_ENCHANTABLE = tag("enchantable/skull_breaker");
 
         public static final TagKey<Item> ARROW_RECOVERY_ENCHANTABLE = tag("enchantable/arrow_recovery");
         public static final TagKey<Item> RECOIL_ENCHANTABLE = tag("enchantable/recoil");
