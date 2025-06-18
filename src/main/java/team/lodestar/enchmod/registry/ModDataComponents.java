@@ -7,6 +7,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
+import team.lodestar.enchmod.common.data.component.WindUpStatusDataComponent;
 
 public class ModDataComponents {
 
@@ -20,5 +21,10 @@ public class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<EnchantmentBrickDataComponent>> ENCHANTMENT_BRICKS = DATA_COMPONENTS.registerComponentType(
             "enchantment_bricks",
             builder -> builder.persistent(EnchantmentBrickDataComponent.CODEC)
+    );
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<WindUpStatusDataComponent>> WIND_UP_STATUS = DATA_COMPONENTS.registerComponentType(
+            "wind_up_status",
+            builder -> builder.persistent(WindUpStatusDataComponent.CODEC)
     );
 }

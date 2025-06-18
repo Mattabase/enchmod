@@ -64,8 +64,13 @@ public class EnchantRollProvider {
         }
         var enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);
         var existingEnchantments = stack.getAllEnchantments(enchantmentRegistry.asLookup());
-        if (!EnchantmentHelper.isEnchantmentCompatible(existingEnchantments.keySet(), enchantment)) {
-            return false;
+        for (Holder<Enchantment> existingEnchantment : existingEnchantments.keySet()) {
+            if (existingEnchantment.equals(enchantment)) {
+                continue;
+            }
+            if (!Enchantment.areCompatible(existingEnchantment, enchantment)) {
+                return false;
+            }
         }
         return true;
     }

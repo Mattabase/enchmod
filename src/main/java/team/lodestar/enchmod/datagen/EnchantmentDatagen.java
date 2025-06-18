@@ -310,7 +310,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.RECOIL.get(),
+                                ModEnchantmentComponents.RECOIL_FORCE.get(),
                                 new AddValue(LevelBasedValue.perLevel(2f, 1.5F))
                         )
         );
@@ -350,6 +350,10 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                                 new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(),
+                                new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
                         )
         );
     }
