@@ -16,10 +16,10 @@ public class ModAttributeTypes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, EnchMod.MOD_ID);
 
     public static final DeferredHolder<Attribute, Attribute> EATING_SPEED = registerAttribute(ATTRIBUTES,
-            LodestoneRangedAttribute.create(EnchMod.path("eating_speed"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
+            LodestoneRangedAttribute.create(EnchMod.path("eating_speed"), 1.0D, 0.001D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
 
     public static final DeferredHolder<Attribute, Attribute> STEALTH = registerAttribute(ATTRIBUTES,
-            LodestoneRangedAttribute.create(EnchMod.path("stealth"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
+            LodestoneRangedAttribute.create(EnchMod.path("stealth"), 1.0D, 0.001D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
 
     @SubscribeEvent
     public static void modifyEntityAttributes(EntityAttributeModificationEvent event) {

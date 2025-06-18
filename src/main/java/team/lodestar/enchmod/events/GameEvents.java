@@ -101,4 +101,9 @@ public class GameEvents {
     public static void livingDeath(LivingDropsEvent event) {
         EnchantmentComponentHandler.handleMobDrops(event);
     }
+
+    @SubscribeEvent
+    public static void livingVisibility(LivingEvent.LivingVisibilityEvent event) {
+        StealthHandler.handleStealth(event);
+    }
 }
