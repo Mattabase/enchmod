@@ -8,7 +8,7 @@ import team.lodestar.enchmod.registry.ModAttributeTypes;
 public class StealthHandler {
     public static void handleStealth(LivingEvent.LivingVisibilityEvent event) {
         LivingEntity entity = event.getEntity();
-        double stealth = entity.getAttributeValue(ModAttributeTypes.STEALTH);
+        double stealth = Math.max(entity.getAttributeValue(ModAttributeTypes.STEALTH), 0.1f);
         event.modifyVisibility(1.0 / stealth);
     }
 }
