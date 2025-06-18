@@ -17,6 +17,7 @@ public class ModEnchantmentKeys {
     //Armor
     public static final ResourceKey<Enchantment> REACH = keyOf("reach");
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
+    public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
 
     //Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");

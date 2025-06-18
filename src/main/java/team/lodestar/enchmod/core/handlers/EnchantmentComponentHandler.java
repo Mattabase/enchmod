@@ -129,15 +129,19 @@ public class EnchantmentComponentHandler {
         public EnchantmentActivator<T> setItemContext(ItemStack enchantedItem) {
             return setContext((enchantmentLevel -> Enchantment.itemContext(level, enchantmentLevel, enchantedItem)));
         }
+
         public EnchantmentActivator<T> setDamageContext(ServerLevel level, Entity entity, DamageSource damageSource) {
             return setContext((enchantmentLevel -> Enchantment.damageContext(level, enchantmentLevel, entity, damageSource)));
         }
+
         public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity) {
             return setEntityContext(level, entity, entity.position());
         }
+
         public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity, Vec3 origin) {
             return setContext((enchantmentLevel -> Enchantment.entityContext(level, enchantmentLevel, entity, origin)));
         }
+
         public EnchantmentActivator<T> setContext(ContextSupplier contextSupplier) {
             this.contextSupplier = contextSupplier;
             return this;
@@ -170,12 +174,54 @@ public class EnchantmentComponentHandler {
             return value.getValue();
         }
 
+        public float countValue(LivingEntity target) {
+            MutableFloat value = new MutableFloat(0);
+            applyEffects((effect, entity, enchantmentLevel) -> {
+                if (effect instanceof EnchantmentValueEffect valueEffect) {
+                    value.setValue(valueEffect.process(enchantmentLevel, level.getRandom(), value.getValue()));
+                }
+            }, target);
+            return value.getValue();
+        }
+
         public void applyEffects(EnchantmentApplier<T> applier, ItemStack enchantedItem, Entity target) {
             if (contextSupplier == null) {
                 throw new IllegalStateException("Context is not set");
             }
 
             EnchantmentHelper.runIterationOnItem(enchantedItem, ((enchantment, enchantmentLevel) -> {
+                LootContext context = contextSupplier.getContext(enchantmentLevel);
+                componentType.ifLeft(componentType -> {
+                    for (ConditionalEffect<T> effect : enchantment.value().getEffects(componentType)) {
+                        if (effect.matches(context)) {
+                            applier.apply(effect.effect(), target, enchantmentLevel);
+                        }
+                    }
+                });
+                componentType.ifRight(componentType -> {
+                    for (TargetedConditionalEffect<T> effect : enchantment.value().getEffects(componentType)) {
+                        if (effect.matches(context)) {
+                            DamageSource source = context.getParam(LootContextParams.DAMAGE_SOURCE);
+                            Entity entity = switch (effect.affected()) {
+                                case ATTACKER -> source.getEntity();
+                                case DAMAGING_ENTITY -> source.getDirectEntity();
+                                case VICTIM -> target;
+                            };
+                            if (entity != null) {
+                                applier.apply(effect.effect(), entity, enchantmentLevel);
+                            }
+                        }
+                    }
+                });
+            }));
+        }
+
+        public void applyEffects(EnchantmentApplier<T> applier, LivingEntity target) {
+            if (contextSupplier == null) {
+                throw new IllegalStateException("Context is not set");
+            }
+
+            EnchantmentHelper.runIterationOnEquipment(target, ((enchantment, enchantmentLevel, enchantedItem) -> {
                 LootContext context = contextSupplier.getContext(enchantmentLevel);
                 componentType.ifLeft(componentType -> {
                     for (ConditionalEffect<T> effect : enchantment.value().getEffects(componentType)) {

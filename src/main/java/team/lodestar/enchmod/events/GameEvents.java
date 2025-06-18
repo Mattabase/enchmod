@@ -68,6 +68,11 @@ public class GameEvents {
     }
 
     @SubscribeEvent
+    public static void modifyEating(LivingEntityUseItemEvent.Start event) {
+        QuickEaterHandler.modifyEating(event);
+    }
+
+    @SubscribeEvent
     public static void arrowLoose(ArrowLooseEvent event) {
         EnchantmentComponentHandler.handleArrowLoose(event);
         RecoilHandler.handleRecoil(event);

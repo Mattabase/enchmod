@@ -23,6 +23,7 @@ public class ModEnchantmentComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL = ENCHANTMENT_COMPONENTS.register("recoil", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
             .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
             .build()));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_DAMAGE = ENCHANTMENT_COMPONENTS.register("grudge_damage", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
             .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
             .build()));

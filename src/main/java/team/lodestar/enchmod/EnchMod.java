@@ -23,6 +23,7 @@ public class EnchMod
 
 
         ModAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
+        ModAttributeTypes.ATTRIBUTES.register(modEventBus);
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModEntityTypes.ENTITY_TYPES.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);

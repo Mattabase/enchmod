@@ -20,6 +20,7 @@ public class ModTags {
 
         public static final TagKey<Item> REACH_ENCHANTABLE = tag("enchantable/reach");
         public static final TagKey<Item> IRON_STANCE_ENCHANTABLE = tag("enchantable/iron_stance");
+        public static final TagKey<Item> QUICK_EATER_ENCHANTABLE = tag("enchantable/quick_eater");
 
         public static final TagKey<Item> FRENZY_ENCHANTABLE = tag("enchantable/frenzy");
         public static final TagKey<Item> SOUL_EATER_ENCHANTABLE = tag("enchantable/soul_eater");

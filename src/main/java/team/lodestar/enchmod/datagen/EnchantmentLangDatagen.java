@@ -19,6 +19,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
     protected void addTranslations() {
         var sounds = new HashSet<>(ModSoundEvents.SOUNDS.getEntries());
         var effects = new HashSet<>(ModMobEffectTypes.EFFECT_TYPES.getEntries());
+        var attributes = new HashSet<>(ModAttributeTypes.ATTRIBUTES.getEntries());
         sounds.forEach(s -> {
             String name = correctSoundName(s.getId().getPath()).replaceAll("_", " ");
             name = name.substring(0, 1).toUpperCase() + name.substring(1);
@@ -29,7 +30,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
             var name = DataHelper.toTitleCase(makeProperEnglish(e.getId().getPath()), "_");
             add("effect." + EnchMod.MOD_ID + "." + e.getId().getPath(), name);
         });
-
+        attributes.forEach(a -> {
+            String name = DataHelper.toTitleCase(a.getId().getPath(), "_");
+            add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
+        });
 
         add("enchmod.container.enchant.upgrade", "Adds Enchantment Capacity and Durability");
 
@@ -51,6 +55,14 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.iron_stance", "Iron Stance");
         add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
         add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");
+
+        add("enchantment.enchmod.quick_eater", "Quick Eater");
+        add("enchantment.enchmod.quick_eater.desc", "Food eating is accelerated");
+        add("enchantment.enchmod.quick_eater.subtext", "Consume.");
+
+        add("enchantment.enchmod.stealth", "Stealth");
+        add("enchantment.enchmod.stealth.desc", "Enemy aggression range is hindered.");
+        add("enchantment.enchmod.stealth.subtext", "Hide your presence.");
 
         add("enchantment.enchmod.frenzy", "Frenzy");
         add("enchantment.enchmod.frenzy.desc", "Critical Strikes grant a burst of movement speed.");
