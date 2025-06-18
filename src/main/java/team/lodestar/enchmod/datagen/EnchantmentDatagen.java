@@ -79,6 +79,10 @@ public class EnchantmentDatagen {
                                 EquipmentSlotGroup.MAINHAND
                         )
                 )
+                .withEffect(
+                        ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(),
+                        new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
+                )
         );
 
         register(
@@ -144,7 +148,30 @@ public class EnchantmentDatagen {
                                 EnchMod.path("enchantment.quick_eater"),
                                 ModAttributeTypes.EATING_SPEED,
                                 LevelBasedValue.perLevel(0.5F),
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        )
+                ));
+        register(
+                context,
+                ModEnchantmentKeys.STEALTH,
+                Enchantment.enchantment(
+                        Enchantment.definition(
+                                items.getOrThrow(ModTags.ItemTags.STEALTH_ENCHANTABLE),
+                                5,
+                                2,
+                                Enchantment.dynamicCost(10, 8),
+                                Enchantment.dynamicCost(18, 8),
+                                2,
+                                EquipmentSlotGroup.ARMOR
+                        )
+                )
+                .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.stealth"),
+                                ModAttributeTypes.STEALTH,
+                                LevelBasedValue.perLevel(0.2F),
+                                AttributeModifier.Operation.ADD_VALUE
+                        )
                 ));
 
         register(
@@ -350,10 +377,6 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                                 new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(),
-                                new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
                         )
         );
     }
