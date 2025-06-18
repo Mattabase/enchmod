@@ -1,7 +1,5 @@
 package team.lodestar.enchmod.registry.enchant;
 
-import com.mojang.serialization.*;
-import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.world.item.enchantment.*;
@@ -20,11 +18,14 @@ public class ModEnchantmentComponents {
             .persistent(SlotBasedEnchantmentAttributeEffect.CODEC.codec().listOf())
             .build()));
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL = ENCHANTMENT_COMPONENTS.register("recoil", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE = ENCHANTMENT_COMPONENTS.register("recoil_force", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
             .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
             .build()));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_DAMAGE = ENCHANTMENT_COMPONENTS.register("grudge_damage", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
+            .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
+            .build()));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_BOOST_DURATION = ENCHANTMENT_COMPONENTS.register("wind_up_boost_duration", () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
             .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
             .build()));
 
@@ -37,7 +38,6 @@ public class ModEnchantmentComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> CRITICAL_HIT = ENCHANTMENT_COMPONENTS.register("critical_hit", () -> (DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
             .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
             .build()));
-
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> DIRECT_HIT = ENCHANTMENT_COMPONENTS.register("direct_hit", () -> (DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
             .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
             .build()));

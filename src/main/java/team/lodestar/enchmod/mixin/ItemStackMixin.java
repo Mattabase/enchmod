@@ -3,8 +3,11 @@ package team.lodestar.enchmod.mixin;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.network.chat.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -12,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.core.handlers.WindUpHandler;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import javax.annotation.*;
@@ -61,6 +65,13 @@ public abstract class ItemStackMixin {
     private void enchMod$replaceEnchantmentsTooltip(DataComponentType<?> component, Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, CallbackInfo ci)  {
         if (component.equals(DataComponents.STORED_ENCHANTMENTS)) {
             ci.cancel();
+        }
+    }
+
+    @Inject(method = "inventoryTick", at = @At("TAIL"))
+    private void enchMod$inventoryTick(Level level, Entity entity, int inventorySlot, boolean isCurrentItem, CallbackInfo ci) {
+        if (level instanceof ServerLevel serverLevel) {
+            WindUpHandler.itemStackTick((ItemStack) (Object) this, serverLevel, entity);
         }
     }
 }

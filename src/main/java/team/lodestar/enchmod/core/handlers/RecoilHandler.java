@@ -34,7 +34,7 @@ public class RecoilHandler {
     }
 
     public static void applyRecoil(ServerLevel level, ItemStack bow, LivingEntity entity) {
-        float recoilValue = createEffectActivator(ModEnchantmentComponents.RECOIL.get(), level)
+        float recoilValue = createEffectActivator(ModEnchantmentComponents.RECOIL_FORCE.get(), level)
                 .setItemContext(bow)
                 .countValue(bow, entity);
         if (recoilValue > 0) {

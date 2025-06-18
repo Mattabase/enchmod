@@ -3,6 +3,20 @@
   "description": {
     "translate": "enchantment.enchmod.wind_up"
   },
+  "effects": {
+    "enchmod:wind_up_boost_duration": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 2.0,
+            "per_level_above_first": 0.5
+          }
+        }
+      }
+    ]
+  },
   "max_cost": {
     "base": 20,
     "per_level_above_first": 9

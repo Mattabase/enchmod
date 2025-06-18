@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.recoil"
   },
   "effects": {
-    "enchmod:recoil": [
+    "enchmod:recoil_force": [
       {
         "effect": {
           "type": "minecraft:add",
