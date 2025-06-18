@@ -85,16 +85,16 @@ public class EnchantmentDatagen {
                 context,
                 ModEnchantmentKeys.REACH,
                 Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.REACH_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.ARMOR
-                                )
-                        ),
+                        Enchantment.definition(
+                                items.getOrThrow(ModTags.ItemTags.REACH_ENCHANTABLE),
+                                2,
+                                3,
+                                Enchantment.dynamicCost(5, 9),
+                                Enchantment.dynamicCost(20, 9),
+                                4,
+                                EquipmentSlotGroup.ARMOR
+                        )
+                ),
                 b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.reach"),
@@ -129,25 +129,23 @@ public class EnchantmentDatagen {
                 context,
                 ModEnchantmentKeys.QUICK_EATER,
                 Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.QUICK_EATER_ENCHANTABLE),
-                                        5,
-                                        2,
-                                        Enchantment.dynamicCost(10, 8),
-                                        Enchantment.dynamicCost(18, 8),
-                                        2,
-                                        EquipmentSlotGroup.ARMOR
-                                )
+                        Enchantment.definition(
+                                items.getOrThrow(ModTags.ItemTags.QUICK_EATER_ENCHANTABLE),
+                                5,
+                                2,
+                                Enchantment.dynamicCost(10, 8),
+                                Enchantment.dynamicCost(18, 8),
+                                2,
+                                EquipmentSlotGroup.ARMOR
                         )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.quick_eater"),
-                                        ModAttributeTypes.EATING_SPEED,
-                                        LevelBasedValue.perLevel(0.5F),
-                                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                                )
-                        ));
+                ),
+                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.quick_eater"),
+                                ModAttributeTypes.EATING_SPEED,
+                                LevelBasedValue.perLevel(0.5F),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                ));
 
         register(
                 context,

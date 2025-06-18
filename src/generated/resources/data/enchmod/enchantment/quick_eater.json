@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.quick_eater"
   },
   "effects": {
-    "minecraft:attributes": [
+    "enchmod:attributes": [
       {
         "amount": {
           "type": "minecraft:linear",
