@@ -21,6 +21,7 @@ public class ModSoundEvents {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> RICOCHET_BOUNCE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("arrow_bounces")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SKULL_BREAKER = register(SoundEvent.createVariableRangeEvent(EnchMod.path("skull_breaker")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> SPIN_ATTACK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("spin_attack")));
 
 
 

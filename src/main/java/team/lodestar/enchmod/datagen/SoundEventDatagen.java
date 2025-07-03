@@ -28,10 +28,11 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
 
         this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
         this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
+        this.add(ModSoundEvents.SPIN_ATTACK, s -> definition(s).with(sounds("enchant/spin_attack/spin_attack", 1)));
     }
 
     protected SoundDefinition definition(SoundEvent soundEvent) {
-        return SoundDefinition.definition().subtitle(malumSubtitle(soundEvent));
+        return SoundDefinition.definition().subtitle(enchmodSubtitle(soundEvent));
     }
 
     public void add(final Supplier<SoundEvent> soundEvent, final Function<SoundEvent, SoundDefinition> definition) {
@@ -51,11 +52,11 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
         return sounds;
     }
 
-    public String malumSubtitle(SoundEvent soundEvent) {
-        return malumSubtitle(soundEvent.getLocation());
+    public String enchmodSubtitle(SoundEvent soundEvent) {
+        return enchmodSubtitle(soundEvent.getLocation());
     }
 
-    public String malumSubtitle(ResourceLocation id) {
+    public String enchmodSubtitle(ResourceLocation id) {
         return EnchMod.MOD_ID + ".subtitle." + id.getPath();
     }
 }

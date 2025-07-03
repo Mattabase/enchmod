@@ -8,6 +8,9 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.SpinAttackData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.helpers.SoundHelper;
 
 import static team.lodestar.enchmod.common.network.effects.SpinAttackParticleEffect.SpinAttackParticleEffectData.DEFAULT;
 
@@ -20,6 +23,9 @@ public class SpinAttackHandler {
         SpinAttackData data = entity.getData(ModAttachmentTypes.SPIN_ATTACK_DATA.get());
         if (data.incrementCharges()) {
             doSpinAttack(level, entity, power);
+            level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                    ModSoundEvents.SPIN_ATTACK.get(), entity.getSoundSource(), 1.0f,
+                    RandomHelper.randomBetween(entity.getRandom(), 0.9f, 1.1f));
         }
     }
 

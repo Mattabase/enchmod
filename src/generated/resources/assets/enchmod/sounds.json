@@ -53,5 +53,11 @@
       "enchmod:enchant/skull_breaker/stun6"
     ],
     "subtitle": "enchmod.subtitle.skull_breaker"
+  },
+  "spin_attack": {
+    "sounds": [
+      "enchmod:enchant/spin_attack/spin_attack1"
+    ],
+    "subtitle": "enchmod.subtitle.spin_attack"
   }
 }
