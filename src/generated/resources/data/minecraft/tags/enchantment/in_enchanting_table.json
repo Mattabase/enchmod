@@ -1,6 +1,7 @@
 {
   "values": [
     "enchmod:bubble_preservation",
+    "enchmod:wind_up",
     "enchmod:reach",
     "enchmod:iron_stance",
     "enchmod:quick_eater",
@@ -9,7 +10,7 @@
     "enchmod:forward_strike",
     "enchmod:grudge",
     "enchmod:skull_breaker",
-    "enchmod:wind_up",
+    "enchmod:spin_attack",
     "enchmod:arrow_recovery",
     "enchmod:recoil",
     "enchmod:ricochet",

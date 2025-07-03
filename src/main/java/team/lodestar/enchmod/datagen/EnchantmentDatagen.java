@@ -243,6 +243,27 @@ public class EnchantmentDatagen {
         );
         register(
                 context,
+                ModEnchantmentKeys.SPIN_ATTACK,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.SPIN_ATTACK_ENCHANTABLE),
+                                        2,
+                                        3,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.DIRECT_HIT.get(),
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.ATTACKER,
+                                new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.0f))
+                        )
+        );
+        register(
+                context,
                 ModEnchantmentKeys.GRUDGE,
                 Enchantment.enchantment(
                                 Enchantment.definition(

@@ -1,0 +1,36 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.enchmod.spin_attack"
+  },
+  "effects": {
+    "enchmod:direct_hit": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "enchmod:charge_spin_attack_effect",
+          "power": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 1.0
+          }
+        },
+        "enchanted": "attacker"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 9
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 9
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/spin_attack",
+  "weight": 2
+}

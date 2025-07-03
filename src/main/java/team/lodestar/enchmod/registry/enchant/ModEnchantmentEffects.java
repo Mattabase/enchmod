@@ -24,6 +24,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_RADIAL_KNOCKBACK = registerEntityEffect("radial_knockback", SkullBreakerEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_GRUDGE_EFFECT = registerEntityEffect("apply_grudge_effect", ApplyGrudgeEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_SPIN_ATTACK_EFFECT = registerEntityEffect("charge_spin_attack_effect", ChargeSpinAttackEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
         return ENTITY_EFFECTS.register(name, () -> entityEffect);

@@ -28,6 +28,7 @@ public class ModTags {
         public static final TagKey<Item> FORWARD_STRIKE_ENCHANTABLE = tag("enchantable/forward_strike");
         public static final TagKey<Item> GRUDGE_ENCHANTABLE = tag("enchantable/grudge");
         public static final TagKey<Item> SKULL_BREAKER_ENCHANTABLE = tag("enchantable/skull_breaker");
+        public static final TagKey<Item> SPIN_ATTACK_ENCHANTABLE = tag("enchantable/spin_attack");
 
         public static final TagKey<Item> ARROW_RECOVERY_ENCHANTABLE = tag("enchantable/arrow_recovery");
         public static final TagKey<Item> RECOIL_ENCHANTABLE = tag("enchantable/recoil");

@@ -25,4 +25,7 @@ public class ModAttachmentTypes {
 
     public static final Supplier<AttachmentType<StunEffectData>> STUN_EFFECT_DATA = ATTACHMENT_TYPES.register(
             "stun_effect_data", () -> AttachmentType.builder(StunEffectData::new).serialize(StunEffectData.CODEC).build());
+
+    public static final Supplier<AttachmentType<SpinAttackData>> SPIN_ATTACK_DATA = ATTACHMENT_TYPES.register(
+            "spin_attack_data", () -> AttachmentType.builder(() -> new SpinAttackData()).serialize(SpinAttackData.CODEC).build());
 }
