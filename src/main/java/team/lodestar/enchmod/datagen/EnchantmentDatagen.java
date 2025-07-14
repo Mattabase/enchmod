@@ -350,7 +350,7 @@ public class EnchantmentDatagen {
                                 Enchantment.definition(
                                         items.getOrThrow(ModTags.ItemTags.RECOIL_ENCHANTABLE),
                                         2,
-                                        3,
+                                        5,
                                         Enchantment.dynamicCost(5, 9),
                                         Enchantment.dynamicCost(20, 9),
                                         4,
@@ -359,7 +359,7 @@ public class EnchantmentDatagen {
                         )
                         .withEffect(
                                 ModEnchantmentComponents.RECOIL_FORCE.get(),
-                                new AddValue(LevelBasedValue.perLevel(2f, 1.5F))
+                                new AddValue(LevelBasedValue.perLevel(1F))
                         )
         );
         register(
