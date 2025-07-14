@@ -29,7 +29,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> SPIN_ATTACK = keyOf("spin_attack");
 
     //Ranged
-    public static final ResourceKey<Enchantment> ARROW_RECOVERY = keyOf("arrow_recovery");
+    public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
     public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");

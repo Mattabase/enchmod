@@ -1,7 +1,7 @@
 {
   "anvil_cost": 4,
   "description": {
-    "translate": "enchantment.enchmod.arrow_recovery"
+    "translate": "enchantment.enchmod.arrow_preservation"
   },
   "effects": {
     "minecraft:post_attack": [
@@ -27,6 +27,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/arrow_recovery",
+  "supported_items": "#enchmod:enchantable/arrow_preservation",
   "weight": 2
 }

@@ -53,7 +53,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.SPIN_ATTACK_ENCHANTABLE)
                 .addTags(ItemTags.SWORD_ENCHANTABLE);
 
-        tag(ModTags.ItemTags.ARROW_RECOVERY_ENCHANTABLE)
+        tag(ModTags.ItemTags.ARROW_PRESERVATION_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.RECOIL_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);

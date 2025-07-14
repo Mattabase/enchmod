@@ -76,9 +76,9 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.grudge.desc", "Hitting the same target empowers the damage of the next strike that hits it. Hitting any different target resets the buff.");
         add("enchantment.enchmod.grudge.subtext", "Focus. Don’t switch.");
 
-        add("enchantment.enchmod.arrow_recovery", "Arrow Recovery");
-        add("enchantment.enchmod.arrow_recovery.desc", "Arrows that hit a mob are returned to you.");
-        add("enchantment.enchmod.arrow_recovery.subtext", "Don’t miss.");
+        add("enchantment.enchmod.arrow_preservation", "Arrow Preservation");
+        add("enchantment.enchmod.arrow_preservation.desc", "Arrows that hit a mob are returned to you.");
+        add("enchantment.enchmod.arrow_preservation.subtext", "Keep the quiver full.");
 
         add("enchantment.enchmod.snipe", "Snipe");
         add("enchantment.enchmod.snipe.desc", "Fired arrows have less gravity.");

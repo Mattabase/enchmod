@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.*;
 
 public class ModTags {
 
@@ -30,7 +29,7 @@ public class ModTags {
         public static final TagKey<Item> SKULL_BREAKER_ENCHANTABLE = tag("enchantable/skull_breaker");
         public static final TagKey<Item> SPIN_ATTACK_ENCHANTABLE = tag("enchantable/spin_attack");
 
-        public static final TagKey<Item> ARROW_RECOVERY_ENCHANTABLE = tag("enchantable/arrow_recovery");
+        public static final TagKey<Item> ARROW_PRESERVATION_ENCHANTABLE = tag("enchantable/arrow_preservation");
         public static final TagKey<Item> RECOIL_ENCHANTABLE = tag("enchantable/recoil");
         public static final TagKey<Item> RICOCHET_ENCHANTABLE = tag("enchantable/ricochet");
         public static final TagKey<Item> EAGLES_EYE_ENCHANTABLE = tag("enchantable/eagles_eye");

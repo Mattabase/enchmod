@@ -324,10 +324,10 @@ public class EnchantmentDatagen {
 
         register(
                 context,
-                ModEnchantmentKeys.ARROW_RECOVERY,
+                ModEnchantmentKeys.ARROW_PRESERVATION,
                 Enchantment.enchantment(
                                 Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.ARROW_RECOVERY_ENCHANTABLE),
+                                        items.getOrThrow(ModTags.ItemTags.ARROW_PRESERVATION_ENCHANTABLE),
                                         2,
                                         1,
                                         Enchantment.dynamicCost(5, 9),
