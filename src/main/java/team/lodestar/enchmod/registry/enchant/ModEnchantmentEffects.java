@@ -16,15 +16,20 @@ public class ModEnchantmentEffects {
 
     public static final Holder<MapCodec<? extends EnchantmentLocationBasedEffect>> ATTRIBUTES = registerLocationBasedEffect("attributes", SlotBasedEnchantmentAttributeEffect.CODEC);
 
+    //Generic
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> PUT_ITEM_IN_BUBBLE = registerEntityEffect("put_item_in_bubble", PutItemInBubbleEffect.CODEC);
-
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DROP_ARROW = registerEntityEffect("drop_arrow", DropArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForwardEffect.CODEC);
+
+    //Ranged
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS_TO_PROJECTILE = registerEntityEffect("add_ricochets_to_projectile", AddRicochetsToProjectileEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_RADIAL_KNOCKBACK = registerEntityEffect("radial_knockback", SkullBreakerEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_GRUDGE_EFFECT = registerEntityEffect("apply_grudge_effect", ApplyGrudgeEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_SPIN_ATTACK_EFFECT = registerEntityEffect("charge_spin_attack_effect", ChargeSpinAttackEffect.CODEC);
+
+    //Enchantment Specific
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SKULL_BREAKER = registerEntityEffect("skull_breaker", SkullBreakerEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_GRUDGE = registerEntityEffect("apply_grudge", ApplyGrudgeEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SOUL_EATER = registerEntityEffect("soul_eater", SoulEaterEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_SPIN_ATTACK = registerEntityEffect("charge_spin_attack", ChargeSpinAttackEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
         return ENTITY_EFFECTS.register(name, () -> entityEffect);

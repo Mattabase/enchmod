@@ -7,7 +7,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.lodestone.registry.common.tag.LodestoneDamageTypeTags;
 

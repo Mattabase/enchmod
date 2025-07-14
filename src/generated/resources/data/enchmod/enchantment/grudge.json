@@ -16,7 +16,7 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:apply_grudge_effect",
+          "type": "enchmod:apply_grudge",
           "max_stacks": {
             "type": "minecraft:linear",
             "base": 5.0,

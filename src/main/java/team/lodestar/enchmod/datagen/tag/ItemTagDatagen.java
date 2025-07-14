@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.registry.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 

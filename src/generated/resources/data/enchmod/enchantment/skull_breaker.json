@@ -20,7 +20,7 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:radial_knockback",
+          "type": "enchmod:skull_breaker",
           "force": 5.0
         },
         "enchanted": "attacker"

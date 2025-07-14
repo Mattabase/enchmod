@@ -10,6 +10,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.datagen.tag.DamageTypeTagDatagen;
 import team.lodestar.enchmod.datagen.tag.EnchantmentTagDatagen;
+import team.lodestar.enchmod.datagen.tag.EntityTypeTagDatagen;
 import team.lodestar.enchmod.datagen.tag.ItemTagDatagen;
 
 import java.util.concurrent.CompletableFuture;
@@ -24,8 +25,8 @@ public class DataGenerators {
         CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
         ExistingFileHelper helper = event.getExistingFileHelper();
 
-        final boolean includeClient = event.includeClient();
-        final boolean includeServer = event.includeServer();
+        boolean includeClient = event.includeClient();
+        boolean includeServer = event.includeServer();
 
         var registryDataDatagen = new RegistryDataGenerator(output, provider);
         var registryProvider = registryDataDatagen.getRegistryProvider();
@@ -35,16 +36,18 @@ public class DataGenerators {
         var soundDatagen = new SoundEventDatagen(output, helper);
 
         var blockTagDatagen = new BlockTagDatagen(output, registryProvider, helper);
-        var damageTypeDatagen = new DamageTypeTagDatagen(output, registryProvider, helper);
-        var enchantmentTagDatagen = new EnchantmentTagDatagen(output, registryProvider, helper);
         var itemTagDatagen = new ItemTagDatagen(output, registryProvider, blockTagDatagen.contentsGetter(), helper);
+        var enchantmentTagDatagen = new EnchantmentTagDatagen(output, registryProvider, helper);
+        var damageTypeTagDatagen = new DamageTypeTagDatagen(output, registryProvider, helper);
+        var entityTypeTagDatagen = new EntityTypeTagDatagen(output, registryProvider, helper);
 
         generator.addProvider(includeClient, soundDatagen);
 
         generator.addProvider(includeServer, blockTagDatagen);
-        generator.addProvider(includeServer, damageTypeDatagen);
-        generator.addProvider(includeServer, enchantmentTagDatagen);
         generator.addProvider(includeServer, itemTagDatagen);
+        generator.addProvider(includeServer, enchantmentTagDatagen);
+        generator.addProvider(includeServer, damageTypeTagDatagen);
+        generator.addProvider(includeServer, entityTypeTagDatagen);
 
     }
 }

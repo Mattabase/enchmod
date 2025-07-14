@@ -21,13 +21,13 @@ public class EnchantmentTagDatagen extends EnchantmentTagsProvider {
         tag(EnchantmentTags.NON_TREASURE).add(
                 ModEnchantmentKeys.BUBBLE_PRESERVATION, ModEnchantmentKeys.WIND_UP,
                 ModEnchantmentKeys.REACH, ModEnchantmentKeys.IRON_STANCE, ModEnchantmentKeys.QUICK_EATER, ModEnchantmentKeys.STEALTH,
-                ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.GRUDGE, ModEnchantmentKeys.SKULL_BREAKER, ModEnchantmentKeys.SPIN_ATTACK,
+                ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.SOUL_EATER, ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.GRUDGE, ModEnchantmentKeys.SKULL_BREAKER, ModEnchantmentKeys.SPIN_ATTACK,
                 ModEnchantmentKeys.ARROW_PRESERVATION, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
         );
         tag(EnchantmentTags.IN_ENCHANTING_TABLE).add(
                 ModEnchantmentKeys.BUBBLE_PRESERVATION, ModEnchantmentKeys.WIND_UP,
                 ModEnchantmentKeys.REACH, ModEnchantmentKeys.IRON_STANCE, ModEnchantmentKeys.QUICK_EATER, ModEnchantmentKeys.STEALTH,
-                ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.GRUDGE, ModEnchantmentKeys.SKULL_BREAKER, ModEnchantmentKeys.SPIN_ATTACK,
+                ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.SOUL_EATER, ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.GRUDGE, ModEnchantmentKeys.SKULL_BREAKER, ModEnchantmentKeys.SPIN_ATTACK,
                 ModEnchantmentKeys.ARROW_PRESERVATION, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
         );
     }

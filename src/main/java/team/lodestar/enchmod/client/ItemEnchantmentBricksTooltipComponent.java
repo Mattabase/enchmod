@@ -17,6 +17,7 @@ import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.registry.ModTags;
 
 import java.lang.Math;
 import java.util.*;

@@ -25,7 +25,7 @@ import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
 import net.minecraft.world.phys.*;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.ModTags;
+import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.common.enchanting.effects.*;
 import team.lodestar.enchmod.common.enchanting.values.*;
 import team.lodestar.enchmod.registry.*;
@@ -69,20 +69,20 @@ public class EnchantmentDatagen {
                 context,
                 ModEnchantmentKeys.WIND_UP,
                 Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.WIND_UP_ENCHANTABLE),
-                                2,
-                                5,
-                                Enchantment.dynamicCost(5, 9),
-                                Enchantment.dynamicCost(20, 9),
-                                4,
-                                EquipmentSlotGroup.MAINHAND
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.WIND_UP_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
                         )
-                )
-                .withEffect(
-                        ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(),
-                        new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
-                )
+                        .withEffect(
+                                ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(),
+                                new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
+                        )
         );
 
         register(
@@ -155,24 +155,24 @@ public class EnchantmentDatagen {
                 context,
                 ModEnchantmentKeys.STEALTH,
                 Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.STEALTH_ENCHANTABLE),
-                                5,
-                                2,
-                                Enchantment.dynamicCost(10, 8),
-                                Enchantment.dynamicCost(18, 8),
-                                2,
-                                EquipmentSlotGroup.ARMOR
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.STEALTH_ENCHANTABLE),
+                                        5,
+                                        2,
+                                        Enchantment.dynamicCost(10, 8),
+                                        Enchantment.dynamicCost(18, 8),
+                                        2,
+                                        EquipmentSlotGroup.ARMOR
+                                )
                         )
-                )
-                .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
-                        new EnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.stealth"),
-                                ModAttributeTypes.STEALTH,
-                                LevelBasedValue.perLevel(0.2F),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                ));
+                        .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        EnchMod.path("enchantment.stealth"),
+                                        ModAttributeTypes.STEALTH,
+                                        LevelBasedValue.perLevel(0.2F),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        ));
 
         register(
                 context,
@@ -212,6 +212,24 @@ public class EnchantmentDatagen {
                                         Enchantment.dynamicCost(20, 9),
                                         4,
                                         EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.KILL.get(),
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.ATTACKER,
+                                AllOf.entityEffects(
+                                        new SoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2))
+                                ),
+                                AllOfCondition.allOf(
+                                        LootItemRandomChanceCondition.randomChance(
+                                                EnchantmentLevelProvider.forEnchantmentLevel(
+                                                        LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
+                                                )
+                                        ),
+                                        LootItemEntityPropertyCondition.hasProperties(
+                                                LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
+                                        )
                                 )
                         )
 

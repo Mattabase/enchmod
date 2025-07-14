@@ -84,6 +84,40 @@ public class EnchantmentComponentHandler {
         }
     }
 
+    public static void handleKill(LivingDeathEvent event) {
+        var target = event.getEntity();
+        if (target.level() instanceof ServerLevel level) {
+            DamageSource damageSource = event.getSource();
+            ItemStack weapon = ItemStack.EMPTY;
+            LivingEntity attacker = null;
+            if (damageSource.getDirectEntity() instanceof AbstractArrow arrow) {
+                if (arrow.getOwner() instanceof LivingEntity arrowOwner) {
+                    attacker = arrowOwner;
+                }
+                if (arrow.firedFromWeapon != null) {
+                    weapon = arrow.firedFromWeapon;
+                }
+            }
+            else if (damageSource.getEntity() instanceof LivingEntity directAttacker) {
+                attacker = directAttacker;
+                weapon = attacker.getWeaponItem();
+            }
+            if (weapon.isEmpty() || attacker == null) {
+                return;
+            }
+            createTargetedEffectActivator(ModEnchantmentComponents.KILL.get(), level)
+                    .setDamageContext(level, target, damageSource)
+                    .triggerEntityEffects(weapon, attacker, target);
+        }
+    }
+    public static void handleDirectHit(Player attacker, Entity target, ItemStack weapon, DamageSource damageSource) {
+        if (attacker.level() instanceof ServerLevel level) {
+            createTargetedEffectActivator(ModEnchantmentComponents.DIRECT_HIT.get(), level)
+                    .setDamageContext(level, target, damageSource)
+                    .triggerEntityEffects(weapon, attacker, target);
+        }
+    }
+
     public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
         createEffectActivator(ModEnchantmentComponents.DROP_SPAWNED.get(), level)
                 .setEntityContext(level, itemEntity)
@@ -95,14 +129,6 @@ public class EnchantmentComponentHandler {
                 .setDamageContext(level, target, source)
                 .triggerEntityEffects(weapon, attacker, target);
 
-    }
-
-    public static void handleDirectHit(Player attacker, Entity target, ItemStack weapon, DamageSource damageSource) {
-        if (attacker.level() instanceof ServerLevel level) {
-            createTargetedEffectActivator(ModEnchantmentComponents.DIRECT_HIT.get(), level)
-                    .setDamageContext(level, target, damageSource)
-                    .triggerEntityEffects(weapon, attacker, target);
-        }
     }
 
     public static <T> EnchantmentActivator<T> createEffectActivator(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level) {

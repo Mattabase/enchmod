@@ -42,18 +42,14 @@ public class RicochetHandler {
         }
     }
 
-    public static boolean handleRicochet(Projectile projectile) {
-        boolean ricochet = false;
+    public static void handleRicochet(Projectile projectile) {
 
-        Level level = projectile.level();
-        projectile.getDeltaMovement();
+        var level = projectile.level();
         if (projectile.hasData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA)) {
             ProjectileRicochetData arrowData = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
 
             HitResult hitResult = getHitResult(projectile);
             while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
-                ricochet = true;
-
                 Direction dir = blockHitResult.getDirection();
                 Vec3 vel = projectile.getDeltaMovement();
 
@@ -89,7 +85,6 @@ public class RicochetHandler {
                 hitResult = getHitResult(projectile);
             }
         }
-        return ricochet;
     }
 
     private static HitResult getHitResult(Projectile projectile) {

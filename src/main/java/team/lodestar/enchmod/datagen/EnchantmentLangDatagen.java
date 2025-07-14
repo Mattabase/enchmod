@@ -68,6 +68,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.frenzy.desc", "Critical Strikes grant a burst of movement speed.");
         add("enchantment.enchmod.frenzy.subtext", "Feel the flow of combat.");
 
+        add("enchantment.enchmod.soul_eater", "Soul Eater");
+        add("enchantment.enchmod.soul_eater.desc", "Slaying Undead Enemies recovers health and hunger.");
+        add("enchantment.enchmod.soul_eater.subtext", "Consume and incorporate.");
+
         add("enchantment.enchmod.forward_strike", "Forward Strike");
         add("enchantment.enchmod.forward_strike.desc", "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.");
         add("enchantment.enchmod.forward_strike.subtext", "Jab, not sweep.");
@@ -75,6 +79,14 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.grudge", "Grudge");
         add("enchantment.enchmod.grudge.desc", "Hitting the same target empowers the damage of the next strike that hits it. Hitting any different target resets the buff.");
         add("enchantment.enchmod.grudge.subtext", "Focus. Don’t switch.");
+
+        add("enchantment.enchmod.skull_breaker", "Skull Breaker");
+        add("enchantment.enchmod.skull_breaker.desc", "");
+        add("enchantment.enchmod.skull_breaker.subtext", "");
+
+        add("enchantment.enchmod.spin_attack", "Spin Attack");
+        add("enchantment.enchmod.spin_attack.desc", "");
+        add("enchantment.enchmod.spin_attack.subtext", "");
 
         add("enchantment.enchmod.arrow_preservation", "Arrow Preservation");
         add("enchantment.enchmod.arrow_preservation.desc", "Arrows that hit a mob are returned to you.");

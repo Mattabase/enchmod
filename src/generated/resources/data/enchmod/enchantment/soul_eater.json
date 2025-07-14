@@ -3,6 +3,57 @@
   "description": {
     "translate": "enchantment.enchmod.soul_eater"
   },
+  "effects": {
+    "enchmod:kill": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "minecraft:all_of",
+          "effects": [
+            {
+              "type": "enchmod:soul_eater",
+              "health": 4.0,
+              "hunger": 2.0
+            }
+          ]
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "chance": {
+                "type": "minecraft:enchantment_level",
+                "amount": {
+                  "type": "minecraft:lookup",
+                  "fallback": {
+                    "type": "minecraft:linear",
+                    "base": 0.4,
+                    "per_level_above_first": 0.15
+                  },
+                  "values": [
+                    0.25,
+                    0.35,
+                    0.5,
+                    0.75,
+                    1.0
+                  ]
+                }
+              },
+              "condition": "minecraft:random_chance"
+            },
+            {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type": "#minecraft:triggers_soul_eater"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
   "max_cost": {
     "base": 20,
     "per_level_above_first": 9

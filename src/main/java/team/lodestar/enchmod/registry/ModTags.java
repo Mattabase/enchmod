@@ -1,4 +1,4 @@
-package team.lodestar.enchmod;
+package team.lodestar.enchmod.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -6,7 +6,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import team.lodestar.enchmod.EnchMod;
 
 public class ModTags {
 
@@ -57,6 +59,19 @@ public class ModTags {
 
         public static TagKey<DamageType> tag(String path) {
             return ModTags.tag(Registries.DAMAGE_TYPE, path);
+        }
+    }
+
+    public static class EntityTypeTags {
+
+        public static final TagKey<EntityType<?>> TRIGGERS_SOUL_EATER = modTag("triggers_soul_eater");
+
+        private static TagKey<EntityType<?>> modTag(String path) {
+            return ModTags.modTag(Registries.ENTITY_TYPE, path);
+        }
+
+        public static TagKey<EntityType<?>> tag(String path) {
+            return ModTags.tag(Registries.ENTITY_TYPE, path);
         }
     }
 

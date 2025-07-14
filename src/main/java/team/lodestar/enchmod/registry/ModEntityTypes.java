@@ -21,9 +21,6 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<InfinityArrow>> INFINITY_ARROW = register("infinity_arrow",
             EntityType.Builder.<InfinityArrow>of(InfinityArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<RupturingSoul>> RUPTURING_SOUL = register("rupturing_soul",
-            EntityType.Builder.<RupturingSoul>of(RupturingSoul::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20));
-
     public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
     }
@@ -33,7 +30,6 @@ public class ModEntityTypes {
         @SubscribeEvent
         public static void bindEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
             EntityRenderers.register(ModEntityTypes.INFINITY_ARROW.get(), InfinityArrowRenderer::new);
-            EntityRenderers.register(ModEntityTypes.RUPTURING_SOUL.get(), RupturingSoulRenderer::new);
         }
     }
 }

@@ -91,6 +91,10 @@ public class GameEvents {
         GrudgeHandler.handleGrudgeDamage(event);
         EnchantmentComponentHandler.handleArrowCrit(event);
     }
+    @SubscribeEvent
+    public static void livingDeath(LivingDeathEvent event) {
+        EnchantmentComponentHandler.handleKill(event);
+    }
 
     @SubscribeEvent
     public static void blockDrops(BlockDropsEvent event) {
@@ -98,7 +102,7 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void livingDeath(LivingDropsEvent event) {
+    public static void livingDrops(LivingDropsEvent event) {
         EnchantmentComponentHandler.handleMobDrops(event);
     }
 
