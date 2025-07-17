@@ -77,7 +77,7 @@ public class SpinAttackParticleEffect extends WeaponParticleEffectType<SpinAttac
         direction = right.cross(direction).normalize();
         var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.SPIN_ATTACK, colorData);
         slash.getBuilder()
-                .setScaleData(GenericParticleData.create(1.5f + ((extraData.power - 1f) * 0.2f)).build())
+                .setScaleData(GenericParticleData.create(1.5f + ((extraData.power - 1f) * 0.35f)).build())
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setLifetime(8);
         slash.spawnParticles();

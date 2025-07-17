@@ -83,6 +83,10 @@ public class EnchantmentDatagen {
                                 ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(),
                                 new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
                         )
+                        .withEffect(
+                                ModEnchantmentComponents.WIND_UP_BOOST_COOLDOWN.get(),
+                                new AddValue(LevelBasedValue.constant(6.0f))
+                        )
         );
 
         register(

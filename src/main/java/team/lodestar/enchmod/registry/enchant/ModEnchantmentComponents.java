@@ -32,6 +32,10 @@ public class ModEnchantmentComponents {
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
                     .build()));
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_BOOST_COOLDOWN = ENCHANTMENT_COMPONENTS.register("wind_up_boost_cooldown",
+            () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
+                    .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
+                    .build()));
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT = ENCHANTMENT_COMPONENTS.register("on_shoot",
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()

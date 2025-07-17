@@ -71,7 +71,8 @@ public abstract class ItemStackMixin {
     @Inject(method = "inventoryTick", at = @At("TAIL"))
     private void enchMod$inventoryTick(Level level, Entity entity, int inventorySlot, boolean isCurrentItem, CallbackInfo ci) {
         if (level instanceof ServerLevel serverLevel) {
-            WindUpHandler.itemStackTick((ItemStack) (Object) this, serverLevel, entity);
+            ItemStack stack = (ItemStack) (Object) this;
+            WindUpHandler.handleTick(serverLevel, entity, stack);
         }
     }
 }

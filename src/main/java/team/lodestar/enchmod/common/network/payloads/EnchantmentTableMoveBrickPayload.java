@@ -9,6 +9,8 @@ import net.minecraft.util.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
 import net.neoforged.neoforge.network.*;
 import net.neoforged.neoforge.network.handling.*;
 import team.lodestar.enchmod.EnchMod;
@@ -122,7 +124,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                             component = component.removeBrick(false, slot);
                         }
                     }
-                    // I am so sleepy both the cursed belt ones need to be actually properly written.
+                    //TODO I am so sleepy both the cursed belt ones need to be actually properly written.
                     case CURSED_BELT_CURSE -> {
                         if (brick != null) {
                             component = component.wedgeBrick(brick, slot);

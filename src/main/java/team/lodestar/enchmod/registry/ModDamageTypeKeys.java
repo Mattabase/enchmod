@@ -7,7 +7,6 @@ import team.lodestar.enchmod.EnchMod;
 
 public class ModDamageTypeKeys {
 
-    //TODO: this goober is unused
-    public static final ResourceKey<DamageType> TRIDENT = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("trident"));
+    public static final ResourceKey<DamageType> SPIN_ATTACK = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("spin_attack"));
 
 }
