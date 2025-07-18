@@ -61,7 +61,12 @@ public class WindUpHandler {
             var component = ModDataComponents.WIND_UP_STATUS;
             WindUpStatusDataComponent data = stack.get(component);
             if (data == null) {
-                data = stack.set(component, WindUpStatusDataComponent.defaultState(level));
+                if (hasWindUpData(level, breaker, stack)) {
+                    data = stack.set(component, WindUpStatusDataComponent.defaultState(level));
+                }
+                else {
+                    return;
+                }
             }
             if (isWindUpReady(level, breaker, stack, data)) {
                 applyWindUp(level, breaker, stack);
@@ -75,7 +80,12 @@ public class WindUpHandler {
             var component = ModDataComponents.WIND_UP_STATUS;
             WindUpStatusDataComponent data = stack.get(component);
             if (data == null) {
-                data = stack.set(component, WindUpStatusDataComponent.defaultState(level));
+                if (hasWindUpData(level, attacker, weapon)) {
+                    data = stack.set(component, WindUpStatusDataComponent.defaultState(level));
+                }
+                else {
+                    return;
+                }
             }
             if (isWindUpReady(level, attacker, stack, data)) {
                 applyWindUp(level, attacker, stack);
