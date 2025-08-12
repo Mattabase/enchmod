@@ -55,12 +55,6 @@ public class GameEvents {
         EnchantmentLookupHandler.redirectEnchantmentInfo(event);
     }
 
-    //TODO: This event still needs to be ran somewhere where we apply runes
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void enchantItem(NewPlayerEnchantItemEvent event) {
-        WindUpHandler.enchantItem(event);
-    }
-
     @SubscribeEvent
     public static void blockPlacedByEntity(BlockEvent.EntityPlaceEvent event) {
         EnchantmentLookupHandler.processBookshelfPlacement(event);

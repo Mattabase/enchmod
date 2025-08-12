@@ -11,7 +11,7 @@ import java.util.List;
 public class Config
 {
 
-    //TODO: we are making this use lodestone ASAP
+    //TODO: Switch to lodestone config system
     private static final List<Integer> DEFAULT_SLOT_UPGRADE_SLOTS = List.of(
         16, 24, 38, 60, 95, 145, 215, 310, 440
     );
