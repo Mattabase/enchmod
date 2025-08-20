@@ -4,7 +4,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import team.lodestar.enchmod.common.data.attachment.SpinAttackData;
@@ -14,7 +13,6 @@ import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
-import team.lodestar.lodestone.helpers.SoundHelper;
 
 import static team.lodestar.enchmod.common.network.effects.SpinAttackParticleEffect.SpinAttackParticleEffectData.DEFAULT;
 
@@ -49,9 +47,8 @@ public class SpinAttackHandler {
 
     public static void spawnParticle(ServerLevel level, LivingEntity entity, float power) {
         ModParticleEffectTypes.SPIN_ATTACK.createEffect()
-                .customData(DEFAULT.withPower(power))
+                .customData(DEFAULT.withPower(power).withEntity(entity.getId()))
                 .originatesFrom(entity)
-                .upwardOffset(0.25f)
                 .aimedAt(entity.getLookAngle())
                 .spawn(level);
     }
