@@ -1,38 +1,49 @@
 package team.lodestar.enchmod.datagen;
 
 import net.minecraft.advancements.critereon.*;
-import net.minecraft.core.*;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.particles.*;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.*;
-import net.minecraft.tags.*;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.predicates.*;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
-import net.minecraft.world.phys.*;
+import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.common.enchanting.effects.*;
-import team.lodestar.enchmod.common.enchanting.values.*;
-import team.lodestar.enchmod.registry.*;
-import team.lodestar.enchmod.registry.enchant.*;
+import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
+import team.lodestar.enchmod.registry.ModAttributeTypes;
+import team.lodestar.enchmod.registry.ModMobEffectTypes;
+import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
-import java.util.*;
-import java.util.function.*;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 import static net.minecraft.world.item.enchantment.Enchantments.*;
 
@@ -221,7 +232,7 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 ModEnchantmentComponents.KILL.get(),
                                 EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.VICTIM,
                                 AllOf.entityEffects(
                                         new SoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2))
                                 ),
