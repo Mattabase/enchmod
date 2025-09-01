@@ -24,7 +24,7 @@ public class ModEntityTypes {
             EntityType.Builder.<InfinityArrow>of(InfinityArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));
 
     public static final DeferredHolder<EntityType<?>, EntityType<RippedSoul>> RIPPED_SOUL = register("ripped_soul",
-            EntityType.Builder.<RippedSoul>of(RippedSoul::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).clientTrackingRange(4).updateInterval(2).fireImmune());
+            EntityType.Builder.<RippedSoul>of(RippedSoul::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).clientTrackingRange(4).fireImmune());
 
     public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
