@@ -1,25 +1,30 @@
 package team.lodestar.enchmod.registry;
 
-import net.minecraft.client.renderer.entity.*;
-import net.minecraft.core.registries.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.projectile.*;
-import net.neoforged.api.distmarker.*;
-import net.neoforged.bus.api.*;
-import net.neoforged.fml.common.*;
-import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.registries.*;
-import team.lodestar.enchmod.*;
-import team.lodestar.enchmod.client.renderer.*;
-import team.lodestar.enchmod.common.entity.*;
-
-import java.util.function.*;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.renderer.InfinityArrowRenderer;
+import team.lodestar.enchmod.client.renderer.RippedSoulRenderer;
+import team.lodestar.enchmod.common.entity.InfinityArrow;
+import team.lodestar.enchmod.common.entity.RippedSoul;
 
 public class ModEntityTypes {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, EnchMod.MOD_ID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<InfinityArrow>> INFINITY_ARROW = register("infinity_arrow",
             EntityType.Builder.<InfinityArrow>of(InfinityArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RippedSoul>> RIPPED_SOUL = register("ripped_soul",
+            EntityType.Builder.<RippedSoul>of(RippedSoul::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).clientTrackingRange(4).fireImmune());
 
     public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
@@ -30,6 +35,7 @@ public class ModEntityTypes {
         @SubscribeEvent
         public static void bindEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
             EntityRenderers.register(ModEntityTypes.INFINITY_ARROW.get(), InfinityArrowRenderer::new);
+            EntityRenderers.register(ModEntityTypes.RIPPED_SOUL.get(), RippedSoulRenderer::new);
         }
     }
 }

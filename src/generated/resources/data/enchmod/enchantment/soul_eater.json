@@ -6,7 +6,7 @@
   "effects": {
     "enchmod:kill": [
       {
-        "affected": "attacker",
+        "affected": "victim",
         "effect": {
           "type": "minecraft:all_of",
           "effects": [
