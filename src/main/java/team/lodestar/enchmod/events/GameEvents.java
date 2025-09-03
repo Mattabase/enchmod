@@ -90,10 +90,12 @@ public class GameEvents {
         GrudgeHandler.handleGrudgeDamage(event);
         EnchantmentComponentHandler.handleArrowCrit(event);
     }
+
     @SubscribeEvent
     public static void livingDeath(LivingDeathEvent event) {
         EnchantmentComponentHandler.handleKill(event);
     }
+
     @SubscribeEvent
     public static void breakBlock(BlockEvent.BreakEvent event) {
         WindUpHandler.handleBreakBlock(event);

@@ -10,6 +10,7 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public class ArrowGravityHandler {
 
+    @SuppressWarnings("UnstableApiUsage")
     public static void syncArrowGravity(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
         if (entity instanceof AbstractArrow arrow) {
             if (arrow.hasData(ModAttachmentTypes.ARROW_GRAVITY_DATA)) {
