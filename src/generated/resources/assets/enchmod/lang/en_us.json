@@ -1,5 +1,6 @@
 {
   "attribute.name.enchmod.eating_speed": "Eating Speed",
+  "attribute.name.enchmod.petrifying_gaze": "Petrifying Gaze",
   "attribute.name.enchmod.stealth": "Stealth",
   "effect.enchmod.frenzy": "Frenzy",
   "effect.enchmod.grudge": "Grudge",
@@ -27,6 +28,9 @@
   "enchantment.enchmod.iron_stance": "Iron Stance",
   "enchantment.enchmod.iron_stance.desc": "Knockback taken is reduced.",
   "enchantment.enchmod.iron_stance.subtext": "Stand your ground.",
+  "enchantment.enchmod.petrifying_gaze": "Petrifying Gaze",
+  "enchantment.enchmod.petrifying_gaze.desc": "Enemies that look at you are petrified for a short time.",
+  "enchantment.enchmod.petrifying_gaze.subtext": "Your stare instills fear.",
   "enchantment.enchmod.quick_eater": "Quick Eater",
   "enchantment.enchmod.quick_eater.desc": "Food eating is accelerated",
   "enchantment.enchmod.quick_eater.subtext": "Consume.",

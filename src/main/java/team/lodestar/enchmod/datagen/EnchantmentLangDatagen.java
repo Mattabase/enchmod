@@ -64,6 +64,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.stealth.desc", "Enemy aggression range is hindered.");
         add("enchantment.enchmod.stealth.subtext", "Hide your presence.");
 
+        add("enchantment.enchmod.petrifying_gaze", "Petrifying Gaze");
+        add("enchantment.enchmod.petrifying_gaze.desc", "Enemies that look at you are petrified for a short time.");
+        add("enchantment.enchmod.petrifying_gaze.subtext", "Your stare instills fear.");
+
         add("enchantment.enchmod.frenzy", "Frenzy");
         add("enchantment.enchmod.frenzy.desc", "Critical Strikes grant a burst of movement speed.");
         add("enchantment.enchmod.frenzy.subtext", "Feel the flow of combat.");
