@@ -83,7 +83,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int beltX = leftPos + 7;
         int beltY = itemSlot.y;
 
-        enchantmentBook = addRenderableWidget(new EnchantmentBookWidget(this, leftPos + 22, topPos + 15));
+        enchantmentBook = addRenderableWidget(new EnchantmentBookWidget(this, leftPos + 3, topPos + 3));
         enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, false, beltX, topPos + beltY + 18));
         cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(this, true, beltX, topPos + beltY + 36));
 
@@ -182,9 +182,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         if (menu.getEnchantItemSlot().hasItem()) {
             graphics.blitSprite(LAPIS_SLOT_TEXTURE, leftPos + menu.getLapisSlot().x - 1, topPos + menu.getLapisSlot().y, 18, 23);
-            graphics.blitSprite(BOOK_OPEN_TEXTURE, leftPos + 22, topPos + 15, 132, 69);
-        } else {
-            graphics.blitSprite(BOOK_CLOSED_TEXTURE, leftPos + 53, topPos + 17, 69, 71);
         }
     }
 

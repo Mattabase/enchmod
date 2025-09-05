@@ -1,8 +1,14 @@
 package team.lodestar.enchmod.registry.client;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.client.renderer.RenderType;
+import team.lodestar.enchmod.client.renderer.BookRenderer;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.StateShards;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeProvider;
+
+import static com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS;
+import static com.mojang.blaze3d.vertex.VertexFormat.Mode.TRIANGLES;
 
 public class ModRenderTypes extends LodestoneRenderTypes {
     public ModRenderTypes(String p_110161_, Runnable p_110162_, Runnable p_110163_) {
@@ -10,7 +16,17 @@ public class ModRenderTypes extends LodestoneRenderTypes {
     }
 
     public static final RenderTypeProvider CAMERA_OFFSET_ADDITIVE_TEXTURE = new RenderTypeProvider((token) ->
-            createGenericRenderType("camera_offset_additive_texture",
-                    builder(token, StateShards.ADDITIVE_TRANSPARENCY, ModShaders.CAMERA_OFFSET_TEXTURE, CULL, LIGHTMAP, COLOR_WRITE)));
+            createGenericRenderType(token, "camera_offset_additive_texture", DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,
+                    QUADS, builder(token, StateShards.ADDITIVE_TRANSPARENCY, ModShaders.CAMERA_OFFSET_TEXTURE, CULL, LIGHTMAP, COLOR_WRITE)
+            )
+    );
+
+    public static final RenderType ORTHO_BOOK = RenderType.create("orthographic_book",
+            DefaultVertexFormat.POSITION_TEX, QUADS, 256,
+            RenderType.CompositeState.builder()
+                    .setShaderState(ModShaders.ORTHO_BOOK.getShard())
+                    .setCullState(RenderType.CULL)
+                    .setOutputState(BookRenderer.getOutputState())
+                    .createCompositeState(false));
 
 }
