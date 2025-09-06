@@ -1,16 +1,17 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.gui.*;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import org.jetbrains.annotations.*;
-import org.joml.Vector2i;
+import org.joml.*;
 import team.lodestar.enchmod.*;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.client.renderer.BookRenderer;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
-import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
-import team.lodestar.lodestone.helpers.RandomHelper;
 
 import java.util.*;
 
@@ -129,15 +130,32 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
     @Override
     protected void renderWidget(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
+        renderBook(guiGraphics, pMouseX, pMouseY, partial);
         if (isOpen) {
-            guiGraphics.blitSprite(BOOK_OPEN_TEXTURE, getX(), getY(), 132, 69);
+            //guiGraphics.blitSprite(BOOK_OPEN_TEXTURE, getX(), getY(), 132, 69);
             for (BookDecal decal : decals) {
-                decal.render(guiGraphics);
+                //decal.render(guiGraphics);
             }
             super.renderWidget(guiGraphics, pMouseX, pMouseY, partial);
         } else {
-            guiGraphics.blitSprite(BOOK_CLOSED_TEXTURE, getX() + 31, getY() + 2, 69, 71);
+            //guiGraphics.blitSprite(BOOK_CLOSED_TEXTURE, getX() + 31, getY() + 2, 69, 71);
         }
+    }
+
+    private void renderBook(@NotNull GuiGraphics gui, int pMouseX, int pMouseY, float partial) {
+        RenderSystem.setShaderTexture(0, BookRenderer.getTarget().getColorTextureId());
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+        PoseStack.Pose last = gui.pose().last();
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+
+        Vector2ic size = BookRenderer.ORTHO_BOOK_SIZE;
+        bufferbuilder.addVertex(last, getX(), getY(), 0).setUv(0,1);
+        bufferbuilder.addVertex(last, getX(), getY() + size.y(), 0).setUv(0,0);
+        bufferbuilder.addVertex(last, getX() + size.x(), getY() + size.y(), 0).setUv(1,0);
+        bufferbuilder.addVertex(last, getX() + size.x(), getY(), 0).setUv(1,1);
+
+        BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
     }
 
     private void fillWithScribbles(int scribbleSeed) {

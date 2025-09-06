@@ -21,6 +21,9 @@ public class ModAttributeTypes {
     public static final DeferredHolder<Attribute, Attribute> STEALTH = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("stealth"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
 
+    public static final DeferredHolder<Attribute, Attribute> PETRIFYING_GAZE = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("petrifying_gaze"), 0.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
+
     @SubscribeEvent
     public static void modifyEntityAttributes(EntityAttributeModificationEvent event) {
         event.getTypes().forEach(e -> {

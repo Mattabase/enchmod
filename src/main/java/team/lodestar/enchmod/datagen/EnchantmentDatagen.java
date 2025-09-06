@@ -188,6 +188,28 @@ public class EnchantmentDatagen {
                                         AttributeModifier.Operation.ADD_VALUE
                                 )
                         ));
+        register(
+                context,
+                ModEnchantmentKeys.PETRIFYING_GAZE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.PETRIFYING_GAZE_ENCHANTABLE),
+                                        5,
+                                        2,
+                                        Enchantment.dynamicCost(10, 8),
+                                        Enchantment.dynamicCost(18, 8),
+                                        2,
+                                        EquipmentSlotGroup.ARMOR
+                                )
+                        )
+                        .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        EnchMod.path("enchantment.petrifying_gaze"),
+                                        ModAttributeTypes.PETRIFYING_GAZE,
+                                        LevelBasedValue.perLevel(0.2F),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        ));
 
         register(
                 context,

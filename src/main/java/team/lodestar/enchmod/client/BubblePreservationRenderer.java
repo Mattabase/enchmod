@@ -45,7 +45,7 @@ public class BubblePreservationRenderer {
             poseStack.translate(0, offset, 0.0f);
             poseStack.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());
 
-            ModShaders.CAMERA_OFFSET_TEXTURE.getInstance().get().safeGetUniform("VertexOffset").set(0.25f);
+            ModShaders.CAMERA_OFFSET_TEXTURE.getShaderInstance().safeGetUniform("VertexOffset").set(0.25f);
             BUILDER.setRenderType(bubble).setLight(packedLight).renderQuad(poseStack, scale);
 
             poseStack.popPose();
