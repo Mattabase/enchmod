@@ -24,6 +24,10 @@ public class ModEnchantmentComponents {
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
                     .build()));
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH = ENCHANTMENT_COMPONENTS.register("growth",
+            () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
+                    .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
+                    .build()));
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_DAMAGE = ENCHANTMENT_COMPONENTS.register("grudge_damage",
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())

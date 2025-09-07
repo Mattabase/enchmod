@@ -52,6 +52,14 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.reach.desc", "Increases block reach.");
         add("enchantment.enchmod.reach.subtext", "Your hands reach further.");
 
+        add("enchantment.enchmod.growth", "Growth");
+        add("enchantment.enchmod.growth.desc", "Damage scales with distance.");
+        add("enchantment.enchmod.growth.subtext", "Your arrows strike like meteors.");
+
+        add("enchantment.enchmod.shrink", "Shrink");
+        add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
+        add("enchantment.enchmod.shrink.subtext", "You're tiny!");
+
         add("enchantment.enchmod.iron_stance", "Iron Stance");
         add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
         add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");

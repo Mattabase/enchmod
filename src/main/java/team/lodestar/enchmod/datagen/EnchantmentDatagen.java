@@ -397,6 +397,40 @@ public class EnchantmentDatagen {
         );
         register(
                 context,
+                ModEnchantmentKeys.GROWTH,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE), // allowed on bows/crossbows
+                                        2,   // rarity
+                                        3,   // max level
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,   // weight
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.GROWTH.get(),
+                                new AddValue(LevelBasedValue.perLevel(1F)) // scaling factor
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.SHRINK,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE), // allowed on bows/crossbows
+                                        2,   // rarity
+                                        2,   // max level
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,   // weight
+                                        EquipmentSlotGroup.ARMOR
+                                )
+                        )
+        );
+        register(
+                context,
                 ModEnchantmentKeys.RICOCHET,
                 Enchantment.enchantment(
                                 Enchantment.definition(

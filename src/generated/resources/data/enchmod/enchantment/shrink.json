@@ -1,0 +1,54 @@
+{
+  "anvil_cost": 5,
+  "description": {
+    "translate": "enchantment.enchmod.shrink"
+  },
+  "effects": {
+    "enchmod:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.0625,
+          "per_level_above_first": -0.0625
+        },
+        "attribute": "generic.scale",
+        "id": "enchmod:enchantment.shrink",
+        "operation": "add_multiplied_base"
+      },
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.0625,
+          "per_level_above_first": -0.0625
+        },
+        "attribute": "generic.max_health",
+        "id": "enchmod:enchantment.shrink",
+        "operation": "add_multiplied_base"
+      },
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.1875,
+          "per_level_above_first": -0.1875
+        },
+        "attribute": "player.block_interaction_range",
+        "id": "enchmod:enchantment.shrink",
+        "operation": "add_value"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 15,
+    "per_level_above_first": 5
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "armor"
+  ],
+  "supported_items": "#minecraft:enchantable/armor",
+  "weight": 2
+}

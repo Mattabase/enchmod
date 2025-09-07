@@ -19,6 +19,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
+    public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
 
     //Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
@@ -33,6 +34,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
     public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
+    public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
 
     static ResourceKey<Enchantment> keyOf(String id) {
         return ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));
