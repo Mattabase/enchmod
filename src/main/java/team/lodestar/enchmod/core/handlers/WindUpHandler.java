@@ -71,7 +71,9 @@ public class WindUpHandler {
             }
         }
         //Regardless if wind up is activated, update the component
-        stack.set(ModDataComponents.WIND_UP_STATUS, new WindUpStatusDataComponent(level));
+        if (stack.has(ModDataComponents.WIND_UP_STATUS)) {
+            stack.set(ModDataComponents.WIND_UP_STATUS, new WindUpStatusDataComponent(level));
+        }
     }
 
     public static boolean isWindUpReady(ServerLevel level, Entity entity, ItemStack stack) {
@@ -89,7 +91,9 @@ public class WindUpHandler {
             return timeSinceItemUsage >= cooldownTime;
         }
         //If the item is no longer enchanted and as such has no cooldown, remove the component
-        stack.remove(ModDataComponents.WIND_UP_STATUS);
+        if (stack.has(ModDataComponents.WIND_UP_STATUS)) {
+            stack.remove(ModDataComponents.WIND_UP_STATUS);
+        }
         return false;
     }
 
@@ -98,7 +102,9 @@ public class WindUpHandler {
             stack.set(ModDataComponents.WIND_UP_STATUS, new WindUpStatusDataComponent(level));
             return;
         }
-        stack.remove(ModDataComponents.WIND_UP_STATUS);
+        if (stack.has(ModDataComponents.WIND_UP_STATUS)) {
+            stack.remove(ModDataComponents.WIND_UP_STATUS);
+        }
     }
 
     public static boolean hasWindUpData(ServerLevel level, Entity entity, ItemStack stack) {

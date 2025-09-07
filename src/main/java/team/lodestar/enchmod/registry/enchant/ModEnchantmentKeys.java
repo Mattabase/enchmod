@@ -20,6 +20,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
+    public static final ResourceKey<Enchantment> PETRIFYING_GAZE = keyOf("petrifying_gaze");
 
     //Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");

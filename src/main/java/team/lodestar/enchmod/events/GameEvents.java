@@ -85,6 +85,7 @@ public class GameEvents {
     public static void entityTick(EntityTickEvent.Post event) {
         RicochetHandler.syncRicochet(event);
         StunnedEffect.tickStun(event);
+        PetrifyingGazeHandler.handleGaze(event);
         GrowthHandler.arrowGrowth(event);
     }
 
