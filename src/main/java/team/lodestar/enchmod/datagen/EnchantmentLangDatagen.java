@@ -52,14 +52,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.reach.desc", "Increases block reach.");
         add("enchantment.enchmod.reach.subtext", "Your hands reach further.");
 
-        add("enchantment.enchmod.growth", "Growth");
-        add("enchantment.enchmod.growth.desc", "Damage scales with distance.");
-        add("enchantment.enchmod.growth.subtext", "Your arrows strike like meteors.");
-
-        add("enchantment.enchmod.shrink", "Shrink");
-        add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
-        add("enchantment.enchmod.shrink.subtext", "You're tiny!");
-
         add("enchantment.enchmod.iron_stance", "Iron Stance");
         add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
         add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");
@@ -71,6 +63,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.stealth", "Stealth");
         add("enchantment.enchmod.stealth.desc", "Enemy aggression range is hindered.");
         add("enchantment.enchmod.stealth.subtext", "Hide your presence.");
+        
+        add("enchantment.enchmod.shrink", "Shrink");
+        add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
+        add("enchantment.enchmod.shrink.subtext", "You're tiny!");
 
         add("enchantment.enchmod.petrifying_gaze", "Petrifying Gaze");
         add("enchantment.enchmod.petrifying_gaze.desc", "Enemies that look at you are petrified for a short time.");
@@ -119,6 +115,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.eagles_eye", "Eagle's Eye");
         add("enchantment.enchmod.eagles_eye.desc", "Fired arrows have less gravity.");
         add("enchantment.enchmod.eagles_eye.subtext", "Your arrows feel lighter.");
+
+        add("enchantment.enchmod.growth", "Growth");
+        add("enchantment.enchmod.growth.desc", "Damage scales with distance.");
+        add("enchantment.enchmod.growth.subtext", "Your arrows strike like meteors.");
 
 
         //Order; Protections, Lucks, Merged Enchantments, Curses, Everything else

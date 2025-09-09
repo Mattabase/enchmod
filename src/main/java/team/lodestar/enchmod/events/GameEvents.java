@@ -5,6 +5,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
+import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
@@ -77,8 +78,8 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void entityJoinLevel(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
-        GrowthHandler.onArrowSpawn(event);
+    public static void entityJoinLevel(EntityJoinLevelEvent event) {
+        GrowthHandler.handleArrowSpawn(event);
     }
 
     @SubscribeEvent

@@ -23,6 +23,7 @@ public class ModTags {
         public static final TagKey<Item> IRON_STANCE_ENCHANTABLE = tag("enchantable/iron_stance");
         public static final TagKey<Item> QUICK_EATER_ENCHANTABLE = tag("enchantable/quick_eater");
         public static final TagKey<Item> STEALTH_ENCHANTABLE = tag("enchantable/stealth");
+        public static final TagKey<Item> SHRINK_ENCHANTABLE = tag("enchantable/shrink");
         public static final TagKey<Item> PETRIFYING_GAZE_ENCHANTABLE = tag("enchantable/petrifying_gaze");
 
         public static final TagKey<Item> FRENZY_ENCHANTABLE = tag("enchantable/frenzy");
@@ -36,6 +37,7 @@ public class ModTags {
         public static final TagKey<Item> RECOIL_ENCHANTABLE = tag("enchantable/recoil");
         public static final TagKey<Item> RICOCHET_ENCHANTABLE = tag("enchantable/ricochet");
         public static final TagKey<Item> EAGLES_EYE_ENCHANTABLE = tag("enchantable/eagles_eye");
+        public static final TagKey<Item> GROWTH_ENCHANTABLE = tag("enchantable/growth");
 
         public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = tag("enchantable/knockback");
         public static final TagKey<Item> AXE_ENCHANTABLE = tag("enchantable/axes");

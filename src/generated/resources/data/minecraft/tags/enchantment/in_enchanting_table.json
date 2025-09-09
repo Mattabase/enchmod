@@ -6,6 +6,7 @@
     "enchmod:iron_stance",
     "enchmod:quick_eater",
     "enchmod:stealth",
+    "enchmod:shrink",
     "enchmod:petrifying_gaze",
     "enchmod:frenzy",
     "enchmod:soul_eater",
@@ -16,8 +17,6 @@
     "enchmod:arrow_preservation",
     "enchmod:recoil",
     "enchmod:ricochet",
-    "enchmod:eagles_eye",
-    "enchmod:growth",
-    "enchmod:shrink"
+    "enchmod:eagles_eye"
   ]
 }

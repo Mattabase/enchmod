@@ -39,6 +39,8 @@ public class ItemTagDatagen extends ItemTagsProvider {
                 .addTags(ItemTags.HEAD_ARMOR_ENCHANTABLE);
         tag(ModTags.ItemTags.STEALTH_ENCHANTABLE)
                 .addTags(ItemTags.ARMOR_ENCHANTABLE);
+        tag(ModTags.ItemTags.SHRINK_ENCHANTABLE)
+                .addTags(ItemTags.ARMOR_ENCHANTABLE);
         tag(ModTags.ItemTags.PETRIFYING_GAZE_ENCHANTABLE)
                 .addTags(ItemTags.HEAD_ARMOR_ENCHANTABLE);
 
@@ -62,6 +64,8 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.RICOCHET_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE)
+                .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
+        tag(ModTags.ItemTags.GROWTH_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         tag(ModTags.ItemTags.KNOCKBACK_ENCHANTABLE)
