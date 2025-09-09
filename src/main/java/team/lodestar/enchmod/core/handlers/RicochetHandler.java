@@ -3,20 +3,15 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.*;
 import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.common.data.attachment.ProjectileRicochetData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowRicochetData;
 import team.lodestar.enchmod.common.network.payloads.SyncProjectileRicochetDataPayload;
 import team.lodestar.enchmod.common.network.effects.*;
 import team.lodestar.enchmod.registry.*;
@@ -32,7 +27,7 @@ public class RicochetHandler {
         if (event.getEntity().level() instanceof ServerLevel) {
             if (event.getEntity() instanceof Projectile projectile) {
                 if (projectile.hasData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA)) {
-                    ProjectileRicochetData data = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
+                    ArrowRicochetData data = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
                     if (data.isDirty()) {
                         PacketDistributor.sendToPlayersTrackingEntity(projectile, new SyncProjectileRicochetDataPayload(projectile.getId(), data));
                         data.setDirty(false);
@@ -46,7 +41,7 @@ public class RicochetHandler {
 
         var level = projectile.level();
         if (projectile.hasData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA)) {
-            ProjectileRicochetData arrowData = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
+            ArrowRicochetData arrowData = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
 
             HitResult hitResult = getHitResult(projectile);
             while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
@@ -93,7 +88,7 @@ public class RicochetHandler {
 
     public static void handleRicochetDamage(LivingDamageEvent.Pre event) {
         if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
-            ProjectileRicochetData data = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
+            ArrowRicochetData data = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
             int ricochets = data.getRicochets();
             if (ricochets > 0) {
                 float baseDamage = event.getNewDamage();

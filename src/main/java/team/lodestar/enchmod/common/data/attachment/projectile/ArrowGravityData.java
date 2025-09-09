@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.data.attachment;
+package team.lodestar.enchmod.common.data.attachment.projectile;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -24,8 +24,8 @@ public class ArrowGravityData {
         this.multiplier = multiplier;
     }
 
-    public void addMultiplier(float mult) {
-        this.multiplier *= mult;
+    public void addMultiplier(float multiplier) {
+        this.multiplier *= multiplier;
         this.isDirty = true;
     }
 

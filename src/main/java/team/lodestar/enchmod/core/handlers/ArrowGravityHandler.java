@@ -4,7 +4,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
-import team.lodestar.enchmod.common.data.attachment.ArrowGravityData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowGravityData;
 import team.lodestar.enchmod.common.network.payloads.SyncArrowGravityDataPayload;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 

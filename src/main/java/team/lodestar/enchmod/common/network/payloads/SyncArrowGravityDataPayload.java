@@ -3,7 +3,7 @@ package team.lodestar.enchmod.common.network.payloads;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import team.lodestar.enchmod.common.data.attachment.ArrowGravityData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowGravityData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.lodestone.systems.network.OneSidedPayloadData;
 

@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.data.attachment;
+package team.lodestar.enchmod.common.data.attachment.projectile;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;

@@ -5,7 +5,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
-import team.lodestar.enchmod.common.data.attachment.ArrowGravityData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowGravityData;
 import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 

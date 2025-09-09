@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.ProjectileRicochetData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowRicochetData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record AddRicochetsToProjectileEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
@@ -21,7 +21,7 @@ public record AddRicochetsToProjectileEffect(LevelBasedValue force) implements E
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof Projectile) {
-            ProjectileRicochetData ricochetData = entity.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
+            ArrowRicochetData ricochetData = entity.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
             ricochetData.addMaxRicochets((int) force.calculate(enchantmentLevel));
         }
     }

@@ -27,21 +27,11 @@ public class GrowthHandler {
         }
     }
 
-    public static boolean isArrowInGround(AbstractArrow arrow) {
-        try {
-            Field inGroundField = AbstractArrow.class.getDeclaredField("inGround");
-            inGroundField.setAccessible(true);
-            return inGroundField.getBoolean(arrow);
-
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
     public static void arrowGrowth(EntityTickEvent.Post event){
         if (!(event.getEntity() instanceof AbstractArrow arrow)) return;
-        if (isArrowInGround(arrow)) return;
+        if (arrow.inGround) {
+            return;
+        }
 
         int growth = arrow.getPersistentData().getInt("growth_level");
         if (growth > 0) {
@@ -49,7 +39,6 @@ public class GrowthHandler {
             arrow.setBaseDamage(clamp(arrow.getBaseDamage(),0.0,1.5+growth*2.0));
 
         }
-
     }
 
     public static int getGrowthLevel(Level level, ItemStack stack) {

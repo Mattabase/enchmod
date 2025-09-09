@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.data.attachment;
+package team.lodestar.enchmod.common.data.attachment.projectile;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -6,23 +6,23 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-public class ProjectileRicochetData {
-    public static final Codec<ProjectileRicochetData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
+public class ArrowRicochetData {
+    public static final Codec<ArrowRicochetData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             Codec.INT.fieldOf("max_ricochets").forGetter(c -> c.maxRicochets),
             Codec.INT.fieldOf("ricochets").forGetter(c -> c.ricochets)
-    ).apply(obj, ProjectileRicochetData::new));
+    ).apply(obj, ArrowRicochetData::new));
 
-    public static final StreamCodec<ByteBuf, ProjectileRicochetData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, ArrowRicochetData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     private int maxRicochets;
     private int ricochets;
     private boolean isDirty;
 
-    public ProjectileRicochetData() {
+    public ArrowRicochetData() {
 
     }
 
-    public ProjectileRicochetData(int maxRicochets, int ricochets) {
+    public ArrowRicochetData(int maxRicochets, int ricochets) {
         this.maxRicochets = maxRicochets;
         this.ricochets = ricochets;
     }
