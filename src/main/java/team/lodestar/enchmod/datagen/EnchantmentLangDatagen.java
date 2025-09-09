@@ -63,7 +63,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.stealth", "Stealth");
         add("enchantment.enchmod.stealth.desc", "Enemy aggression range is hindered.");
         add("enchantment.enchmod.stealth.subtext", "Hide your presence.");
-        
+
         add("enchantment.enchmod.shrink", "Shrink");
         add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
         add("enchantment.enchmod.shrink.subtext", "You're tiny!");
