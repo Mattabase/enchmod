@@ -5,19 +5,16 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
-import team.lodestar.enchmod.common.data.attachment.projectile.ArrowGravityData;
 import team.lodestar.enchmod.common.entity.*;
-import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.enchmod.core.handlers.*;
 
 @Mixin(AbstractArrow.class)
 public class AbstractArrowMixin {
     @Inject(method = "getDefaultGravity", at = @At("RETURN"), cancellable = true)
     private void getDefaultGravity(CallbackInfoReturnable<Double> cir) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
-        if (arrow.hasData(ModAttachmentTypes.ARROW_GRAVITY_DATA)) {
-            ArrowGravityData gravityData = arrow.getData(ModAttachmentTypes.ARROW_GRAVITY_DATA);
-            cir.setReturnValue(cir.getReturnValue() * gravityData.getMultiplier());
-        }
+        var modifier = ArrowGravityHandler.modifyArrowGravity(arrow);
+        modifier.ifPresent(value -> cir.setReturnValue(cir.getReturnValue() * value));
     }
 
     /**

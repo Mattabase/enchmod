@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.common.data.attachment.projectile.ArrowRicochetData;
+import team.lodestar.enchmod.common.data.attachment.remove_these.ArrowRicochetData;
 import team.lodestar.enchmod.common.network.payloads.SyncProjectileRicochetDataPayload;
 import team.lodestar.enchmod.common.network.effects.*;
 import team.lodestar.enchmod.registry.*;

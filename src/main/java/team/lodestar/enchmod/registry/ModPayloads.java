@@ -23,7 +23,7 @@ public class ModPayloads {
 
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_projectile_ricochet_data", SyncProjectileRicochetDataPayload.class, SyncProjectileRicochetDataPayload::new);
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_stun_effect_data", SyncStunEffectDataPayload.class, SyncStunEffectDataPayload::new);
-        ENCHMOD_CHANNEL.playToClient(registrar, "sync_arrow_gravity_data", SyncArrowGravityDataPayload.class, SyncArrowGravityDataPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "sync_arrow_gravity_data", SyncProjectileData.class, SyncProjectileData::new);
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_bubble_item_data", SyncBubbleItemDataPayload.class, SyncBubbleItemDataPayload::new);
 
         ENCHMOD_CHANNEL.playToClient(registrar, "frenzy_crit", FrenzyCritParticleDataPayload.class, FrenzyCritParticleDataPayload::new);

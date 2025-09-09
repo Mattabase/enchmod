@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.projectile.ArrowRicochetData;
+import team.lodestar.enchmod.common.data.attachment.remove_these.ArrowRicochetData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record AddRicochetsToProjectileEffect(LevelBasedValue force) implements EnchantmentEntityEffect {

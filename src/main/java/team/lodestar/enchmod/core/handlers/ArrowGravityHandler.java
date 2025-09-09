@@ -4,22 +4,19 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
-import team.lodestar.enchmod.common.data.attachment.projectile.ArrowGravityData;
-import team.lodestar.enchmod.common.network.payloads.SyncArrowGravityDataPayload;
+import team.lodestar.enchmod.common.data.attachment.*;
+import team.lodestar.enchmod.common.network.payloads.SyncProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
+
+import java.util.*;
 
 public class ArrowGravityHandler {
 
-    @SuppressWarnings("UnstableApiUsage")
-    public static void syncArrowGravity(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
-        if (entity instanceof AbstractArrow arrow) {
-            if (arrow.hasData(ModAttachmentTypes.ARROW_GRAVITY_DATA)) {
-                ArrowGravityData data = arrow.getData(ModAttachmentTypes.ARROW_GRAVITY_DATA);
-                if (data.isDirty()) {
-                    acceptor.accept(new SyncArrowGravityDataPayload(arrow.getId(), data));
-                    data.setDirty(false);
-                }
-            }
+    public static Optional<Float> modifyArrowGravity(AbstractArrow arrow) {
+        if (arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) {
+            var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            return Optional.of(data.gravity.getValue());
         }
+        return Optional.empty();
     }
 }

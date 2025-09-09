@@ -9,7 +9,6 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.projectile.ArrowGravityData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record ModifyArrowGravityEffect(LevelBasedValue multiplier) implements EnchantmentEntityEffect {
@@ -21,8 +20,8 @@ public record ModifyArrowGravityEffect(LevelBasedValue multiplier) implements En
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow) {
-            ArrowGravityData gravityData = entity.getData(ModAttachmentTypes.ARROW_GRAVITY_DATA);
-            gravityData.addMultiplier(multiplier.calculate(enchantmentLevel));
+            var data = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            data.gravity.multiplyValue(multiplier.calculate(enchantmentLevel));
         }
     }
 

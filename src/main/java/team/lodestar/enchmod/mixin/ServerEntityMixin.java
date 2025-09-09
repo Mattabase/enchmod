@@ -7,6 +7,7 @@ import net.neoforged.neoforge.network.bundle.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
+import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.core.handlers.*;
 
 @Mixin(ServerEntity.class)
@@ -17,6 +18,6 @@ public class ServerEntityMixin {
     @Inject(method = "sendPairingData", at = @At("TAIL"))
     private void enchMod$sendPairingData(ServerPlayer player, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor, CallbackInfo ci) {
         BubblePreservationHandler.syncBubble(entity, acceptor);
-        ArrowGravityHandler.syncArrowGravity(entity, acceptor);
+        ProjectileData.sync(entity, acceptor);
     }
 }

@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.data.attachment.projectile;
+package team.lodestar.enchmod.common.data.attachment.remove_these;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
