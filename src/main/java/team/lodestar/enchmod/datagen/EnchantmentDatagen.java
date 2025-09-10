@@ -415,6 +415,44 @@ public class EnchantmentDatagen {
         );
         register(
                 context,
+                ModEnchantmentKeys.NAILING,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.BALLISTA_ENCHANTABLE),
+                                        2,
+                                        1,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                                new CreateNailingArrowEffect(LevelBasedValue.constant(1f))
+                        )
+        );
+        register(
+                context,
+                ModEnchantmentKeys.EAGLES_EYE,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE),
+                                        2,
+                                        5,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                                new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
+                        )
+        );
+        register(
+                context,
                 ModEnchantmentKeys.RECOIL,
                 Enchantment.enchantment(
                                 Enchantment.definition(
@@ -449,25 +487,6 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                                 new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f))
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.EAGLES_EYE,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                         )
         );
         register(

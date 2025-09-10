@@ -20,7 +20,7 @@ public class ProjectileData {
             ProjectileDataType.CODEC.fieldOf("max_ricochet").forGetter(c -> c.maxRicochet),
             Codec.INT.fieldOf("ricochet_counter").forGetter(c -> c.ricochetCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
-            Codec.BOOL.fieldOf("isBallista").forGetter(c -> c.isBallista)
+            Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing)
     ).apply(obj, ProjectileData::new));
 
 
@@ -35,20 +35,40 @@ public class ProjectileData {
     public int ricochetCounter = 0;
 
     public boolean isHeavy;
-    public boolean isBallista;
+    public boolean isNailing;
+    public boolean isDirty;
 
     public ProjectileData(ProjectileDataType gravity, ProjectileDataType growth, ProjectileDataType maxRicochet,
-                          int ricochetCounter, boolean isHeavy, boolean isBallista) {
+                          int ricochetCounter, boolean isHeavy, boolean isNailing) {
         this.gravity = gravity;
         this.growth = growth;
         this.maxRicochet = maxRicochet;
         this.ricochetCounter = ricochetCounter;
         this.isHeavy = isHeavy;
-        this.isBallista = isBallista;
+        this.isNailing = isNailing;
         dataTypes = List.of(gravity, growth, maxRicochet);
     }
 
     public ProjectileData() {
+    }
+
+    public boolean canRicochet() {
+        return ricochetCounter < (int) maxRicochet.getValue();
+    }
+
+    public void incrementRicochetCounter() {
+        ricochetCounter++;
+        markDirty();
+    }
+
+    public void setHeavy() {
+        isHeavy = true;
+        markDirty();
+    }
+
+    public void setNailing() {
+        isNailing = true;
+        markDirty();
     }
 
     @SuppressWarnings("UnstableApiUsage")
@@ -57,15 +77,17 @@ public class ProjectileData {
             if (arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) {
                 var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
                 var dirty = data.dataTypes.stream().filter(ProjectileDataType::isDirty).toList();
-                if (dirty.isEmpty()) {
+                if (dirty.isEmpty() && !data.isDirty) {
                     return;
                 }
-                acceptor.accept(new SyncProjectileData(arrow.getId(), dirty));
+                var payload = new SyncProjectileData.SyncProjectilePayloadData(dirty, data.ricochetCounter, data.isHeavy, data.isNailing);
+                acceptor.accept(new SyncProjectileData(arrow.getId(), payload));
             }
         }
     }
 
-    public void sync(List<ProjectileDataType> inbound) {
+    public void sync(SyncProjectileData.SyncProjectilePayloadData payloadData) {
+        List<ProjectileDataType> inbound = payloadData.data();
         for (ProjectileDataType data : dataTypes) {
             for (ProjectileDataType inboundData : inbound) {
                 if (data.getType().equals(inboundData.getType())) {
@@ -73,5 +95,13 @@ public class ProjectileData {
                 }
             }
         }
+        ricochetCounter = payloadData.ricochetCounter();
+        isHeavy = payloadData.isHeavy();
+        isNailing = payloadData.isNailing();
+        isDirty = false;
+    }
+
+    public void markDirty() {
+        isDirty = true;
     }
 }

@@ -93,16 +93,20 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.skull_breaker.subtext", "");
 
         add("enchantment.enchmod.spin_attack", "Spin Attack");
-        add("enchantment.enchmod.spin_attack.desc", "");
-        add("enchantment.enchmod.spin_attack.subtext", "");
+        add("enchantment.enchmod.spin_attack.desc", "Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage");
+        add("enchantment.enchmod.spin_attack.subtext", "Whirlwind.");
 
         add("enchantment.enchmod.arrow_preservation", "Arrow Preservation");
         add("enchantment.enchmod.arrow_preservation.desc", "Arrows that hit a mob are returned to you.");
         add("enchantment.enchmod.arrow_preservation.subtext", "Keep the quiver full.");
 
-        add("enchantment.enchmod.snipe", "Snipe");
-        add("enchantment.enchmod.snipe.desc", "Fired arrows have less gravity.");
-        add("enchantment.enchmod.snipe.subtext", "Your arrows feel lighter.");
+        add("enchantment.enchmod.nailing", "Nailing");
+        add("enchantment.enchmod.nailing.desc", "Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.");
+        add("enchantment.enchmod.nailing.subtext", "Arrows pin mobs.");
+
+        add("enchantment.enchmod.eagles_eye", "Eagle's Eye");
+        add("enchantment.enchmod.eagles_eye.desc", "Fired arrows have less gravity.");
+        add("enchantment.enchmod.eagles_eye.subtext", "Your arrows feel lighter.");
 
         add("enchantment.enchmod.recoil", "Recoil");
         add("enchantment.enchmod.recoil.desc", "Flings the holder in the opposite direction of the shot.");
@@ -111,10 +115,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.ricochet", "Ricochet");
         add("enchantment.enchmod.ricochet.desc", "Fired arrows from bows and crossbows bounce.");
         add("enchantment.enchmod.ricochet.subtext", "Empowering bounces!");
-
-        add("enchantment.enchmod.eagles_eye", "Eagle's Eye");
-        add("enchantment.enchmod.eagles_eye.desc", "Fired arrows have less gravity.");
-        add("enchantment.enchmod.eagles_eye.subtext", "Your arrows feel lighter.");
 
         add("enchantment.enchmod.growth", "Growth");
         add("enchantment.enchmod.growth.desc", "Damage scales with distance.");
@@ -167,8 +167,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.fire_aspect.subtext", "IT BURNS.");
         add("enchantment.minecraft.flame.subtext", "IT BURNS.");
 
-        add("enchantment.minecraft.knockback.subtext", "Blunt force trauma.");
-        add("enchantment.minecraft.punch.subtext", "Blunt force trauma.");
+        add("enchantment.minecraft.knockback.subtext", "Blunt amount trauma.");
+        add("enchantment.minecraft.punch.subtext", "Blunt amount trauma.");
 
         add("enchantment.minecraft.binding_curse.subtext", "Binding chains.");
         add("enchantment.minecraft.vanishing_curse.subtext", "Forever gone.");

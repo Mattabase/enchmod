@@ -56,9 +56,10 @@ public class StoredEnchantmentBrick {
         if (curse != null) {
             return curse.shapeType();
         }
-        throw new IllegalStateException("StoredEnchantmentBrick is empty, cannot get type!");
+        return EnchantmentBrick.Type.SMALL;
     }
-    public boolean isEmpty() {
+
+    public boolean isInvalid() { //The Enchantment and curse will only ever be null if it failed to parse
         return enchantment == null && curse == null;
     }
 

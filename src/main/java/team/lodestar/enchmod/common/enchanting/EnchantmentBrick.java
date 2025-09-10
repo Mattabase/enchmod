@@ -30,9 +30,9 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
 
     public static final int MAX_WIDTH = 3;
 
-    public static final Codec<Optional<EnchantmentBrick>> CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT).xmap(
-            EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA::get,
-            EnchantmentBrick::getKey));
+    public static final Codec<Optional<EnchantmentBrick>> CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT)).xmap(
+            d -> d.map(EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA::get),
+            d -> d.map(EnchantmentBrick::getKey));
 
     public static final Codec<List<Optional<EnchantmentBrick>>> LIST_CODEC = CODEC.listOf();
 

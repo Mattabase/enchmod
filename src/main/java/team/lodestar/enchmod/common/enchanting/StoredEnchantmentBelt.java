@@ -4,7 +4,6 @@ import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
 
 import java.util.*;
-import java.util.stream.*;
 
 public class StoredEnchantmentBelt {
 
@@ -24,7 +23,7 @@ public class StoredEnchantmentBelt {
     private final int capacity;
 
     public StoredEnchantmentBelt(List<Optional<StoredEnchantmentBrick>> enchantments, int capacity) {
-        this.enchantments = enchantments;
+        this.enchantments = enchantments.stream().filter(e -> e.isPresent() && !e.get().isInvalid()).toList();
         this.capacity = capacity;
     }
 

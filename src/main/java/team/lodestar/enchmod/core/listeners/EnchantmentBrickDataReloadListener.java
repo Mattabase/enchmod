@@ -45,9 +45,11 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
             var object = objectIn.get(location).getAsJsonObject();
 
             try {
-                var brick = EnchantmentBrick.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).getOrThrow(JsonParseException::new);
-                var key = brick.enchantment().getKey();
-                ENCHANTMENT_DATA.put(key, brick);
+                var result = EnchantmentBrick.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).result();
+                result.ifPresent(brick -> {
+                    var key = brick.enchantment().getKey();
+                    ENCHANTMENT_DATA.put(key, brick);
+                });
             }
             catch (JsonParseException exception) {
                 EnchMod.LOGGER.info("Could not parse Enchantment Brick Data: ", exception);

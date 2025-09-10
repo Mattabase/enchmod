@@ -24,6 +24,7 @@ public class ModEnchantmentEffects {
     //Ranged
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS_TO_PROJECTILE = registerEntityEffect("add_ricochets_to_projectile", AddRicochetsToProjectileEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_NAILING_ARROW = registerEntityEffect("create_nailing_arrow", CreateNailingArrowEffect.CODEC);
 
     //Enchantment Specific
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SKULL_BREAKER = registerEntityEffect("skull_breaker", SkullBreakerEffect.CODEC);

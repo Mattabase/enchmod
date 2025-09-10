@@ -22,13 +22,13 @@ public class EnchantmentTagDatagen extends EnchantmentTagsProvider {
                 ModEnchantmentKeys.BUBBLE_PRESERVATION, ModEnchantmentKeys.WIND_UP,
                 ModEnchantmentKeys.REACH, ModEnchantmentKeys.IRON_STANCE, ModEnchantmentKeys.QUICK_EATER, ModEnchantmentKeys.STEALTH, ModEnchantmentKeys.SHRINK, ModEnchantmentKeys.PETRIFYING_GAZE,
                 ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.SOUL_EATER, ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.GRUDGE, ModEnchantmentKeys.SKULL_BREAKER, ModEnchantmentKeys.SPIN_ATTACK,
-                ModEnchantmentKeys.ARROW_PRESERVATION, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
+                ModEnchantmentKeys.ARROW_PRESERVATION, ModEnchantmentKeys.NAILING, ModEnchantmentKeys.EAGLES_EYE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET
         );
         tag(EnchantmentTags.IN_ENCHANTING_TABLE).add(
                 ModEnchantmentKeys.BUBBLE_PRESERVATION, ModEnchantmentKeys.WIND_UP,
                 ModEnchantmentKeys.REACH, ModEnchantmentKeys.IRON_STANCE, ModEnchantmentKeys.QUICK_EATER, ModEnchantmentKeys.STEALTH, ModEnchantmentKeys.SHRINK, ModEnchantmentKeys.PETRIFYING_GAZE,
                 ModEnchantmentKeys.FRENZY, ModEnchantmentKeys.SOUL_EATER, ModEnchantmentKeys.FORWARD_STRIKE, ModEnchantmentKeys.GRUDGE, ModEnchantmentKeys.SKULL_BREAKER, ModEnchantmentKeys.SPIN_ATTACK,
-                ModEnchantmentKeys.ARROW_PRESERVATION, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET, ModEnchantmentKeys.EAGLES_EYE
+                ModEnchantmentKeys.ARROW_PRESERVATION, ModEnchantmentKeys.NAILING, ModEnchantmentKeys.EAGLES_EYE, ModEnchantmentKeys.RECOIL, ModEnchantmentKeys.RICOCHET
         );
     }
 }

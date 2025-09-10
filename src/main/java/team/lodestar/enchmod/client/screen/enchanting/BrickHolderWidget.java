@@ -5,12 +5,10 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import org.joml.Vector2i;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
 
 import java.util.*;
-import java.util.stream.*;
 
 public abstract class BrickHolderWidget extends AbstractWidget {
 
@@ -111,14 +109,13 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         if (itemBricks.isEmpty()) {
             return;
         }
-        for (int i = 0; i < itemBricks.size(); i++) {
-            Optional<StoredEnchantmentBrick> entry = itemBricks.get(i);
+        for (Optional<StoredEnchantmentBrick> entry : itemBricks) {
             if (entry.isEmpty()) {
                 bricks.add(Optional.empty());
                 continue;
             }
             var storedBrick = entry.get();
-            if (storedBrick.isEmpty()) {
+            if (storedBrick.isInvalid()) {
                 bricks.add(Optional.empty());
                 continue;
             }
@@ -126,8 +123,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             var curse = storedBrick.getCurse();
             if (enchantment.isPresent()) {
                 bricks.add(enchantment);
-            }
-            else if (curse.isPresent()) {
+            } else if (curse.isPresent()) {
                 // TODO: Add curse here
             }
         }

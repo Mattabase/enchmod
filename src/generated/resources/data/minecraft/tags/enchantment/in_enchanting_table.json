@@ -15,8 +15,9 @@
     "enchmod:skull_breaker",
     "enchmod:spin_attack",
     "enchmod:arrow_preservation",
+    "enchmod:nailing",
+    "enchmod:eagles_eye",
     "enchmod:recoil",
-    "enchmod:ricochet",
-    "enchmod:eagles_eye"
+    "enchmod:ricochet"
   ]
 }

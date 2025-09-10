@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 public record LaunchForwardEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
 
     public static final MapCodec<LaunchForwardEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("force").forGetter(LaunchForwardEffect::force)
+            LevelBasedValue.CODEC.fieldOf("amount").forGetter(LaunchForwardEffect::force)
     ).apply(obj, LaunchForwardEffect::new));
 
     @Override

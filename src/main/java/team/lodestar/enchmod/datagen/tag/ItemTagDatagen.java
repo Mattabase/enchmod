@@ -59,11 +59,13 @@ public class ItemTagDatagen extends ItemTagsProvider {
 
         tag(ModTags.ItemTags.ARROW_PRESERVATION_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
+        tag(ModTags.ItemTags.BALLISTA_ENCHANTABLE)
+                .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
+        tag(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE)
+                .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.RECOIL_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.RICOCHET_ENCHANTABLE)
-                .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
-        tag(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.GROWTH_ENCHANTABLE)
                 .addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);

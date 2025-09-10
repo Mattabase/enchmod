@@ -25,7 +25,7 @@ import java.util.function.*;
 public record SkullBreakerEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
 
     public static final MapCodec<SkullBreakerEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("force").forGetter(SkullBreakerEffect::force)
+            LevelBasedValue.CODEC.fieldOf("amount").forGetter(SkullBreakerEffect::force)
     ).apply(obj, SkullBreakerEffect::new));
 
 

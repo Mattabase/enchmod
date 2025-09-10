@@ -32,9 +32,10 @@ public class ModEnchantmentKeys {
 
     //Ranged
     public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
+    public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
+    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
-    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
 
     static ResourceKey<Enchantment> keyOf(String id) {

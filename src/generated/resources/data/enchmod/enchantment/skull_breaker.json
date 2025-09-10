@@ -21,7 +21,7 @@
         "affected": "victim",
         "effect": {
           "type": "enchmod:skull_breaker",
-          "force": 5.0
+          "amount": 5.0
         },
         "enchanted": "attacker"
       }

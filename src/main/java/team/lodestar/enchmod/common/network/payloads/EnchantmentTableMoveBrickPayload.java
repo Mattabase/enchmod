@@ -9,11 +9,8 @@ import net.minecraft.util.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
 import net.neoforged.neoforge.network.*;
 import net.neoforged.neoforge.network.handling.*;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.menu.*;
@@ -91,13 +88,13 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
 
     @SuppressWarnings("OptionalGetWithoutIsPresent")
     public EnchantmentBrick getBrickFromBelt(StoredEnchantmentBelt belt, int index, boolean curse) {
-        final Optional<StoredEnchantmentBrick> optional = belt.getStoredEnchantments().get(index);
+        var optional = belt.getStoredEnchantments().get(index);
         if (optional.isEmpty()) {
             throw new IllegalStateException("No enchantment brick found at index " + index + " in the belt: " + belt);
         }
-        final StoredEnchantmentBrick storedBrick = optional.get();
-        if (storedBrick.isEmpty()) {
-            throw new IllegalStateException("Stored enchantment brick at index " + index + " in the belt is reserving the slot for another brick: " + belt);
+        var storedBrick = optional.get();
+        if (storedBrick.isInvalid()) {
+            throw new IllegalStateException("Enchantment Brick at index " + index + " is present in the belt despite not carrying a known enchantment. Did the registry Data Change?: " + belt);
         }
         Optional<EnchantmentBrick> brick = (curse ? storedBrick.getCurse() : storedBrick.getEnchantment());
         return brick.get();
