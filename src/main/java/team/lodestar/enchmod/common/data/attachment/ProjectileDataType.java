@@ -54,6 +54,7 @@ public class ProjectileDataType {
     public void multiplyValue(float factor) {
         setValue(this.value * factor);
     }
+
     public void setValue(float value) {
         this.value = value;
         this.isDirty = true;

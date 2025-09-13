@@ -21,12 +21,7 @@ public class ProjectileData {
             Codec.INT.fieldOf("ricochet_counter").forGetter(c -> c.ricochetCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
             Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
-
-            Codec.DOUBLE.fieldOf("lastX").forGetter(c -> c.lastX),
-            Codec.DOUBLE.fieldOf("lastY").forGetter(c -> c.lastY),
-            Codec.DOUBLE.fieldOf("lastZ").forGetter(c -> c.lastZ),
-            Codec.DOUBLE.fieldOf("distance").forGetter(c -> c.distance),
-            Codec.DOUBLE.fieldOf("baseDamage").forGetter(c -> c.baseDamage)
+            Codec.DOUBLE.fieldOf("distance").forGetter(c -> c.growthDistance)
     ).apply(obj, ProjectileData::new));
 
     public static final StreamCodec<ByteBuf, ProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -35,34 +30,25 @@ public class ProjectileData {
     public ProjectileDataType growth = new ProjectileDataType("growth", 0.0f);
     public ProjectileDataType maxRicochet = new ProjectileDataType("maxRicochet", 0.0f);
 
-    private List<ProjectileDataType> dataTypes = List.of(gravity, growth, maxRicochet);
-    public int ricochetCounter = 0;
+    private final List<ProjectileDataType> dataTypes = List.of(gravity, growth, maxRicochet);
+    public int ricochetCounter;
     public boolean isHeavy;
     public boolean isNailing;
     public boolean isDirty;
 
-    public double lastX = 0;
-    public double lastY = 0;
-    public double lastZ = 0;
-    public double distance = 0;
-    public double baseDamage = 0;
+    public double growthDistance;
 
     public ProjectileData() {}
 
     public ProjectileData(ProjectileDataType gravity, ProjectileDataType growth, ProjectileDataType maxRicochet,
-                          int ricochetCounter, boolean isHeavy, boolean isNailing,
-                          double lastX, double lastY, double lastZ, double distance, double baseDamage) {
+                          int ricochetCounter, boolean isHeavy, boolean isNailing, double growthDistance) {
         this.gravity = gravity;
         this.growth = growth;
         this.maxRicochet = maxRicochet;
         this.ricochetCounter = ricochetCounter;
         this.isHeavy = isHeavy;
         this.isNailing = isNailing;
-        this.lastX = lastX;
-        this.lastY = lastY;
-        this.lastZ = lastZ;
-        this.distance = distance;
-        this.baseDamage = baseDamage;
+        this.growthDistance = growthDistance;
     }
 
     public boolean canRicochet() {

@@ -28,19 +28,8 @@ public class GrowthHandler {
 
         if (growthLevel <= 0) return;
 
-        ProjectileData data = new ProjectileData();
+        ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
         data.growth.setValue(growthLevel);
-
-        data.lastX = arrow.getX();
-        data.lastY = arrow.getY();
-        data.lastZ = arrow.getZ();
-        data.distance = 0;
-        data.baseDamage = arrow.getBaseDamage();
-
-        data.markDirty();
-        arrow.setData(ModAttachmentTypes.PROJECTILE_DATA, data);
-
-        arrow.getPersistentData().putInt("enchmod:growth_steps", 0);
     }
 
     public static void arrowGrowth(EntityTickEvent.Post event) {
@@ -52,25 +41,11 @@ public class GrowthHandler {
         int growth = (int) data.growth.getValue();
         if (growth <= 0) return;
 
-        Vec3 lastPos = new Vec3(data.lastX, data.lastY, data.lastZ);
+        Vec3 lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
         Vec3 currentPos = arrow.position();
         double dist = currentPos.distanceTo(lastPos);
+        data.growthDistance += dist;
 
-        data.distance += dist;
-
-
-
-        int maxSteps = growth * 5;
-        int currentSteps = arrow.getPersistentData().getInt("enchmod:growth_steps");
-        int newSteps = Math.min((int)(data.distance / 15), maxSteps);
-
-        if (newSteps > currentSteps) {
-            arrow.getPersistentData().putInt("enchmod:growth_steps", newSteps);
-        }
-
-        data.lastX = currentPos.x;
-        data.lastY = currentPos.y;
-        data.lastZ = currentPos.z;
         data.markDirty();
     }
 
@@ -82,12 +57,13 @@ public class GrowthHandler {
         int growth = (int) data.growth.getValue();
         if (growth <= 0) return;
 
-        int steps = arrow.getPersistentData().getInt("enchmod:growth_steps");
+        int maxSteps = growth * 5;
+        int steps = Math.min((int)(data.growthDistance / 8), maxSteps);
         if (steps > 0) {
             float baseDamage = event.getNewDamage();
-            // Example scaling: 1 flat per step, +5% per step beyond 5
-            float flatBoost = Math.min(steps, 5);
-            float percentageBoost = Math.max(steps - 5, 0) * 0.05f;
+            // Example scaling: 2 flat per step, +10% per step beyond 10
+            float flatBoost = Math.min(steps*2, 10);
+            float percentageBoost = Math.max(steps - 10, 0) * 0.1f;
             float damage = (baseDamage + flatBoost) * (1.0f + percentageBoost);
 
             event.setNewDamage(damage);
