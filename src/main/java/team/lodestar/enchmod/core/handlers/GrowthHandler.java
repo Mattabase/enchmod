@@ -46,6 +46,12 @@ public class GrowthHandler {
         double dist = currentPos.distanceTo(lastPos);
         data.growthDistance += dist;
 
+        int maxSteps = growth * 5;
+        int steps = Math.min((int)(data.growthDistance / 8), maxSteps);
+        if (steps > data.growthCounter) {
+            //Do Visual Effect Networking Here
+            data.increaseGrowthCounter();
+        }
         data.markDirty();
     }
 
@@ -57,8 +63,7 @@ public class GrowthHandler {
         int growth = (int) data.growth.getValue();
         if (growth <= 0) return;
 
-        int maxSteps = growth * 5;
-        int steps = Math.min((int)(data.growthDistance / 8), maxSteps);
+        int steps = data.growthCounter;
         if (steps > 0) {
             float baseDamage = event.getNewDamage();
             // Example scaling: 2 flat per step, +10% per step beyond 10

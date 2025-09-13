@@ -21,7 +21,8 @@ public class ProjectileData {
             Codec.INT.fieldOf("ricochet_counter").forGetter(c -> c.ricochetCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
             Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
-            Codec.DOUBLE.fieldOf("distance").forGetter(c -> c.growthDistance)
+            Codec.DOUBLE.fieldOf("growthDistance").forGetter(c -> c.growthDistance),
+            Codec.INT.fieldOf("growthCounter").forGetter(c -> c.growthCounter)
     ).apply(obj, ProjectileData::new));
 
     public static final StreamCodec<ByteBuf, ProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -32,16 +33,18 @@ public class ProjectileData {
 
     private final List<ProjectileDataType> dataTypes = List.of(gravity, growth, maxRicochet);
     public int ricochetCounter;
+
+    public double growthDistance;
+    public int growthCounter;
+
     public boolean isHeavy;
     public boolean isNailing;
     public boolean isDirty;
 
-    public double growthDistance;
-
     public ProjectileData() {}
 
     public ProjectileData(ProjectileDataType gravity, ProjectileDataType growth, ProjectileDataType maxRicochet,
-                          int ricochetCounter, boolean isHeavy, boolean isNailing, double growthDistance) {
+                          int ricochetCounter, boolean isHeavy, boolean isNailing, double growthDistance, int growthCounter) {
         this.gravity = gravity;
         this.growth = growth;
         this.maxRicochet = maxRicochet;
@@ -49,6 +52,7 @@ public class ProjectileData {
         this.isHeavy = isHeavy;
         this.isNailing = isNailing;
         this.growthDistance = growthDistance;
+        this.growthCounter = growthCounter;
     }
 
     public boolean canRicochet() {
@@ -57,6 +61,11 @@ public class ProjectileData {
 
     public void incrementRicochetCounter() {
         ricochetCounter++;
+        markDirty();
+    }
+
+    public void increaseGrowthCounter() {
+        growthCounter++;
         markDirty();
     }
 
@@ -79,7 +88,7 @@ public class ProjectileData {
         var dirty = data.dataTypes.stream().filter(ProjectileDataType::isDirty).toList();
         if (dirty.isEmpty() && !data.isDirty) return;
 
-        var payload = new SyncProjectileData.SyncProjectilePayloadData(dirty, data.ricochetCounter, data.isHeavy, data.isNailing);
+        var payload = new SyncProjectileData.SyncProjectilePayloadData(dirty, data.ricochetCounter, data.growthCounter, data.isHeavy, data.isNailing);
         acceptor.accept(new SyncProjectileData(arrow.getId(), payload));
         data.isDirty = false;
     }
@@ -94,6 +103,7 @@ public class ProjectileData {
             }
         }
         ricochetCounter = payloadData.ricochetCounter();
+        growthCounter = payloadData.growthCounter();
         isHeavy = payloadData.isHeavy();
         isNailing = payloadData.isNailing();
         isDirty = false;
