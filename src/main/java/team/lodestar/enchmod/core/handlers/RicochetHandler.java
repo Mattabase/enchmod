@@ -48,6 +48,7 @@ public class RicochetHandler {
                 Direction dir = blockHitResult.getDirection();
                 Vec3 vel = projectile.getDeltaMovement();
 
+
                 if (dir.getStepX() != 0) {
                     vel = new Vec3(-vel.x, vel.y, vel.z);
                 } else if (dir.getStepY() != 0) {
@@ -57,18 +58,26 @@ public class RicochetHandler {
                 }
 
                 arrowData.addRicochet();
+
+
                 Vec3 loc = blockHitResult.getLocation();
-                projectile.setPos(loc);
+                double push = 0.01;
+                Vec3 newPos = loc.add(
+                        dir.getStepX() * push,
+                        dir.getStepY() * push,
+                        dir.getStepZ() * push
+                );
+                projectile.setPos(newPos);
                 projectile.setDeltaMovement(vel);
 
-                if ((level instanceof ServerLevel serverLevel)) {
-                    serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(), 1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(),
+                            1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
                     Color color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
-                    ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(loc)
+                    ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(newPos)
                             .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
                             .color(color)
                             .spawn(serverLevel);
-
                 } else {
                     double d0 = vel.horizontalDistance();
                     projectile.setYRot((float) (Mth.atan2(vel.x, vel.z) * 180.0F / (float) Math.PI));
@@ -81,6 +90,7 @@ public class RicochetHandler {
             }
         }
     }
+
 
     private static HitResult getHitResult(Projectile projectile) {
         return projectile.level().clip(new ClipContext(projectile.position(), projectile.position().add(projectile.getDeltaMovement()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));

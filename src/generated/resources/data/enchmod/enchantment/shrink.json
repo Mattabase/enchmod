@@ -3,14 +3,48 @@
   "description": {
     "translate": "enchantment.enchmod.shrink"
   },
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.0625,
+          "per_level_above_first": -0.0625
+        },
+        "attribute": "minecraft:generic.scale",
+        "id": "enchmod:enchantment.shrink.scale",
+        "operation": "add_value"
+      },
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.0625,
+          "per_level_above_first": -0.0625
+        },
+        "attribute": "minecraft:generic.max_health",
+        "id": "enchmod:enchantment.shrink.max_health",
+        "operation": "add_multiplied_base"
+      },
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.1875,
+          "per_level_above_first": -0.1875
+        },
+        "attribute": "minecraft:player.block_interaction_range",
+        "id": "enchmod:enchantment.shrink.reach",
+        "operation": "add_value"
+      }
+    ]
+  },
   "max_cost": {
     "base": 20,
-    "per_level_above_first": 9
+    "per_level_above_first": 10
   },
   "max_level": 2,
   "min_cost": {
     "base": 5,
-    "per_level_above_first": 9
+    "per_level_above_first": 10
   },
   "slots": [
     "armor"

@@ -94,6 +94,7 @@ public class GameEvents {
     public static void livingDamage(LivingDamageEvent.Pre event) {
         RicochetHandler.handleRicochetDamage(event);
         InfinityHandler.handleInfinityDamage(event);
+        GrowthHandler.handleGrowthDamage(event);
         GrudgeHandler.handleGrudgeDamage(event);
         EnchantmentComponentHandler.handleArrowCrit(event);
     }

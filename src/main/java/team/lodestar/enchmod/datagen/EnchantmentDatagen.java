@@ -192,16 +192,43 @@ public class EnchantmentDatagen {
                 context,
                 ModEnchantmentKeys.SHRINK,
                 Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.SHRINK_ENCHANTABLE),
-                                2,
-                                2,
-                                Enchantment.dynamicCost(5, 9),
-                                Enchantment.dynamicCost(20, 9),
-                                4,
-                                EquipmentSlotGroup.ARMOR
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.SHRINK_ENCHANTABLE),
+                                        2,
+                                        2,
+                                        Enchantment.dynamicCost(5, 10),
+                                        Enchantment.dynamicCost(20, 10),
+                                        4,
+                                        EquipmentSlotGroup.ARMOR
+                                )
                         )
-                )
+                        .withEffect(
+                                EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        EnchMod.path("enchantment.shrink.scale"),
+                                        Attributes.SCALE,
+                                        LevelBasedValue.perLevel(-0.0625F),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        EnchMod.path("enchantment.shrink.max_health"),
+                                        Attributes.MAX_HEALTH,
+                                        LevelBasedValue.perLevel(-0.0625F),
+                                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.ATTRIBUTES,
+                                new EnchantmentAttributeEffect(
+                                        EnchMod.path("enchantment.shrink.reach"),
+                                        Attributes.BLOCK_INTERACTION_RANGE,
+                                        LevelBasedValue.perLevel(-0.1875F),
+                                        AttributeModifier.Operation.ADD_VALUE
+                                )
+                        )
         );
         register(
                 context,
@@ -495,11 +522,11 @@ public class EnchantmentDatagen {
                 Enchantment.enchantment(
                                 Enchantment.definition(
                                         items.getOrThrow(ModTags.ItemTags.GROWTH_ENCHANTABLE),
-                                        2,   // rarity
-                                        1,   // max level
+                                        2,
+                                        1,
                                         Enchantment.dynamicCost(5, 9),
                                         Enchantment.dynamicCost(20, 9),
-                                        4,   // weight
+                                        4,
                                         EquipmentSlotGroup.MAINHAND
                                 )
                         )

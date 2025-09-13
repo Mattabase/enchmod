@@ -20,36 +20,49 @@ public class ProjectileData {
             ProjectileDataType.CODEC.fieldOf("max_ricochet").forGetter(c -> c.maxRicochet),
             Codec.INT.fieldOf("ricochet_counter").forGetter(c -> c.ricochetCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
-            Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing)
-    ).apply(obj, ProjectileData::new));
+            Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
 
+            Codec.DOUBLE.fieldOf("lastX").forGetter(c -> c.lastX),
+            Codec.DOUBLE.fieldOf("lastY").forGetter(c -> c.lastY),
+            Codec.DOUBLE.fieldOf("lastZ").forGetter(c -> c.lastZ),
+            Codec.DOUBLE.fieldOf("distance").forGetter(c -> c.distance),
+            Codec.DOUBLE.fieldOf("baseDamage").forGetter(c -> c.baseDamage)
+    ).apply(obj, ProjectileData::new));
 
     public static final StreamCodec<ByteBuf, ProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     public ProjectileDataType gravity = new ProjectileDataType("gravity", 1.0f);
-    public ProjectileDataType growth = new ProjectileDataType("growth", 1.0f);
-
+    public ProjectileDataType growth = new ProjectileDataType("growth", 0.0f);
     public ProjectileDataType maxRicochet = new ProjectileDataType("maxRicochet", 0.0f);
 
     private List<ProjectileDataType> dataTypes = List.of(gravity, growth, maxRicochet);
     public int ricochetCounter = 0;
-
     public boolean isHeavy;
     public boolean isNailing;
     public boolean isDirty;
 
+    public double lastX = 0;
+    public double lastY = 0;
+    public double lastZ = 0;
+    public double distance = 0;
+    public double baseDamage = 0;
+
+    public ProjectileData() {}
+
     public ProjectileData(ProjectileDataType gravity, ProjectileDataType growth, ProjectileDataType maxRicochet,
-                          int ricochetCounter, boolean isHeavy, boolean isNailing) {
+                          int ricochetCounter, boolean isHeavy, boolean isNailing,
+                          double lastX, double lastY, double lastZ, double distance, double baseDamage) {
         this.gravity = gravity;
         this.growth = growth;
         this.maxRicochet = maxRicochet;
         this.ricochetCounter = ricochetCounter;
         this.isHeavy = isHeavy;
         this.isNailing = isNailing;
-        dataTypes = List.of(gravity, growth, maxRicochet);
-    }
-
-    public ProjectileData() {
+        this.lastX = lastX;
+        this.lastY = lastY;
+        this.lastZ = lastZ;
+        this.distance = distance;
+        this.baseDamage = baseDamage;
     }
 
     public boolean canRicochet() {
@@ -73,25 +86,24 @@ public class ProjectileData {
 
     @SuppressWarnings("UnstableApiUsage")
     public static void sync(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
-        if (entity instanceof AbstractArrow arrow) {
-            if (arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) {
-                var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-                var dirty = data.dataTypes.stream().filter(ProjectileDataType::isDirty).toList();
-                if (dirty.isEmpty() && !data.isDirty) {
-                    return;
-                }
-                var payload = new SyncProjectileData.SyncProjectilePayloadData(dirty, data.ricochetCounter, data.isHeavy, data.isNailing);
-                acceptor.accept(new SyncProjectileData(arrow.getId(), payload));
-            }
-        }
+        if (!(entity instanceof AbstractArrow arrow)) return;
+        if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
+
+        var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        var dirty = data.dataTypes.stream().filter(ProjectileDataType::isDirty).toList();
+        if (dirty.isEmpty() && !data.isDirty) return;
+
+        var payload = new SyncProjectileData.SyncProjectilePayloadData(dirty, data.ricochetCounter, data.isHeavy, data.isNailing);
+        acceptor.accept(new SyncProjectileData(arrow.getId(), payload));
+        data.isDirty = false;
     }
 
     public void sync(SyncProjectileData.SyncProjectilePayloadData payloadData) {
         List<ProjectileDataType> inbound = payloadData.data();
-        for (ProjectileDataType data : dataTypes) {
-            for (ProjectileDataType inboundData : inbound) {
-                if (data.getType().equals(inboundData.getType())) {
-                    data.setValue(inboundData.getValue());
+        for (ProjectileDataType type : dataTypes) {
+            for (ProjectileDataType inboundType : inbound) {
+                if (type.getType().equals(inboundType.getType())) {
+                    type.setValue(inboundType.getValue());
                 }
             }
         }
