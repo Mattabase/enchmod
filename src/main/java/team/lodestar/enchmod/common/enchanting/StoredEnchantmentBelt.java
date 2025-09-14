@@ -23,7 +23,7 @@ public class StoredEnchantmentBelt {
     private final int capacity;
 
     public StoredEnchantmentBelt(List<Optional<StoredEnchantmentBrick>> enchantments, int capacity) {
-        this.enchantments = enchantments.stream().filter(e -> e.isPresent() && !e.get().isInvalid()).toList();
+        this.enchantments = enchantments.stream().filter(e -> e.isEmpty() || !e.get().isInvalid()).toList();
         this.capacity = capacity;
     }
 

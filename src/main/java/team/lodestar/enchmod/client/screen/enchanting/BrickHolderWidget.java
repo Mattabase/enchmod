@@ -45,11 +45,15 @@ public abstract class BrickHolderWidget extends AbstractWidget {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (screen.heldBrick == null) {
+        if (button == 1) {
+            deselectBrick();
+        }
+        else if (screen.heldBrick == null) {
             return trySelectBrick((int) mouseX, (int) mouseY);
         } else {
             return tryPutBrick((int) mouseX, (int) mouseY, screen.heldBrick);
         }
+        return false;
     }
 
     @Override
@@ -155,6 +159,15 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
             screen.heldBrickSlot = index;
             screen.heldBrickLocation = getBrickLocation();
+        }
+    }
+
+    protected void deselectBrick() {
+        if (screen.heldBrick != null && selectedBrick != -1) {
+            selectedBrick = -1;
+            screen.heldBrick = null;
+            screen.heldBrickSlot = -1;
+            screen.heldBrickLocation = null;
         }
     }
 
