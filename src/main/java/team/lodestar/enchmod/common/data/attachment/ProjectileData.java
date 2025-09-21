@@ -1,17 +1,18 @@
 package team.lodestar.enchmod.common.data.attachment;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.*;
-import io.netty.buffer.*;
-import net.minecraft.network.codec.*;
-import net.minecraft.network.protocol.game.*;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.projectile.*;
-import net.neoforged.neoforge.network.bundle.*;
-import team.lodestar.enchmod.common.network.payloads.*;
-import team.lodestar.enchmod.registry.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
+import team.lodestar.enchmod.common.network.payloads.SyncProjectileData;
+import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-import java.util.*;
+import java.util.List;
 
 public class ProjectileData {
     public static final Codec<ProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
@@ -57,6 +58,15 @@ public class ProjectileData {
 
     public boolean canRicochet() {
         return ricochetCounter < (int) maxRicochet.getValue();
+    }
+
+    public float getRicochetFactor() {
+        return (float) ricochetCounter / maxRicochet.getValue();
+    }
+
+    public void addMaxRicochet(int maxRicochet) {
+        this.maxRicochet.setValue(this.maxRicochet.getValue() + maxRicochet);
+        markDirty();
     }
 
     public void incrementRicochetCounter() {

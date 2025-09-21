@@ -1,20 +1,19 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.*;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.level.*;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.common.data.attachment.remove_these.ArrowRicochetData;
-import team.lodestar.enchmod.common.network.payloads.SyncProjectileRicochetDataPayload;
-import team.lodestar.enchmod.common.network.effects.*;
-import team.lodestar.enchmod.registry.*;
+import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.common.network.effects.RicochetBounceParticleEffect;
+import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
 
 import java.awt.*;
@@ -23,28 +22,14 @@ public class RicochetHandler {
 
     public static final Color RICOCHET_COLOR = new Color(0, 219, 208);
 
-    public static void syncRicochet(EntityTickEvent.Post event) {
-        if (event.getEntity().level() instanceof ServerLevel) {
-            if (event.getEntity() instanceof Projectile projectile) {
-                if (projectile.hasData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA)) {
-                    ArrowRicochetData data = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
-                    if (data.isDirty()) {
-                        PacketDistributor.sendToPlayersTrackingEntity(projectile, new SyncProjectileRicochetDataPayload(projectile.getId(), data));
-                        data.setDirty(false);
-                    }
-                }
-            }
-        }
-    }
-
     public static void handleRicochet(Projectile projectile) {
 
         var level = projectile.level();
-        if (projectile.hasData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA)) {
-            ArrowRicochetData arrowData = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
+        if (projectile.hasData(ModAttachmentTypes.PROJECTILE_DATA)) {
+            ProjectileData projectileData = projectile.getData(ModAttachmentTypes.PROJECTILE_DATA);
 
             HitResult hitResult = getHitResult(projectile);
-            while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
+            while (projectileData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
                 Direction dir = blockHitResult.getDirection();
                 Vec3 vel = projectile.getDeltaMovement();
 
@@ -57,7 +42,7 @@ public class RicochetHandler {
                     vel = new Vec3(vel.x, vel.y, -vel.z);
                 }
 
-                arrowData.addRicochet();
+                projectileData.incrementRicochetCounter();
 
 
                 Vec3 loc = blockHitResult.getLocation();
@@ -72,7 +57,7 @@ public class RicochetHandler {
 
                 if (level instanceof ServerLevel serverLevel) {
                     serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(),
-                            1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetPercent());
+                            1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + projectileData.getRicochetFactor());
                     Color color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(newPos)
                             .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
@@ -98,8 +83,8 @@ public class RicochetHandler {
 
     public static void handleRicochetDamage(LivingDamageEvent.Pre event) {
         if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
-            ArrowRicochetData data = projectile.getData(ModAttachmentTypes.PROJECTILE_RICOCHET_DATA);
-            int ricochets = data.getRicochets();
+            ProjectileData data = projectile.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            int ricochets = data.ricochetCounter;
             if (ricochets > 0) {
                 float baseDamage = event.getNewDamage();
                 float flatBoost = Math.min(ricochets, 2);

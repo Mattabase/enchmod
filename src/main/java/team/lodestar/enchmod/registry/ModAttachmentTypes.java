@@ -4,8 +4,10 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.*;
-import team.lodestar.enchmod.common.data.attachment.remove_these.*;
+import team.lodestar.enchmod.common.data.attachment.BubbleItemData;
+import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.common.data.attachment.SpinAttackData;
+import team.lodestar.enchmod.common.data.attachment.StunEffectData;
 
 import java.util.function.Supplier;
 
@@ -14,9 +16,6 @@ public class ModAttachmentTypes {
 
     public static final Supplier<AttachmentType<ProjectileData>> PROJECTILE_DATA = ATTACHMENT_TYPES.register(
             "projectile_data", () -> AttachmentType.builder(ProjectileData::new).serialize(ProjectileData.CODEC).build());
-
-    public static final Supplier<AttachmentType<ArrowRicochetData>> PROJECTILE_RICOCHET_DATA = ATTACHMENT_TYPES.register(
-            "projectile_ricochet_data", () -> AttachmentType.builder(ArrowRicochetData::new).serialize(ArrowRicochetData.CODEC).build());
 
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
             "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new).serialize(BubbleItemData.CODEC).build());
