@@ -1,22 +1,15 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.server.level.*;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
-import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
-import team.lodestar.lodestone.helpers.DamageTypeHelper;
 
 import java.util.Optional;
 
@@ -26,7 +19,7 @@ public class ForwardStrikeHandler {
         Player entity = event.getEntity();
         Level level = entity.level();
         ItemStack weaponItem = entity.getWeaponItem();
-        if (getForwardStrikeLevel(level, weaponItem) > 0) {
+        if (hasForwardStrike(level, weaponItem)) {
             if (entity.getAttackStrengthScale(0) > 0.9f) {
                 event.setSweeping(true);
             }
@@ -36,7 +29,7 @@ public class ForwardStrikeHandler {
     public static void spawnParticle(Player player, Entity target) {
         if (player.level() instanceof ServerLevel level) {
             ItemStack weaponItem = player.getWeaponItem();
-            if (getForwardStrikeLevel(level, weaponItem) > 0) {
+            if (hasForwardStrike(level, weaponItem)) {
                 ModParticleEffectTypes.FORWARD_STRIKE.createEffect()
                         .originatesFrom(player)
                         .forwardOffset(2.6f)
@@ -47,7 +40,7 @@ public class ForwardStrikeHandler {
     }
 
     public static Optional<AABB> modifySweepingArea(Player player, Entity target, AABB aabb) {
-        if (getForwardStrikeLevel(player.level(), player.getWeaponItem()) == 0) {
+        if (!hasForwardStrike(player.level(), player.getWeaponItem())) {
             return Optional.empty();
         }
         float scaleBonus = 0.7f + (float) player.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO);
@@ -63,7 +56,7 @@ public class ForwardStrikeHandler {
         return Optional.of(forwardStrikeRadius);
     }
 
-    public static int getForwardStrikeLevel(Level level, ItemStack stack) {
-        return ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.FORWARD_STRIKE, stack);
+    public static boolean hasForwardStrike(Level level, ItemStack stack) {
+        return ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.FORWARD_STRIKE, stack) > 0;
     }
 }

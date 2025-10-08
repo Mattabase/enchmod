@@ -21,11 +21,9 @@ public class FrenzyHandler {
         return false;
     }
 
-
-
     public static void enableSprintCrit(CriticalHitEvent event) {
-        Player entity = event.getEntity();
-        Entity target = event.getTarget();
+        var entity = event.getEntity();
+        var target = event.getTarget();
         //Copied from Player#attack, has all the same checks except for the !isSprinting check
         final ItemStack weaponItem = entity.getMainHandItem();
         if (ModEnchantmentKeys.hasEnchantment(entity.level(), ModEnchantmentKeys.FRENZY, weaponItem)) {

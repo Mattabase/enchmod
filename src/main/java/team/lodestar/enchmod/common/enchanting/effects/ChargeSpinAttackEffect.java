@@ -24,8 +24,15 @@ public record ChargeSpinAttackEffect(LevelBasedValue power) implements Enchantme
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        if (entity instanceof LivingEntity livingEntity) {
-            SpinAttackHandler.handleSpinAttack(level, livingEntity, power.calculate(enchantmentLevel));
+        if (entity instanceof LivingEntity target) {
+            LivingEntity attacker = item.owner();
+            if (attacker != null) {
+                if (attacker instanceof Player player) {
+                    if (player.getAttackStrengthScale(0.5F) <= 0.9F)
+                        return;
+                }
+                SpinAttackHandler.handleSpinAttack(level, item.itemStack(), attacker, target, power.calculate(enchantmentLevel));
+            }
         }
     }
 

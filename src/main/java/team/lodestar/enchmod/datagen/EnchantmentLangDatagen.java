@@ -73,7 +73,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.petrifying_gaze.subtext", "Your stare instills fear.");
 
         add("enchantment.enchmod.frenzy", "Frenzy");
-        add("enchantment.enchmod.frenzy.desc", "Critical Strikes grant a burst of movement speed.");
+        add("enchantment.enchmod.frenzy.desc", "Critical or ranged attacks grant a burst of movement speed.");
         add("enchantment.enchmod.frenzy.subtext", "Feel the flow of combat.");
 
         add("enchantment.enchmod.soul_eater", "Soul Eater");
@@ -85,8 +85,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.forward_strike.subtext", "Jab, not sweep.");
 
         add("enchantment.enchmod.grudge", "Grudge");
-        add("enchantment.enchmod.grudge.desc", "Hitting the same target empowers the damage of the next strike that hits it. Hitting any different target resets the buff.");
-        add("enchantment.enchmod.grudge.subtext", "Focus. Don’t switch.");
+        add("enchantment.enchmod.grudge.desc", "Hitting the same target consecutively increases damage dealt.");
+        add("enchantment.enchmod.grudge.subtext", "Focus.");
 
         add("enchantment.enchmod.skull_breaker", "Skull Breaker");
         add("enchantment.enchmod.skull_breaker.desc", "");

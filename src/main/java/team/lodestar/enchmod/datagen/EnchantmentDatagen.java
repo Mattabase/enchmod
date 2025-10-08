@@ -349,7 +349,7 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.VICTIM,
                                 new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.5f))
                         )
         );
@@ -371,11 +371,15 @@ public class EnchantmentDatagen {
                                 EnchantmentEffectComponents.POST_ATTACK,
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
-                                new ApplyGrudgeEffect(LevelBasedValue.perLevel(5.0f))
+                                new ApplyGrudgeEffect()
                         )
                         .withEffect(
-                                ModEnchantmentComponents.GRUDGE_STRENGTH.get(),
-                                new AddValue(LevelBasedValue.constant(1.0F))
+                                ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
+                                new AddValue(LevelBasedValue.perLevel(3.0F, 0.5f))
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.GRUDGE_THRESHOLD.get(),
+                                new AddValue(LevelBasedValue.perLevel(5.0F, -1f))
                         )
         );
         register(

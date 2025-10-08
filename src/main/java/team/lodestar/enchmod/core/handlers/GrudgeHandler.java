@@ -1,16 +1,15 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
-import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
-import net.minecraft.server.level.ServerChunkCache;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.chunk.ChunkSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import team.lodestar.enchmod.common.network.payloads.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 
@@ -18,50 +17,47 @@ import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.cr
 
 public class GrudgeHandler {
 
-    public static void addGrudgeEffect(LivingEntity entity, int amount, int maxStacks) {
-        int maxAmplifier = maxStacks - 1;
-        var effect = entity.getEffect(ModMobEffectTypes.GRUDGE);
+    public static void applyGrudge(ServerLevel level, LivingEntity attacker, LivingEntity target, ItemStack weapon) {
+        var grudge = ModMobEffectTypes.GRUDGE;
+        var effect = target.getEffect(grudge);
+        int amplifier = 0;
         if (effect != null) {
-            //TODO: once we write a proper potion effect manager type thing in Lodestone, update this to use that
-            effect.duration = 600;
-            effect.amplifier += amount;
-            if (effect.amplifier > maxAmplifier && effect.amplifier - amount <= maxAmplifier) {
-                effect.amplifier = maxAmplifier;
-            } else if (effect.amplifier < 0) {
-                entity.removeEffect(ModMobEffectTypes.GRUDGE);
-                sendForAllPlayerTrackingEntity(entity, new ClientboundRemoveMobEffectPacket(entity.getId(), ModMobEffectTypes.GRUDGE));
-                return;
-            }
-        } else if (amount > 0) {
-            effect = new MobEffectInstance(ModMobEffectTypes.GRUDGE, 600, amount - 1);
-            entity.addEffect(effect);
+            amplifier = effect.amplifier+1;
         }
-        if (effect != null) {
-            sendForAllPlayerTrackingEntity(entity, new ClientboundUpdateMobEffectPacket(entity.getId(), effect, false));
-        }
-    }
 
-    private static void sendForAllPlayerTrackingEntity(LivingEntity entity, Packet<ClientGamePacketListener> packet) {
-        ChunkSource chunkSource = entity.level().getChunkSource();
-        if (chunkSource instanceof ServerChunkCache chunkCache) {
-            chunkCache.broadcast(entity, packet);
+        float threshold = createEffectActivator(ModEnchantmentComponents.GRUDGE_THRESHOLD.get(), level)
+                .setItemContext(weapon)
+                .countValue(weapon, attacker);
+        if (amplifier > threshold*2) {
+            amplifier = Mth.floor(threshold*2);
         }
+        target.addEffect(new MobEffectInstance(grudge, 600, amplifier));
     }
 
     public static void handleGrudgeDamage(LivingDamageEvent.Pre event) {
-        if (event.getEntity().level() instanceof ServerLevel serverLevel) {
-            if (event.getEntity() instanceof LivingEntity target) {
-                DamageSource damageSource = event.getSource();
-                if (damageSource.getEntity() instanceof LivingEntity attacker) {
-                    var grudgeEffect = target.getEffect(ModMobEffectTypes.GRUDGE);
-                    if (grudgeEffect != null) {
-                        var weapon = damageSource.getWeaponItem();
-                        float multiplier = createEffectActivator(ModEnchantmentComponents.GRUDGE_STRENGTH.get(), serverLevel)
+        if (event.getEntity() instanceof LivingEntity target) {
+            if (target.level() instanceof ServerLevel level) {
+                var source = event.getSource();
+                if (source.getEntity() instanceof LivingEntity attacker) {
+                    var grudge = target.getEffect(ModMobEffectTypes.GRUDGE);
+                    if (grudge != null) {
+                        var weapon = source.getWeaponItem();
+                        float threshold = createEffectActivator(ModEnchantmentComponents.GRUDGE_THRESHOLD.get(), level)
                                 .setItemContext(weapon)
                                 .countValue(weapon, attacker);
-                        int grudgeStacks = grudgeEffect.getAmplifier() + 1;
-                        float grudgeDamage = Math.min(grudgeStacks, 5) * 0.5f + Math.max(grudgeStacks - 5, 0) * 0.25f;
-                        event.setNewDamage(event.getNewDamage() + (multiplier * grudgeDamage));
+                        //Grudge stacks are applied at the end of a damage cycle
+                        //The damage bonus happens at the start, so we offset the threshold by 1 to compensate
+                        //Effect Amplifiers also start at 0 rather than 1, so we offset by 2 actually
+                        if (grudge.getAmplifier() >= threshold-2) {
+                            if (attacker instanceof Player player) {
+                                player.sendSystemMessage(Component.literal("Gruge :3 "));
+                            }
+                            float damageBonus = createEffectActivator(ModEnchantmentComponents.GRUDGE_DAMAGE.get(), level)
+                                    .setItemContext(weapon)
+                                    .countValue(weapon, attacker);
+                            event.setNewDamage(event.getNewDamage() + damageBonus);
+                            PacketDistributor.sendToPlayersTrackingEntity(target, new FrenzyCritParticleDataPayload(target));
+                        }
                     }
                 }
             }

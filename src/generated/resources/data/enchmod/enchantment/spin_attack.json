@@ -6,7 +6,7 @@
   "effects": {
     "enchmod:on_direct_hit": [
       {
-        "affected": "attacker",
+        "affected": "victim",
         "effect": {
           "type": "enchmod:charge_spin_attack",
           "recoilStrength": {
