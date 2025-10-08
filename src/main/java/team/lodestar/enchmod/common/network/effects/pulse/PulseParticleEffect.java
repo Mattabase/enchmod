@@ -21,6 +21,7 @@ import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
+import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -56,14 +57,14 @@ public class PulseParticleEffect extends NetworkedParticleEffectType<PulsePartic
     }
 
     public static void spawnPulse(Level level, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, GenericParticleData scaleData, GenericParticleData transparencyData, Vec3 velocity, int lifetime) {
-        spawnPulse(level, positionData, colorData, scaleData, transparencyData, velocity, lifetime, b -> {
+        spawnPulse(level, ModParticleTypes.RECOIL_PULSE.get(), positionData, colorData, scaleData, transparencyData, velocity, lifetime, b -> {
         });
     }
 
-    public static void spawnPulse(Level level, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, GenericParticleData scaleData, GenericParticleData transparencyData, Vec3 velocity, int lifetime, Consumer<WorldParticleBuilder> modifier) {
+    public static void spawnPulse(Level level, LodestoneWorldParticleType particleType, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, GenericParticleData scaleData, GenericParticleData transparencyData, Vec3 velocity, int lifetime, Consumer<WorldParticleBuilder> modifier) {
         var direction = velocity.normalize();
         var pos = positionData.getAsVector().subtract(velocity);
-        WorldParticleBuilder.create(ModParticleTypes.RECOIL_PULSE)
+        WorldParticleBuilder.create(particleType)
                 .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setTransparencyData(transparencyData)

@@ -39,13 +39,13 @@ public class PetrifyingGazeHandler {
             if (entity instanceof LivingEntity theLooker) {
                 double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFYING_GAZE);
                 if (gaze > 0) {
-                    var hitResult = raycastForEntity(theLooker.level(), theLooker, 10, true);
+                    var hitResult = raycastForEntity(level, theLooker, 10, true);
                     if (hitResult instanceof EntityHitResult entityHit) {
                         if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
                             int amplifier = Mth.floor(gaze * 2 - 1);
                             int duration = Mth.floor(gaze * 20);
                             boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
-                            if (!hasEffect || theLooker.level().getGameTime() % 14L == 0) {
+                            if (!hasEffect || level.getGameTime() % 24L == 0) {
                                 spawnParticle(level, theLooker, target, gaze, hasEffect);
                             }
                             target.addEffect(new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier));

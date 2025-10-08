@@ -69,7 +69,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.shrink.subtext", "You're tiny!");
 
         add("enchantment.enchmod.petrifying_gaze", "Petrifying Gaze");
-        add("enchantment.enchmod.petrifying_gaze.desc", "Enemies that look at you are petrified for a short time.");
+        add("enchantment.enchmod.petrifying_gaze.desc", "Enemies caught by your eyes are slowed for a short time.");
         add("enchantment.enchmod.petrifying_gaze.subtext", "Your stare instills fear.");
 
         add("enchantment.enchmod.frenzy", "Frenzy");

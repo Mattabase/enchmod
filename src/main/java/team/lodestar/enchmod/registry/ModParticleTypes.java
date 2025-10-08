@@ -17,6 +17,7 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> THORNS_THORN = PARTICLES.register("thorns_thorn", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RECOIL_PULSE = PARTICLES.register("recoil_pulse", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RECOIL_PULSE_SIDE = PARTICLES.register("recoil_pulse_side", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_PULSE = PARTICLES.register("petrifying_pulse", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RICOCHET_BOUNCE = PARTICLES.register("ricochet_bounce", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SPIN_ATTACK = PARTICLES.register("spin_attack", LodestoneWorldParticleType::new);
 
