@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.skull_breaker"
   },
   "effects": {
-    "enchmod:critical_hit": [
+    "enchmod:on_critical_hit": [
       {
         "affected": "victim",
         "effect": {

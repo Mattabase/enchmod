@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.wind_up"
   },
   "effects": {
-    "enchmod:wind_up_boost_cooldown": [
+    "enchmod:wind_up_cooldown": [
       {
         "effect": {
           "type": "minecraft:add",
@@ -12,7 +12,7 @@
         }
       }
     ],
-    "enchmod:wind_up_boost_duration": [
+    "enchmod:wind_up_duration": [
       {
         "effect": {
           "type": "minecraft:add",

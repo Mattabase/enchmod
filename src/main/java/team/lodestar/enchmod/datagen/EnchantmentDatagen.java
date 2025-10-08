@@ -72,7 +72,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.DROP_SPAWNED.get(),
+                                ModEnchantmentComponents.ON_DROP_SPAWNED.get(),
                                 new PutItemInBubbleEffect(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
                         )
         );
@@ -91,11 +91,11 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(),
+                                ModEnchantmentComponents.WIND_UP_DURATION.get(),
                                 new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
                         )
                         .withEffect(
-                                ModEnchantmentComponents.WIND_UP_BOOST_COOLDOWN.get(),
+                                ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
                                 new AddValue(LevelBasedValue.constant(6.0f))
                         )
         );
@@ -114,7 +114,7 @@ public class EnchantmentDatagen {
                                 EquipmentSlotGroup.ARMOR
                         )
                 ),
-                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                b -> addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.reach"),
                                 Attributes.BLOCK_INTERACTION_RANGE,
@@ -136,7 +136,7 @@ public class EnchantmentDatagen {
                                 EquipmentSlotGroup.ARMOR
                         )
                 ),
-                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                b -> addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.iron_stance"),
                                 Attributes.KNOCKBACK_RESISTANCE,
@@ -158,7 +158,7 @@ public class EnchantmentDatagen {
                                 EquipmentSlotGroup.ARMOR
                         )
                 ),
-                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                b -> addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.quick_eater"),
                                 ModAttributeTypes.EATING_SPEED,
@@ -179,9 +179,8 @@ public class EnchantmentDatagen {
                                         2,
                                         EquipmentSlotGroup.ARMOR
                                 )
-                        )
-                        .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
+                        ),
+                        b -> addSlotBoundAttributes(b, new SlotBasedEnchantmentAttributeEffect(
                                         EnchMod.path("enchantment.stealth"),
                                         ModAttributeTypes.STEALTH,
                                         LevelBasedValue.perLevel(0.2F),
@@ -192,45 +191,39 @@ public class EnchantmentDatagen {
                 context,
                 ModEnchantmentKeys.SHRINK,
                 Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.SHRINK_ENCHANTABLE),
-                                        2,
-                                        2,
-                                        Enchantment.dynamicCost(5, 10),
-                                        Enchantment.dynamicCost(20, 10),
-                                        4,
-                                        EquipmentSlotGroup.ARMOR
-                                )
+                        Enchantment.definition(
+                                items.getOrThrow(ModTags.ItemTags.SHRINK_ENCHANTABLE),
+                                2,
+                                2,
+                                Enchantment.dynamicCost(5, 10),
+                                Enchantment.dynamicCost(20, 10),
+                                4,
+                                EquipmentSlotGroup.ARMOR
                         )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.shrink.scale"),
-                                        Attributes.SCALE,
-                                        LevelBasedValue.perLevel(-0.06F),
-                                        AttributeModifier.Operation.ADD_VALUE
-                                )
+                ),
+                b -> addSlotBoundAttributes(b,
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.shrink.scale"),
+                                Attributes.SCALE,
+                                LevelBasedValue.perLevel(-0.06F),
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.shrink.max_health"),
+                                Attributes.MAX_HEALTH,
+                                LevelBasedValue.perLevel(-0.03F),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        ),
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.shrink.reach"),
+                                Attributes.BLOCK_INTERACTION_RANGE,
+                                LevelBasedValue.perLevel(-0.03F),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.shrink.max_health"),
-                                        Attributes.MAX_HEALTH,
-                                        LevelBasedValue.perLevel(-0.03F),
-                                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.shrink.reach"),
-                                        Attributes.BLOCK_INTERACTION_RANGE,
-                                        LevelBasedValue.perLevel(-0.03F),
-                                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                                )
-                        )
+                )
         );
         register(
+
                 context,
                 ModEnchantmentKeys.PETRIFYING_GAZE,
                 Enchantment.enchantment(
@@ -244,7 +237,7 @@ public class EnchantmentDatagen {
                                 EquipmentSlotGroup.ARMOR
                         )
                 ),
-                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                b -> addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.petrifying_gaze"),
                                 ModAttributeTypes.PETRIFYING_GAZE,
@@ -269,7 +262,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.CRITICAL_HIT.get(),
+                                ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.ATTACKER,
                                 new ApplyMobEffect(
@@ -295,7 +288,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.KILL.get(),
+                                ModEnchantmentComponents.ON_KILL.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
                                 AllOf.entityEffects(
@@ -354,7 +347,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.DIRECT_HIT.get(),
+                                ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.ATTACKER,
                                 new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.5f))
@@ -381,7 +374,7 @@ public class EnchantmentDatagen {
                                 new ApplyGrudgeEffect(LevelBasedValue.perLevel(5.0f))
                         )
                         .withEffect(
-                                ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
+                                ModEnchantmentComponents.GRUDGE_STRENGTH.get(),
                                 new AddValue(LevelBasedValue.constant(1.0F))
                         )
         );
@@ -400,7 +393,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.CRITICAL_HIT.get(),
+                                ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
                                 new ApplyMobEffect(
@@ -411,7 +404,7 @@ public class EnchantmentDatagen {
                                         LevelBasedValue.constant(0.0F)
                                 ))
                         .withEffect(
-                                ModEnchantmentComponents.CRITICAL_HIT.get(),
+                                ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.VICTIM,
                                 new SkullBreakerEffect(
@@ -524,7 +517,7 @@ public class EnchantmentDatagen {
                                 Enchantment.definition(
                                         items.getOrThrow(ModTags.ItemTags.GROWTH_ENCHANTABLE),
                                         2,
-                                        1,
+                                        2,
                                         Enchantment.dynamicCost(5, 9),
                                         Enchantment.dynamicCost(20, 9),
                                         4,
@@ -532,7 +525,7 @@ public class EnchantmentDatagen {
                                 )
                         )
                         .withEffect(
-                                ModEnchantmentComponents.GROWTH.get(),
+                                ModEnchantmentComponents.GROWTH_STRENGTH.get(),
                                 new AddValue(LevelBasedValue.perLevel(1F))
                         )
         );
@@ -919,9 +912,13 @@ public class EnchantmentDatagen {
         );
     }
 
-    private static Enchantment.Builder withEffect(Enchantment.Builder builder, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>> componentType, SlotBasedEnchantmentAttributeEffect effect) {
+    private static void addSlotBoundAttributes(Enchantment.Builder builder, SlotBasedEnchantmentAttributeEffect... effects) {
+        for (SlotBasedEnchantmentAttributeEffect effect : effects) {
+            withEffect(builder, ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get(), effect);
+        }
+    }
+    private static void withEffect(Enchantment.Builder builder, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>> componentType, SlotBasedEnchantmentAttributeEffect effect) {
         builder.getEffectsList(componentType).add(effect);
-        return builder;
     }
 
     private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder, Consumer<Enchantment.Builder> builderConsumer) {

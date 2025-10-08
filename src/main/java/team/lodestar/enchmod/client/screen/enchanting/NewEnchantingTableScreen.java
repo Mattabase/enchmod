@@ -1,8 +1,10 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -117,6 +119,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         var lapisSlot = menu.getLapisSlot();
         boolean hasItem = itemSlot.hasItem();
         boolean hasLapis = lapisSlot.hasItem();
+        var player = Minecraft.getInstance().player;
+        boolean isCreative = player != null && player.isCreative();
 
         lapisSlot.setActive(hasItem);
 
@@ -135,7 +139,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         upgradeButton.setX(leftPos + 7 + capacity * 18);
 
-        rerollButton.visible = rerollButton.active = hasLapis && hasItem;
+        rerollButton.visible = rerollButton.active = (hasLapis || isCreative) && hasItem;
 
         enchantmentBelt.tick();
         cursedBelt.tick();

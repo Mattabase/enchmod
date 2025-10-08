@@ -22,7 +22,7 @@ public class GrowthHandler {
         if (!(arrow.getOwner() instanceof Player player)) return;
 
         ItemStack bow = player.getMainHandItem();
-        int growthLevel = (int) createEffectActivator(ModEnchantmentComponents.GROWTH.get(), level)
+        int growthLevel = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_STRENGTH.get(), level)
                 .setItemContext(bow)
                 .countValue(bow, player);
 
@@ -44,7 +44,7 @@ public class GrowthHandler {
         Vec3 lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
         Vec3 currentPos = arrow.position();
         double dist = currentPos.distanceTo(lastPos);
-        data.growthDistance += dist;
+        data.growthDistance += dist * growth;
 
         int maxSteps = growth * 5;
         int steps = Math.min((int)(data.growthDistance / 8), maxSteps);

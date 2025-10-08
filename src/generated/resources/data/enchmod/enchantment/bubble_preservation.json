@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.bubble_preservation"
   },
   "effects": {
-    "enchmod:drop_spawned": [
+    "enchmod:on_drop_spawned": [
       {
         "effect": {
           "type": "enchmod:put_item_in_bubble",

@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.spin_attack"
   },
   "effects": {
-    "enchmod:direct_hit": [
+    "enchmod:on_direct_hit": [
       {
         "affected": "attacker",
         "effect": {

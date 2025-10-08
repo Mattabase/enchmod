@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -14,7 +13,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffect;
 import net.minecraft.world.phys.Vec3;
@@ -44,7 +42,7 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
         var stack = event.getItemStack();
         EnchantmentHelper.runIterationOnItem(stack, (holder, level) -> {
             Enchantment enchantment = holder.value();
-            enchantment.getEffects(ModEnchantmentComponents.ATTRIBUTES.get()).forEach((effect) -> {
+            enchantment.getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach((effect) -> {
                 EquipmentSlot equipmentSlot = stack.getEquipmentSlot();
                 if (equipmentSlot == null) {
                     if (stack.getItem() instanceof ArmorItem armorItem) {

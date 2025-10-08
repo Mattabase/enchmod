@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.grudge"
   },
   "effects": {
-    "enchmod:grudge_damage": [
+    "enchmod:grudge_strength": [
       {
         "effect": {
           "type": "minecraft:add",

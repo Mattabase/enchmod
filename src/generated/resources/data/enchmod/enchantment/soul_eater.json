@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.soul_eater"
   },
   "effects": {
-    "enchmod:kill": [
+    "enchmod:on_kill": [
       {
         "affected": "victim",
         "effect": {

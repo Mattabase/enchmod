@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.frenzy"
   },
   "effects": {
-    "enchmod:critical_hit": [
+    "enchmod:on_critical_hit": [
       {
         "affected": "attacker",
         "effect": {

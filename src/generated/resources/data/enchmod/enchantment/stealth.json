@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.stealth"
   },
   "effects": {
-    "minecraft:attributes": [
+    "enchmod:slot_bound_attributes": [
       {
         "amount": {
           "type": "minecraft:linear",

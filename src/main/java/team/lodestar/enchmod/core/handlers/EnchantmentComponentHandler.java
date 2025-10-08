@@ -1,7 +1,6 @@
 package team.lodestar.enchmod.core.handlers;
 
 import com.mojang.datafixers.util.*;
-import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.damagesource.*;
@@ -22,7 +21,6 @@ import org.apache.commons.lang3.mutable.*;
 import team.lodestar.enchmod.registry.enchant.*;
 
 import java.util.*;
-import java.util.function.*;
 
 public class EnchantmentComponentHandler {
 
@@ -105,27 +103,27 @@ public class EnchantmentComponentHandler {
             if (weapon.isEmpty() || attacker == null) {
                 return;
             }
-            createTargetedEffectActivator(ModEnchantmentComponents.KILL.get(), level)
+            createTargetedEffectActivator(ModEnchantmentComponents.ON_KILL.get(), level)
                     .setDamageContext(level, target, damageSource)
                     .triggerEntityEffects(weapon, attacker, target);
         }
     }
     public static void handleDirectHit(Player attacker, Entity target, ItemStack weapon, DamageSource damageSource) {
         if (attacker.level() instanceof ServerLevel level) {
-            createTargetedEffectActivator(ModEnchantmentComponents.DIRECT_HIT.get(), level)
+            createTargetedEffectActivator(ModEnchantmentComponents.ON_DIRECT_HIT.get(), level)
                     .setDamageContext(level, target, damageSource)
                     .triggerEntityEffects(weapon, attacker, target);
         }
     }
 
     public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
-        createEffectActivator(ModEnchantmentComponents.DROP_SPAWNED.get(), level)
+        createEffectActivator(ModEnchantmentComponents.ON_DROP_SPAWNED.get(), level)
                 .setEntityContext(level, itemEntity)
                 .triggerEntityEffects(tool, owner, itemEntity);
     }
 
     public static void onCrit(ServerLevel level, LivingEntity attacker, Entity target, DamageSource source, ItemStack weapon) {
-        createTargetedEffectActivator(ModEnchantmentComponents.CRITICAL_HIT.get(), level)
+        createTargetedEffectActivator(ModEnchantmentComponents.ON_CRITICAL_HIT.get(), level)
                 .setDamageContext(level, target, source)
                 .triggerEntityEffects(weapon, attacker, target);
 

@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 public class ModEnchantmentComponents {
     public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MOD_ID);
 
-    public static final Supplier<DataComponentType<List<SlotBasedEnchantmentAttributeEffect>>> ATTRIBUTES = ENCHANTMENT_COMPONENTS.register("attributes",
+    public static final Supplier<DataComponentType<List<SlotBasedEnchantmentAttributeEffect>>> SLOT_BOUND_ATTRIBUTES = ENCHANTMENT_COMPONENTS.register("slot_bound_attributes",
             () -> (DataComponentType.<List<SlotBasedEnchantmentAttributeEffect>>builder()
                     .persistent(SlotBasedEnchantmentAttributeEffect.CODEC.codec().listOf())
                     .build()));
@@ -24,19 +24,19 @@ public class ModEnchantmentComponents {
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH = ENCHANTMENT_COMPONENTS.register("growth",
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_STRENGTH = ENCHANTMENT_COMPONENTS.register("growth_strength",
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_DAMAGE = ENCHANTMENT_COMPONENTS.register("grudge_damage",
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_STRENGTH = ENCHANTMENT_COMPONENTS.register("grudge_strength",
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_BOOST_DURATION = ENCHANTMENT_COMPONENTS.register("wind_up_boost_duration",
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_DURATION = ENCHANTMENT_COMPONENTS.register("wind_up_duration",
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_BOOST_COOLDOWN = ENCHANTMENT_COMPONENTS.register("wind_up_boost_cooldown",
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN = ENCHANTMENT_COMPONENTS.register("wind_up_cooldown",
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
                     .build()));
@@ -45,19 +45,19 @@ public class ModEnchantmentComponents {
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> DROP_SPAWNED = ENCHANTMENT_COMPONENTS.register("drop_spawned",
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_DROP_SPAWNED = ENCHANTMENT_COMPONENTS.register("on_drop_spawned",
             () -> (DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
                     .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> CRITICAL_HIT = ENCHANTMENT_COMPONENTS.register("critical_hit",
+    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_CRITICAL_HIT = ENCHANTMENT_COMPONENTS.register("on_critical_hit",
             () -> (DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
                     .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> DIRECT_HIT = ENCHANTMENT_COMPONENTS.register("direct_hit",
+    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_DIRECT_HIT = ENCHANTMENT_COMPONENTS.register("on_direct_hit",
             () -> (DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
                     .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
                     .build()));
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> KILL = ENCHANTMENT_COMPONENTS.register("kill",
+    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL = ENCHANTMENT_COMPONENTS.register("on_kill",
             () -> (DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
                     .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
                     .build()));

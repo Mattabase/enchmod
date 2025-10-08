@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
@@ -10,30 +9,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.chunk.ChunkSource;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
-import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-import team.lodestar.lodestone.helpers.EntityHelper;
-import team.lodestar.lodestone.registry.common.particle.LodestoneParticleTypes;
-import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
-import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
-import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
-import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
-import team.lodestar.lodestone.systems.particle.world.behaviors.BillboardParticleBehavior;
-
-import java.awt.*;
-import java.util.UUID;
 
 import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
 
@@ -74,16 +53,15 @@ public class GrudgeHandler {
             if (event.getEntity() instanceof LivingEntity target) {
                 DamageSource damageSource = event.getSource();
                 if (damageSource.getEntity() instanceof LivingEntity attacker) {
-                    MobEffectInstance grudgeEffect = target.getEffect(ModMobEffectTypes.GRUDGE);
+                    var grudgeEffect = target.getEffect(ModMobEffectTypes.GRUDGE);
                     if (grudgeEffect != null) {
-                        ItemStack weapon = damageSource.getWeaponItem();
-                        float multiplier = createEffectActivator(ModEnchantmentComponents.GRUDGE_DAMAGE.get(), serverLevel)
+                        var weapon = damageSource.getWeaponItem();
+                        float multiplier = createEffectActivator(ModEnchantmentComponents.GRUDGE_STRENGTH.get(), serverLevel)
                                 .setItemContext(weapon)
                                 .countValue(weapon, attacker);
                         int grudgeStacks = grudgeEffect.getAmplifier() + 1;
                         float grudgeDamage = Math.min(grudgeStacks, 5) * 0.5f + Math.max(grudgeStacks - 5, 0) * 0.25f;
                         event.setNewDamage(event.getNewDamage() + (multiplier * grudgeDamage));
-                        EnchMod.LOGGER.info("Damage applied: {} ", event.getNewDamage());
                     }
                 }
             }

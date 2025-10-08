@@ -61,7 +61,7 @@ public class WindUpHandler {
 
     public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType) {
         if (isWindUpReady(level, entity, stack)) {
-            float boostDuration = createEffectActivator(ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(), level)
+            float boostDuration = createEffectActivator(ModEnchantmentComponents.WIND_UP_DURATION.get(), level)
                     .setItemContext(stack)
                     .countValue(stack, entity);
             int boostTime = Mth.ceil(boostDuration * 20);
@@ -82,7 +82,7 @@ public class WindUpHandler {
         if (data == null) {
             return false;
         }
-        float boostCooldown = createEffectActivator(ModEnchantmentComponents.WIND_UP_BOOST_COOLDOWN.get(), level)
+        float boostCooldown = createEffectActivator(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), level)
                 .setItemContext(stack)
                 .countValue(stack, entity);
         if (boostCooldown > 0) {
@@ -108,10 +108,10 @@ public class WindUpHandler {
     }
 
     public static boolean hasWindUpData(ServerLevel level, Entity entity, ItemStack stack) {
-        float boostCooldown = createEffectActivator(ModEnchantmentComponents.WIND_UP_BOOST_COOLDOWN.get(), level)
+        float boostCooldown = createEffectActivator(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), level)
                 .setItemContext(stack)
                 .countValue(stack, entity);
-        float boostDuration = createEffectActivator(ModEnchantmentComponents.WIND_UP_BOOST_DURATION.get(), level)
+        float boostDuration = createEffectActivator(ModEnchantmentComponents.WIND_UP_DURATION.get(), level)
                 .setItemContext(stack)
                 .countValue(stack, entity);
         return boostCooldown > 0 && boostDuration > 0;
