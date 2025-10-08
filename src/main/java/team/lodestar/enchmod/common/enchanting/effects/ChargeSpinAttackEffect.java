@@ -19,7 +19,7 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 public record ChargeSpinAttackEffect(LevelBasedValue power) implements EnchantmentEntityEffect {
 
     public static final MapCodec<ChargeSpinAttackEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("power").forGetter(ChargeSpinAttackEffect::power)
+            LevelBasedValue.CODEC.fieldOf("recoilStrength").forGetter(ChargeSpinAttackEffect::power)
     ).apply(obj, ChargeSpinAttackEffect::new));
 
     @Override

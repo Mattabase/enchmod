@@ -18,6 +18,5 @@ public class ModMobEffectTypes {
     public static final DeferredHolder<MobEffect, MobEffect> TOOL_WIND_UP = EFFECT_TYPES.register("tool_wind_up", ToolWindUpEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> WEAPON_WIND_UP = EFFECT_TYPES.register("weapon_wind_up", WeaponWindUpEffect::new);
 
-
     public static final DeferredHolder<MobEffect, MobEffect> PETRIFYING_GAZE = EFFECT_TYPES.register("petrifying_gaze", PetrifyingGazeEffect::new);
 }

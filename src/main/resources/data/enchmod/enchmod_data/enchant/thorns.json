@@ -1,5 +1,5 @@
 {
   "enchantment" : "minecraft:thorns",
-  "size" : "medium",
+  "shape" :  "medium",
   "texture" : "enchmod:enchant/thorns"
 }

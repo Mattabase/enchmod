@@ -7,7 +7,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
-import team.lodestar.enchmod.common.network.effects.RecoilPulseParticleEffect;
+import team.lodestar.enchmod.common.network.effects.pulse.RecoilPulseParticleEffect;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.*;
 
@@ -16,14 +16,6 @@ import java.awt.*;
 import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
 
 public class RecoilHandler {
-
-    public static void spawnParticle(ServerLevel level, LivingEntity entity, Vec3 velocity, float alpha, float power) {
-        ModParticleEffectTypes.RECOIL_PULSE.createEffect(entity)
-                .at(entity.getEyePosition())
-                .color(Color.WHITE)
-                .customData(new RecoilPulseParticleEffect.RecoilRingParticleEffectData(velocity, alpha, power))
-                .spawn(level);
-    }
 
     public static void handleRecoil(ArrowLooseEvent event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
@@ -57,7 +49,17 @@ public class RecoilHandler {
             entity.push(xPush, yPush, zPush);
             entity.hurtMarked = true;
 
-            spawnParticle(level, entity, new Vec3( xPush * (-0.5f), yPush * (-0.5f), zPush * (-0.5f)), entity.onGround() ? 0.25f : 0.5f, recoilValue);
+            var particleDirection = new Vec3(xPush * (-0.5f), yPush * (-0.5f), zPush * (-0.5f));
+            float particleAlpha = entity.onGround() ? 0.25f : 0.5f;
+            spawnParticle(level, entity, particleDirection, particleAlpha, recoilValue);
         }
+    }
+
+    public static void spawnParticle(ServerLevel level, LivingEntity entity, Vec3 velocity, float alpha, float power) {
+        ModParticleEffectTypes.RECOIL_PULSE.createEffect(entity)
+                .at(entity.getEyePosition())
+                .color(Color.WHITE)
+                .customData(new RecoilPulseParticleEffect.RecoilPulseParticleEffectData(velocity, alpha, power))
+                .spawn(level);
     }
 }

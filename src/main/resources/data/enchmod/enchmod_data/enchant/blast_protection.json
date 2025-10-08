@@ -1,5 +1,5 @@
 {
   "enchantment" : "minecraft:blast_protection",
-  "size" : "medium",
+  "shape" :  "medium",
   "texture" : "enchmod:enchant/blast_protection"
 }

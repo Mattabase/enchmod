@@ -1,5 +1,5 @@
 {
   "enchantment" : "enchmod:reach",
-  "size" : "medium",
+  "shape" :  "medium",
   "texture" : "enchmod:enchant/reach"
 }

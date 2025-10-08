@@ -25,7 +25,6 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
     private static final ResourceLocation ENCHANT_SLOT_DISABLED_TEXTURE = EnchMod.path("enchant_slot_disabled");
     private static final ResourceLocation ENCHANT_SLOT_EMPTY_TEXTURE = EnchMod.path("enchant_slot_empty");
-    private static final ResourceLocation BRICK_INSERT_CURSOR = EnchMod.path("brick_insert_cursor");
 
     private final boolean isCursed;
 
@@ -57,12 +56,11 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         }
         super.renderWidget(guiGraphics, pMouseX, pMouseY, partial);
         GL11.glDisable(GL_SCISSOR_TEST);
-        renderInsertionCursor(guiGraphics, pMouseX, pMouseY, scroll);
     }
 
 
     @Override
-    public List<Optional<StoredEnchantmentBrick>> getStoredEnchantmentBricks() {
+    public List<Optional<EnchantmentBrickStorage>> getStoredEnchantmentBricks() {
         var stack = screen.getMenu().getEnchantItemSlot().getItem();
         var bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
         var belt = (isCursed ? bricks.cursedBelt() : bricks.enchantmentBelt());
@@ -75,7 +73,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     }
 
     @Override
-    public int getFocusedSlotIndex(int mouseX, int mouseY) {
+    public int getFocusedSlot(int mouseX, int mouseY) {
         if (!this.isHoveredOrFocused()) {
             return -1;
         }
@@ -92,29 +90,47 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
     @Override
     public boolean canInsertBrick(int slot, EnchantmentBrick brick) {
-        int width = brick.shapeType().getWidthInSlots();
+        int width = brick.shape().getWidthInSlots();
 
         List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
 
-        if (slot < 0 || getBrickIndexFromSlot(slot) != -1) {
+        if (slot < 0) {
+            return false;
+        }
+        int insertionIndex = getBrickIndexFromSlot(slot);
+        if (insertionIndex != screen.heldBrickSlot && insertionIndex != -1) {
             return false;
         }
 
-        final ItemStack stack = screen.heldItem;
+        ItemStack stack = screen.heldItem;
         Holder<Enchantment> enchantment = brick.enchantment();
-        if (stack.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel()) {
+        int enchantmentLevel = stack.getEnchantmentLevel(enchantment);
+        if (screen.heldBrickLocation == getBrickLocation()) {
+            //When reorganizing a brick in the belt, we subtract one from the perceived enchantment level as if the enchantment was temporarily removed
+            enchantmentLevel--;
+        }
+
+        if (enchantmentLevel >= enchantment.value().getMaxLevel()) {
             return false;
         }
-        if (!EnchantRollProvider.canBeApplied(screen.getMenu().getRegistryAccess(), screen.heldItem, brick.enchantment())) {
+        if (!EnchantRollProvider.canBeApplied(screen.getMenu().getRegistryAccess(), stack, enchantment)) {
             return false;
         }
 
         boolean canInsert = true;
-        int slotCount = Math.max(enchantmentBricks.size(), EnchantmentBrickDataComponent.MAX_SLOTS);
+        var bricks = screen.heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        int capacity = bricks.enchantmentBelt().getCapacity();
         for (int i = slot; i < slot + width; i++) {
-            if (i >= slotCount || (i < enchantmentBricks.size() && enchantmentBricks.get(i).isPresent())) {
+            if (i > capacity-1) {
                 canInsert = false;
                 break;
+            }
+            if (i < enchantmentBricks.size()) {
+                Optional<EnchantmentBrick> otherBrick = enchantmentBricks.get(i);
+                if (otherBrick.isPresent() && screen.heldBrick != otherBrick.get()) {
+                    canInsert = false;
+                    break;
+                }
             }
         }
         return canInsert;
@@ -143,7 +159,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         if (enchantmentBricks.isEmpty()) {
             return 0;
         }
-        int lastBrickSlots = enchantmentBricks.getLast().map(brick -> brick.shapeType().getWidthInSlots()).orElse(1);
+        int lastBrickSlots = enchantmentBricks.getLast().map(brick -> brick.shape().getWidthInSlots()).orElse(1);
         int fullWidth = (enchantmentBricks.size() - 1 + lastBrickSlots) * 18;
         return (int) (scrollFac * Math.max(fullWidth - getWidth(), 0));
     }
@@ -151,16 +167,5 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     public void tick() {
         prevSmoothScrollFac = smoothScrollFac;
         smoothScrollFac = Mth.lerp(0.5f, smoothScrollFac, scrollFac);
-    }
-
-    public void renderInsertionCursor(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, int scroll) {
-        int insertionIndex = getInsertionIndex(pMouseX, pMouseY);
-        if (insertionIndex == -1) {
-            return;
-        }
-        if (isHoveredOrFocused() && screen.heldBrick != null) {
-            int cursorOffset = insertionIndex * 18;
-            guiGraphics.blitSprite(BRICK_INSERT_CURSOR, getX() + cursorOffset - scroll, getY() - 7, 32, 32);
-        }
     }
 }

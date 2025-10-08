@@ -62,7 +62,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
         add("enchantment.enchmod.stealth", "Stealth");
         add("enchantment.enchmod.stealth.desc", "Enemy aggression range is hindered.");
-        add("enchantment.enchmod.stealth.subtext", "Hide your presence.");
+        add("enchantment.enchmod.stealth.subtext", "Shadows conceal you.");
 
         add("enchantment.enchmod.shrink", "Shrink");
         add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
@@ -188,7 +188,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.efficiency.subtext", "Swiftier swinging.");
         add("enchantment.minecraft.silk_touch.subtext", "Extract and preserve.");
         add("enchantment.minecraft.unbreaking.subtext", "Maintenance.");
-        add("enchantment.minecraft.power.subtext", "Sharper arrows.");
+        add("enchantment.minecraft.recoilStrength.subtext", "Sharper arrows.");
         add("enchantment.minecraft.infinity.subtext", "Fills the empty quiver.");
         add("enchantment.minecraft.lure.subtext", "Magic bait.");
         add("enchantment.minecraft.loyalty.subtext", "Bound by chain.");
@@ -198,7 +198,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.multishot.subtext", "The more, the merrier.");
         add("enchantment.minecraft.quick_charge.subtext", "A lighter string.");
         add("enchantment.minecraft.piercing.subtext", "Going through.");
-        add("enchantment.minecraft.density.subtext", "Exponential power.");
+        add("enchantment.minecraft.density.subtext", "Exponential recoilStrength.");
         add("enchantment.minecraft.breach.subtext", "Shatter defences.");
         add("enchantment.minecraft.wind_burst.subtext", "Lift-off!");
         add("enchantment.minecraft.mending.subtext", "Gradual reinforcement.");

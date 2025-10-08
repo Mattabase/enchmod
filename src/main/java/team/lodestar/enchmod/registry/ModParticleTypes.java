@@ -20,11 +20,11 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RICOCHET_BOUNCE = PARTICLES.register("ricochet_bounce", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SPIN_ATTACK = PARTICLES.register("spin_attack", LodestoneWorldParticleType::new);
 
-    public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit", false);
-    public static DeferredHolder<ParticleType<?>, SimpleParticleType> INFINITY_CRIT = register("infinity_crit", false);
+    public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit");
+    public static DeferredHolder<ParticleType<?>, SimpleParticleType> INFINITY_CRIT = register("infinity_crit");
 
-    private static DeferredHolder<ParticleType<?>, SimpleParticleType> register(String key, boolean overrideLimiter) {
-        return PARTICLES.register(key, ()->new SimpleParticleType(overrideLimiter));
+    private static DeferredHolder<ParticleType<?>, SimpleParticleType> register(String key) {
+        return PARTICLES.register(key, ()->new SimpleParticleType(false));
     }
 
     public static class ClientOnly {

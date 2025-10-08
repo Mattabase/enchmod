@@ -21,7 +21,6 @@ import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
-import java.util.logging.Logger;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
@@ -144,8 +143,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         var oldHeldItem = heldItem;
         heldItem = menu.getEnchantItemSlot().getItem();
         if (heldItem != oldHeldItem) {
-            enchantmentBelt.updateBricks();
-            cursedBelt.updateBricks();
+            enchantmentBelt.updateBricksFromItem();
+            cursedBelt.updateBricksFromItem();
         }
     }
 
@@ -232,14 +231,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay, boolean hasTooltip, int pMouseX, int pMouseY) {
         boolean canGrabBrick = heldBrick == null;
-        int width = brick.shapeType().getWidthInPixels();
+        int width = brick.shape().getWidthInPixels();
 
         guiGraphics.blitSprite(brick.icon(), x, y, width, 16);
         if (hasOverlay) {
             if (hasTooltip && canGrabBrick) {
                 renderTooltip(guiGraphics, brick, pMouseX, pMouseY);
             }
-            guiGraphics.blitSprite(brick.shapeType().getHighlightTexture(), x, y, width, 16);
+            guiGraphics.blitSprite(brick.shape().getHighlightTexture(), x, y, width, 16);
         }
     }
 

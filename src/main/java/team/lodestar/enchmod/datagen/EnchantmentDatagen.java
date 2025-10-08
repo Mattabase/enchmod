@@ -118,7 +118,7 @@ public class EnchantmentDatagen {
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.reach"),
                                 Attributes.BLOCK_INTERACTION_RANGE,
-                                LevelBasedValue.perLevel(1F),
+                                LevelBasedValue.perLevel(0.5f),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
@@ -207,7 +207,7 @@ public class EnchantmentDatagen {
                                 new EnchantmentAttributeEffect(
                                         EnchMod.path("enchantment.shrink.scale"),
                                         Attributes.SCALE,
-                                        LevelBasedValue.perLevel(-0.0625F),
+                                        LevelBasedValue.perLevel(-0.06F),
                                         AttributeModifier.Operation.ADD_VALUE
                                 )
                         )
@@ -216,7 +216,7 @@ public class EnchantmentDatagen {
                                 new EnchantmentAttributeEffect(
                                         EnchMod.path("enchantment.shrink.max_health"),
                                         Attributes.MAX_HEALTH,
-                                        LevelBasedValue.perLevel(-0.0625F),
+                                        LevelBasedValue.perLevel(-0.03F),
                                         AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                                 )
                         )
@@ -225,8 +225,8 @@ public class EnchantmentDatagen {
                                 new EnchantmentAttributeEffect(
                                         EnchMod.path("enchantment.shrink.reach"),
                                         Attributes.BLOCK_INTERACTION_RANGE,
-                                        LevelBasedValue.perLevel(-0.1875F),
-                                        AttributeModifier.Operation.ADD_VALUE
+                                        LevelBasedValue.perLevel(-0.03F),
+                                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                                 )
                         )
         );
@@ -234,24 +234,25 @@ public class EnchantmentDatagen {
                 context,
                 ModEnchantmentKeys.PETRIFYING_GAZE,
                 Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.PETRIFYING_GAZE_ENCHANTABLE),
-                                        5,
-                                        2,
-                                        Enchantment.dynamicCost(10, 8),
-                                        Enchantment.dynamicCost(18, 8),
-                                        2,
-                                        EquipmentSlotGroup.ARMOR
-                                )
+                        Enchantment.definition(
+                                items.getOrThrow(ModTags.ItemTags.PETRIFYING_GAZE_ENCHANTABLE),
+                                5,
+                                2,
+                                Enchantment.dynamicCost(10, 8),
+                                Enchantment.dynamicCost(18, 8),
+                                2,
+                                EquipmentSlotGroup.ARMOR
                         )
-                        .withEffect(EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.petrifying_gaze"),
-                                        ModAttributeTypes.PETRIFYING_GAZE,
-                                        LevelBasedValue.perLevel(0.2F),
-                                        AttributeModifier.Operation.ADD_VALUE
-                                )
-                        ));
+                ),
+                b -> withEffect(b, ModEnchantmentComponents.ATTRIBUTES.get(),
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.petrifying_gaze"),
+                                ModAttributeTypes.PETRIFYING_GAZE,
+                                LevelBasedValue.perLevel(0.5f),
+                                AttributeModifier.Operation.ADD_VALUE
+                        )
+                )
+        );
 
         register(
                 context,
@@ -345,7 +346,7 @@ public class EnchantmentDatagen {
                                 Enchantment.definition(
                                         items.getOrThrow(ModTags.ItemTags.SPIN_ATTACK_ENCHANTABLE),
                                         2,
-                                        3,
+                                        2,
                                         Enchantment.dynamicCost(5, 9),
                                         Enchantment.dynamicCost(20, 9),
                                         4,
@@ -356,7 +357,7 @@ public class EnchantmentDatagen {
                                 ModEnchantmentComponents.DIRECT_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
                                 EnchantmentTarget.ATTACKER,
-                                new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.0f))
+                                new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.5f))
                         )
         );
         register(
@@ -703,7 +704,7 @@ public class EnchantmentDatagen {
                                 )
                         )
         );
-    
+
         //Max level reduced by 2, Stat bonus unchanged
         register(
                 context,
@@ -794,16 +795,16 @@ public class EnchantmentDatagen {
                 context,
                 INFINITY,
                 Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
-                                        1,
-                                        1,
-                                        Enchantment.constantCost(20),
-                                        Enchantment.constantCost(50),
-                                        8,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
+                        Enchantment.definition(
+                                items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
+                                1,
+                                1,
+                                Enchantment.constantCost(20),
+                                Enchantment.constantCost(50),
+                                8,
+                                EquipmentSlotGroup.MAINHAND
                         )
+                )
         );
 
         //Max level set to 5, spread reduced
@@ -917,6 +918,7 @@ public class EnchantmentDatagen {
                         )
         );
     }
+
     private static Enchantment.Builder withEffect(Enchantment.Builder builder, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>> componentType, SlotBasedEnchantmentAttributeEffect effect) {
         builder.getEffectsList(componentType).add(effect);
         return builder;

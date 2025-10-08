@@ -17,10 +17,7 @@ import java.util.*;
 
 public class EnchantmentBookWidget extends BrickHolderWidget {
 
-    private static final ResourceLocation BOOK_CLOSED_TEXTURE = EnchMod.path("book_closed");
-    private static final ResourceLocation BOOK_OPEN_TEXTURE = EnchMod.path("book_open");
     private static final RandomSource RANDOM = RandomSource.create();
-    private static final RandomSource SCRIBLE_RANDOM = RandomSource.create();
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
     private final List<BookDecal> decals = new ArrayList<>();
@@ -39,7 +36,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
             Arrays.fill(booleans, false);
         }
         decals.clear();
-        updateBricks();
+        updateBricksFromItem();
         fillWithScribbles(scribbleSeed);
     }
 
@@ -48,8 +45,8 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     @Override
-    public List<Optional<StoredEnchantmentBrick>> getStoredEnchantmentBricks() {
-        return bricks.stream().map(o -> o.map(StoredEnchantmentBrick::new)).toList();
+    public List<Optional<EnchantmentBrickStorage>> getStoredEnchantmentBricks() {
+        return bricks.stream().map(o -> o.map(EnchantmentBrickStorage::new)).toList();
     }
 
     @Override
@@ -64,7 +61,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     @Override
-    public int getFocusedSlotIndex(int mouseX, int mouseY) {
+    public int getFocusedSlot(int mouseX, int mouseY) {
         int localX = mouseX - (getX() + 6);
         int localY = mouseY - (getY() + 6);
 
@@ -101,9 +98,13 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
     @Override
     public boolean canInsertBrick(int slot, EnchantmentBrick brick) {
-        int width = brick.shapeType().getWidthInSlots();
+        int width = brick.shape().getWidthInSlots();
 
-        if (slot < 0 || slot >= 18 || getBrickIndexFromSlot(slot) != -1) {
+        if (slot < 0 || slot >= 18) {
+            return false;
+        }
+        int insertionIndex = getBrickIndexFromSlot(slot);
+        if (insertionIndex != screen.heldBrickSlot && insertionIndex != -1) {
             return false;
         }
         int row = slot / 3;
@@ -115,7 +116,12 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
         boolean canInsert = true;
         for (int i = slot; i < slot + width; i++) {
-            if (i >= 18 || enchantmentBricks.get(i).isPresent() || row != i / 3) {
+            if (i >= 18 || row != i/3) {
+                canInsert = false;
+                break;
+            }
+            Optional<EnchantmentBrick> optional = enchantmentBricks.get(i);
+            if (optional.isPresent() && !optional.get().equals(screen.heldBrick)) {
                 canInsert = false;
                 break;
             }

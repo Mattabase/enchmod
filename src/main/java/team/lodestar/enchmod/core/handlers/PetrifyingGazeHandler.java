@@ -2,6 +2,8 @@ package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -15,79 +17,59 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.network.effects.pulse.PulseParticleEffect;
+import team.lodestar.enchmod.common.network.effects.pulse.RecoilPulseParticleEffect;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.lodestone.systems.easing.Easing;
+import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import javax.annotation.Nullable;
+import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 public class PetrifyingGazeHandler {
-    public static void handleGaze(EntityTickEvent event) {
-        Entity entity = event.getEntity();
-        if (entity instanceof LivingEntity lv) {
-            double gaze = lv.getAttributeValue(ModAttributeTypes.PETRIFYING_GAZE);
-            if (gaze > 0) {
-                //EnchMod.LOGGER.info("Petrifying Gaze active for entity: {}", entity.getName().getString());
-//                HitResult hitResult = rayCastForEntity(lv, 10);
-//                if (hitResult instanceof EntityHitResult entityHit) {
-//                    Entity target = entityHit.getEntity();
-//                    if (target instanceof LivingEntity livingTarget && livingTarget != lv) {
-//                        EnchMod.LOGGER.info("Petrifying gaze hit entity: {}", target.getName().getString());
-//                        livingTarget.addEffect(new MobEffectInstance(MobEffects.GLOWING, 10, 1));
-//                    }
-//                }
 
-                HitResult hitResult = raycastForEntity(lv.level(), lv, 10, true);
-                if (hitResult instanceof EntityHitResult entityHit) {
-                    Entity target = entityHit.getEntity();
-                    if (target instanceof LivingEntity livingTarget && livingTarget != lv) {
-                        EnchMod.LOGGER.info("Petrifying gaze hit entity: {}", target.getName().getString());
-                        livingTarget.addEffect(new MobEffectInstance(MobEffects.GLOWING, 10, 1));
-                        livingTarget.addEffect(new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, 10, 1));
-                        // Optionally, you can apply more effects or logic here
+    public static void handleGaze(EntityTickEvent event) {
+        var entity = event.getEntity();
+        if (entity.level() instanceof ServerLevel level) {
+            if (entity instanceof LivingEntity theLooker) {
+                double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFYING_GAZE);
+                if (gaze > 0) {
+                    var hitResult = raycastForEntity(theLooker.level(), theLooker, 10, true);
+                    if (hitResult instanceof EntityHitResult entityHit) {
+                        if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
+                            int amplifier = Mth.floor(gaze * 2 - 1);
+                            int duration = Mth.floor(gaze * 20);
+                            boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
+                            if (!hasEffect || theLooker.level().getGameTime() % 14L == 0) {
+                                spawnParticle(level, theLooker, target, gaze, hasEffect);
+                            }
+                            target.addEffect(new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier));
+                        }
                     }
                 }
             }
         }
     }
 
-    private static HitResult rayCastForEntity(LivingEntity user, double distance) {
-        Vec3 startPos = user.getEyePosition();
-        Vec3 endPos = user.getViewVector(1.0F).normalize().scale(distance).add(startPos);
-        ClipContext context = new ClipContext(
-                startPos,
-                endPos,
-                ClipContext.Block.COLLIDER,
-                ClipContext.Fluid.NONE,
-                user
-        );
-        BlockHitResult result = user.level().clip(context);
-        AABB aabb = user.getBoundingBox().expandTowards(endPos.subtract(startPos));
-
-        Comparator<HitResult> comparator = Comparator.comparingDouble(hit -> hit.getLocation().distanceToSqr(startPos));
-        AbstractQueue<HitResult> hits = new PriorityQueue<>(comparator);
-        List<Entity> entities = user.level().getEntities(user, aabb, e -> e.isAlive() && e.isPickable());
-
-        float infl = 0.0f;
-        for (Entity entity : entities) {
-            Vec3 pos = entity.getBoundingBox().inflate(infl).clip(startPos, endPos).orElse(null);
-            if (pos != null) {
-                hits.add(new EntityHitResult(entity, pos));
-            }
-        }
-
-        if (!hits.isEmpty()) {
-            HitResult hit = hits.poll();
-            if (hit instanceof EntityHitResult entityHit) {
-                return entityHit;
-            }
-        }
-
-        if (result.getType() != HitResult.Type.MISS) {
-            return result;
-        }
-        return BlockHitResult.miss(endPos, Direction.UP, BlockPos.containing(endPos));
+    public static void spawnParticle(ServerLevel level, LivingEntity theLooker, LivingEntity target, double gaze, boolean hasEffect) {
+        int lifetime = Mth.floor(8 * gaze);
+        float alpha = hasEffect ? 0.7f : 0.85f;
+        float scale = hasEffect ? 0.5f : 1.0f;
+        Vec3 direction = theLooker.getEyePosition().subtract(target.getEyePosition()).normalize();
+        var offset = direction.scale(0.5f);
+        var velocity = direction.scale(-0.025f);
+        ModParticleEffectTypes.PETRIFYING_PULSE.createEffect(target)
+                .at(target.getEyePosition().add(offset))
+                .color(ColorParticleData.create(new Color(18, 22, 44), new Color(1, 4, 8)).setEasing(Easing.SINE_OUT))
+                .customData(new PulseParticleEffect.PulseParticleEffectData(velocity, alpha, scale, lifetime))
+                .spawn(level);
     }
+
 
     public static HitResult raycastForEntity(Level level, Entity originEntity, float distance, boolean checkForBlocks) {
         Vec3 start = originEntity.getEyePosition();
@@ -126,8 +108,8 @@ public class PetrifyingGazeHandler {
         AABB eyeBB = AABB.ofSize(eyePos, 0.5, 0.5, 0.5);
         Vec3 hitPos = null;
         if (entity.isMultipartEntity()) {
-            for (PartEntity p : entity.getParts()) {
-                var hit = p.getBoundingBox().inflate(bbInflation).clip(start, end).orElse(null);
+            for (PartEntity<?> part : entity.getParts()) {
+                var hit = part.getBoundingBox().inflate(bbInflation).clip(start, end).orElse(null);
                 if (hit != null) {
                     hitPos = hit;
                     break;
@@ -143,7 +125,4 @@ public class PetrifyingGazeHandler {
             return BlockHitResult.miss(end, Direction.UP, BlockPos.containing(end));
 
     }
-
-
-
 }

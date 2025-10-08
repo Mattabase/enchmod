@@ -34,11 +34,13 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             screen.renderBrick(guiGraphics, b, pos.x, pos.y, focused, focused, mouseX, mouseY);
             return null;
         });
-        if (focusedBrick == -1 && screen.heldBrick != null) {
-            int focusedSlot = getFocusedSlotIndex(mouseX, mouseY);
-            if (canInsertBrick(focusedSlot, screen.heldBrick)) {
-                Vector2i pos = getSlotPosition(focusedSlot);
-                guiGraphics.blitSprite(screen.heldBrick.shapeType().getHighlightTexture(), pos.x, pos.y, screen.heldBrick.shapeType().getWidthInPixels(), 16);
+        if (screen.heldBrick != null) {
+            int focusedSlot = getFocusedSlot(mouseX, mouseY);
+            if (focusedBrick != focusedSlot) {
+                if (canInsertBrick(focusedSlot, screen.heldBrick)) {
+                    Vector2i pos = getSlotPosition(focusedSlot);
+                    guiGraphics.blitSprite(screen.heldBrick.shape().getHighlightTexture(), pos.x, pos.y, screen.heldBrick.shape().getWidthInPixels(), 16);
+                }
             }
         }
     }
@@ -51,7 +53,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         else if (screen.heldBrick == null) {
             return trySelectBrick((int) mouseX, (int) mouseY);
         } else {
-            return tryPutBrick((int) mouseX, (int) mouseY, screen.heldBrick);
+            return tryInsertBrick((int) mouseX, (int) mouseY, screen.heldBrick);
         }
         return false;
     }
@@ -60,11 +62,11 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     protected final void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
     }
 
-    protected abstract List<Optional<StoredEnchantmentBrick>> getStoredEnchantmentBricks();
+    protected abstract List<Optional<EnchantmentBrickStorage>> getStoredEnchantmentBricks();
 
     protected abstract Vector2i getSlotPosition(int index);
 
-    public abstract int getFocusedSlotIndex(int mouseX, int mouseY);
+    public abstract int getFocusedSlot(int mouseX, int mouseY);
 
     public abstract int getInsertionIndex(int mouseX, int mouseY);
 
@@ -77,7 +79,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     }
 
     public int getFocusedBrickIndex(int mouseX, int mouseY) {
-        return getBrickIndexFromSlot(getFocusedSlotIndex(mouseX, mouseY));
+        return getBrickIndexFromSlot(getFocusedSlot(mouseX, mouseY));
     }
 
     public int getBrickIndexFromSlot(int slot) {
@@ -94,7 +96,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         for (int i = slot; i >= 0 && requiredSize <= 3; i--) {
             Optional<EnchantmentBrick> brick = bricks.get(i);
             if (brick.isPresent()) {
-                int width = brick.get().shapeType().getWidthInSlots();
+                int width = brick.get().shape().getWidthInSlots();
                 if (width >= requiredSize) {
                     return i;
                 } else {
@@ -107,32 +109,39 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         return -1;
     }
 
-    public void updateBricks() {
+    /**
+     * Ensures parity between displayed bricks and the item's stored bricks
+     * Called after any change in data
+     */
+    public void updateBricksFromItem() {
         bricks.clear();
         var itemBricks = getStoredEnchantmentBricks();
         if (itemBricks.isEmpty()) {
             return;
         }
-        for (Optional<StoredEnchantmentBrick> entry : itemBricks) {
+        for (Optional<EnchantmentBrickStorage> entry : itemBricks) {
             if (entry.isEmpty()) {
                 bricks.add(Optional.empty());
                 continue;
             }
             var storedBrick = entry.get();
-            if (storedBrick.isInvalid()) {
+            if (storedBrick.isSlotExtension()) {
                 bricks.add(Optional.empty());
                 continue;
             }
             var enchantment = storedBrick.getEnchantment();
-            var curse = storedBrick.getCurse();
             if (enchantment.isPresent()) {
                 bricks.add(enchantment);
-            } else if (curse.isPresent()) {
-                // TODO: Add curse here
             }
         }
     }
 
+    /**
+     * Tries to grab a brick from the widget
+     * @param mouseX self-explanatory
+     * @param mouseY self-explanatory
+     * @return whether a brick was selected or not
+     */
     protected boolean trySelectBrick(int mouseX, int mouseY) {
         int index = getFocusedBrickIndex(mouseX, mouseY);
         if (index != -1) {
@@ -144,15 +153,26 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         return false;
     }
 
-    protected boolean tryPutBrick(int mouseX, int mouseY, EnchantmentBrick brick) {
-        int index = getFocusedSlotIndex(mouseX, mouseY);
+    /**
+     * Tries to insert the specified brick into the appropriate slot based on mouse coordinates
+     * @param mouseX self-explanatory
+     * @param mouseY self-explanatory
+     * @param brick The brick to insert
+     * @return whether a brick was inserted or not
+     */
+    protected boolean tryInsertBrick(int mouseX, int mouseY, EnchantmentBrick brick) {
+        int index = getFocusedSlot(mouseX, mouseY);
         if (index != -1 && canInsertBrick(index, brick)) {
-            putBrick(index, brick);
+            insertBrick(index, brick);
             return true;
         }
         return false;
     }
 
+    /**
+     * Selects a brick from the given brick index
+     * @param index The index of the brick
+     */
     protected void selectBrick(int index) {
         if (index >= 0 && index < getEnchantmentBricks().size()) {
             selectedBrick = index;
@@ -162,17 +182,20 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         }
     }
 
-    protected void deselectBrick() {
-        if (screen.heldBrick != null && selectedBrick != -1) {
-            selectedBrick = -1;
-            screen.heldBrick = null;
-            screen.heldBrickSlot = -1;
-            screen.heldBrickLocation = null;
-        }
+    /**
+     * Inserts a brick into the given brick index
+     * @param index The index to insert the brick at
+     * @param brick The brick to insert
+     */
+    protected void insertBrick(int index, EnchantmentBrick brick) {
+        screen.moveBrick(brick, screen.heldBrickSlot, screen.heldBrickLocation, index, getBrickLocation());
+        deselectBrick();
     }
 
-    protected void putBrick(int index, EnchantmentBrick brick) {
-        screen.moveBrick(brick, screen.heldBrickSlot, screen.heldBrickLocation, index, getBrickLocation());
+    /**
+     * Deselects the held brick assuming one is grabbed
+     */
+    protected void deselectBrick() {
         selectedBrick = -1;
         screen.heldBrick = null;
         screen.heldBrickSlot = -1;

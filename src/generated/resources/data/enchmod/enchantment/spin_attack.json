@@ -9,10 +9,10 @@
         "affected": "attacker",
         "effect": {
           "type": "enchmod:charge_spin_attack",
-          "power": {
+          "recoilStrength": {
             "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 1.0
+            "base": 1.5,
+            "per_level_above_first": 1.5
           }
         },
         "enchanted": "attacker"
@@ -23,7 +23,7 @@
     "base": 20,
     "per_level_above_first": 9
   },
-  "max_level": 3,
+  "max_level": 2,
   "min_cost": {
     "base": 5,
     "per_level_above_first": 9

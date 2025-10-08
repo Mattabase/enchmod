@@ -32,7 +32,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
 
     public ItemEnchantments asItemEnchantments() {
         ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        Collection<EnchantmentBrick> bricks = getAllBricks();
+        Collection<EnchantmentBrick> bricks = getEnchantmentBricks();
         if (bricks.isEmpty())
             return enchantments.toImmutable();
 
@@ -48,7 +48,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
 
     public List<EnchantmentInstance> asEnchantmentInstances() {
         List<EnchantmentInstance> enchantments = new ArrayList<>();
-        Collection<EnchantmentBrick> bricks = getAllBricks();
+        Collection<EnchantmentBrick> bricks = getEnchantmentBricks();
         if (bricks.isEmpty())
             return Collections.emptyList();
 
@@ -59,7 +59,6 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         enchantmentsMap.forEach((brick, level) -> enchantments.add(brick.asEnchantmentInstance(level)));
         return enchantments;
     }
-
 
     public void fillIntoItemEnchantments(ItemEnchantments.Mutable enchantmentsMutable) {
         enchantmentsMutable.removeIf(e -> true);
@@ -117,20 +116,6 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return enchantmentBelt.getEnchantmentBricks();
     }
 
-    public boolean hasCurses() {
-        return !getCursedBricks().isEmpty();
-    }
-
-    public List<EnchantmentBrick> getCursedBricks() {
-        return enchantmentBelt.getCurseBricks();
-    }
-
-    public List<EnchantmentBrick> getAllBricks() {
-        Collection<EnchantmentBrick> bricks = new ArrayList<>(getEnchantmentBricks());
-        bricks.addAll(getCursedBricks());
-        return new ArrayList<>(bricks);
-    }
-
     public EnchantmentBrickDataComponent increaseCapacity(boolean isCurse, int amount) {
         var enchantmentBelt = getEnchantmentBelt();
         var cursedBelt = getCursedBelt();
@@ -154,7 +139,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         boolean isCurse = brick.isCurse();
         int capacity = isCurse ? getCursedBelt().getCapacity() : getEnchantmentBelt().getCapacity();
         int occupied = isCurse ? component.getOccupiedCursedSlotCount() : component.getOccupiedEnchantmentSlotCount();
-        int neededCapacity = occupied + brick.shapeType().getWidthInSlots() * level;
+        int neededCapacity = occupied + brick.shape().getWidthInSlots() * level;
         if (capacity < neededCapacity) {
             int amount = neededCapacity - capacity;
             component = component.increaseCapacity(isCurse, amount);
@@ -186,11 +171,10 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return new EnchantmentBrickDataComponent(getEnchantmentBelt().removeBrick(slot), getCursedBelt());
     }
 
-
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
         var level = context.level();
-        if (level != null && level.isClientSide) { //TODO: hopefully this is fine? The code below is dangerous for the server, so
+        if (level != null && level.isClientSide) {
             ItemEnchantmentBricksTooltipComponent.addToTooltip(this, context, tooltipAdder, tooltipFlag);
         }
     }

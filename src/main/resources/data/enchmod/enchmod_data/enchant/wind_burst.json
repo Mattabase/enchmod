@@ -1,5 +1,5 @@
 {
   "enchantment" : "minecraft:wind_burst",
-  "size" : "medium",
+  "shape" :  "medium",
   "texture" : "enchmod:enchant/wind_burst"
 }

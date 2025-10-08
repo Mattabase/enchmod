@@ -55,7 +55,7 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
 
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
 
-        for (EnchantmentBrick brick : component.getAllBricks()) {
+        for (EnchantmentBrick brick : component.getEnchantmentBricks()) {
             enchantments.addTo(brick.enchantment(), 1);
         }
 
@@ -146,7 +146,7 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
 
     public List<CategoryTooltipData> getTooltipData() {
         List<CategoryTooltipData> infoList = new ArrayList<>();
-        var entries = enchantmentBrickDataComponent.getAllBricks();
+        var entries = enchantmentBrickDataComponent.getEnchantmentBricks();
 
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
         for (EnchantmentBrick brick : entries) {

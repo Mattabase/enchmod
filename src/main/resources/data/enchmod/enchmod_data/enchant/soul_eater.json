@@ -1,5 +1,5 @@
 {
   "enchantment" : "enchmod:soul_eater",
-  "size" : "small",
+  "shape" :  "small",
   "texture" : "enchmod:enchant/soul_eater"
 }

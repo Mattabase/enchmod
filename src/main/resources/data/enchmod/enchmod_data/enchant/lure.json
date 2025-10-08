@@ -1,5 +1,5 @@
 {
   "enchantment" : "minecraft:lure",
-  "size" : "small",
+  "shape" :  "small",
   "texture" : "enchmod:enchant/lure"
 }

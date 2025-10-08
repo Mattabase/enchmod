@@ -93,11 +93,10 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
             throw new IllegalStateException("No enchantment brick found at index " + index + " in the belt: " + belt);
         }
         var storedBrick = optional.get();
-        if (storedBrick.isInvalid()) {
-            throw new IllegalStateException("Enchantment Brick at index " + index + " is present in the belt despite not carrying a known enchantment. Did the registry Data Change?: " + belt);
+        if (storedBrick.isSlotExtension()) {
+            throw new IllegalStateException("Enchantment Brick at index " + index + " is either an extension, or carries an unregistered enchantment. It is found in the belt: " + belt);
         }
-        Optional<EnchantmentBrick> brick = (curse ? storedBrick.getCurse() : storedBrick.getEnchantment());
-        return brick.get();
+        return storedBrick.getEnchantment().get();
     }
 
     public void setBrickAtLocation(Player player, Level level, EnchantmentBrick brick, BrickLocation location, int slot) {

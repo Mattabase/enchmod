@@ -12,17 +12,11 @@ import team.lodestar.lodestone.helpers.ColorHelper;
 
 public class PetrifyingGazeEffect extends MobEffect {
     public PetrifyingGazeEffect() {
-        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(151, 47, 47));
+        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(16, 14, 23));
         var id = EnchMod.path("petrifying_gaze");
         addAttributeModifier(Attributes.MOVEMENT_SPEED, id, -0.25f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-    }
-
-    @Override
-    public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
-        if (livingEntity.level().isClientSide) {
-            //GrudgeParticleEffects.spawnGrudgeParticle(livingEntity, amplifier);
-        }
-        return true;
+        addAttributeModifier(Attributes.JUMP_STRENGTH, id, -0.25f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, id, -0.25f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     public boolean shouldApplyEffectTickThisTick(int p_295946_, int p_295536_) {

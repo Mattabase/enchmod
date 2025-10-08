@@ -1,5 +1,5 @@
 {
   "enchantment" : "minecraft:luck_of_the_sea",
-  "size" : "large",
+  "shape" :  "large",
   "texture" : "enchmod:enchant/luck"
 }

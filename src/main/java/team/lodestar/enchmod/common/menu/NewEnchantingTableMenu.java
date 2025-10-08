@@ -6,7 +6,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,7 +15,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -205,7 +203,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             if (rowBricks.get(row).isPresent()) {
                 EnchantmentBrick brick = rowBricks.get(row).get();
                 brickRandom.setSeed(Objects.hash(seed, row));
-                int column = RandomHelper.randomBetween(brickRandom, 0, 3 - brick.shapeType().getWidthInSlots());
+                int column = RandomHelper.randomBetween(brickRandom, 0, 3 - brick.shape().getWidthInSlots());
                 newBricks.set(row * 3 + column, Optional.of(brick));
             }
         }

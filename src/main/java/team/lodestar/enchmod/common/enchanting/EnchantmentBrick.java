@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.*;
-import net.minecraft.client.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -26,7 +25,7 @@ import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 
 import java.util.*;
 
-public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, ResourceLocation icon) {
+public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape, ResourceLocation icon) {
 
     public static final int MAX_WIDTH = 3;
 
@@ -42,7 +41,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
     public static Codec<EnchantmentBrick> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     Enchantment.CODEC.fieldOf("enchantment").forGetter(EnchantmentBrick::enchantment),
-                    StringRepresentable.fromEnum(Type::values).fieldOf("size").forGetter(EnchantmentBrick::shapeType),
+                    StringRepresentable.fromEnum(BrickShape::values).fieldOf("shape").forGetter(EnchantmentBrick::shape),
                     ResourceLocation.CODEC.fieldOf("texture").forGetter(EnchantmentBrick::icon)
             ).apply(instance, EnchantmentBrick::new)
     );
@@ -150,8 +149,8 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         return getKey().location();
     }
 
-    public static Type getType(String name) {
-        for (Type value : Type.values()) {
+    public static BrickShape getType(String name) {
+        for (BrickShape value : BrickShape.values()) {
             if (value.name.equals(name)) {
                 return value;
             }
@@ -159,7 +158,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         return null;
     }
 
-    public enum Type implements StringRepresentable {
+    public enum BrickShape implements StringRepresentable {
         SMALL("small", 1, 16, EnchMod.path("enchant/highlight_small")),
         MEDIUM("medium", 2, 34, EnchMod.path("enchant/highlight_medium")),
         LARGE("large", 3, 52, EnchMod.path("enchant/highlight_large"));
@@ -169,7 +168,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, Type shapeType, 
         private final int widthInPixels;
         private final ResourceLocation highlightTexture;
 
-        Type(String name, int widthInSlots, int widthInPixels, ResourceLocation highlightTexture) {
+        BrickShape(String name, int widthInSlots, int widthInPixels, ResourceLocation highlightTexture) {
             this.name = name;
             this.widthInSlots = widthInSlots;
             this.widthInPixels = widthInPixels;

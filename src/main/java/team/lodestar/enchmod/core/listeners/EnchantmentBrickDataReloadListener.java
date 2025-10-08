@@ -76,14 +76,14 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
     }
 
     private static EnchantmentBrick unknownSmall(Holder<Enchantment> enchantment) {
-        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.SMALL, EnchMod.path("enchant/unknown_small"));
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.BrickShape.SMALL, EnchMod.path("enchant/unknown_small"));
     }
 
     private static EnchantmentBrick unknownMedium(Holder<Enchantment> enchantment) {
-        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.MEDIUM, EnchMod.path("enchant/unknown_medium"));
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.BrickShape.MEDIUM, EnchMod.path("enchant/unknown_medium"));
     }
 
     private static EnchantmentBrick unknownLarge(Holder<Enchantment> enchantment) {
-        return new EnchantmentBrick(enchantment, EnchantmentBrick.Type.LARGE, EnchMod.path("enchant/unknown_large"));
+        return new EnchantmentBrick(enchantment, EnchantmentBrick.BrickShape.LARGE, EnchMod.path("enchant/unknown_large"));
     }
 }
