@@ -485,6 +485,25 @@ public class EnchantmentDatagen {
         );
         register(
                 context,
+                ModEnchantmentKeys.TEMPEST,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.SHIELD_ENCHANTABLE),
+                                        2,
+                                        1,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.OFFHAND
+                                )
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.TEMPEST.get(),
+                                new AddValue(LevelBasedValue.perLevel(1F))
+                        )
+        );
+        register(
+                context,
                 ModEnchantmentKeys.RICOCHET,
                 Enchantment.enchantment(
                                 Enchantment.definition(

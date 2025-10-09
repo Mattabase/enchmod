@@ -68,6 +68,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
         add("enchantment.enchmod.shrink.subtext", "You're tiny!");
 
+        add("enchantment.enchmod.tempest", "Tempest");
+        add("enchantment.enchmod.tempest.desc", "While shielding, being attacked forms a wind blast that knocks away nearby mobs.");
+        add("enchantment.enchmod.tempest.subtext", "Retaliate with a powerful wind.");
+
         add("enchantment.enchmod.petrifying_gaze", "Petrifying Gaze");
         add("enchantment.enchmod.petrifying_gaze.desc", "Enemies caught by your eyes are slowed for a short time.");
         add("enchantment.enchmod.petrifying_gaze.subtext", "Your stare instills fear.");

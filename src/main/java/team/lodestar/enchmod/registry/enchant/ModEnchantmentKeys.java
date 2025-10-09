@@ -38,6 +38,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
 
+    //Shields
+    public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
+
     static ResourceKey<Enchantment> keyOf(String id) {
         return ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));
     }

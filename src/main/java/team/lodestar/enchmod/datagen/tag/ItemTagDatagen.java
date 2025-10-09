@@ -30,6 +30,9 @@ public class ItemTagDatagen extends ItemTagsProvider {
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModTags.ItemTags.WIND_UP_ENCHANTABLE)
                 .addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS);
+        tag(ModTags.ItemTags.SHIELD_ENCHANTABLE)
+                .add(Items.SHIELD);
+
 
         tag(ModTags.ItemTags.REACH_ENCHANTABLE)
                 .addTags(ItemTags.CHEST_ARMOR_ENCHANTABLE);
@@ -77,5 +80,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
                 .addTags(ItemTags.AXES);
         tag(ModTags.ItemTags.RANGED_ENCHANTABLE)
                 .addTags(ItemTags.CROSSBOW_ENCHANTABLE, ItemTags.BOW_ENCHANTABLE);
+        tag(ModTags.ItemTags.TEMPEST_ENCHANTABLE)
+                .addTags(ModTags.ItemTags.SHIELD_ENCHANTABLE);
     }
 }
