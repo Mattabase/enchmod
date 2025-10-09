@@ -22,6 +22,8 @@ import team.lodestar.enchmod.registry.client.ModRenderTypes;
 import team.lodestar.lodestone.helpers.StateShardHelper;
 import team.lodestar.lodestone.systems.rendering.renderpass.BeforeLevelRenderPass;
 
+import java.lang.Math;
+
 /**
  * Orthographic enchantment book renderer
  */
@@ -49,18 +51,30 @@ public class BookRenderer extends BeforeLevelRenderPass {
         RenderSystem.setProjectionMatrix(getProjectionMatrix(), VertexSorting.DISTANCE_TO_ORIGIN);
         PoseStack poseStack = new PoseStack();
 
-        poseStack.translate(0, 0.7, 0);
-        poseStack.mulPose(Axis.XP.rotationDegrees(-120));
+        poseStack.scale(0.6f, 0.6f, 0.6f);
+        poseStack.translate(0, 0, 0);
+        poseStack.mulPose(Axis.XP.rotationDegrees(-90));
 
         VertexConsumer vc = bufferSource.getBuffer(ModRenderTypes.ORTHO_BOOK);
 
-        ModModels.bookModel.renderToBuffer(poseStack, vc, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        var model = ModModels.bookModel;
+        float time = Minecraft.getInstance().level.getGameTime() + deltaTracker.getGameTimeDeltaTicks();
+        float degrees = time/100f;
+        float rads = (float) Math.toRadians(sinBetween(-80, 80, degrees));
+        model.root().xRot = rads;
+        float zScaleFactor = (float) (1.0f/Math.cos(rads));
+        poseStack.scale(1, 1, zScaleFactor);
+        model.renderToBuffer(poseStack, vc, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         bufferSource.endBatch(ModRenderTypes.ORTHO_BOOK);
 
         matrix4fstack.popMatrix();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(projMat, VertexSorting.DISTANCE_TO_ORIGIN);
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+    }
+
+    float sinBetween(float a, float b, float f) {
+        return (float) (a + (b - a) * (0.5f + Math.sin(f * Math.PI * 2 - Math.PI / 2) * 0.5f));
     }
 
     @Override

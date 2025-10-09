@@ -2,13 +2,13 @@ package team.lodestar.enchmod.registry.client;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.renderer.RenderType;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.renderer.BookRenderer;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.StateShards;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeProvider;
 
 import static com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS;
-import static com.mojang.blaze3d.vertex.VertexFormat.Mode.TRIANGLES;
 
 public class ModRenderTypes extends LodestoneRenderTypes {
     public ModRenderTypes(String p_110161_, Runnable p_110162_, Runnable p_110163_) {
@@ -24,6 +24,7 @@ public class ModRenderTypes extends LodestoneRenderTypes {
     public static final RenderType ORTHO_BOOK = RenderType.create("orthographic_book",
             DefaultVertexFormat.POSITION_TEX, QUADS, 256,
             RenderType.CompositeState.builder()
+                    .setTextureState(new TextureStateShard(EnchMod.path("textures/gui/sprites/book_test.png"), false, false))
                     .setShaderState(ModShaders.ORTHO_BOOK.getShard())
                     .setCullState(RenderType.CULL)
                     .setOutputState(BookRenderer.getOutputState())
