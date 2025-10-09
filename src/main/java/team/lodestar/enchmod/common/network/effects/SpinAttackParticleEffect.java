@@ -76,17 +76,21 @@ public class SpinAttackParticleEffect extends WeaponParticleEffectType<SpinAttac
     @OnlyIn(Dist.CLIENT)
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, SpinAttackParticleEffectData extraData) {
-        Vec3 direction = extraData.getDirection();
-        Vec3 right = direction.cross(new Vec3(0, 1, 0)).normalize();
+        var direction = extraData.getDirection();
+        var right = direction.cross(new Vec3(0, 1, 0)).normalize();
         direction = right.cross(direction).normalize();
-        var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.SPIN_ATTACK, colorData);
+        var position = positionData.getAsVector();
+        var slash = WeaponParticleEffects.spawnSlashParticle(level, position, ModParticleTypes.SPIN_ATTACK, colorData);
         slash.getBuilder()
                 .setScaleData(GenericParticleData.create(1.5f + ((extraData.power - 1f) * 0.35f)).build())
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setLifetime(8);
-        Entity anchor = level.getEntity(extraData.entity);
-        if (anchor != null) {
-            slash.getBuilder().addRenderActor(particle -> particle.setParticlePosition(anchor.position().add(0, 1.25, 0)));
+        if (extraData.entity != -1) {
+            var anchor = level.getEntity(extraData.entity);
+            if (anchor != null) {
+                var offset = anchor.position().subtract(position); //When using forward strike, maintain the offset as it was when the particle spawned
+                slash.getBuilder().addRenderActor(particle -> particle.setParticlePosition(anchor.position().add(offset).add(0, 1.25, 0)));
+            }
         }
         slash.spawnParticles();
     }

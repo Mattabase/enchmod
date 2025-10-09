@@ -93,10 +93,10 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
             throw new IllegalStateException("No enchantment brick found at index " + index + " in the belt: " + belt);
         }
         var storedBrick = optional.get();
-        if (storedBrick.isSlotExtension()) {
-            throw new IllegalStateException("Enchantment Brick at index " + index + " is either an extension, or carries an unregistered enchantment. It is found in the belt: " + belt);
+        if (storedBrick.isInvalid()) {
+            throw new IllegalStateException("Enchantment brick carries an empty enchantment holder at index " + index + " in the belt: " + belt);
         }
-        return storedBrick.getEnchantment().get();
+        return storedBrick.getEnchantmentBrick().get();
     }
 
     public void setBrickAtLocation(Player player, Level level, EnchantmentBrick brick, BrickLocation location, int slot) {
@@ -139,6 +139,17 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                     }
                 }
                 stack.set(ModDataComponents.ENCHANTMENT_BRICKS, component);
+                //TODO: make some cleaner system for this
+                if (!component.hasEnchantments() && stack.is(Items.ENCHANTED_BOOK)) {
+                    ItemStack book = new ItemStack(Items.BOOK);
+                    book.applyComponents(stack.getComponents());
+                    stack = book;
+                }
+                if (component.hasEnchantments() && stack.is(Items.BOOK)) {
+                    ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+                    book.applyComponents(stack.getComponents());
+                    stack = book;
+                }
 
                 menu.getEnchantItemSlot().set(stack);
             }

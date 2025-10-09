@@ -198,7 +198,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.multishot.subtext", "The more, the merrier.");
         add("enchantment.minecraft.quick_charge.subtext", "A lighter string.");
         add("enchantment.minecraft.piercing.subtext", "Going through.");
-        add("enchantment.minecraft.density.subtext", "Exponential recoilStrength.");
+        add("enchantment.minecraft.density.subtext", "Exponential recoil.");
         add("enchantment.minecraft.breach.subtext", "Shatter defences.");
         add("enchantment.minecraft.wind_burst.subtext", "Lift-off!");
         add("enchantment.minecraft.mending.subtext", "Gradual reinforcement.");

@@ -205,20 +205,8 @@ public class EnchantmentDatagen {
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.shrink.scale"),
                                 Attributes.SCALE,
-                                LevelBasedValue.perLevel(-0.06F),
+                                LevelBasedValue.perLevel(-0.05F),
                                 AttributeModifier.Operation.ADD_VALUE
-                        ),
-                        new SlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.shrink.max_health"),
-                                Attributes.MAX_HEALTH,
-                                LevelBasedValue.perLevel(-0.03F),
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                        ),
-                        new SlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.shrink.reach"),
-                                Attributes.BLOCK_INTERACTION_RANGE,
-                                LevelBasedValue.perLevel(-0.03F),
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         )
                 )
         );
@@ -349,7 +337,7 @@ public class EnchantmentDatagen {
                         .withEffect(
                                 ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                                 EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.VICTIM,
+                                EnchantmentTarget.ATTACKER,
                                 new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.5f))
                         )
         );

@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
+import team.lodestar.enchmod.registry.ModTags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +60,7 @@ public class EnchantRollProvider {
         if (stack.isEmpty()) {
             return false;
         }
-        if (!stack.supportsEnchantment(enchantment)) {
+        if (!stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER) && !stack.supportsEnchantment(enchantment)) {
             return false;
         }
         var enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);

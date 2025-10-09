@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,14 +23,14 @@ public class GrowthHandler {
         if (!(arrow.getOwner() instanceof Player player)) return;
 
         ItemStack bow = player.getMainHandItem();
-        int growthLevel = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_STRENGTH.get(), level)
+        int growthStrength = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_STRENGTH.get(), level)
                 .setItemContext(bow)
                 .countValue(bow, player);
 
-        if (growthLevel <= 0) return;
+        if (growthStrength <= 0) return;
 
         ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        data.growth.setValue(growthLevel);
+        data.growth.setValue(growthStrength);
     }
 
     public static void arrowGrowth(EntityTickEvent.Post event) {
@@ -37,17 +38,18 @@ public class GrowthHandler {
         if (arrow.inGround) return;
         if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
 
-        ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        int growth = (int) data.growth.getValue();
-        if (growth <= 0) return;
+        var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        int growthStrength = (int) data.growth.getValue();
+        if (growthStrength <= 0) return;
 
-        Vec3 lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
-        Vec3 currentPos = arrow.position();
-        double dist = currentPos.distanceTo(lastPos);
-        data.growthDistance += dist * growth;
+        var lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
+        var currentPos = arrow.position();
+        double movedDistance = currentPos.distanceTo(lastPos);
+        data.growthDistance += movedDistance * (1 + growthStrength * 0.5f);
 
-        int maxSteps = growth * 5;
-        int steps = Math.min((int)(data.growthDistance / 8), maxSteps);
+        int maxSteps = growthStrength * 5;
+        double startDelay = 20;
+        int steps = Math.min(Mth.floor(Math.max(data.growthDistance - startDelay, 0)), maxSteps);
         if (steps > data.growthCounter) {
             //Do Visual Effect Networking Here
             data.increaseGrowthCounter();

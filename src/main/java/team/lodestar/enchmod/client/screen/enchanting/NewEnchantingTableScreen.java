@@ -21,6 +21,7 @@ import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.common.network.payloads.*;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.ModTags;
 
 import java.util.*;
 
@@ -115,12 +116,17 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     @Override
     protected void containerTick() {
         //TODO: This method is a mess! Sobs
-        var itemSlot = menu.getEnchantItemSlot();
         var lapisSlot = menu.getLapisSlot();
-        boolean hasItem = itemSlot.hasItem();
         boolean hasLapis = lapisSlot.hasItem();
+        var itemSlot = menu.getEnchantItemSlot();
+        var item = itemSlot.getItem();
+        boolean hasItem = !item.isEmpty();
+        boolean hasBook = item.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
         var player = Minecraft.getInstance().player;
         boolean isCreative = player != null && player.isCreative();
+        var bricks = item.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        int capacity = bricks.enchantmentBelt().getCapacity();
+        boolean isMaxLevel = capacity >= EnchantmentBrickDataComponent.MAX_SLOTS;
 
         lapisSlot.setActive(hasItem);
 
@@ -132,16 +138,17 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         enchantmentBook.setOpen(hasItem);
 
-        var bricks = itemSlot.getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        int capacity = bricks.enchantmentBelt().getCapacity();
-        upgradeButton.active = hasItem && capacity < EnchantmentBrickDataComponent.MAX_SLOTS;
+        upgradeButton.active = hasItem && !hasBook && !isMaxLevel;
         upgradeButton.visible = upgradeButton.active;
-
         upgradeButton.setX(leftPos + 7 + capacity * 18);
 
         rerollButton.visible = rerollButton.active = (hasLapis || isCreative) && hasItem;
 
+        enchantmentBelt.active = hasItem;
+        enchantmentBelt.visible = enchantmentBelt.active;
         enchantmentBelt.tick();
+        cursedBelt.active = isMaxLevel;
+        cursedBelt.visible = cursedBelt.active;
         cursedBelt.tick();
 
         var oldHeldItem = heldItem;

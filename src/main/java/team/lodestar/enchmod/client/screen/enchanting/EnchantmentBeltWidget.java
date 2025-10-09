@@ -63,7 +63,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     public List<Optional<EnchantmentBrickStorage>> getStoredEnchantmentBricks() {
         var stack = screen.getMenu().getEnchantItemSlot().getItem();
         var bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        var belt = (isCursed ? bricks.cursedBelt() : bricks.enchantmentBelt());
+        var belt = isCursed ? bricks.cursedBelt() : bricks.enchantmentBelt();
         return belt.getStoredEnchantments();
     }
 

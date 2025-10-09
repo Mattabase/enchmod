@@ -8,32 +8,12 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": -0.06,
-          "per_level_above_first": -0.06
+          "base": -0.05,
+          "per_level_above_first": -0.05
         },
         "attribute": "minecraft:generic.scale",
         "id": "enchmod:enchantment.shrink.scale",
         "operation": "add_value"
-      },
-      {
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.03,
-          "per_level_above_first": -0.03
-        },
-        "attribute": "minecraft:generic.max_health",
-        "id": "enchmod:enchantment.shrink.max_health",
-        "operation": "add_multiplied_base"
-      },
-      {
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.03,
-          "per_level_above_first": -0.03
-        },
-        "attribute": "minecraft:player.block_interaction_range",
-        "id": "enchmod:enchantment.shrink.reach",
-        "operation": "add_multiplied_base"
       }
     ]
   },

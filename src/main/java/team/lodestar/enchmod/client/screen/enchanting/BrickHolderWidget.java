@@ -125,14 +125,12 @@ public abstract class BrickHolderWidget extends AbstractWidget {
                 continue;
             }
             var storedBrick = entry.get();
-            if (storedBrick.isSlotExtension()) {
+            if (storedBrick.isInvalid()) { //Safeguard against empty enchantment holders
                 bricks.add(Optional.empty());
                 continue;
             }
-            var enchantment = storedBrick.getEnchantment();
-            if (enchantment.isPresent()) {
-                bricks.add(enchantment);
-            }
+            var enchantment = storedBrick.getEnchantmentBrick();
+            bricks.add(enchantment);
         }
     }
 

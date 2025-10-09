@@ -3,8 +3,13 @@ package team.lodestar.enchmod.common.enchanting;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
 
+import javax.annotation.Nullable;
 import java.util.*;
 
+/**
+ * {@link StoredEnchantmentBelt} contains a list of enchantment bricks saved in an item's component
+ * {@link StoredEnchantmentBelt#enchantments} contains a list of Optionals. If empty, the optional represents an empty or reserved slot.
+ */
 public class StoredEnchantmentBelt {
 
     //Empty Optional - empty slot
@@ -23,7 +28,7 @@ public class StoredEnchantmentBelt {
     private final int capacity;
 
     public StoredEnchantmentBelt(List<Optional<EnchantmentBrickStorage>> enchantments, int capacity) {
-        this.enchantments = enchantments.stream().filter(e -> e.isEmpty() || !e.get().isSlotExtension()).toList();
+        this.enchantments = enchantments.stream().filter(e -> e.isEmpty() || !e.get().isInvalid()).toList(); //Keeps only real enchantments
         this.capacity = capacity;
     }
 
@@ -35,7 +40,7 @@ public class StoredEnchantmentBelt {
         return getStoredEnchantments().stream()
                 .filter(Optional::isPresent)
                 .map(Optional::get)
-                .map(EnchantmentBrickStorage::getEnchantment)
+                .map(EnchantmentBrickStorage::getEnchantmentBrick)
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .toList();
@@ -63,30 +68,16 @@ public class StoredEnchantmentBelt {
         return new StoredEnchantmentBelt(List.copyOf(enchantments), capacity + amount);
     }
 
-    public StoredEnchantmentBelt forceAddBrick(EnchantmentBrick brick, int level) {
-        StoredEnchantmentBelt component = this;
-        int capacity = component.getCapacity();
-        int neededCapacity = component.getOccupiedSlots() + brick.shape().getWidthInSlots() * level;
-        if (capacity < neededCapacity) {
-            int amount = neededCapacity - capacity;
-            component = component.increaseCapacity(amount);
-        }
-        for (int i = 0; i < level; i++) {
-            component = component.addBrick(brick);
-        }
-        return component;
-    }
-
     public StoredEnchantmentBelt addBrick(EnchantmentBrick brick) {
-        return wedgeBrick(brick, enchantments.size());
+        return wedgeBrick(brick, getOccupiedSlots());
     }
 
     public StoredEnchantmentBelt wedgeBrick(EnchantmentBrick brick, int slot) {
         ArrayList<Optional<EnchantmentBrickStorage>> newBricks = new ArrayList<>(enchantments);
-        while (newBricks.size() <= slot) {
+        while (newBricks.size() <= Math.max(slot, capacity-1)) {
             newBricks.add(Optional.empty());
         }
-        newBricks.set(slot, Optional.of(new EnchantmentBrickStorage(brick)));
+        addBrick(newBricks, new EnchantmentBrickStorage(brick), slot);
         return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
     }
 
@@ -97,5 +88,16 @@ public class StoredEnchantmentBelt {
         }
         newBricks.set(slot, Optional.empty());
         return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
+    }
+
+    private void addBrick(ArrayList<Optional<EnchantmentBrickStorage>> newBricks, @Nullable EnchantmentBrickStorage enchantment, int slot) {
+        if (enchantment == null || enchantment.isInvalid()) {
+            return;
+        }
+        var brick = enchantment.enchantmentBrick;
+        newBricks.set(slot, Optional.of(new EnchantmentBrickStorage(brick)));
+        for (int i = 1; i < brick.shape().getWidthInSlots(); i++) {
+            newBricks.set(slot+i, Optional.empty());
+        }
     }
 }
