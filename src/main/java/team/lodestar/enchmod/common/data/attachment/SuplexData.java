@@ -48,8 +48,7 @@ public class SuplexData {
     }
 
     public void interpolateDirection(Vec3 newDirection) {
-        float factor = 1.0f;
-        this.direction = this.direction.scale(1.0 - factor).add(newDirection.scale(factor)).normalize();
+        direction = direction.add(newDirection.multiply(1.25f, 2f, 1.25f)).normalize();
     }
 
     public Vec3 getVelocity() {

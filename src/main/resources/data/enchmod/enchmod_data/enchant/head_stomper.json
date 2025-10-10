@@ -1,5 +1,5 @@
 {
-  "enchantment" : "minecraft:protection",
+  "enchantment" : "enchmod:head_stomper",
   "shape" :  "medium",
-  "texture" : "enchmod:enchant/contact_protection"
+  "texture" : "enchmod:enchant/head_stomper"
 }

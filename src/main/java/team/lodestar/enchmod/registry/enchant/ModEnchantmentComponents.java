@@ -25,9 +25,6 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> TEMPEST_GUST_STRENGTH =
-            valueEffect("tempest_gust_strength");
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_DAMAGE_PER_STACK =
             valueEffect("growth_damage_per_stack");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_LIMIT =
@@ -62,12 +59,16 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_PUNT_DAMAGE =
             valueEffect("marathon_punt_damage");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT =
-            entityEffect("on_shoot");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_DROP_SPAWNED =
             entityEffect("on_drop_spawned");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_BROKEN =
+            entityEffect("on_block_broken");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT =
+            entityEffect("on_shoot");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_CRITICAL_HIT =
             targetedEffect("on_critical_hit");
+    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_RANGED_HIT =
+            targetedEffect("on_ranged_hit");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_DIRECT_HIT =
             targetedEffect("on_direct_hit");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL =

@@ -10,6 +10,7 @@
     "enchmod:iron_stance",
     "enchmod:head_stomper",
     "enchmod:marathon",
+    "enchmod:tempest",
     "enchmod:frenzy",
     "enchmod:soul_eater",
     "enchmod:forward_strike",
@@ -22,7 +23,6 @@
     "enchmod:eagles_eye",
     "enchmod:recoil",
     "enchmod:ricochet",
-    "enchmod:growth",
-    "enchmod:tempest"
+    "enchmod:growth"
   ]
 }

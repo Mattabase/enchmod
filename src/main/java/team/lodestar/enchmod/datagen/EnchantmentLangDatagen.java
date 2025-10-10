@@ -50,18 +50,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.wind_up.desc", "An unused item winds up over time. On wind up completion, the item empowers.\n");
         add("enchantment.enchmod.wind_up.subtext", "Unused gear is empowered.");
 
-        add("enchantment.enchmod.reach", "Reach");
-        add("enchantment.enchmod.reach.desc", "Increases block reach.");
-        add("enchantment.enchmod.reach.subtext", "Your hands reach further.");
-
-        add("enchantment.enchmod.iron_stance", "Iron Stance");
-        add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
-        add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");
-
-        add("enchantment.enchmod.quick_eater", "Quick Eater");
-        add("enchantment.enchmod.quick_eater.desc", "Food eating is accelerated");
-        add("enchantment.enchmod.quick_eater.subtext", "Consume.");
-
         add("enchantment.enchmod.stealth", "Stealth");
         add("enchantment.enchmod.stealth.desc", "Enemy aggression range is hindered.");
         add("enchantment.enchmod.stealth.subtext", "Shadows conceal you.");
@@ -70,13 +58,33 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
         add("enchantment.enchmod.shrink.subtext", "You're tiny!");
 
-        add("enchantment.enchmod.tempest", "Tempest");
-        add("enchantment.enchmod.tempest.desc", "While shielding, being attacked forms a wind blast that knocks away nearby mobs.");
-        add("enchantment.enchmod.tempest.subtext", "Retaliate with a powerful wind.");
+        add("enchantment.enchmod.quick_eater", "Quick Eater");
+        add("enchantment.enchmod.quick_eater.desc", "Food eating is accelerated");
+        add("enchantment.enchmod.quick_eater.subtext", "Consume.");
 
         add("enchantment.enchmod.petrifying_gaze", "Petrifying Gaze");
         add("enchantment.enchmod.petrifying_gaze.desc", "Enemies caught by your eyes are slowed for a short time.");
         add("enchantment.enchmod.petrifying_gaze.subtext", "Your stare instills fear.");
+
+        add("enchantment.enchmod.reach", "Reach");
+        add("enchantment.enchmod.reach.desc", "Increases block reach.");
+        add("enchantment.enchmod.reach.subtext", "Your hands reach further.");
+
+        add("enchantment.enchmod.iron_stance", "Iron Stance");
+        add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
+        add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");
+
+        add("enchantment.enchmod.head_stomper", "Head Stomper");
+        add("enchantment.enchmod.head_stomper.desc", "Falling on a mob causes you to jump, dealing damage and knockback in the process.");
+        add("enchantment.enchmod.head_stomper.subtext", "Improvised parkour.");
+
+        add("enchantment.enchmod.marathon", "Marathon");
+        add("enchantment.enchmod.marathon.desc", "Sprinting gradually accelerates, jumping or halting undoes the benefit.");
+        add("enchantment.enchmod.marathon.subtext", "Accelerate as you sprint.");
+
+        add("enchantment.enchmod.tempest", "Tempest");
+        add("enchantment.enchmod.tempest.desc", "While shielding, being attacked forms a wind blast that knocks away nearby mobs.");
+        add("enchantment.enchmod.tempest.subtext", "Retaliate with a powerful wind.");
 
         add("enchantment.enchmod.frenzy", "Frenzy");
         add("enchantment.enchmod.frenzy.desc", "Critical or ranged attacks grant a burst of movement speed.");
@@ -95,8 +103,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.grudge.subtext", "Focus.");
 
         add("enchantment.enchmod.skull_breaker", "Skull Breaker");
-        add("enchantment.enchmod.skull_breaker.desc", "");
-        add("enchantment.enchmod.skull_breaker.subtext", "");
+        add("enchantment.enchmod.skull_breaker.desc", "Dealing damage enables a strong directional knockback effect.");
+        add("enchantment.enchmod.skull_breaker.subtext", "Controlled knockback.");
 
         add("enchantment.enchmod.suplex", "Suplex");
         add("enchantment.enchmod.suplex.desc", "");

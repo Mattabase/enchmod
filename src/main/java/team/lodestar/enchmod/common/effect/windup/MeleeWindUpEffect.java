@@ -1,14 +1,14 @@
-package team.lodestar.enchmod.common.effect;
+package team.lodestar.enchmod.common.effect.windup;
 
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.lodestone.helpers.*;
 
-public class WeaponWindUpEffect extends MobEffect {
-    public WeaponWindUpEffect() {
+public class MeleeWindUpEffect extends MobEffect {
+    public MeleeWindUpEffect() {
         super(MobEffectCategory.BENEFICIAL, ColorHelper.getColor(200, 200 ,60));
         var id = EnchMod.path("wind_up");
-        addAttributeModifier(Attributes.ATTACK_SPEED, id, 0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(Attributes.ATTACK_SPEED, id, 0.25f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 }

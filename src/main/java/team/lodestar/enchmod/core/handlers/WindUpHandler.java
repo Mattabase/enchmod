@@ -45,32 +45,16 @@ public class WindUpHandler {
         }
     }
 
-    public static void handleBreakBlock(BlockEvent.BreakEvent event) {
-        Player breaker = event.getPlayer();
-        if (breaker.level() instanceof ServerLevel level) {
-            ItemStack stack = breaker.getMainHandItem();
-            tryApplyWindUp(level, breaker, stack, ModMobEffectTypes.TOOL_WIND_UP);
-        }
-    }
-
-    public static void handleDirectHit(Player attacker, Entity target, ItemStack weapon, DamageSource damageSource) {
-        if (attacker.level() instanceof ServerLevel level) {
-            tryApplyWindUp(level, attacker, weapon, ModMobEffectTypes.WEAPON_WIND_UP);
-        }
-    }
-
-    public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType) {
+    public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType, int amplifier, int duration) {
         if (isWindUpReady(level, entity, stack)) {
-            float boostDuration = createEffectActivator(ModEnchantmentComponents.WIND_UP_DURATION.get(), level)
-                    .setItemContext(stack)
-                    .countValue(stack, entity);
-            int boostTime = Mth.ceil(boostDuration * 20);
+            int boostTime = Mth.ceil(duration * 20);
             if (entity instanceof LivingEntity living) {
-                living.addEffect(new MobEffectInstance(effectType, boostTime, 0, true, true, true));
+                living.addEffect(new MobEffectInstance(effectType, boostTime, amplifier, true, true, true));
                 SoundHelper.playSound(entity, SoundEvents.BLAZE_SHOOT, 1.0F, 1.5F);
             }
         }
         //Regardless if wind up is activated, update the component
+        //This resets the timer needed for windup to activate
         if (stack.has(ModDataComponents.WIND_UP_STATUS)) {
             stack.set(ModDataComponents.WIND_UP_STATUS, new WindUpStatusDataComponent(level));
         }
@@ -111,9 +95,6 @@ public class WindUpHandler {
         float boostCooldown = createEffectActivator(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), level)
                 .setItemContext(stack)
                 .countValue(stack, entity);
-        float boostDuration = createEffectActivator(ModEnchantmentComponents.WIND_UP_DURATION.get(), level)
-                .setItemContext(stack)
-                .countValue(stack, entity);
-        return boostCooldown > 0 && boostDuration > 0;
+        return boostCooldown > 0;
     }
 }

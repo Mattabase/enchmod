@@ -66,10 +66,11 @@ public class GrowthHandler {
             var currentPos = arrow.position();
             double movedDistance = currentPos.distanceTo(lastPos);
             data.growthDistance += movedDistance;
-            double threshold = (counter + 1) * growthInterval;
+            double threshold = (counter + 0.75f) * growthInterval;
             if (data.growthDistance > threshold) {
+                float pitch = 1 + counter / (float) growthLimit;
                 level.playSound(null, arrow, SoundEvents.ENDER_EYE_DEATH, arrow.getSoundSource(),
-                        2.0f, 1.0f + (counter * 0.1f));
+                        2.0f, pitch);
                 Color color = InfinityHandler.isInfinityArrow(arrow) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
                 ModParticleEffectTypes.GROWTH_WAVE.createEffect(arrow.position())
                         .customData(new GrowthWaveParticleEffect.GrowthWaveBounceParticleEffectData(arrow.getDeltaMovement()))

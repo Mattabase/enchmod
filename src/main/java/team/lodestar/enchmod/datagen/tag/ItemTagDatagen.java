@@ -32,7 +32,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
                 .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
         tag(ModEnchantmentKeys.BUBBLE_PRESERVATION, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
-        tag(ModEnchantmentKeys.WIND_UP, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
+        tag(ModEnchantmentKeys.WIND_UP, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         tag(ModEnchantmentKeys.STEALTH, ItemTags.ARMOR_ENCHANTABLE);
         tag(ModEnchantmentKeys.SHRINK, ItemTags.ARMOR_ENCHANTABLE);
@@ -53,6 +53,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModEnchantmentKeys.FORWARD_STRIKE, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         tag(ModEnchantmentKeys.GRUDGE, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         tag(ModEnchantmentKeys.SKULL_BREAKER, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
+        tag(ModEnchantmentKeys.SUPLEX, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
         tag(ModEnchantmentKeys.SPIN_ATTACK, ItemTags.SWORD_ENCHANTABLE);
 
         tag(ModEnchantmentKeys.ARROW_PRESERVATION, ModTags.ItemTags.RANGED_ENCHANTABLE);

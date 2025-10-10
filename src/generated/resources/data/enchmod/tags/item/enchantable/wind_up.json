@@ -3,6 +3,7 @@
     "#minecraft:enchantable/sword",
     "#enchmod:enchantable/axes",
     "#minecraft:enchantable/trident",
-    "#minecraft:enchantable/mining"
+    "#minecraft:enchantable/mining",
+    "#enchmod:enchantable/ranged"
   ]
 }

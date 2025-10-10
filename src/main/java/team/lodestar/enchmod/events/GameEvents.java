@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.effect.StunnedEffect;
+import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
@@ -52,7 +53,11 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void counterHit(LivingShieldBlockEvent event) {
-        TempestHandler.blockHitTempest(event);
+        EnchantmentComponentHandler.handleShieldBlock(event);
+    }
+    @SubscribeEvent
+    public static void itemUseStart(LivingEntityUseItemEvent.Start event) {
+        RangedWindUpEffect.onItemUseStart(event);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -106,7 +111,7 @@ public class GameEvents {
         InfinityHandler.handleInfinityDamage(event);
         GrowthHandler.handleGrowthDamage(event);
         GrudgeHandler.handleGrudgeDamage(event);
-        EnchantmentComponentHandler.handleArrowCrit(event);
+        EnchantmentComponentHandler.handleArrowDamage(event);
     }
 
     @SubscribeEvent
@@ -116,7 +121,7 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void breakBlock(BlockEvent.BreakEvent event) {
-        WindUpHandler.handleBreakBlock(event);
+        EnchantmentComponentHandler.handleBreakBlock(event);
     }
 
     @SubscribeEvent

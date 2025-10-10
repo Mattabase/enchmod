@@ -2,10 +2,12 @@ package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -30,11 +32,27 @@ public class SuplexHandler {
         float strength = createEffectActivator(ModEnchantmentComponents.SUPLEX_STRENGTH.get(), level)
             .setItemContext(weapon)
             .countValue(weapon, attacker);
+
         int duration = (int)createEffectActivator(ModEnchantmentComponents.SUPLEX_DURATION.get(), level)
                 .setItemContext(weapon)
                 .countValue(weapon, attacker);
-        float speed = Math.min((float)attacker.getDeltaMovement().length(), 1.0f);
-        SuplexData data = new SuplexData(strength * speed, duration, attacker.getViewVector(1.0F).normalize(), attacker.getUUID());
+        var movement = attacker.getDeltaMovement();
+        if (attacker instanceof ServerPlayer player) {
+            movement = player.getKnownMovement();
+        }
+        float horizontal = (float) Math.sqrt(movement.x * movement.x + movement.z * movement.z) + attacker.getSpeed();
+        float vertical = (float) Math.sqrt(movement.y * movement.y);
+        float speed = horizontal * 0.6f + vertical * 0.4f;
+        var direction = attacker.getLookAngle();
+        if (vertical > 0.1f) {
+            float change = movement.y > 0 ? 0.5f : -0.5f;
+            direction = direction.add(0, change, 0).normalize();
+        }
+        float suplexStrength = strength * speed;
+        if (target.isBaby()) {
+            suplexStrength *= 3;
+        }
+        SuplexData data = new SuplexData(suplexStrength, duration, direction, attacker.getUUID());
         target.setData(ModAttachmentTypes.SUPLEX_DATA, data);
     }
 
@@ -55,8 +73,7 @@ public class SuplexHandler {
 
         Entity attacker = level.getEntity(data.getAttacker());
         if (attacker != null && attacker.isAlive()) {
-            Vec3 lookVec = attacker.getViewVector(1.0F).normalize();
-            data.interpolateDirection(lookVec);
+            data.interpolateDirection(attacker.getLookAngle());
         }
 
         if (expired) {

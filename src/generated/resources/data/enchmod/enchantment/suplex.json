@@ -1,0 +1,51 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.suplex"
+  },
+  "effects": {
+    "enchmod:on_direct_hit": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:apply_suplex"
+        },
+        "enchanted": "attacker"
+      }
+    ],
+    "enchmod:suplex_duration": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": 8.0
+        }
+      }
+    ],
+    "enchmod:suplex_strength": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.5
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/suplex",
+  "weight": 1
+}

@@ -53,6 +53,9 @@ public class EnchantmentDatagen {
 
     public static void newEnchantments(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
+        HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
+        HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
+        HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
         //Bubble Preservation
         register(context, ModEnchantmentKeys.BUBBLE_PRESERVATION, 5, EquipmentSlotGroup.MAINHAND, b ->
@@ -68,12 +71,30 @@ public class EnchantmentDatagen {
         //Wind Up
         register(context, ModEnchantmentKeys.WIND_UP, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
-                    ModEnchantmentComponents.WIND_UP_DURATION.get(),
-                    new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
-            );
-            b.withEffect(
                     ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
                     new AddValue(LevelBasedValue.constant(6.0f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP,
+                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 1.5f)),
+                    DamageSourceCondition.hasDamageSource(
+                            DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
+                    )
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_BLOCK_BROKEN.get(),
+                    new TriggerWindUpEffect(ModMobEffectTypes.TOOL_WIND_UP,
+                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(4, 2f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP,
+                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 1.5f))
             );
         });
 
@@ -170,12 +191,25 @@ public class EnchantmentDatagen {
             );
         });
 
-        register(context, ModEnchantmentKeys.TEMPEST, 3, EquipmentSlotGroup.OFFHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.TEMPEST_GUST_STRENGTH.get(),
-                        new AddValue(LevelBasedValue.perLevel(1f, 0.5f))
-                )
-        );
+        register(context, ModEnchantmentKeys.TEMPEST, 3, EquipmentSlotGroup.OFFHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_SHIELD_BLOCK.get(),
+                    EnchantmentTarget.VICTIM,
+                    EnchantmentTarget.VICTIM,
+                    new ExplodeEffect(
+                            true,
+                            Optional.empty(),
+                            Optional.of(LevelBasedValue.perLevel(1.5f, 0.75f)),
+                            blocks.get(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()),
+                            new Vec3(0, 0.45f, 0),
+                            LevelBasedValue.constant(1.75f),
+                            false,
+                            Level.ExplosionInteraction.TRIGGER,
+                            ParticleTypes.GUST_EMITTER_SMALL,
+                            ParticleTypes.GUST_EMITTER_LARGE,
+                            SoundEvents.WIND_CHARGE_BURST
+                    ));
+        });
 
         //Frenzy
         register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
@@ -227,35 +261,24 @@ public class EnchantmentDatagen {
                         )
                 )
         );
-        register(
-                context,
-                ModEnchantmentKeys.SUPLEX,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.SUPLEX_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.VICTIM,
-                                new ApplySuplexEffect()
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.SUPLEX_STRENGTH.get(),
-                                new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F))
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.SUPLEX_DURATION.get(),
-                                new AddValue(LevelBasedValue.perLevel(5, 5))
-                        )
-        );
+
+        //Suplex
+        register(context, ModEnchantmentKeys.SUPLEX, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new ApplySuplexEffect()
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.SUPLEX_STRENGTH.get(),
+                    new AddValue(LevelBasedValue.perLevel(1F, 0.5f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.SUPLEX_DURATION.get(),
+                    new AddValue(LevelBasedValue.constant(8))
+            );
+        });
 
         //Grudge
         register(context, ModEnchantmentKeys.GRUDGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
