@@ -29,6 +29,7 @@ public class ModEnchantmentEffects {
     //Enchantment Specific
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SKULL_BREAKER = registerEntityEffect("skull_breaker", SkullBreakerEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_GRUDGE = registerEntityEffect("apply_grudge", ApplyGrudgeEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SOUL_EATER = registerEntityEffect("soul_eater", SoulEaterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_SPIN_ATTACK = registerEntityEffect("charge_spin_attack", ChargeSpinAttackEffect.CODEC);
 

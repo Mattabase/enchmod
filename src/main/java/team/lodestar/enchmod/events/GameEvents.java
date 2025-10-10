@@ -97,6 +97,7 @@ public class GameEvents {
         StunnedEffect.tickStun(event);
         PetrifyingGazeHandler.handleGaze(event);
         GrowthHandler.arrowGrowth(event);
+        SuplexHandler.handleSuplex(event);
     }
 
     @SubscribeEvent
