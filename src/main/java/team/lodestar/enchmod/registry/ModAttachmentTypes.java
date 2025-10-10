@@ -4,10 +4,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.BubbleItemData;
-import team.lodestar.enchmod.common.data.attachment.ProjectileData;
-import team.lodestar.enchmod.common.data.attachment.SpinAttackData;
-import team.lodestar.enchmod.common.data.attachment.StunEffectData;
+import team.lodestar.enchmod.common.data.attachment.*;
 
 import java.util.function.Supplier;
 
@@ -25,4 +22,7 @@ public class ModAttachmentTypes {
 
     public static final Supplier<AttachmentType<SpinAttackData>> SPIN_ATTACK_DATA = ATTACHMENT_TYPES.register(
             "spin_attack_data", () -> AttachmentType.builder(() -> new SpinAttackData()).serialize(SpinAttackData.CODEC).build());
+
+    public static final Supplier<AttachmentType<SuplexData>> SUPLEX_DATA = ATTACHMENT_TYPES.register(
+            "suplex_data", () -> AttachmentType.builder(SuplexData::new).serialize(SuplexData.CODEC).build());
 }

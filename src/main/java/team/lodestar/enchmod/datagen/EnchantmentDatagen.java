@@ -403,6 +403,35 @@ public class EnchantmentDatagen {
                                         LevelBasedValue.constant(5F)
                                 ))
         );
+        register(
+                context,
+                ModEnchantmentKeys.SUPLEX,
+                Enchantment.enchantment(
+                                Enchantment.definition(
+                                        items.getOrThrow(ModTags.ItemTags.SUPLEX_ENCHANTABLE),
+                                        2,
+                                        3,
+                                        Enchantment.dynamicCost(5, 9),
+                                        Enchantment.dynamicCost(20, 9),
+                                        4,
+                                        EquipmentSlotGroup.MAINHAND
+                                )
+                        )
+                        .withEffect(
+                                EnchantmentEffectComponents.POST_ATTACK,
+                                EnchantmentTarget.ATTACKER,
+                                EnchantmentTarget.VICTIM,
+                                new ApplySuplexEffect()
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.SUPLEX_STRENGTH.get(),
+                                new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F))
+                        )
+                        .withEffect(
+                                ModEnchantmentComponents.SUPLEX_DURATION.get(),
+                                new AddValue(LevelBasedValue.perLevel(5, 5))
+                        )
+        );
 
 
         register(

@@ -36,6 +36,11 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_THRESHOLD =
             valueEffect("grudge_threshold");
 
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> SUPLEX_STRENGTH =
+            valueEffect("suplex_strength");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> SUPLEX_DURATION =
+            valueEffect("suplex_duration");
+
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_DURATION =
             valueEffect("wind_up_duration");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =

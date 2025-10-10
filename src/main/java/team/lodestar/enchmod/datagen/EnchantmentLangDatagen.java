@@ -96,6 +96,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.enchmod.skull_breaker.desc", "");
         add("enchantment.enchmod.skull_breaker.subtext", "");
 
+        add("enchantment.enchmod.suplex", "Suplex");
+        add("enchantment.enchmod.suplex.desc", "");
+        add("enchantment.enchmod.suplex.subtext", "");
+
         add("enchantment.enchmod.spin_attack", "Spin Attack");
         add("enchantment.enchmod.spin_attack.desc", "Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage");
         add("enchantment.enchmod.spin_attack.subtext", "Whirlwind.");
