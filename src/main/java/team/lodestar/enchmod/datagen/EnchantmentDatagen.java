@@ -170,6 +170,13 @@ public class EnchantmentDatagen {
             );
         });
 
+        register(context, ModEnchantmentKeys.TEMPEST, 3, EquipmentSlotGroup.OFFHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.TEMPEST_GUST_STRENGTH.get(),
+                        new AddValue(LevelBasedValue.perLevel(1f, 0.5f))
+                )
+        );
+
         //Frenzy
         register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -313,12 +320,16 @@ public class EnchantmentDatagen {
         );
 
         //Growth
-        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.GROWTH_STRENGTH.get(),
-                        new AddValue(LevelBasedValue.perLevel(1F))
-                )
-        );
+        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.GROWTH_LIMIT.get(),
+                    new AddValue(LevelBasedValue.perLevel(5F))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.GROWTH_INTERVAL.get(),
+                    new AddValue(LevelBasedValue.perLevel(10f, -2f))
+            );
+        });
     }
 
     public static void vanillaTweaks(BootstrapContext<Enchantment> context) {

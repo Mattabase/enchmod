@@ -17,7 +17,8 @@ import java.util.List;
 public class ProjectileData {
     public static final Codec<ProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             ProjectileDataType.CODEC.fieldOf("gravity").forGetter(c -> c.gravity),
-            ProjectileDataType.CODEC.fieldOf("growth").forGetter(c -> c.growth),
+            ProjectileDataType.CODEC.fieldOf("growthLimit").forGetter(c -> c.growthLimit),
+            ProjectileDataType.CODEC.fieldOf("growthInterval").forGetter(c -> c.growthInterval),
             ProjectileDataType.CODEC.fieldOf("max_ricochet").forGetter(c -> c.maxRicochet),
             Codec.INT.fieldOf("ricochet_counter").forGetter(c -> c.ricochetCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
@@ -29,10 +30,11 @@ public class ProjectileData {
     public static final StreamCodec<ByteBuf, ProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     public ProjectileDataType gravity = new ProjectileDataType("gravity", 1.0f);
-    public ProjectileDataType growth = new ProjectileDataType("growth", 0.0f);
+    public ProjectileDataType growthLimit = new ProjectileDataType("growthLimit", 0.0f);
+    public ProjectileDataType growthInterval = new ProjectileDataType("growthInterval", 0.0f);
     public ProjectileDataType maxRicochet = new ProjectileDataType("maxRicochet", 0.0f);
 
-    private final List<ProjectileDataType> dataTypes = List.of(gravity, growth, maxRicochet);
+    private final List<ProjectileDataType> dataTypes = List.of(gravity, growthLimit, maxRicochet);
     public int ricochetCounter;
 
     public double growthDistance;
@@ -44,10 +46,11 @@ public class ProjectileData {
 
     public ProjectileData() {}
 
-    public ProjectileData(ProjectileDataType gravity, ProjectileDataType growth, ProjectileDataType maxRicochet,
+    public ProjectileData(ProjectileDataType gravity, ProjectileDataType growthLimit, ProjectileDataType growthInterval, ProjectileDataType maxRicochet,
                           int ricochetCounter, boolean isHeavy, boolean isNailing, double growthDistance, int growthCounter) {
         this.gravity = gravity;
-        this.growth = growth;
+        this.growthLimit = growthLimit;
+        this.growthInterval = growthInterval;
         this.maxRicochet = maxRicochet;
         this.ricochetCounter = ricochetCounter;
         this.isHeavy = isHeavy;

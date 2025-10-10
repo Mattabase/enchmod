@@ -4,14 +4,26 @@
     "translate": "enchantment.enchmod.growth"
   },
   "effects": {
-    "enchmod:growth_strength": [
+    "enchmod:growth_interval": [
       {
         "effect": {
           "type": "minecraft:add",
           "value": {
             "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 1.0
+            "base": 10.0,
+            "per_level_above_first": -2.0
+          }
+        }
+      }
+    ],
+    "enchmod:growth_limit": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 5.0,
+            "per_level_above_first": 5.0
           }
         }
       }

@@ -25,11 +25,13 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> TEMPEST =
-            valueEffect("tempest");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> TEMPEST_GUST_STRENGTH =
+            valueEffect("tempest_gust_strength");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_STRENGTH =
-            valueEffect("growth_strength");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_LIMIT =
+            valueEffect("growth_limit");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_INTERVAL =
+            valueEffect("growth_interval");
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_DAMAGE =
             valueEffect("grudge_strength");
@@ -63,6 +65,8 @@ public class ModEnchantmentComponents {
             targetedEffect("on_direct_hit");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL =
             targetedEffect("on_kill");
+    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_BLOCK =
+            targetedEffect("on_shield_block");
 
     private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> valueEffect(
             String name) {

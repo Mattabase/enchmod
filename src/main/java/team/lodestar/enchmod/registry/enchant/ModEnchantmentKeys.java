@@ -39,6 +39,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> HEAD_STOMPER = keyOf("head_stomper");
     public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");
 
+    //Shields
+
     //Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
     public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");

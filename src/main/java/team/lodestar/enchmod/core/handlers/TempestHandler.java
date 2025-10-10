@@ -3,13 +3,16 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 
 import java.util.List;
@@ -20,36 +23,43 @@ public class TempestHandler {
 
     public static void blockHitTempest(LivingShieldBlockEvent event) {
         var player = event.getEntity();
-        var source = event.getDamageSource().getDirectEntity();
-        if (source == null || !event.getBlocked()) return;
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        if (!event.getBlocked()) {
+            return;
+        }
 
-        var shield = player.getMainHandItem().is(Items.SHIELD) ? player.getMainHandItem()
-                : player.getOffhandItem().is(Items.SHIELD) ? player.getOffhandItem()
-                : null;
+        var source = event.getDamageSource();
+        var attacker = source.getDirectEntity();
+        if (attacker == null) {
+            return;
+        }
+        if (!source.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)) {
+            return;
+        }
 
-        if (shield == null || (int) createEffectActivator(ModEnchantmentComponents.TEMPEST.get(), (ServerLevel) player.level())
+
+        var shield = player.getUseItem();
+        var tempestStrength = createEffectActivator(ModEnchantmentComponents.TEMPEST_GUST_STRENGTH.get(), (ServerLevel) player.level())
                 .setItemContext(shield)
-                .countValue(shield, player) <= 0) return;
+                .countValue(shield, player);
+        if (tempestStrength > 0) {
+            var direction = player.position().subtract(attacker.position()).normalize();
+            var particlePos = attacker.position().add(direction.scale(0.5));
+            level.sendParticles(
+                    ParticleTypes.GUST,
+                    particlePos.x(),
+                    particlePos.y() + attacker.getBbHeight() / 2.0,
+                    particlePos.z(),
+                    1, 0.0, 0.0, 0.0, 0.0
+            );
 
-        ServerLevel level = (ServerLevel) player.level();
+            attacker.setDeltaMovement(direction.scale(-tempestStrength));
 
-        Vec3 dirToPlayer = player.position().subtract(source.position()).normalize();
-
-        Vec3 particlePos = source.position().add(dirToPlayer.scale(0.5));
-
-        level.sendParticles(
-                ParticleTypes.GUST,
-                particlePos.x(),
-                particlePos.y() + source.getBbHeight() / 2.0,
-                particlePos.z(),
-                1, 0.0, 0.0, 0.0, 0.0
-        );
-
-        Vec3 pushDir = dirToPlayer.scale(-1);
-        source.setDeltaMovement(pushDir.scale(1.2f));
-
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.WIND_CHARGE_BURST, player.getSoundSource(), 1f, 1f);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.WIND_CHARGE_BURST, player.getSoundSource(), 1f, 1f);
+        }
     }
 
 

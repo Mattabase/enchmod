@@ -30,14 +30,18 @@ public class GrowthHandler {
         if (!(arrow.getOwner() instanceof Player player)) return;
 
         ItemStack bow = player.getMainHandItem();
-        int growthStrength = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_STRENGTH.get(), level)
+        int growthStrength = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_LIMIT.get(), level)
+                .setItemContext(bow)
+                .countValue(bow, player);
+        int growthInterval = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_INTERVAL.get(), level)
                 .setItemContext(bow)
                 .countValue(bow, player);
 
-        if (growthStrength <= 0) return;
+        if (growthStrength <= 0 || growthInterval <= 0) return;
 
         ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        data.growth.setValue(growthStrength);
+        data.growthLimit.setValue(growthStrength);
+        data.growthInterval.setValue(growthInterval);
     }
 
     public static void arrowGrowth(EntityTickEvent.Post event) {
@@ -47,17 +51,17 @@ public class GrowthHandler {
         if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        int growthStrength = (int) data.growth.getValue();
-        if (growthStrength <= 0) return;
+        int growthLimit = Mth.floor(data.growthLimit.getValue());
+        float growthInterval = data.growthInterval.getValue();
+        if (growthLimit <= 0 || growthInterval <= 0) return;
 
         var lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
         var currentPos = arrow.position();
         double movedDistance = currentPos.distanceTo(lastPos);
-        data.growthDistance += movedDistance * (1 + growthStrength * 0.5f);
-
-        int maxSteps = growthStrength * 5;
-        double startDelay = 20;
-        int steps = Math.min(Mth.floor(Math.max(data.growthDistance - startDelay, 0)), maxSteps);
+        double startDelay = growthInterval * 2;
+        int maxSteps = growthLimit * 5;
+        data.growthDistance += movedDistance;
+        int steps = Math.min(Mth.floor(Math.max(data.growthDistance - startDelay, 0) / growthInterval), maxSteps);
         if (steps > data.growthCounter) {
             level.playSound(null, arrow, SoundEvents.ENDER_EYE_DEATH, arrow.getSoundSource(),
                     2.0f, 1.0f + (data.growthCounter * 0.1f));
@@ -76,7 +80,7 @@ public class GrowthHandler {
         if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
 
         ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        int growth = (int) data.growth.getValue();
+        int growth = (int) data.growthLimit.getValue();
         if (growth <= 0) return;
 
         int steps = data.growthCounter;
