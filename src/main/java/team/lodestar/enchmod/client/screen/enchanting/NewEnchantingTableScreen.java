@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -14,6 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.*;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.screen.enchanting.button.TooltipImageButton;
+import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
@@ -44,9 +45,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             EnchMod.path("reroll_button_disabled"),
             EnchMod.path("reroll_button_highlight"),
             EnchMod.path("reroll_button_disabled")
-    );
-    private static final List<Component> UPGRADE_SLOT_TOOLTIP = List.of(
-            Component.translatable("enchmod.container.enchant.upgrade")
     );
     private static final List<Component> REROLL_SLOT_TOOLTIP = List.of(
             Component.translatable("enchmod.container.enchant.reroll"),
@@ -89,9 +87,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, false, beltX, topPos + beltY + 18));
         cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(this, true, beltX, topPos + beltY + 36));
 
-        upgradeButton = addRenderableWidget(new TooltipImageButton(
+        upgradeButton = addRenderableWidget(new UpgradeButton(
                 this,
-                UPGRADE_SLOT_TOOLTIP,
                 0,
                 topPos + itemSlot.y + 18,
                 18,

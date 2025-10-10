@@ -1,0 +1,7 @@
+{
+  "enchantment" : "minecraft:sharpness",
+  "suitableItems": {
+    "tag": "minecraft:enchantable/sharpness"
+  },
+  "levelRequirements" : [2, 5, 8]
+}

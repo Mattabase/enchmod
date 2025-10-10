@@ -1,0 +1,7 @@
+{
+  "enchantment" : "minecraft:efficiency",
+  "suitableItems": {
+    "tag": "minecraft:enchantable/efficiency"
+  },
+  "levelRequirements" : [1, 3, 5, 7, 9]
+}

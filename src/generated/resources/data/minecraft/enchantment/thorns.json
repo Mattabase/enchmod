@@ -69,6 +69,6 @@
   "slots": [
     "any"
   ],
-  "supported_items": "#minecraft:enchantable/chest_armor",
+  "supported_items": "#minecraft:enchantable/thorns",
   "weight": 1
 }

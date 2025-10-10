@@ -4,6 +4,6 @@
     "#minecraft:enchantable/trident",
     "#minecraft:enchantable/mace",
     "#minecraft:enchantable/mining",
-    "#enchmod:enchantable/ranged"
+    "#minecraft:enchantable/ranged"
   ]
 }

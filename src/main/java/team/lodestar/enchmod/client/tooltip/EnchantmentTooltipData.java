@@ -40,12 +40,7 @@ public class EnchantmentTooltipData {
 
     public EnchantmentTooltipData(EnchantmentBrickDataComponent component) {
         List<EnchantmentTooltipData.EnchantmentTooltipEntry> tooltipEntries = new ArrayList<>();
-        var bricks = component.getEnchantmentBricks();
-
-        Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
-        for (EnchantmentBrick brick : bricks) {
-            enchantments.addTo(brick.enchantment(), 1);
-        }
+        Object2IntOpenHashMap<Holder<Enchantment>> enchantments = component.getAllEnchantments();
         var holderlookup$provider = Minecraft.getInstance().level.registryAccess();
         var holderset = getTagOrEmpty(holderlookup$provider, Registries.ENCHANTMENT, EnchantmentTags.TOOLTIP_ORDER);
 

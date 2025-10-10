@@ -29,6 +29,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/knockback",
+  "supported_items": "#minecraft:enchantable/knockback",
   "weight": 1
 }

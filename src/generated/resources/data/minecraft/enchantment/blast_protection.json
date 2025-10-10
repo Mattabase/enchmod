@@ -56,6 +56,6 @@
   "slots": [
     "armor"
   ],
-  "supported_items": "#minecraft:enchantable/armor",
+  "supported_items": "#minecraft:enchantable/blast_protection",
   "weight": 1
 }

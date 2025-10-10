@@ -36,6 +36,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/ranged",
+  "supported_items": "#minecraft:enchantable/power",
   "weight": 1
 }

@@ -91,6 +91,6 @@
   "slots": [
     "armor"
   ],
-  "supported_items": "#minecraft:enchantable/armor",
+  "supported_items": "#minecraft:enchantable/fire_protection",
   "weight": 1
 }

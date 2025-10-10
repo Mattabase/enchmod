@@ -15,6 +15,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/ranged",
+  "supported_items": "#minecraft:enchantable/infinity",
   "weight": 1
 }

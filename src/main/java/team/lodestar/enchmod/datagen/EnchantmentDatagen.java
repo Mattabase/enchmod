@@ -395,7 +395,7 @@ public class EnchantmentDatagen {
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
         //Max level halved, Effectiveness doubled, added Contact Damage Requirement
-        register(context, PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b -> b
+        register(context, PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> b
                 .withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
                         new AddValue(LevelBasedValue.perLevel(2.0F)),
@@ -405,7 +405,7 @@ public class EnchantmentDatagen {
                 )
         );
         //Max level halved, Effectiveness doubled, Ignites Direct Attackers
-        register(context, FIRE_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b -> b
+        register(context, FIRE_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> b
                 .withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
                         new AddValue(LevelBasedValue.perLevel(4.0F)),
@@ -439,7 +439,7 @@ public class EnchantmentDatagen {
                         )
                 ));
         //Max level halved, Effectiveness doubled
-        register(context, BLAST_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b -> {
+        register(context, BLAST_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
                     new AddValue(LevelBasedValue.perLevel(4.0F)),
@@ -460,7 +460,7 @@ public class EnchantmentDatagen {
             );
         });
         //Max level halved, Effectiveness doubled
-        register(context, PROJECTILE_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b ->
+        register(context, PROJECTILE_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
                         new AddValue(LevelBasedValue.perLevel(4.0F)),
@@ -473,7 +473,7 @@ public class EnchantmentDatagen {
         );
         //Max level increased by one, Chance changed from 15% per level to a flat 40%, with an added 10% per level
         //Damage originally 1-5, now 1-2 per level
-        register(context, THORNS, ItemTags.CHEST_ARMOR_ENCHANTABLE, 4, EquipmentSlotGroup.ANY, b ->
+        register(context, THORNS, 4, EquipmentSlotGroup.ANY, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.VICTIM,
@@ -489,7 +489,7 @@ public class EnchantmentDatagen {
         );
 
         //Max level reduced by 2, Stat bonus unchanged
-        register(context, Enchantments.SHARPNESS, ItemTags.SWORD_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, Enchantments.SHARPNESS, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F))
@@ -497,7 +497,7 @@ public class EnchantmentDatagen {
         );
 
         //Can now go on tridents, axes and maces, 25% more effective
-        register(context, KNOCKBACK, ModTags.ItemTags.KNOCKBACK_ENCHANTABLE, 2, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, KNOCKBACK, 2, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.KNOCKBACK,
                         new AddValue(LevelBasedValue.perLevel(1.25F))
@@ -505,7 +505,7 @@ public class EnchantmentDatagen {
         );
 
         //Max level is now 5, effect scaling adjusted accordingly
-        register(context, SWEEPING_EDGE, ItemTags.SWORD_ENCHANTABLE, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, SWEEPING_EDGE, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
@@ -517,8 +517,20 @@ public class EnchantmentDatagen {
                 )
         );
 
+        register(context, EFFICIENCY, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                ResourceLocation.withDefaultNamespace("enchantment.efficiency"),
+                                Attributes.MINING_EFFICIENCY,
+                                new LevelBasedValue.LevelsSquared(1.0F),
+                                AttributeModifier.Operation.ADD_VALUE
+                        )
+                )
+        );
+
         //Max level reduced by 2, can also go on crossbows
-        register(context, Enchantments.POWER, ModTags.ItemTags.RANGED_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, Enchantments.POWER, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(0.5F)),
@@ -529,17 +541,17 @@ public class EnchantmentDatagen {
         );
 
         //Can also go to crossbows, no longer exclusive with mending
-        register(context, INFINITY, ModTags.ItemTags.RANGED_ENCHANTABLE, 1, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, INFINITY, 1, EquipmentSlotGroup.MAINHAND, b -> {
         });
 
         //Max level set to 5, spread reduced
-        register(context, Enchantments.MULTISHOT, ItemTags.CROSSBOW_ENCHANTABLE, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, Enchantments.MULTISHOT, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)));
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)));
         });
 
         //Max level set to 5, up from 4, can also go on bows.
-        register(context, PIERCING, ModTags.ItemTags.RANGED_ENCHANTABLE, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, PIERCING, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_PIERCING,
                         new AddValue(LevelBasedValue.perLevel(1.0F))
@@ -547,7 +559,7 @@ public class EnchantmentDatagen {
         );
 
         //Max level set to 3 down from 5, originally each level gave 50% extra damage per block, not the first gives 100% while the latter two grant 75%
-        register(context, Enchantments.DENSITY, ItemTags.MACE_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, Enchantments.DENSITY, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK,
                         new AddValue(LevelBasedValue.perLevel(1.0F, 0.75F))
@@ -555,7 +567,7 @@ public class EnchantmentDatagen {
         );
 
         //Max level set to 3 down from 4, 20% Armor Piercing per level instead of 15%
-        register(context, Enchantments.BREACH, ItemTags.MACE_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, Enchantments.BREACH, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.ARMOR_EFFECTIVENESS,
                         new AddValue(LevelBasedValue.perLevel(-0.2f))
@@ -563,7 +575,7 @@ public class EnchantmentDatagen {
         );
 
         //Effectiveness slightly lowered, similar to how it was before mojang buffed the hell out of it.
-        register(context, WIND_BURST, ItemTags.MACE_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, WIND_BURST, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.ATTACKER,

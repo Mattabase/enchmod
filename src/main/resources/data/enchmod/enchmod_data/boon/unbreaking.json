@@ -1,0 +1,7 @@
+{
+  "enchantment" : "minecraft:unbreaking",
+  "suitableItems": {
+    "tag": "minecraft:enchantable/durability"
+  },
+  "levelRequirements" : [1, 5, 9]
+}

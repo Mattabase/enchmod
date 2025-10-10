@@ -23,7 +23,7 @@ public class EnchantmentLookupHandler {
     public static void enchantmentInfoRequested(GetEnchantmentLevelEvent event) {
         ItemStack stack = event.getStack();
         EnchantmentBrickDataComponent bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
-        bricks.fillIntoItemEnchantments(event.getLookup(), event.getEnchantments());
+        bricks.fillIntoItemEnchantments(event.getEnchantments());
     }
 
     public static void redirectEnchantmentInfo(PlayerEnchantItemEvent event) {

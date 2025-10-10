@@ -1,9 +1,10 @@
-package team.lodestar.enchmod.client.screen.enchanting;
+package team.lodestar.enchmod.client.screen.enchanting.button;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.network.chat.Component;
+import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 
 import java.util.List;
 

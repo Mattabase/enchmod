@@ -2,7 +2,9 @@ package team.lodestar.enchmod.common.menu;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -15,6 +17,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -27,6 +30,7 @@ import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpdateBricksPayload;
+import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
@@ -156,17 +160,19 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     private void upgradeButtonClicked(Player player) {
         ItemStack heldItem = getEnchantItemSlot().getItem();
-        EnchantmentBrickDataComponent itemBricks = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        int unlockedSlots = itemBricks.enchantmentBelt().getCapacity();
+        EnchantmentBrickDataComponent component = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        int unlockedSlots = component.getEnchantmentCapacity();
         int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
         int playerXp = ModUtils.getTotalExperience(player);
 
         if (player.isCreative() || playerXp >= neededXp) {
+            component = component.increaseCapacity(false, 1);
+            component = component.applyBoons(heldItem);
+            heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+            playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
             player.giveExperiencePoints(-neededXp);
             itemXp = 0;
-            playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
-            heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), itemBricks.increaseCapacity(false, 1));
         } else {
             itemXp += playerXp;
             player.giveExperiencePoints(-playerXp);

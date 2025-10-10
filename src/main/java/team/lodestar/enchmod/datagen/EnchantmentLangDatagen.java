@@ -4,6 +4,7 @@ import net.minecraft.core.registries.*;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 
@@ -35,7 +36,11 @@ public class EnchantmentLangDatagen extends LanguageProvider {
             add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
-        add("enchmod.container.enchant.upgrade", "Adds Enchantment Capacity and Durability");
+        add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
+        add(UpgradeButton.MAGIC_CAPACITY, "Magic Capacity: %1$s > %2$s");
+        add(UpgradeButton.DURABILITY, "Durability: %1$s > %2$s");
+        add(UpgradeButton.DAMAGE, "Damage: +%1$s > %2$s");
+        add(UpgradeButton.EFFICIENCY, "Efficiency: %1$s > %2$s");
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
