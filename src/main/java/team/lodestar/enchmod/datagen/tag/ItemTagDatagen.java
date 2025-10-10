@@ -46,6 +46,8 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModEnchantmentKeys.HEAD_STOMPER, ItemTags.FOOT_ARMOR_ENCHANTABLE);
         tag(ModEnchantmentKeys.MARATHON, ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
+        tag(ModEnchantmentKeys.TEMPEST, ModTags.ItemTags.SHIELD_ENCHANTABLE);
+
         tag(ModEnchantmentKeys.FRENZY, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         tag(ModEnchantmentKeys.SOUL_EATER, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         tag(ModEnchantmentKeys.FORWARD_STRIKE, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
@@ -66,6 +68,8 @@ public class ItemTagDatagen extends ItemTagsProvider {
                 .addTags(ItemTags.AXES);
         tag(ModTags.ItemTags.RANGED_ENCHANTABLE)
                 .addTags(ItemTags.CROSSBOW_ENCHANTABLE, ItemTags.BOW_ENCHANTABLE);
+        tag(ModTags.ItemTags.SHIELD_ENCHANTABLE)
+                .add(Items.SHIELD);
     }
 
     @SuppressWarnings("unchecked")

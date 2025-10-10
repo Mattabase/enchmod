@@ -9,6 +9,7 @@ public class ModParticleEffectTypes {
 
     public static final ForwardStrikeAttackParticleEffect FORWARD_STRIKE = new ForwardStrikeAttackParticleEffect("forward_strike");
     public static final RicochetBounceParticleEffect RICOCHET_BOUNCE = new RicochetBounceParticleEffect("ricochet_bounce");
+    public static final GrowthWaveParticleEffect GROWTH_WAVE = new GrowthWaveParticleEffect("growth_wave");
     public static final ThornsRetaliationParticleEffect THORN = new ThornsRetaliationParticleEffect("thorn");
     public static final SpinAttackParticleEffect SPIN_ATTACK = new SpinAttackParticleEffect("spin_attack");
 

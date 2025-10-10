@@ -26,9 +26,11 @@ public class ModTags {
         }
 
         public static final TagKey<Item> ENCHANTMENT_HOLDER = tag("enchantment_holder");
+
         public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = tag("enchantable/knockback");
         public static final TagKey<Item> AXE_ENCHANTABLE = tag("enchantable/axes");
         public static final TagKey<Item> RANGED_ENCHANTABLE = tag("enchantable/ranged");
+        public static final TagKey<Item> SHIELD_ENCHANTABLE = tag("enchantable/shield");
 
         private static TagKey<Item> modTag(String path) {
             return ModTags.modTag(Registries.ITEM, path);

@@ -50,6 +50,11 @@ public class GameEvents {
         ThornsHandler.spawnParticle(event);
     }
 
+    @SubscribeEvent
+    public static void counterHit(LivingShieldBlockEvent event) {
+        TempestHandler.blockHitTempest(event);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void getEnchantLevel(GetEnchantmentLevelEvent event) {
         EnchantmentLookupHandler.enchantmentInfoRequested(event);

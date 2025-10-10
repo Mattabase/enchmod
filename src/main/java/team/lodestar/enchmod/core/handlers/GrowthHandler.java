@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.player.Player;
@@ -10,12 +11,18 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.common.network.effects.GrowthWaveParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.*;
+
+import java.awt.*;
 
 import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
 
 public class GrowthHandler {
+
+    public static final Color GROWTH_COLOR = new Color(0, 167, 109);
 
     public static void handleArrowSpawn(EntityJoinLevelEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
@@ -35,6 +42,7 @@ public class GrowthHandler {
 
     public static void arrowGrowth(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof AbstractArrow arrow)) return;
+        if (!(arrow.level() instanceof ServerLevel level)) return;
         if (arrow.inGround) return;
         if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
 
@@ -51,7 +59,13 @@ public class GrowthHandler {
         double startDelay = 20;
         int steps = Math.min(Mth.floor(Math.max(data.growthDistance - startDelay, 0)), maxSteps);
         if (steps > data.growthCounter) {
-            //Do Visual Effect Networking Here
+            level.playSound(null, arrow, SoundEvents.ENDER_EYE_DEATH, arrow.getSoundSource(),
+                    2.0f, 1.0f + (data.growthCounter * 0.1f));
+            Color color = InfinityHandler.isInfinityArrow(arrow) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
+            ModParticleEffectTypes.GROWTH_WAVE.createEffect(arrow.position())
+                    .customData(new GrowthWaveParticleEffect.GrowthWaveBounceParticleEffectData(arrow.getDeltaMovement()))
+                    .color(color)
+                    .spawn(level);
             data.increaseGrowthCounter();
         }
         data.markDirty();
