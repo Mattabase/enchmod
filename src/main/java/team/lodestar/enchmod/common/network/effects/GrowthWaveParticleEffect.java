@@ -53,7 +53,7 @@ public class GrowthWaveParticleEffect extends NetworkedParticleEffectType<Growth
                 .setLifetime(10)
                 .enableNoClip()
                 .enableForcedSpawn()
-                .setScaleData(GenericParticleData.create(1.0f).build())
+                .setScaleData(GenericParticleData.create(0.5f).build())
                 .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.SINE_IN).build())
                 .setSpinData(SpinParticleData.create(0.0f, 0.5f).setEasing(Easing.LINEAR).build())
                 .setBehavior(DirectionalParticleBehavior.directional(offset))

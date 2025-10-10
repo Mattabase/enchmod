@@ -28,6 +28,8 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> TEMPEST_GUST_STRENGTH =
             valueEffect("tempest_gust_strength");
 
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_DAMAGE_PER_STACK =
+            valueEffect("growth_damage_per_stack");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_LIMIT =
             valueEffect("growth_limit");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_INTERVAL =

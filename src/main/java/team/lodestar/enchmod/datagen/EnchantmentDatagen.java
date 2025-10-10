@@ -322,12 +322,16 @@ public class EnchantmentDatagen {
         //Growth
         register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
+                    ModEnchantmentComponents.GROWTH_DAMAGE_PER_STACK.get(),
+                    new AddValue(LevelBasedValue.perLevel(2f, 1f))
+            );
+            b.withEffect(
                     ModEnchantmentComponents.GROWTH_LIMIT.get(),
                     new AddValue(LevelBasedValue.perLevel(5F))
             );
             b.withEffect(
                     ModEnchantmentComponents.GROWTH_INTERVAL.get(),
-                    new AddValue(LevelBasedValue.perLevel(10f, -2f))
+                    new AddValue(LevelBasedValue.perLevel(15f, -3f))
             );
         });
     }

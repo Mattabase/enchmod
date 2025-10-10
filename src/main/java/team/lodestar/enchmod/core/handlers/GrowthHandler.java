@@ -30,17 +30,21 @@ public class GrowthHandler {
         if (!(arrow.getOwner() instanceof Player player)) return;
 
         ItemStack bow = player.getMainHandItem();
-        int growthStrength = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_LIMIT.get(), level)
+        int growthDamage = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_DAMAGE_PER_STACK.get(), level)
+                .setItemContext(bow)
+                .countValue(bow, player);
+        int growthLimit = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_LIMIT.get(), level)
                 .setItemContext(bow)
                 .countValue(bow, player);
         int growthInterval = (int) createEffectActivator(ModEnchantmentComponents.GROWTH_INTERVAL.get(), level)
                 .setItemContext(bow)
                 .countValue(bow, player);
 
-        if (growthStrength <= 0 || growthInterval <= 0) return;
+        if (growthDamage <= 0 || growthLimit <= 0 || growthInterval <= 0) return;
 
         ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        data.growthLimit.setValue(growthStrength);
+        data.growthDamageGain.setValue(growthDamage);
+        data.growthLimit.setValue(growthLimit);
         data.growthInterval.setValue(growthInterval);
     }
 
@@ -51,28 +55,29 @@ public class GrowthHandler {
         if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        int growthLimit = Mth.floor(data.growthLimit.getValue());
+        float growthDamage = data.growthDamageGain.getValue();
         float growthInterval = data.growthInterval.getValue();
-        if (growthLimit <= 0 || growthInterval <= 0) return;
+        int growthLimit = Mth.floor(data.growthLimit.getValue());
+        if (growthDamage <= 0 || growthLimit <= 0 || growthInterval <= 0) return;
 
-        var lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
-        var currentPos = arrow.position();
-        double movedDistance = currentPos.distanceTo(lastPos);
-        double startDelay = growthInterval * 2;
-        int maxSteps = growthLimit * 5;
-        data.growthDistance += movedDistance;
-        int steps = Math.min(Mth.floor(Math.max(data.growthDistance - startDelay, 0) / growthInterval), maxSteps);
-        if (steps > data.growthCounter) {
-            level.playSound(null, arrow, SoundEvents.ENDER_EYE_DEATH, arrow.getSoundSource(),
-                    2.0f, 1.0f + (data.growthCounter * 0.1f));
-            Color color = InfinityHandler.isInfinityArrow(arrow) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
-            ModParticleEffectTypes.GROWTH_WAVE.createEffect(arrow.position())
-                    .customData(new GrowthWaveParticleEffect.GrowthWaveBounceParticleEffectData(arrow.getDeltaMovement()))
-                    .color(color)
-                    .spawn(level);
-            data.increaseGrowthCounter();
+        int counter = data.growthCounter;
+        if (counter < growthLimit) {
+            var lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
+            var currentPos = arrow.position();
+            double movedDistance = currentPos.distanceTo(lastPos);
+            data.growthDistance += movedDistance;
+            double threshold = (counter + 1) * growthInterval;
+            if (data.growthDistance > threshold) {
+                level.playSound(null, arrow, SoundEvents.ENDER_EYE_DEATH, arrow.getSoundSource(),
+                        2.0f, 1.0f + (counter * 0.1f));
+                Color color = InfinityHandler.isInfinityArrow(arrow) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
+                ModParticleEffectTypes.GROWTH_WAVE.createEffect(arrow.position())
+                        .customData(new GrowthWaveParticleEffect.GrowthWaveBounceParticleEffectData(arrow.getDeltaMovement()))
+                        .color(color)
+                        .spawn(level);
+                data.increaseGrowthCounter();
+            }
         }
-        data.markDirty();
     }
 
     public static void handleGrowthDamage(LivingDamageEvent.Pre event) {
@@ -80,17 +85,13 @@ public class GrowthHandler {
         if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
 
         ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-        int growth = (int) data.growthLimit.getValue();
-        if (growth <= 0) return;
+        float growthDamage = data.growthDamageGain.getValue();
+        if (growthDamage <= 0) return;
 
-        int steps = data.growthCounter;
-        if (steps > 0) {
+        int growth = data.growthCounter;
+        if (growth > 0) {
             float baseDamage = event.getNewDamage();
-            // Example scaling: 2 flat per step, +10% per step beyond 10
-            float flatBoost = Math.min(steps*2, 10);
-            float percentageBoost = Math.max(steps - 10, 0) * 0.1f;
-            float damage = (baseDamage + flatBoost) * (1.0f + percentageBoost);
-
+            float damage = baseDamage + growth * growthDamage;
             event.setNewDamage(damage);
         }
     }

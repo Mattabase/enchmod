@@ -17,8 +17,9 @@ import java.util.List;
 public class ProjectileData {
     public static final Codec<ProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             ProjectileDataType.CODEC.fieldOf("gravity").forGetter(c -> c.gravity),
-            ProjectileDataType.CODEC.fieldOf("growthLimit").forGetter(c -> c.growthLimit),
+            ProjectileDataType.CODEC.fieldOf("growthDamageGain").forGetter(c -> c.growthDamageGain),
             ProjectileDataType.CODEC.fieldOf("growthInterval").forGetter(c -> c.growthInterval),
+            ProjectileDataType.CODEC.fieldOf("growthLimit").forGetter(c -> c.growthLimit),
             ProjectileDataType.CODEC.fieldOf("max_ricochet").forGetter(c -> c.maxRicochet),
             Codec.INT.fieldOf("ricochet_counter").forGetter(c -> c.ricochetCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
@@ -30,11 +31,14 @@ public class ProjectileData {
     public static final StreamCodec<ByteBuf, ProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     public ProjectileDataType gravity = new ProjectileDataType("gravity", 1.0f);
-    public ProjectileDataType growthLimit = new ProjectileDataType("growthLimit", 0.0f);
+
+    public ProjectileDataType growthDamageGain = new ProjectileDataType("growthDamageGain", 0.0f);
     public ProjectileDataType growthInterval = new ProjectileDataType("growthInterval", 0.0f);
+    public ProjectileDataType growthLimit = new ProjectileDataType("growthLimit", 0.0f);
+
     public ProjectileDataType maxRicochet = new ProjectileDataType("maxRicochet", 0.0f);
 
-    private final List<ProjectileDataType> dataTypes = List.of(gravity, growthLimit, maxRicochet);
+    private final List<ProjectileDataType> dataTypes = List.of(gravity, growthDamageGain, growthLimit, growthInterval, maxRicochet);
     public int ricochetCounter;
 
     public double growthDistance;
@@ -46,11 +50,12 @@ public class ProjectileData {
 
     public ProjectileData() {}
 
-    public ProjectileData(ProjectileDataType gravity, ProjectileDataType growthLimit, ProjectileDataType growthInterval, ProjectileDataType maxRicochet,
+    public ProjectileData(ProjectileDataType gravity, ProjectileDataType growthDamageGain, ProjectileDataType growthInterval, ProjectileDataType growthLimit, ProjectileDataType maxRicochet,
                           int ricochetCounter, boolean isHeavy, boolean isNailing, double growthDistance, int growthCounter) {
         this.gravity = gravity;
-        this.growthLimit = growthLimit;
+        this.growthDamageGain = growthDamageGain;
         this.growthInterval = growthInterval;
+        this.growthLimit = growthLimit;
         this.maxRicochet = maxRicochet;
         this.ricochetCounter = ricochetCounter;
         this.isHeavy = isHeavy;
