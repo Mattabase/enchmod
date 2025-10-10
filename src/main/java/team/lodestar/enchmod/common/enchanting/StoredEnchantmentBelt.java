@@ -12,10 +12,6 @@ import java.util.*;
  */
 public class StoredEnchantmentBelt {
 
-    //Empty Optional - empty slot
-    //Present Optional with Empty Optional Brick - occupied by another brick
-    //Present Optional with Present Optional Brick - occupied by a brick
-
     public static final Codec<StoredEnchantmentBelt> CODEC = RecordCodecBuilder.create(obj ->
             obj.group(
                     EnchantmentBrickStorage.LIST_CODEC.fieldOf("enchantments").forGetter(StoredEnchantmentBelt::getStoredEnchantments),

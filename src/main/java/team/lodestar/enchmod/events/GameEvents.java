@@ -19,6 +19,7 @@ import team.lodestar.enchmod.common.effect.StunnedEffect;
 import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
+import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.core.listeners.EnchantmentCategoryDataReloadListener;
 
@@ -32,6 +33,7 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void registerListeners(AddReloadListenerEvent event) {
+        EnchantmentBoonDataReloadListener.register(event);
         EnchantmentBrickDataReloadListener.register(event);
         EnchantmentCategoryDataReloadListener.register(event);
     }

@@ -206,7 +206,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.efficiency.subtext", "Swiftier swinging.");
         add("enchantment.minecraft.silk_touch.subtext", "Extract and preserve.");
         add("enchantment.minecraft.unbreaking.subtext", "Maintenance.");
-        add("enchantment.minecraft.recoilStrength.subtext", "Sharper arrows.");
+        add("enchantment.minecraft.power.subtext", "Sharper arrows.");
         add("enchantment.minecraft.infinity.subtext", "Fills the empty quiver.");
         add("enchantment.minecraft.lure.subtext", "Magic bait.");
         add("enchantment.minecraft.loyalty.subtext", "Bound by chain.");

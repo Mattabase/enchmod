@@ -77,9 +77,9 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                 //TODO
                 return switch (location) {
                     case BOOK -> accessor.enchmod$getBricks().get(slot).orElseThrow();
-                    case BELT -> getBrickFromBelt(component.getEnchantmentBelt(), slot, false);
-                    case CURSED_BELT_CURSE -> getBrickFromBelt(component.getCursedBelt(), slot, true);
-                    case CURSED_BELT_ENCHANTMENT -> getBrickFromBelt(component.getCursedBelt(), slot, false);
+                    case BELT -> getBrickFromBelt(component.enchantmentBelt(), slot, false);
+                    case CURSED_BELT_CURSE -> getBrickFromBelt(component.cursedBelt(), slot, true);
+                    case CURSED_BELT_ENCHANTMENT -> getBrickFromBelt(component.cursedBelt(), slot, false);
                 };
             }
         }
