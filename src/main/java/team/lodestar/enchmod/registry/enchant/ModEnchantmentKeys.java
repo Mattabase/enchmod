@@ -3,24 +3,41 @@ package team.lodestar.enchmod.registry.enchant;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import team.lodestar.enchmod.EnchMod;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class ModEnchantmentKeys {
+
+    public static final ArrayList<ResourceKey<Enchantment>> ENCHANTMENTS = new ArrayList<>();
 
     //Tool
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
 
     //Armor
-    public static final ResourceKey<Enchantment> REACH = keyOf("reach");
-    public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
-    public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
+
+    //Helmet
+    public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
     public static final ResourceKey<Enchantment> PETRIFYING_GAZE = keyOf("petrifying_gaze");
+
+    //Chestplate
+    public static final ResourceKey<Enchantment> REACH = keyOf("reach");
+    public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
+
+    //Leggings
+
+    //Boots
+    public static final ResourceKey<Enchantment> HEAD_STOMPER = keyOf("head_stomper");
+    public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");
 
     //Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
@@ -39,7 +56,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
 
     static ResourceKey<Enchantment> keyOf(String id) {
-        return ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));
+        ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));
+        ENCHANTMENTS.add(key);
+        return key;
     }
 
     //TODO: move this to lodestone, there's a duplicate in malum

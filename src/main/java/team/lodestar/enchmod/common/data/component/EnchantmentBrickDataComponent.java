@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
-import team.lodestar.enchmod.client.*;
+import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.common.enchanting.*;
 
 import java.util.*;
@@ -175,7 +175,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
         var level = context.level();
         if (level != null && level.isClientSide) {
-            ItemEnchantmentBricksTooltipComponent.addToTooltip(this, context, tooltipAdder, tooltipFlag);
+            ItemEnchantmentBricksTooltipComponent.addToTooltip(tooltipAdder);
         }
     }
 }

@@ -1,0 +1,58 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.marathon"
+  },
+  "effects": {
+    "enchmod:marathon_acceleration_limit": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 0.2,
+            "per_level_above_first": 0.4
+          }
+        }
+      }
+    ],
+    "enchmod:marathon_acceleration_rate": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 0.002,
+            "per_level_above_first": 0.01
+          }
+        }
+      }
+    ],
+    "enchmod:marathon_punt_damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 6.0,
+            "per_level_above_first": 3.0
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "feet"
+  ],
+  "supported_items": "#enchmod:enchantable/marathon",
+  "weight": 1
+}

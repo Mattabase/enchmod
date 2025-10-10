@@ -8,38 +8,24 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+
+import java.util.HashMap;
 
 public class ModTags {
 
     public static class ItemTags {
 
+        public static final HashMap<ResourceKey<Enchantment>, TagKey<Item>> ENCHANTABLE_TAGS = new HashMap<>();
+        static {
+            for (ResourceKey<Enchantment> enchantment : ModEnchantmentKeys.ENCHANTMENTS) {
+                ENCHANTABLE_TAGS.put(enchantment, tag("enchantable/" + enchantment.location().getPath()));
+            }
+        }
+
         public static final TagKey<Item> ENCHANTMENT_HOLDER = tag("enchantment_holder");
-
-        public static final TagKey<Item> BUBBLE_PRESERVATION_ENCHANTABLE = tag("enchantable/bubble_preservation");
-        public static final TagKey<Item> WIND_UP_ENCHANTABLE = tag("enchantable/wind_up");
-
-        public static final TagKey<Item> REACH_ENCHANTABLE = tag("enchantable/reach");
-        public static final TagKey<Item> IRON_STANCE_ENCHANTABLE = tag("enchantable/iron_stance");
-        public static final TagKey<Item> QUICK_EATER_ENCHANTABLE = tag("enchantable/quick_eater");
-        public static final TagKey<Item> STEALTH_ENCHANTABLE = tag("enchantable/stealth");
-        public static final TagKey<Item> SHRINK_ENCHANTABLE = tag("enchantable/shrink");
-        public static final TagKey<Item> PETRIFYING_GAZE_ENCHANTABLE = tag("enchantable/petrifying_gaze");
-
-        public static final TagKey<Item> FRENZY_ENCHANTABLE = tag("enchantable/frenzy");
-        public static final TagKey<Item> SOUL_EATER_ENCHANTABLE = tag("enchantable/soul_eater");
-        public static final TagKey<Item> FORWARD_STRIKE_ENCHANTABLE = tag("enchantable/forward_strike");
-        public static final TagKey<Item> GRUDGE_ENCHANTABLE = tag("enchantable/grudge");
-        public static final TagKey<Item> SKULL_BREAKER_ENCHANTABLE = tag("enchantable/skull_breaker");
-        public static final TagKey<Item> SPIN_ATTACK_ENCHANTABLE = tag("enchantable/spin_attack");
-
-        public static final TagKey<Item> ARROW_PRESERVATION_ENCHANTABLE = tag("enchantable/arrow_preservation");
-        public static final TagKey<Item> BALLISTA_ENCHANTABLE = tag("enchantable/nailing");
-        public static final TagKey<Item> EAGLES_EYE_ENCHANTABLE = tag("enchantable/eagles_eye");
-        public static final TagKey<Item> RECOIL_ENCHANTABLE = tag("enchantable/recoil");
-        public static final TagKey<Item> RICOCHET_ENCHANTABLE = tag("enchantable/ricochet");
-        public static final TagKey<Item> GROWTH_ENCHANTABLE = tag("enchantable/growth");
-
         public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = tag("enchantable/knockback");
         public static final TagKey<Item> AXE_ENCHANTABLE = tag("enchantable/axes");
         public static final TagKey<Item> RANGED_ENCHANTABLE = tag("enchantable/ranged");

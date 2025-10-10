@@ -1,16 +1,16 @@
 {
-  "anvil_cost": 8,
+  "anvil_cost": 1,
   "description": {
     "translate": "enchantment.minecraft.infinity"
   },
   "max_cost": {
-    "base": 50,
-    "per_level_above_first": 0
+    "base": 20,
+    "per_level_above_first": 10
   },
   "max_level": 1,
   "min_cost": {
-    "base": 20,
-    "per_level_above_first": 0
+    "base": 5,
+    "per_level_above_first": 10
   },
   "slots": [
     "mainhand"

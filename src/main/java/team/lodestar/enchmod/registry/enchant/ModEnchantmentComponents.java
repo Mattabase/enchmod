@@ -38,6 +38,18 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");
 
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_BASE_DAMAGE =
+            valueEffect("head_stomper_base_damage");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_DAMAGE_PER_FALLEN_BLOCK =
+            valueEffect("head_stomper_damage_per_fallen_block");
+
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_ACCELERATION_RATE =
+            valueEffect("marathon_acceleration_rate");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_ACCELERATION_LIMIT =
+            valueEffect("marathon_acceleration_limit");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_PUNT_DAMAGE =
+            valueEffect("marathon_punt_damage");
+
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT =
             entityEffect("on_shoot");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_DROP_SPAWNED =

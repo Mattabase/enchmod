@@ -31,6 +31,7 @@ import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.block.BlockStateHelper;
 
@@ -79,7 +80,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         this.player = playerInventory.player;
         this.enchantingTablePos = enchantingTablePos;
         this.random = player.getRandom();
-        addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 93, true, stack -> stack.isEnchantable() || stack.isEnchanted(),
+        addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 93, true, this::isValidItem,
                 () -> moveItem(true), () -> moveItem(false)));
         addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 83, getEnchantItemSlot().hasItem(), stack -> stack.is(Items.LAPIS_LAZULI)));
 
@@ -139,6 +140,13 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             quickMovedSlot.setChanged();
 
         return movedStack;
+    }
+
+    public boolean isValidItem(ItemStack stack) {
+        if (stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER)) {
+            return true;
+        }
+        return stack.isEnchantable() || stack.isEnchanted();
     }
 
     public void moveItem(boolean value) {

@@ -139,12 +139,6 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                     }
                 }
                 stack.set(ModDataComponents.ENCHANTMENT_BRICKS, component);
-                //TODO: make some cleaner system for this
-                if (!component.hasEnchantments() && stack.is(Items.ENCHANTED_BOOK)) {
-                    ItemStack book = new ItemStack(Items.BOOK);
-                    book.applyComponents(stack.getComponents());
-                    stack = book;
-                }
                 if (component.hasEnchantments() && stack.is(Items.BOOK)) {
                     ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
                     book.applyComponents(stack.getComponents());

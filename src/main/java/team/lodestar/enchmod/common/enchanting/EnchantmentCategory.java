@@ -8,11 +8,15 @@ import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.core.listeners.*;
 
 import java.util.*;
 
 public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) {
+
+    public static final ResourceLocation LEFT_BRACKET = EnchMod.path("category/bracket_left");
+    public static final ResourceLocation RIGHT_BRACKET = EnchMod.path("category/bracket_right");
 
     public static final Codec<EnchantmentCategory> CODEC = ResourceLocation.CODEC.xmap(
             EnchantmentCategoryDataReloadListener.CATEGORY_DATA::get,
@@ -25,10 +29,6 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
     ).apply(instance, EnchantmentCategory::new));
 
 
-    public static ArrayList<EnchantmentCategory> getCategories(EnchantmentBrick brick) {
-        return getCategories(brick.enchantment().value());
-    }
-
     public static ArrayList<EnchantmentCategory> getCategories(Enchantment enchantment) {
         ArrayList<EnchantmentCategory> list = new ArrayList<>();
         for (ResourceLocation order : EnchantmentCategoryDataReloadListener.CATEGORY_ORDER) {
@@ -36,18 +36,18 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
             if (category == null) {
                 continue;
             }
-            if (category.isValid(enchantment)) {
+            if (category.belongs(enchantment)) {
                 list.add(category);
             }
         }
         return list;
     }
 
-    public boolean isValid(ItemStack stack) {
+    public boolean belongs(ItemStack stack) {
         return tags.stream().anyMatch(stack::is);
     }
 
-    public boolean isValid(Enchantment enchantment) {
+    public boolean belongs(Enchantment enchantment) {
         final HolderSet<Item> supportedItems = enchantment.definition().supportedItems();
         for (Holder<Item> supportedItem : supportedItems) {
             if (tags.stream().anyMatch(supportedItem::is)) {

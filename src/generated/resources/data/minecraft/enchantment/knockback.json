@@ -1,5 +1,5 @@
 {
-  "anvil_cost": 2,
+  "anvil_cost": 1,
   "description": {
     "translate": "enchantment.minecraft.knockback"
   },
@@ -18,17 +18,17 @@
     ]
   },
   "max_cost": {
-    "base": 55,
-    "per_level_above_first": 20
+    "base": 20,
+    "per_level_above_first": 10
   },
   "max_level": 2,
   "min_cost": {
     "base": 5,
-    "per_level_above_first": 20
+    "per_level_above_first": 10
   },
   "slots": [
     "mainhand"
   ],
   "supported_items": "#enchmod:enchantable/knockback",
-  "weight": 5
+  "weight": 1
 }

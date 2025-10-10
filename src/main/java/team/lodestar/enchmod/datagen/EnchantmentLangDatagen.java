@@ -40,6 +40,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
 
+        add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
+
         add("enchantment.enchmod.bubble_preservation", "Bubble Preservation");
         add("enchantment.enchmod.bubble_preservation.desc", "Block and mob drops are preserved in floating bubbles.");
         add("enchantment.enchmod.bubble_preservation.subtext", "Keeps your drops safe.");

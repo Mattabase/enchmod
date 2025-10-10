@@ -7,7 +7,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
@@ -19,8 +21,8 @@ public class ClientEvents {
     public static class GameEvents {
 
         @SubscribeEvent
-        public static void onTooltipRenderEarly(RenderTooltipEvent.Pre event) {
-            ItemEnchantmentBricksTooltipComponent.renderTooltipEarly(event);
+        public static void onTooltipEvent(ItemTooltipEvent event) {
+            ItemEnchantmentBricksTooltipComponent.processTooltip(event);
         }
 
         @SubscribeEvent

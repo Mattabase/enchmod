@@ -1,5 +1,5 @@
 {
-  "anvil_cost": 4,
+  "anvil_cost": 1,
   "description": {
     "translate": "enchantment.enchmod.iron_stance"
   },
@@ -19,16 +19,16 @@
   },
   "max_cost": {
     "base": 20,
-    "per_level_above_first": 9
+    "per_level_above_first": 10
   },
   "max_level": 1,
   "min_cost": {
     "base": 5,
-    "per_level_above_first": 9
+    "per_level_above_first": 10
   },
   "slots": [
     "armor"
   ],
   "supported_items": "#enchmod:enchantable/iron_stance",
-  "weight": 2
+  "weight": 1
 }

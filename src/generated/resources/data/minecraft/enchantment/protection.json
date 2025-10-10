@@ -29,17 +29,17 @@
     ]
   },
   "max_cost": {
-    "base": 12,
-    "per_level_above_first": 11
+    "base": 20,
+    "per_level_above_first": 10
   },
   "max_level": 2,
   "min_cost": {
-    "base": 1,
-    "per_level_above_first": 11
+    "base": 5,
+    "per_level_above_first": 10
   },
   "slots": [
     "armor"
   ],
   "supported_items": "#minecraft:enchantable/armor",
-  "weight": 10
+  "weight": 1
 }

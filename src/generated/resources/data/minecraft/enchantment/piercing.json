@@ -18,17 +18,17 @@
     ]
   },
   "max_cost": {
-    "base": 50,
-    "per_level_above_first": 0
+    "base": 20,
+    "per_level_above_first": 10
   },
   "max_level": 5,
   "min_cost": {
-    "base": 1,
+    "base": 5,
     "per_level_above_first": 10
   },
   "slots": [
     "mainhand"
   ],
   "supported_items": "#enchmod:enchantable/ranged",
-  "weight": 10
+  "weight": 1
 }

@@ -10,10 +10,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.tags.EntityTypeTags;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.*;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -57,64 +54,76 @@ public class EnchantmentDatagen {
     public static void newEnchantments(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
 
-        register(
-                context,
-                ModEnchantmentKeys.BUBBLE_PRESERVATION,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.BUBBLE_PRESERVATION_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
+        //Bubble Preservation
+        register(context, ModEnchantmentKeys.BUBBLE_PRESERVATION, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DROP_SPAWNED.get(),
+                        new PutItemInBubbleEffect(
+                                LevelBasedValue.perLevel(20f),
+                                LevelBasedValue.perLevel(0.02f, 0.04f)
                         )
-                        .withEffect(
-                                ModEnchantmentComponents.ON_DROP_SPAWNED.get(),
-                                new PutItemInBubbleEffect(LevelBasedValue.perLevel(20f), LevelBasedValue.perLevel(0.02f, 0.04f))
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.WIND_UP,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.WIND_UP_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.WIND_UP_DURATION.get(),
-                                new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
-                                new AddValue(LevelBasedValue.constant(6.0f))
-                        )
+                )
         );
 
-        register(
-                context,
-                ModEnchantmentKeys.REACH,
-                Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.REACH_ENCHANTABLE),
-                                2,
-                                3,
-                                Enchantment.dynamicCost(5, 9),
-                                Enchantment.dynamicCost(20, 9),
-                                4,
-                                EquipmentSlotGroup.ARMOR
-                        )
-                ),
-                b -> addSlotBoundAttributes(b,
+        //Wind Up
+        register(context, ModEnchantmentKeys.WIND_UP, 5, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.WIND_UP_DURATION.get(),
+                    new AddValue(LevelBasedValue.perLevel(2.0f, 0.5f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
+                    new AddValue(LevelBasedValue.constant(6.0f))
+            );
+        });
+
+        //Stealth
+        register(context, ModEnchantmentKeys.STEALTH, 2, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.stealth"),
+                                ModAttributeTypes.STEALTH,
+                                LevelBasedValue.perLevel(0.2F),
+                                AttributeModifier.Operation.ADD_VALUE
+                        ))
+        );
+
+        //Shrink
+        register(context, ModEnchantmentKeys.SHRINK, 2, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.shrink.scale"),
+                                Attributes.SCALE,
+                                LevelBasedValue.perLevel(-0.05F),
+                                AttributeModifier.Operation.ADD_VALUE
+                        ))
+        );
+
+        //Quick Eater
+        register(context, ModEnchantmentKeys.QUICK_EATER, 2, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.quick_eater"),
+                                ModAttributeTypes.EATING_SPEED,
+                                LevelBasedValue.perLevel(0.5F),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        ))
+        );
+
+        //Petrifying Gaze
+        register(context, ModEnchantmentKeys.PETRIFYING_GAZE, 2, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
+                        new SlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.petrifying_gaze"),
+                                ModAttributeTypes.PETRIFYING_GAZE,
+                                LevelBasedValue.perLevel(0.5f),
+                                AttributeModifier.Operation.ADD_VALUE
+                        ))
+        );
+
+        //Reach
+        register(context, ModEnchantmentKeys.REACH, 3, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.reach"),
                                 Attributes.BLOCK_INTERACTION_RANGE,
@@ -122,21 +131,10 @@ public class EnchantmentDatagen {
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
-        register(
-                context,
-                ModEnchantmentKeys.IRON_STANCE,
-                Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.IRON_STANCE_ENCHANTABLE),
-                                2,
-                                1,
-                                Enchantment.dynamicCost(5, 9),
-                                Enchantment.dynamicCost(20, 9),
-                                4,
-                                EquipmentSlotGroup.ARMOR
-                        )
-                ),
-                b -> addSlotBoundAttributes(b,
+
+        //Iron Stance
+        register(context, ModEnchantmentKeys.IRON_STANCE, 1, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.iron_stance"),
                                 Attributes.KNOCKBACK_RESISTANCE,
@@ -144,382 +142,182 @@ public class EnchantmentDatagen {
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
-        register(
-                context,
-                ModEnchantmentKeys.QUICK_EATER,
-                Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.QUICK_EATER_ENCHANTABLE),
-                                5,
-                                2,
-                                Enchantment.dynamicCost(10, 8),
-                                Enchantment.dynamicCost(18, 8),
-                                2,
-                                EquipmentSlotGroup.ARMOR
-                        )
-                ),
-                b -> addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.quick_eater"),
-                                ModAttributeTypes.EATING_SPEED,
-                                LevelBasedValue.perLevel(0.5F),
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                        )
-                ));
-        register(
-                context,
-                ModEnchantmentKeys.STEALTH,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.STEALTH_ENCHANTABLE),
-                                        5,
-                                        2,
-                                        Enchantment.dynamicCost(10, 8),
-                                        Enchantment.dynamicCost(18, 8),
-                                        2,
-                                        EquipmentSlotGroup.ARMOR
-                                )
+
+        //Head Stomper
+        register(context, ModEnchantmentKeys.HEAD_STOMPER, 3, EquipmentSlotGroup.FEET, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.HEAD_STOMPER_BASE_DAMAGE.get(),
+                    new AddValue(LevelBasedValue.perLevel(4.0F, 3f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.HEAD_STOMPER_DAMAGE_PER_FALLEN_BLOCK.get(),
+                    new AddValue(LevelBasedValue.perLevel(1.0F, 0.5f))
+            );
+        });
+        //Marathon
+        register(context, ModEnchantmentKeys.MARATHON, 3, EquipmentSlotGroup.FEET, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.MARATHON_ACCELERATION_RATE.get(),
+                    new AddValue(LevelBasedValue.perLevel(0.002f, 0.01f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.MARATHON_ACCELERATION_LIMIT.get(),
+                    new AddValue(LevelBasedValue.perLevel(0.2F, 0.4f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.MARATHON_PUNT_DAMAGE.get(),
+                    new AddValue(LevelBasedValue.perLevel(6.0F, 3f))
+            );
+        });
+
+        //Frenzy
+        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new ApplyMobEffect(
+                                HolderSet.direct(ModMobEffectTypes.FRENZY),
+                                LevelBasedValue.constant(1F),
+                                LevelBasedValue.lookup(List.of(1f, 2f, 3f, 3.5f, 4f), LevelBasedValue.perLevel(1f)),
+                                LevelBasedValue.constant(0.0F),
+                                LevelBasedValue.constant(0.0F)
+                        ))
+        );
+
+        //Soul Eater
+        register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_KILL.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.VICTIM,
+                        AllOf.entityEffects(
+                                new SoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2))
                         ),
-                        b -> addSlotBoundAttributes(b, new SlotBasedEnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.stealth"),
-                                        ModAttributeTypes.STEALTH,
-                                        LevelBasedValue.perLevel(0.2F),
-                                        AttributeModifier.Operation.ADD_VALUE
-                                )
-                        ));
-        register(
-                context,
-                ModEnchantmentKeys.SHRINK,
-                Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.SHRINK_ENCHANTABLE),
-                                2,
-                                2,
-                                Enchantment.dynamicCost(5, 10),
-                                Enchantment.dynamicCost(20, 10),
-                                4,
-                                EquipmentSlotGroup.ARMOR
-                        )
-                ),
-                b -> addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.shrink.scale"),
-                                Attributes.SCALE,
-                                LevelBasedValue.perLevel(-0.05F),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                )
-        );
-        register(
-
-                context,
-                ModEnchantmentKeys.PETRIFYING_GAZE,
-                Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.PETRIFYING_GAZE_ENCHANTABLE),
-                                5,
-                                2,
-                                Enchantment.dynamicCost(10, 8),
-                                Enchantment.dynamicCost(18, 8),
-                                2,
-                                EquipmentSlotGroup.ARMOR
-                        )
-                ),
-                b -> addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.petrifying_gaze"),
-                                ModAttributeTypes.PETRIFYING_GAZE,
-                                LevelBasedValue.perLevel(0.5f),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                )
-        );
-
-        register(
-                context,
-                ModEnchantmentKeys.FRENZY,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.FRENZY_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.ATTACKER,
-                                new ApplyMobEffect(
-                                        HolderSet.direct(ModMobEffectTypes.FRENZY),
-                                        LevelBasedValue.constant(1F),
-                                        LevelBasedValue.lookup(List.of(1f, 2f, 3f, 3.5f, 4f), LevelBasedValue.perLevel(1f)),
-                                        LevelBasedValue.constant(0.0F),
-                                        LevelBasedValue.constant(0.0F)
-                                ))
-        );
-        register(
-                context,
-                ModEnchantmentKeys.SOUL_EATER,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.SOUL_EATER_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.ON_KILL.get(),
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.VICTIM,
-                                AllOf.entityEffects(
-                                        new SoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2))
-                                ),
-                                AllOfCondition.allOf(
-                                        LootItemRandomChanceCondition.randomChance(
-                                                EnchantmentLevelProvider.forEnchantmentLevel(
-                                                        LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
-                                                )
-                                        ),
-                                        LootItemEntityPropertyCondition.hasProperties(
-                                                LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
+                        AllOfCondition.allOf(
+                                LootItemRandomChanceCondition.randomChance(
+                                        EnchantmentLevelProvider.forEnchantmentLevel(
+                                                LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
                                         )
+                                ),
+                                LootItemEntityPropertyCondition.hasProperties(
+                                        LootContext.EntityTarget.THIS,
+                                        EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
                                 )
                         )
-
+                )
         );
 
-        register(
-                context,
-                ModEnchantmentKeys.FORWARD_STRIKE,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.FORWARD_STRIKE_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
+        //Forward Strike
+        register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.forward_strike"),
+                                Attributes.SWEEPING_DAMAGE_RATIO,
+                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F, 1.0F)),
+                                AttributeModifier.Operation.ADD_VALUE
                         )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        EnchMod.path("enchantment.forward_strike"),
-                                        Attributes.SWEEPING_DAMAGE_RATIO,
-                                        new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F, 1.0F)),
-                                        AttributeModifier.Operation.ADD_VALUE
-                                )
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.SPIN_ATTACK,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.SPIN_ATTACK_ENCHANTABLE),
-                                        2,
-                                        2,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.ATTACKER,
-                                new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.5f))
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.GRUDGE,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.GRUDGE_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.VICTIM,
-                                new ApplyGrudgeEffect()
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
-                                new AddValue(LevelBasedValue.perLevel(3.0F, 0.5f))
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.GRUDGE_THRESHOLD.get(),
-                                new AddValue(LevelBasedValue.perLevel(5.0F, -1f))
-                        )
-        );
-        register(
-                context,
-                ModEnchantmentKeys.SKULL_BREAKER,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.SKULL_BREAKER_ENCHANTABLE),
-                                        2,
-                                        1,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.VICTIM,
-                                new ApplyMobEffect(
-                                        HolderSet.direct(ModMobEffectTypes.STUNNED),
-                                        LevelBasedValue.constant(1F),
-                                        LevelBasedValue.constant(1F),
-                                        LevelBasedValue.constant(0.0F),
-                                        LevelBasedValue.constant(0.0F)
-                                ))
-                        .withEffect(
-                                ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.VICTIM,
-                                new SkullBreakerEffect(
-                                        LevelBasedValue.constant(5F)
-                                ))
+                )
         );
 
+        //Grudge
+        register(context, ModEnchantmentKeys.GRUDGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new ApplyGrudgeEffect()
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
+                    new AddValue(LevelBasedValue.perLevel(3.0F, 0.5f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.GRUDGE_THRESHOLD.get(),
+                    new AddValue(LevelBasedValue.perLevel(5.0F, -1f))
+            );
+        });
 
-        register(
-                context,
-                ModEnchantmentKeys.ARROW_PRESERVATION,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.ARROW_PRESERVATION_ENCHANTABLE),
-                                        2,
-                                        1,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.DAMAGING_ENTITY,
-                                new DropArrowEffect(LevelBasedValue.constant(1f))
-                        )
+        //Skull Breaker
+        register(context, ModEnchantmentKeys.SKULL_BREAKER, 1, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new ApplyMobEffect(
+                            HolderSet.direct(ModMobEffectTypes.STUNNED),
+                            LevelBasedValue.constant(1F),
+                            LevelBasedValue.constant(1F),
+                            LevelBasedValue.constant(0.0F),
+                            LevelBasedValue.constant(0.0F)
+                    )
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new SkullBreakerEffect(LevelBasedValue.constant(5F))
+            );
+        });
+
+        //Spin Attack
+        register(context, ModEnchantmentKeys.SPIN_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.5f))
+                )
         );
-        register(
-                context,
-                ModEnchantmentKeys.NAILING,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.BALLISTA_ENCHANTABLE),
-                                        2,
-                                        1,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new CreateNailingArrowEffect(LevelBasedValue.constant(1f))
-                        )
+
+        //Arrow Preservation
+        register(context, ModEnchantmentKeys.ARROW_PRESERVATION, 1, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.POST_ATTACK,
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.DAMAGING_ENTITY,
+                        new DropArrowEffect(LevelBasedValue.constant(1f))
+                )
         );
-        register(
-                context,
-                ModEnchantmentKeys.EAGLES_EYE,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.EAGLES_EYE_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
-                        )
+
+        //Nailing
+        register(context, ModEnchantmentKeys.NAILING, 1, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                        new CreateNailingArrowEffect(LevelBasedValue.constant(1f))
+                )
         );
-        register(
-                context,
-                ModEnchantmentKeys.RECOIL,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RECOIL_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.RECOIL_FORCE.get(),
-                                new AddValue(LevelBasedValue.perLevel(1F))
-                        )
+
+        //Eagle’s Eye
+        register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                        new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
+                )
         );
-        register(
-                context,
-                ModEnchantmentKeys.RICOCHET,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RICOCHET_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                                new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f))
-                        )
+        //Recoil
+        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.RECOIL_FORCE.get(),
+                        new AddValue(LevelBasedValue.perLevel(1F))
+                )
         );
-        register(
-                context,
-                ModEnchantmentKeys.GROWTH,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.GROWTH_ENCHANTABLE),
-                                        2,
-                                        2,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                ModEnchantmentComponents.GROWTH_STRENGTH.get(),
-                                new AddValue(LevelBasedValue.perLevel(1F))
-                        )
+
+        //Ricochet
+        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                        new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f))
+                )
+        );
+
+        //Growth
+        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.GROWTH_STRENGTH.get(),
+                        new AddValue(LevelBasedValue.perLevel(1F))
+                )
         );
     }
 
@@ -530,387 +328,225 @@ public class EnchantmentDatagen {
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
         //Max level halved, Effectiveness doubled, added Contact Damage Requirement
-        register(
-                context,
-                PROTECTION,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
-                                        10,
-                                        2,
-                                        Enchantment.dynamicCost(1, 11),
-                                        Enchantment.dynamicCost(12, 11),
-                                        1,
-                                        EquipmentSlotGroup.ARMOR
-                                )
+        register(context, PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b -> b
+                .withEffect(
+                        EnchantmentEffectComponents.DAMAGE_PROTECTION,
+                        new AddValue(LevelBasedValue.perLevel(2.0F)),
+                        DamageSourceCondition.hasDamageSource(
+                                DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
                         )
-                        .withEffect(
-                                EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                                new AddValue(LevelBasedValue.perLevel(2.0F)),
-                                DamageSourceCondition.hasDamageSource(
-                                        DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
-                                )
-                        )
+                )
         );
         //Max level halved, Effectiveness doubled, Ignites Direct Attackers
-        register(
-                context,
-                FIRE_PROTECTION,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
-                                        5,
-                                        2,
-                                        Enchantment.dynamicCost(10, 8),
-                                        Enchantment.dynamicCost(18, 8),
-                                        2,
-                                        EquipmentSlotGroup.ARMOR
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                                new AddValue(LevelBasedValue.perLevel(4.0F)),
-                                AllOfCondition.allOf(
-                                        DamageSourceCondition.hasDamageSource(
-                                                DamageSourcePredicate.Builder.damageType()
-                                                        .tag(TagPredicate.is(DamageTypeTags.IS_FIRE))
-                                                        .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
-                                        )
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
-                                EnchantmentTarget.VICTIM,
-                                EnchantmentTarget.DAMAGING_ENTITY,
-                                new Ignite(LevelBasedValue.perLevel(1.5f)),
-                                AllOfCondition.allOf(
-                                        DamageSourceCondition.hasDamageSource(
-                                                DamageSourcePredicate.Builder.damageType()
-                                                        .tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
-                                        )
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        ResourceLocation.withDefaultNamespace("enchantment.fire_protection"),
-                                        Attributes.BURNING_TIME,
-                                        LevelBasedValue.perLevel(-0.2F),
-                                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                                )
-                        )
-        );
-        //Max level halved, Effectiveness doubled
-        register(
-                context,
-                BLAST_PROTECTION,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
-                                        2,
-                                        2,
-                                        Enchantment.dynamicCost(5, 8),
-                                        Enchantment.dynamicCost(13, 8),
-                                        4,
-                                        EquipmentSlotGroup.ARMOR
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                                new AddValue(LevelBasedValue.perLevel(4.0F)),
+        register(context, FIRE_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b -> b
+                .withEffect(
+                        EnchantmentEffectComponents.DAMAGE_PROTECTION,
+                        new AddValue(LevelBasedValue.perLevel(4.0F)),
+                        AllOfCondition.allOf(
                                 DamageSourceCondition.hasDamageSource(
                                         DamageSourcePredicate.Builder.damageType()
-                                                .tag(TagPredicate.is(DamageTypeTags.IS_EXPLOSION))
+                                                .tag(TagPredicate.is(DamageTypeTags.IS_FIRE))
                                                 .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
                                 )
                         )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        ResourceLocation.withDefaultNamespace("enchantment.blast_protection"),
-                                        Attributes.EXPLOSION_KNOCKBACK_RESISTANCE,
-                                        LevelBasedValue.perLevel(0.3F),
-                                        AttributeModifier.Operation.ADD_VALUE
-                                )
-                        )
-        );
-        //Max level halved, Effectiveness doubled
-        register(
-                context,
-                PROJECTILE_PROTECTION,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
-                                        5,
-                                        2,
-                                        Enchantment.dynamicCost(3, 6),
-                                        Enchantment.dynamicCost(9, 6),
-                                        2,
-                                        EquipmentSlotGroup.ARMOR
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                                new AddValue(LevelBasedValue.perLevel(4.0F)),
+                )
+                .withEffect(
+                        EnchantmentEffectComponents.POST_ATTACK,
+                        EnchantmentTarget.VICTIM,
+                        EnchantmentTarget.DAMAGING_ENTITY,
+                        new Ignite(LevelBasedValue.perLevel(1.5f)),
+                        AllOfCondition.allOf(
                                 DamageSourceCondition.hasDamageSource(
                                         DamageSourcePredicate.Builder.damageType()
-                                                .tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE))
-                                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                                .tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
                                 )
                         )
+                )
+                .withEffect(
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                ResourceLocation.withDefaultNamespace("enchantment.fire_protection"),
+                                Attributes.BURNING_TIME,
+                                LevelBasedValue.perLevel(-0.2F),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        )
+                ));
+        //Max level halved, Effectiveness doubled
+        register(context, BLAST_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE_PROTECTION,
+                    new AddValue(LevelBasedValue.perLevel(4.0F)),
+                    DamageSourceCondition.hasDamageSource(
+                            DamageSourcePredicate.Builder.damageType()
+                                    .tag(TagPredicate.is(DamageTypeTags.IS_EXPLOSION))
+                                    .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            ResourceLocation.withDefaultNamespace("enchantment.blast_protection"),
+                            Attributes.EXPLOSION_KNOCKBACK_RESISTANCE,
+                            LevelBasedValue.perLevel(0.3F),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+        });
+        //Max level halved, Effectiveness doubled
+        register(context, PROJECTILE_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 2, EquipmentSlotGroup.ARMOR, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.DAMAGE_PROTECTION,
+                        new AddValue(LevelBasedValue.perLevel(4.0F)),
+                        DamageSourceCondition.hasDamageSource(
+                                DamageSourcePredicate.Builder.damageType()
+                                        .tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE))
+                                        .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                        )
+                )
         );
-        //Max level increased by one, Chance changed from 15% per level to a flat 40%
+        //Max level increased by one, Chance changed from 15% per level to a flat 40%, with an added 10% per level
         //Damage originally 1-5, now 1-2 per level
-        register(
-                context,
-                THORNS,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.ARMOR_ENCHANTABLE),
-                                        items.getOrThrow(ItemTags.CHEST_ARMOR_ENCHANTABLE),
-                                        1,
-                                        4,
-                                        Enchantment.dynamicCost(10, 20),
-                                        Enchantment.dynamicCost(60, 20),
-                                        8,
-                                        EquipmentSlotGroup.ANY
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
-                                EnchantmentTarget.VICTIM,
-                                EnchantmentTarget.ATTACKER,
-                                AllOf.entityEffects(
-                                        new DamageEntity(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F), damageTypes.getOrThrow(DamageTypes.THORNS))
-                                ),
-                                AllOfCondition.allOf(
-                                        LootItemRandomChanceCondition.randomChance(EnchantmentLevelProvider.forEnchantmentLevel(LevelBasedValue.perLevel(0.4F, 0.1F))),
-                                        DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)))
-                                )
-                        )
-        );
-
-        //Max level reduced by 2, Stat bonus unchanged
-        register(
-                context,
-                Enchantments.SHARPNESS,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.SHARP_WEAPON_ENCHANTABLE),
-                                        items.getOrThrow(ItemTags.SWORD_ENCHANTABLE),
-                                        10,
-                                        3,
-                                        Enchantment.dynamicCost(1, 11),
-                                        Enchantment.dynamicCost(21, 11),
-                                        1,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(EnchantmentEffectComponents.DAMAGE, new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F)))
-        );
-        //Can now go on tridents, axes and maces, 25% more effective
-        register(
-                context,
-                KNOCKBACK,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.KNOCKBACK_ENCHANTABLE),
-                                        5,
-                                        2,
-                                        Enchantment.dynamicCost(5, 20),
-                                        Enchantment.dynamicCost(55, 20),
-                                        2,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(EnchantmentEffectComponents.KNOCKBACK, new AddValue(LevelBasedValue.perLevel(1.25F)))
-        );
-        //Max level is now 5, effect scaling adjusted accordingly
-        register(
-                context,
-                SWEEPING_EDGE,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.SWORD_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.dynamicCost(5, 9),
-                                        Enchantment.dynamicCost(20, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.ATTRIBUTES,
-                                new EnchantmentAttributeEffect(
-                                        ResourceLocation.withDefaultNamespace("enchantment.sweeping_edge"),
-                                        Attributes.SWEEPING_DAMAGE_RATIO,
-                                        new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(1.0F, 0.75F)),
-                                        AttributeModifier.Operation.ADD_VALUE
-                                )
-                        )
-        );
-
-        //Max level reduced by 2, can also go to crossbows
-        register(
-                context,
-                Enchantments.POWER,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
-                                        10,
-                                        3,
-                                        Enchantment.dynamicCost(1, 10),
-                                        Enchantment.dynamicCost(16, 10),
-                                        1,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(
-                                EnchantmentEffectComponents.DAMAGE,
-                                new AddValue(LevelBasedValue.perLevel(0.5F)),
-                                LootItemEntityPropertyCondition.hasProperties(
-                                        LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
-                                )
-                        )
-        );
-
-        //Can also go to crossbows, no longer exclusive with mending
-        register(
-                context,
-                INFINITY,
-                Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
-                                1,
-                                1,
-                                Enchantment.constantCost(20),
-                                Enchantment.constantCost(50),
-                                8,
-                                EquipmentSlotGroup.MAINHAND
+        register(context, THORNS, ItemTags.CHEST_ARMOR_ENCHANTABLE, 4, EquipmentSlotGroup.ANY, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.POST_ATTACK,
+                        EnchantmentTarget.VICTIM,
+                        EnchantmentTarget.ATTACKER,
+                        AllOf.entityEffects(
+                                new DamageEntity(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F), damageTypes.getOrThrow(DamageTypes.THORNS))
+                        ),
+                        AllOfCondition.allOf(
+                                LootItemRandomChanceCondition.randomChance(EnchantmentLevelProvider.forEnchantmentLevel(LevelBasedValue.perLevel(0.4F, 0.1F))),
+                                DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)))
                         )
                 )
         );
 
-        //Max level set to 5, spread reduced
-        register(
-                context,
-                Enchantments.MULTISHOT,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.CROSSBOW_ENCHANTABLE),
-                                        2,
-                                        5,
-                                        Enchantment.constantCost(20),
-                                        Enchantment.constantCost(50),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)))
-                        .withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)))
+        //Max level reduced by 2, Stat bonus unchanged
+        register(context, Enchantments.SHARPNESS, ItemTags.SWORD_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.DAMAGE,
+                        new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F))
+                )
         );
-        //Max level set to 5, up from 4, can also go on bows.
-        register(
-                context,
-                PIERCING,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ModTags.ItemTags.RANGED_ENCHANTABLE),
-                                        10,
-                                        5,
-                                        Enchantment.dynamicCost(1, 10),
-                                        Enchantment.constantCost(50),
-                                        1,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
+
+        //Can now go on tridents, axes and maces, 25% more effective
+        register(context, KNOCKBACK, ModTags.ItemTags.KNOCKBACK_ENCHANTABLE, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.KNOCKBACK,
+                        new AddValue(LevelBasedValue.perLevel(1.25F))
+                )
+        );
+
+        //Max level is now 5, effect scaling adjusted accordingly
+        register(context, SWEEPING_EDGE, ItemTags.SWORD_ENCHANTABLE, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                ResourceLocation.withDefaultNamespace("enchantment.sweeping_edge"),
+                                Attributes.SWEEPING_DAMAGE_RATIO,
+                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(1.0F, 0.75F)),
+                                AttributeModifier.Operation.ADD_VALUE
                         )
-                        .withEffect(EnchantmentEffectComponents.PROJECTILE_PIERCING, new AddValue(LevelBasedValue.perLevel(1.0F)))
+                )
+        );
+
+        //Max level reduced by 2, can also go on crossbows
+        register(context, Enchantments.POWER, ModTags.ItemTags.RANGED_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.DAMAGE,
+                        new AddValue(LevelBasedValue.perLevel(0.5F)),
+                        LootItemEntityPropertyCondition.hasProperties(
+                                LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                        )
+                )
+        );
+
+        //Can also go to crossbows, no longer exclusive with mending
+        register(context, INFINITY, ModTags.ItemTags.RANGED_ENCHANTABLE, 1, EquipmentSlotGroup.MAINHAND, b -> {
+        });
+
+        //Max level set to 5, spread reduced
+        register(context, Enchantments.MULTISHOT, ItemTags.CROSSBOW_ENCHANTABLE, 5, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)));
+            b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)));
+        });
+
+        //Max level set to 5, up from 4, can also go on bows.
+        register(context, PIERCING, ModTags.ItemTags.RANGED_ENCHANTABLE, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.PROJECTILE_PIERCING,
+                        new AddValue(LevelBasedValue.perLevel(1.0F))
+                )
         );
 
         //Max level set to 3 down from 5, originally each level gave 50% extra damage per block, not the first gives 100% while the latter two grant 75%
-        register(
-                context,
-                Enchantments.DENSITY,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.MACE_ENCHANTABLE),
-                                        5,
-                                        3,
-                                        Enchantment.dynamicCost(5, 8),
-                                        Enchantment.dynamicCost(25, 8),
-                                        2,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK, new AddValue(LevelBasedValue.perLevel(1.0F, 0.75F)))
+        register(context, Enchantments.DENSITY, ItemTags.MACE_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK,
+                        new AddValue(LevelBasedValue.perLevel(1.0F, 0.75F))
+                )
         );
+
         //Max level set to 3 down from 4, 20% Armor Piercing per level instead of 15%
-        register(
-                context,
-                Enchantments.BREACH,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.MACE_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(15, 9),
-                                        Enchantment.dynamicCost(65, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
-                        )
-                        .withEffect(EnchantmentEffectComponents.ARMOR_EFFECTIVENESS, new AddValue(LevelBasedValue.perLevel(-0.2f)))
+        register(context, Enchantments.BREACH, ItemTags.MACE_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.ARMOR_EFFECTIVENESS,
+                        new AddValue(LevelBasedValue.perLevel(-0.2f))
+                )
         );
+
         //Effectiveness slightly lowered, similar to how it was before mojang buffed the hell out of it.
-        register(
-                context,
-                WIND_BURST,
-                Enchantment.enchantment(
-                                Enchantment.definition(
-                                        items.getOrThrow(ItemTags.MACE_ENCHANTABLE),
-                                        2,
-                                        3,
-                                        Enchantment.dynamicCost(15, 9),
-                                        Enchantment.dynamicCost(65, 9),
-                                        4,
-                                        EquipmentSlotGroup.MAINHAND
-                                )
+        register(context, WIND_BURST, ItemTags.MACE_ENCHANTABLE, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.POST_ATTACK,
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new ExplodeEffect(
+                                false,
+                                Optional.empty(),
+                                Optional.of(LevelBasedValue.lookup(List.of(1.2F, 1.6F, 2F), LevelBasedValue.perLevel(1.2F, 0.4F))),
+                                blocks.get(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()),
+                                Vec3.ZERO,
+                                LevelBasedValue.constant(3.5F),
+                                false,
+                                Level.ExplosionInteraction.TRIGGER,
+                                ParticleTypes.GUST_EMITTER_SMALL,
+                                ParticleTypes.GUST_EMITTER_LARGE,
+                                SoundEvents.WIND_CHARGE_BURST
+                        ),
+                        LootItemEntityPropertyCondition.hasProperties(
+                                LootContext.EntityTarget.DIRECT_ATTACKER,
+                                EntityPredicate.Builder.entity()
+                                        .flags(EntityFlagsPredicate.Builder.flags().setIsFlying(false))
+                                        .moving(MovementPredicate.fallDistance(MinMaxBounds.Doubles.atLeast(1.5)))
                         )
-                        .withEffect(
-                                EnchantmentEffectComponents.POST_ATTACK,
-                                EnchantmentTarget.ATTACKER,
-                                EnchantmentTarget.ATTACKER,
-                                new ExplodeEffect(
-                                        false,
-                                        Optional.empty(),
-                                        Optional.of(LevelBasedValue.lookup(List.of(1.2F, 1.6F, 2F), LevelBasedValue.perLevel(1.2F, 0.4F))),
-                                        blocks.get(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()),
-                                        Vec3.ZERO,
-                                        LevelBasedValue.constant(3.5F),
-                                        false,
-                                        Level.ExplosionInteraction.TRIGGER,
-                                        ParticleTypes.GUST_EMITTER_SMALL,
-                                        ParticleTypes.GUST_EMITTER_LARGE,
-                                        SoundEvents.WIND_CHARGE_BURST
-                                ),
-                                LootItemEntityPropertyCondition.hasProperties(
-                                        LootContext.EntityTarget.DIRECT_ATTACKER,
-                                        EntityPredicate.Builder.entity()
-                                                .flags(EntityFlagsPredicate.Builder.flags().setIsFlying(false))
-                                                .moving(MovementPredicate.fallDistance(MinMaxBounds.Doubles.atLeast(1.5)))
-                                )
-                        )
+                )
         );
     }
 
-    private static void addSlotBoundAttributes(Enchantment.Builder builder, SlotBasedEnchantmentAttributeEffect... effects) {
-        for (SlotBasedEnchantmentAttributeEffect effect : effects) {
-            withEffect(builder, ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get(), effect);
-        }
+    public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, int maxLevel, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {
+        TagKey<Item> enchantable = ModTags.ItemTags.ENCHANTABLE_TAGS.get(enchantment);
+        register(context, enchantment, enchantable, maxLevel, group, effect);
     }
-    private static void withEffect(Enchantment.Builder builder, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>> componentType, SlotBasedEnchantmentAttributeEffect effect) {
-        builder.getEffectsList(componentType).add(effect);
+
+    public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, TagKey<Item> enchantable, int maxLevel, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {
+        HolderGetter<Item> items = context.lookup(Registries.ITEM);
+        register(
+                context,
+                enchantment,
+                Enchantment.enchantment(
+                        Enchantment.definition(
+                                items.getOrThrow(enchantable),
+                                1,
+                                maxLevel,
+                                Enchantment.dynamicCost(5, 10),
+                                Enchantment.dynamicCost(20, 10),
+                                1,
+                                group
+                        )
+                ),
+                effect
+        );
     }
 
     private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder, Consumer<Enchantment.Builder> builderConsumer) {
@@ -920,5 +556,15 @@ public class EnchantmentDatagen {
 
     private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder) {
         context.register(key, builder.build(key.location()));
+    }
+
+    private static void addSlotBoundAttributes(Enchantment.Builder builder, SlotBasedEnchantmentAttributeEffect... effects) {
+        for (SlotBasedEnchantmentAttributeEffect effect : effects) {
+            withEffect(builder, ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get(), effect);
+        }
+    }
+
+    private static void withEffect(Enchantment.Builder builder, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>> componentType, SlotBasedEnchantmentAttributeEffect effect) {
+        builder.getEffectsList(componentType).add(effect);
     }
 }

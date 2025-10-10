@@ -7,6 +7,7 @@
     "EnchantingTableBlockMixin",
     "EnchantmentTableBlockEntityMixin",
     "EntityFlagsPredicateMixin",
+    "ItemEnchantmentsMixin",
     "ItemEntityMixin",
     "ItemStackMixin",
     "LivingEntityMixin",

@@ -1,5 +1,5 @@
 {
-  "anvil_cost": 4,
+  "anvil_cost": 1,
   "description": {
     "translate": "enchantment.enchmod.shrink"
   },
@@ -30,5 +30,5 @@
     "armor"
   ],
   "supported_items": "#enchmod:enchantable/shrink",
-  "weight": 2
+  "weight": 1
 }
