@@ -4,6 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -57,10 +59,10 @@ public class FakeLootContext extends LootContext {
      * If literally anything references the null level here we're fucked.
      *
      * @param item          The enchanted item.
+     * @param mutable       The starting value for enchantment value component operations
      * @param componentType The value component to check.
      */
-    public static float getFakeAsFuckComponentValue(ItemStack item, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>> componentType) {
-        var mutable = new MutableFloat(item.getMaxDamage());
+    public static float getFakeAsFuckComponentValue(ItemStack item, MutableFloat mutable, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>> componentType) {
         var getterLookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
 
         try {

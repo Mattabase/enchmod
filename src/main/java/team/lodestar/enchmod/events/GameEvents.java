@@ -17,11 +17,13 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.effect.StunnedEffect;
 import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
+import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.core.listeners.EnchantmentCategoryDataReloadListener;
+import team.lodestar.enchmod.core.listeners.EnchantmentComponentDisplayDataReloadListener;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -36,6 +38,7 @@ public class GameEvents {
         EnchantmentBoonDataReloadListener.register(event);
         EnchantmentBrickDataReloadListener.register(event);
         EnchantmentCategoryDataReloadListener.register(event);
+        EnchantmentComponentDisplayDataReloadListener.register(event);
     }
 
     @SubscribeEvent

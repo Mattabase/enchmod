@@ -8,10 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.datagen.tag.DamageTypeTagDatagen;
-import team.lodestar.enchmod.datagen.tag.EnchantmentTagDatagen;
-import team.lodestar.enchmod.datagen.tag.EntityTypeTagDatagen;
-import team.lodestar.enchmod.datagen.tag.ItemTagDatagen;
+import team.lodestar.enchmod.datagen.tag.*;
 
 import java.util.concurrent.CompletableFuture;
 

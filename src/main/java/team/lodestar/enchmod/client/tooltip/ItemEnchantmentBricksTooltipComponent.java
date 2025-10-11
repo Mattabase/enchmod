@@ -14,9 +14,12 @@ import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent
 import team.lodestar.enchmod.registry.ModTags;
 
 import java.lang.Math;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.function.*;
+import java.util.function.Consumer;
 
+import static team.lodestar.enchmod.client.tooltip.EnchantmentTooltipConfig.EnchantmentTooltipType.BOOK;
+import static team.lodestar.enchmod.client.tooltip.EnchantmentTooltipConfig.EnchantmentTooltipType.ITEM;
 import static team.lodestar.enchmod.common.enchanting.EnchantmentCategory.LEFT_BRACKET;
 import static team.lodestar.enchmod.common.enchanting.EnchantmentCategory.RIGHT_BRACKET;
 
@@ -32,63 +35,31 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
     private static final int CATEGORY_SIZE = 8;
     private static final int CATEGORY_PADDING = 1;
     private static final int CATEGORY_OFFSET = 4;
-    private static final int CATEGORY_LIST_PADDING = 2;
-
-    private static ItemStack renderedItem = ItemStack.EMPTY;
-    /**
-     * The order of operations is as follows:
-     * 1. {@link ItemEnchantmentBricksTooltipComponent#addToTooltip(Consumer)}
-     * 2. {@link ItemEnchantmentBricksTooltipComponent#ItemEnchantmentBricksTooltipComponent(EnchantmentBrickDataComponent)}
-     * 3. {@link ItemEnchantmentBricksTooltipComponent#renderImage(Font, int, int, GuiGraphics)}
-     * The constructor runs after the addToTooltip method, meaning that the caches defined here is a different object in the two relevant methods.
-     * Just something to remember.
-     */
-    private static ItemEnchantmentBricksTooltipComponent renderedComponent;
-    private static List<Component> renderedTooltip;
 
     private final EnchantmentBrickDataComponent component;
-    private final EnchantmentTooltipData tooltipData;
+    private final EnchantmentTooltipEntries tooltipEntries;
 
     public ItemEnchantmentBricksTooltipComponent(EnchantmentBrickDataComponent component) {
         this.component = component;
-        this.tooltipData = new EnchantmentTooltipData(component);
-        tooltipData.figureOutTooltipIndices(renderedTooltip);
-        renderedComponent = this;
+        this.tooltipEntries = new EnchantmentTooltipEntries(component);
+        tooltipEntries.figureOutTooltipIndices(EnchantmentTooltipDataCache.getRenderedTooltip());
     }
 
-    public static void processTooltip(ItemTooltipEvent event) {
-        renderedItem = event.getItemStack();
-        renderedTooltip = event.getToolTip();
-    }
-
-    public static void addToTooltip(Consumer<Component> tooltipAdder) {
-        var tooltip = renderedComponent;
-        if (tooltip == null) {
-            return;
-        }
-        var tooltipData = tooltip.tooltipData;
-        var entries = tooltipData.getTooltipEntries();
-        boolean isHolder = tooltip.isHolder();
-        if (isHolder && entries.isEmpty()) {
-            tooltipAdder.accept(EMPTY);
-        }
-        for (EnchantmentTooltipData.EnchantmentTooltipEntry entry : entries) {
-            if (entry.level() > 0) {
-                entry.addToTooltip(tooltipAdder, isHolder);
-            }
-        }
+    public static void addToTooltip(EnchantmentTooltipConfig state, Consumer<Component> tooltipAdder) {
+        List<Component> tooltip = EnchantmentTooltipHelper.createTooltip(state, EMPTY);
+        tooltip.forEach(tooltipAdder);
     }
 
     @Override
     public int getWidth(Font pFont) {
         int notchWidth = areNotchesVisible() ? (NOTCH_SIZE + NOTCH_PADDING) * component.getTotalCapacity() : 0;
         int categoryWidth = 0;
-        if (isHolder()) {
-            var entries = tooltipData.getTooltipEntries();
-            for (EnchantmentTooltipData.EnchantmentTooltipEntry tooltipData : entries) {
-                boolean shouldTrim = tooltipData.shouldTrim();
-                var categories = shouldTrim ? tooltipData.trimCategories() : tooltipData.categories();
-                int size = pFont.width(tooltipData.text()) + (CATEGORY_SIZE + CATEGORY_PADDING) * categories.size();
+        if (EnchantmentTooltipDataCache.isRendering(BOOK)) {
+            var entries = tooltipEntries.getTooltipEntries();
+            for (EnchantmentTooltipEntry tooltipData : entries) {
+                boolean shouldTrim = tooltipData.shouldTrimCategories();
+                var categories = shouldTrim ? tooltipData.trimCategories() : tooltipData.getCategories();
+                int size = pFont.width(tooltipData.getEnchantmentName()) + (CATEGORY_SIZE + CATEGORY_PADDING) * categories.size();
                 if (shouldTrim) {
                     size += CATEGORY_SIZE * 2 + CATEGORY_PADDING;
                 }
@@ -118,16 +89,16 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
             }
             yStart += getHeight();
         }
-        if (isHolder()) {
-            var entries = tooltipData.getTooltipEntries();
+        if (EnchantmentTooltipDataCache.isRendering(BOOK)) {
+            var entries = tooltipEntries.getTooltipEntries();
             for (int i = 0; i < entries.size(); i++) {
                 var entry = entries.get(i);
-                var index = tooltipData.getTooltipIndex(entry, i);
-                int xStart = pX + font.width(entry.text()) + CATEGORY_OFFSET - 1;
+                var index = tooltipEntries.getTooltipIndex(entry, i);
+                int xStart = pX + font.width(entry.getEnchantmentName()) + CATEGORY_OFFSET - 1;
                 int y = yStart + index * (font.lineHeight + 1);
-                var categories = entry.categories();
+                var categories = entry.getCategories();
                 int unit = CATEGORY_SIZE + CATEGORY_PADDING;
-                if (entry.shouldTrim()) {
+                if (entry.shouldTrimCategories()) {
                     categories = entry.trimCategories();
                     for (int j = 0; j < 2; j++) {
                         int left = xStart - CATEGORY_PADDING;
@@ -160,14 +131,14 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
     }
 
     public boolean areNotchesVisible() {
-        if (isHolder()) {
+        if (EnchantmentTooltipDataCache.isRendering(BOOK)) {
             return !isFull();
         }
-        return true;
+        return EnchantmentTooltipDataCache.isRendering(ITEM);
     }
 
-    public boolean isHolder() {
-        return renderedItem.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
+    public EnchantmentTooltipEntries getTooltipEntries() {
+        return tooltipEntries;
     }
 
     public boolean isFull() {

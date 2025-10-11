@@ -108,36 +108,6 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
         return stack;
     }
 
-    public List<Component> getEnchantmentBrickTooltip(int index) {
-        var id = getKey().location();
-        var key = "enchantment." + id.getNamespace() + "." + id.getPath();
-
-        List<Component> tooltip = new ArrayList<>();
-        var level = CommonComponents.space().append(Component.translatable("enchantment.level." + index).withStyle(ChatFormatting.YELLOW));
-        var separator = Component.literal("/").withStyle(ChatFormatting.DARK_GRAY);
-        var maxLevel = Component.translatable("enchantment.level." + enchantment.value().getMaxLevel()).withStyle(ChatFormatting.DARK_GRAY);
-        var header = Component.translatable(key).withStyle(ChatFormatting.YELLOW).append(level).append(separator).append(maxLevel);
-        var subtext = Component.translatable(key + ".subtext").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
-        var description = Component.translatable(key + ".desc").withStyle(ChatFormatting.DARK_GRAY);
-
-        tooltip.add(header);
-        tooltip.add(subtext);
-        tooltip.add(description);
-        return tooltip;
-    }
-
-    public static Component getEnchantmentDescription(Holder<Enchantment> enchantment) {
-        var id = enchantment.getKey().location();
-        var key = "enchantment." + id.getNamespace() + "." + id.getPath();
-        return Component.translatable(key + ".desc").withStyle(ChatFormatting.DARK_GRAY);
-    }
-
-    public static Component getEnchantmentSubtext(Holder<Enchantment> enchantment) {
-        var id = enchantment.getKey().location();
-        var key = "enchantment." + id.getNamespace() + "." + id.getPath();
-        return Component.translatable(key + ".subtext").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
-    }
-
     public EnchantmentInstance asEnchantmentInstance(int level) {
         return new EnchantmentInstance(enchantment, level);
     }
@@ -145,18 +115,11 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
     public ResourceKey<Enchantment> getKey() {
         return enchantment().unwrapKey().orElseThrow();
     }
+
     public ResourceLocation getId() {
         return getKey().location();
     }
 
-    public static BrickShape getType(String name) {
-        for (BrickShape value : BrickShape.values()) {
-            if (value.name.equals(name)) {
-                return value;
-            }
-        }
-        return null;
-    }
 
     public enum BrickShape implements StringRepresentable {
         SMALL("small", 1, 16, EnchMod.path("enchant/highlight_small")),

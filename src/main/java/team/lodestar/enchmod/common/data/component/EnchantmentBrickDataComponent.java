@@ -4,13 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
+import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
@@ -44,7 +43,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return mutable.toImmutable();
     }
 
-    public List<EnchantmentInstance> asEnchantmentInstances(HolderLookup.RegistryLookup<Enchantment> lookup) {
+    public List<EnchantmentInstance> asEnchantmentInstances() {
         List<EnchantmentInstance> enchantments = new ArrayList<>();
         var bricks = getEnchantmentBricks();
         var boons = boons();
@@ -152,9 +151,29 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     }
 
     /**
+     * Limits the level of a specified enchantment on the component
+     * @param enchantment The enchantment to reduce
+     * @param level The level which to stop at
+     * @return The component with the specified enchantment reduced
+     */
+    public EnchantmentBrickDataComponent limitEnchantment(Holder<Enchantment> enchantment, int level) {
+        var component = this;
+
+        while (true) {
+            int existingLevel = component.getEnchantmentLevel(enchantment);
+            if (existingLevel > level) {
+                component = component.removeEnchantment(enchantment);
+            }
+            else {
+                break;
+            }
+        }
+        return component;
+    }
+
+    /**
      * Forcefully adds a brick onto the item stack, increasing capacity even past the natural limit if needed.
      * This should only ever be called by exterior means, such as the enchant command or other mods.
-     *
      * @param brick The brick to add
      */
     public EnchantmentBrickDataComponent forceAddBrick(EnchantmentBrick brick, int level) {
@@ -187,6 +206,22 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return new EnchantmentBrickDataComponent(enchantmentBelt().wedgeBrick(brick, slot), cursedBelt(), boons());
     }
 
+    public EnchantmentBrickDataComponent removeEnchantment(Holder<Enchantment> enchantment) {
+        var newEnchantmentBelt = enchantmentBelt().removeEnchantment(enchantment);
+        var newCursedBelt = cursedBelt();
+        var newBoons = new ArrayList<>(boons());
+        if (newEnchantmentBelt.equals(enchantmentBelt())) {
+            newCursedBelt = newCursedBelt.removeEnchantment(enchantment);
+            if (newCursedBelt.equals(cursedBelt())) {
+                int index = boons().lastIndexOf(enchantment);
+                if (index != -1) {
+                    newBoons.remove(index);
+                }
+            }
+        }
+        return new EnchantmentBrickDataComponent(newEnchantmentBelt, newCursedBelt, newBoons);
+    }
+
     public EnchantmentBrickDataComponent removeBrick(boolean cursed, int slot) {
         if (cursed) {
             return new EnchantmentBrickDataComponent(enchantmentBelt(), cursedBelt().removeBrick(slot), boons());
@@ -198,7 +233,8 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
         var level = context.level();
         if (level != null && level.isClientSide) {
-            ItemEnchantmentBricksTooltipComponent.addToTooltip(tooltipAdder);
+            var builder = EnchantmentTooltipConfig.createItem();
+            ItemEnchantmentBricksTooltipComponent.addToTooltip(builder, tooltipAdder);
         }
     }
 }

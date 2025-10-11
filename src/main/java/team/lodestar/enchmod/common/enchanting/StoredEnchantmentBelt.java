@@ -2,6 +2,8 @@ package team.lodestar.enchmod.common.enchanting;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -75,6 +77,21 @@ public class StoredEnchantmentBelt {
         }
         addBrick(newBricks, new EnchantmentBrickStorage(brick), slot);
         return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
+    }
+
+    public StoredEnchantmentBelt removeEnchantment(Holder<Enchantment> enchantment) {
+        int index = -1;
+        for (int i = enchantments.size()-1; i >= 0; i--) {
+            Optional<EnchantmentBrickStorage> storage = enchantments.get(i);
+            if (storage.isPresent() && storage.get().enchantmentBrick.enchantment().equals(enchantment)) {
+                index = i;
+                break;
+            }
+        }
+        if (index < 0) {
+            return removeBrick(index);
+        }
+        return this;
     }
 
     public StoredEnchantmentBelt removeBrick(int slot) {

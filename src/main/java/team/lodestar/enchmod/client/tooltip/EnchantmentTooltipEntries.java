@@ -1,45 +1,32 @@
 package team.lodestar.enchmod.client.tooltip;
 
-import com.mojang.blaze3d.platform.Window;
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
-import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
 
 import java.util.*;
-import java.util.function.Consumer;
-import java.util.function.UnaryOperator;
 
-public class EnchantmentTooltipData {
+public class EnchantmentTooltipEntries {
     private final List<EnchantmentTooltipEntry> tooltipEntries;
     private final Object2IntArrayMap<EnchantmentTooltipEntry> tooltipIndices = new Object2IntArrayMap<>();
 
-    public EnchantmentTooltipData(EnchantmentBrickDataComponent component) {
-        List<EnchantmentTooltipData.EnchantmentTooltipEntry> tooltipEntries = new ArrayList<>();
+    public EnchantmentTooltipEntries(EnchantmentBrickDataComponent component) {
+        List<EnchantmentTooltipEntry> tooltipEntries = new ArrayList<>();
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = component.getAllEnchantments();
         var holderlookup$provider = Minecraft.getInstance().level.registryAccess();
         var holderset = getTagOrEmpty(holderlookup$provider, Registries.ENCHANTMENT, EnchantmentTags.TOOLTIP_ORDER);
@@ -48,14 +35,14 @@ public class EnchantmentTooltipData {
         for (Holder<Enchantment> holder : holderset) {
             int i = enchantments.getInt(holder);
             if (i > 0) {
-                tooltipEntries.add(new EnchantmentTooltipData.EnchantmentTooltipEntry(holder, i));
+                tooltipEntries.add(new EnchantmentTooltipEntry(holder, i));
                 enchantments.remove(holder, i);
             }
         }
         //Adds the remaining enchantments in brick order to the list
         for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.object2IntEntrySet()) {
             Holder<Enchantment> holder = entry.getKey();
-            tooltipEntries.add(new EnchantmentTooltipData.EnchantmentTooltipEntry(holder, entry.getIntValue()));
+            tooltipEntries.add(new EnchantmentTooltipEntry(holder, entry.getIntValue()));
         }
         this.tooltipEntries = Collections.unmodifiableList(tooltipEntries);
     }
@@ -67,19 +54,23 @@ public class EnchantmentTooltipData {
     /**
      * Finds the y index of each tooltip entry used by our enchantments.
      * These are needed to properly orient the
+     *
      * @param tooltip The components that make up an item's tooltip that's set out to be rendered
      */
     protected void figureOutTooltipIndices(List<Component> tooltip) {
+        if (tooltip == null || tooltip.isEmpty()) {
+            return;
+        }
         var splitTooltip = splitComponent(tooltip);
         for (EnchantmentTooltipEntry tooltipEntry : tooltipEntries) {
             for (int i = 0; i < splitTooltip.size(); i++) {
                 //The components we are adding to the tooltip are entirely based on the sourced text from our tooltip entries
                 //By all means they are the same object, allowing us to search through the tooltip and figure out where we need to draw our category info
-                var sourcedText = tooltipEntry.text;
+                var sourcedText = tooltipEntry.getEnchantmentName();
                 String string = splitTooltip.get(i).getString();
                 String string1 = sourcedText.getString();
                 if (string.equals(string1)) {
-                    addTooltipIndex(tooltipEntry, i-1);
+                    addTooltipIndex(tooltipEntry, i - 1);
                     break;
                 }
             }
@@ -109,6 +100,7 @@ public class EnchantmentTooltipData {
     /**
      * Splits each component where necessary into several components spanning across several lines.
      * Designed to mimic the behavior of {@link net.neoforged.neoforge.client.ClientHooks#gatherTooltipComponentsFromElements} with Components instead
+     *
      * @param tooltip The tooltip to split
      * @return The split tooltip
      */
@@ -116,7 +108,7 @@ public class EnchantmentTooltipData {
         var minecraft = Minecraft.getInstance();
         var window = minecraft.getWindow();
         int screenWidth = minecraft.screen.width;
-        int mouseX = (int)(minecraft.mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
+        int mouseX = (int) (minecraft.mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
         Font font = minecraft.font;
 
         boolean needsWrap = false;
@@ -146,8 +138,9 @@ public class EnchantmentTooltipData {
 
     /**
      * Trims a component to a specified text width
+     *
      * @param component The component to trim
-     * @param width The limiting width
+     * @param width     The limiting width
      * @return A list of components containing either the original component or a list of it in split form
      */
     public static List<Component> splitComponent(Component component, int width) {
@@ -173,7 +166,7 @@ public class EnchantmentTooltipData {
             word.append(chr);
         }
         if (!line.isEmpty()) {
-            line.deleteCharAt(line.length()-1); //Removes the last added space
+            line.deleteCharAt(line.length() - 1); //Removes the last added space
             commitComponent(components, line, style);
         }
         return components;
@@ -181,43 +174,5 @@ public class EnchantmentTooltipData {
 
     private static void commitComponent(List<Component> components, StringBuilder line, Style style) {
         components.add(Component.literal(line.toString()).withStyle(style));
-    }
-
-    public record EnchantmentTooltipEntry(Holder<Enchantment> enchantment, int level, Component text, Component description,
-                                          List<EnchantmentCategory> categories) {
-
-        public EnchantmentTooltipEntry(Holder<Enchantment> enchantment, int level) {
-            this(enchantment, level,
-                    Enchantment.getFullname(enchantment, level),
-                    EnchantmentBrick.getEnchantmentDescription(enchantment),
-                    EnchantmentCategory.getCategories(enchantment.value()));
-        }
-
-        public void addToTooltip(Consumer<Component> tooltipAdder, boolean isHolder) {
-            tooltipAdder.accept(text());
-            if (Screen.hasShiftDown()) {
-                if (isHolder) {
-                    tooltipAdder.accept(description());
-                }
-            }
-        }
-
-        public boolean shouldTrim() {
-            if (Screen.hasShiftDown()) {
-                return false;
-            }
-            return categories.size() >= 8;
-        }
-        public List<EnchantmentCategory> trimCategories() {
-            var level = Minecraft.getInstance().level;
-            int size = categories.size();
-            List<EnchantmentCategory> trimmed = new ArrayList<>(4);
-            int startingIndex = (int) ((level.getGameTime() / 30L) % size);
-            for (int i = 0; i < 4; i++) {
-                int wrapped = (startingIndex + i) % size;
-                trimmed.add(categories().get(wrapped));
-            }
-            return trimmed;
-        }
     }
 }

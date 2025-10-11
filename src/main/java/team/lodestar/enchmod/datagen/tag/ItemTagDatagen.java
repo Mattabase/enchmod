@@ -32,11 +32,11 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
                 .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
-        enchantmentTag(ModEnchantmentKeys.BUBBLE_PRESERVATION, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.WIND_UP, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.BUBBLE_PRESERVATION, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
 
-        enchantmentTag(ModEnchantmentKeys.STEALTH, ItemTags.ARMOR_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SHRINK, ItemTags.ARMOR_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.STEALTH, ItemTags.ARMOR_ENCHANTABLE);
 
         enchantmentTag(ModEnchantmentKeys.QUICK_EATER, ItemTags.HEAD_ARMOR_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.PETRIFYING_GAZE, ItemTags.HEAD_ARMOR_ENCHANTABLE);
@@ -44,25 +44,26 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(ModEnchantmentKeys.REACH, ItemTags.CHEST_ARMOR_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.IRON_STANCE, ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
-        enchantmentTag(ModEnchantmentKeys.HEAD_STOMPER, ItemTags.FOOT_ARMOR_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.MARATHON, ItemTags.FOOT_ARMOR_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.HEAD_STOMPER, ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
         enchantmentTag(ModEnchantmentKeys.TEMPEST, ModTags.ItemTags.SHIELD_ENCHANTABLE);
 
         enchantmentTag(ModEnchantmentKeys.FRENZY, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.SOUL_EATER, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.FORWARD_STRIKE, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.GRUDGE, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.SKULL_BREAKER, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SUPLEX, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.SOUL_EATER, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SPIN_ATTACK, ItemTags.SWORD_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.LIGHT_ALLOY, ModTags.ItemTags.MELEE_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.SKULL_BREAKER, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.FORWARD_STRIKE, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
-        enchantmentTag(ModEnchantmentKeys.ARROW_PRESERVATION, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.RECOIL, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.GROWTH, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.NAILING, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.EAGLES_EYE, ModTags.ItemTags.RANGED_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.RECOIL, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.RICOCHET, ModTags.ItemTags.RANGED_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.GROWTH, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.ARROW_PRESERVATION, ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         //We change the datagen of these enchantments to use unique tags instead of the default
         //Only the enchantments we actually modify go here though

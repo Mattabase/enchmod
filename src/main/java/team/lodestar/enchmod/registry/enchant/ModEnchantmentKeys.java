@@ -18,12 +18,12 @@ public class ModEnchantmentKeys {
     public static final ArrayList<ResourceKey<Enchantment>> ENCHANTMENTS = new ArrayList<>();
 
     //Tool
-    public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
+    public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 
     //Armor
-    public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
+    public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
 
     //Helmet
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
@@ -36,28 +36,29 @@ public class ModEnchantmentKeys {
     //Leggings
 
     //Boots
-    public static final ResourceKey<Enchantment> HEAD_STOMPER = keyOf("head_stomper");
     public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");
+    public static final ResourceKey<Enchantment> HEAD_STOMPER = keyOf("head_stomper");
 
     //Shields
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
 
     //Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
-    public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
-    public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
     public static final ResourceKey<Enchantment> GRUDGE = keyOf("grudge");
-    public static final ResourceKey<Enchantment> SKULL_BREAKER = keyOf("skull_breaker");
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
+    public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
     public static final ResourceKey<Enchantment> SPIN_ATTACK = keyOf("spin_attack");
+    public static final ResourceKey<Enchantment> LIGHT_ALLOY = keyOf("light_alloy");
+    public static final ResourceKey<Enchantment> SKULL_BREAKER = keyOf("skull_breaker");
+    public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
 
     //Ranged
-    public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
-    public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
-    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
-    public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
+    public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
+    public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
+    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
+    public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
 
     static ResourceKey<Enchantment> keyOf(String id) {
         ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));

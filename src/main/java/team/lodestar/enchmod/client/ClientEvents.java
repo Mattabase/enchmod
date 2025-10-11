@@ -9,6 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipDataCache;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
@@ -22,13 +23,17 @@ public class ClientEvents {
 
         @SubscribeEvent
         public static void onTooltipEvent(ItemTooltipEvent event) {
-            ItemEnchantmentBricksTooltipComponent.processTooltip(event);
+            EnchantmentTooltipDataCache.cacheRenderedTooltip(event.getToolTip());
         }
 
         @SubscribeEvent
         public static void onTooltipGatherComponents(RenderTooltipEvent.GatherComponents event) {
-            if (!event.getItemStack().has(ModDataComponents.ENCHANTMENT_BRICKS))
+            if (event.getTooltipElements().isEmpty()) {
                 return;
+            }
+            if (!event.getItemStack().has(ModDataComponents.ENCHANTMENT_BRICKS)) {
+                return;
+            }
 
             EnchantmentBrickDataComponent slots = event.getItemStack().get(ModDataComponents.ENCHANTMENT_BRICKS.get());
             AtomicInteger index = new AtomicInteger(1);
@@ -39,7 +44,6 @@ public class ClientEvents {
                     }
                 });
             }
-
             event.getTooltipElements().add(index.get(), Either.right(slots));
         }
     }

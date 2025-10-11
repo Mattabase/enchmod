@@ -1,10 +1,17 @@
 package team.lodestar.enchmod.datagen;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.PackOutput;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.enchantment.ConditionalEffect;
+import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
+import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipHelper;
+import team.lodestar.enchmod.core.listeners.EnchantmentComponentDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 
@@ -37,111 +44,125 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         });
 
         add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
-        add(UpgradeButton.MAGIC_CAPACITY, "Magic Capacity: %1$s > %2$s");
-        add(UpgradeButton.DURABILITY, "Durability: %1$s > %2$s");
-        add(UpgradeButton.DAMAGE, "Damage: +%1$s > %2$s");
-        add(UpgradeButton.EFFICIENCY, "Efficiency: %1$s > %2$s");
+        add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %1$s >> %2$s");
+        add(EnchantmentTooltipHelper.ATTACK_SPEED, "Attack Speed: %1$s >> %2$s");
+        add(EnchantmentTooltipHelper.EFFICIENCY, "Efficiency: %1$s >> %2$s");
+
+        addModifierKey("damage_protection", "Protection");
+        addModifierKey("damage", "Attack Damage");
+        addModifierKey("smash_damage_per_fallen_block", "Density Amplification");
+        addModifierKey("knockback", "Knockback Strength");
+        addModifierKey("item_damage", "Durability");
+        addModifierKey("ammo_use", "Ammo Used");
+        addModifierKey("projectile_piercing", "Pierce");
+        addModifierKey("projectile_spread", "Spread");
+        addModifierKey("projectile_count", "Projectiles");
+        addModifierKey("trident_return_acceleration", "Trident Speed");
+        addModifierKey("fishing_time_reduction", "Fishing Speed");
+        addModifierKey("fishing_luck_bonus", "Fishing Luck");
+        addModifierKey("block_experience", "Experience Prospecting");
+        addModifierKey("mob_experience", "Experience Looting");
+        addModifierKey("repair_with_xp", "Mending");
+        addModifierKey("crossbow_charge_time", "Crossbow Draw Speed");
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
 
         add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
 
-        add("enchantment.enchmod.bubble_preservation", "Bubble Preservation");
-        add("enchantment.enchmod.bubble_preservation.desc", "Block and mob drops are preserved in floating bubbles.");
-        add("enchantment.enchmod.bubble_preservation.subtext", "Keeps your drops safe.");
+        // Tool
+        addEnchantmentKeys("wind_up", "Wind Up",
+                "An unused item winds up over time. On wind up completion, the item empowers.\n",
+                "Unused gear is empowered.");
+        addEnchantmentKeys("bubble_preservation", "Bubble Preservation",
+                "Block and mob drops are preserved in floating bubbles.",
+                "Keeps your drops safe.");
 
-        add("enchantment.enchmod.wind_up", "Wind Up");
-        add("enchantment.enchmod.wind_up.desc", "An unused item winds up over time. On wind up completion, the item empowers.\n");
-        add("enchantment.enchmod.wind_up.subtext", "Unused gear is empowered.");
+        // Armor
+        addEnchantmentKeys("shrink", "Shrink",
+                "Shrink in scale.",
+                "You're tiny!");
+        addEnchantmentKeys("stealth", "Stealth",
+                "Enemy aggression range is hindered.",
+                "Shadows conceal you.");
 
-        add("enchantment.enchmod.stealth", "Stealth");
-        add("enchantment.enchmod.stealth.desc", "Enemy aggression range is hindered.");
-        add("enchantment.enchmod.stealth.subtext", "Shadows conceal you.");
+        // Helmet
+        addEnchantmentKeys("quick_eater", "Quick Eater",
+                "Food eating is accelerated",
+                "Consume.");
+        addEnchantmentKeys("petrifying_gaze", "Petrifying Gaze",
+                "Enemies caught by your eyes are slowed for a short time.",
+                "Your stare instills fear.");
 
-        add("enchantment.enchmod.shrink", "Shrink");
-        add("enchantment.enchmod.shrink.desc", "Shrink in scale.");
-        add("enchantment.enchmod.shrink.subtext", "You're tiny!");
+        // Chestplate
+        addEnchantmentKeys("reach", "Reach",
+                "Increases block reach.",
+                "Your hands reach further.");
+        addEnchantmentKeys("iron_stance", "Iron Stance",
+                "Knockback taken is reduced.",
+                "Stand your ground.");
 
-        add("enchantment.enchmod.quick_eater", "Quick Eater");
-        add("enchantment.enchmod.quick_eater.desc", "Food eating is accelerated");
-        add("enchantment.enchmod.quick_eater.subtext", "Consume.");
+        // Leggings
+        // (none)
 
-        add("enchantment.enchmod.petrifying_gaze", "Petrifying Gaze");
-        add("enchantment.enchmod.petrifying_gaze.desc", "Enemies caught by your eyes are slowed for a short time.");
-        add("enchantment.enchmod.petrifying_gaze.subtext", "Your stare instills fear.");
+        // Boots
+        addEnchantmentKeys("marathon", "Marathon",
+                "Sprinting gradually accelerates, jumping or halting undoes the benefit.",
+                "Accelerate as you sprint.");
+        addEnchantmentKeys("head_stomper", "Head Stomper",
+                "Falling on a mob causes you to jump, dealing damage and knockback in the process.",
+                "Improvised parkour.");
 
-        add("enchantment.enchmod.reach", "Reach");
-        add("enchantment.enchmod.reach.desc", "Increases block reach.");
-        add("enchantment.enchmod.reach.subtext", "Your hands reach further.");
+        // Shields
+        addEnchantmentKeys("tempest", "Tempest",
+                "While shielding, being attacked forms a wind blast that knocks away nearby mobs.",
+                "Retaliate with a powerful wind.");
 
-        add("enchantment.enchmod.iron_stance", "Iron Stance");
-        add("enchantment.enchmod.iron_stance.desc", "Knockback taken is reduced.");
-        add("enchantment.enchmod.iron_stance.subtext", "Stand your ground.");
+        // Weapons
+        addEnchantmentKeys("frenzy", "Frenzy",
+                "Critical or ranged attacks grant a burst of movement speed.",
+                "Feel the flow of combat.");
+        addEnchantmentKeys("grudge", "Grudge",
+                "Hitting the same target consecutively increases damage dealt.",
+                "Focus.");
+        addEnchantmentKeys("suplex", "Suplex",
+                "",
+                "");
+        addEnchantmentKeys("soul_eater", "Soul Eater",
+                "Slaying undead enemies recovers health and hunger.",
+                "Consume and incorporate.");
+        addEnchantmentKeys("spin_attack", "Spin Attack",
+                "Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage",
+                "Whirlwind.");
+        addEnchantmentKeys("light_alloy", "Light Alloy",
+                "Increases attack speed at the cost of damage.",
+                "Fudging the numbers.");
+        addEnchantmentKeys("skull_breaker", "Skull Breaker",
+                "Dealing damage enables a strong directional knockback effect.",
+                "Controlled knockback.");
+        addEnchantmentKeys("forward_strike", "Forward Strike",
+                "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.",
+                "Jab, not sweep.");
 
-        add("enchantment.enchmod.head_stomper", "Head Stomper");
-        add("enchantment.enchmod.head_stomper.desc", "Falling on a mob causes you to jump, dealing damage and knockback in the process.");
-        add("enchantment.enchmod.head_stomper.subtext", "Improvised parkour.");
-
-        add("enchantment.enchmod.marathon", "Marathon");
-        add("enchantment.enchmod.marathon.desc", "Sprinting gradually accelerates, jumping or halting undoes the benefit.");
-        add("enchantment.enchmod.marathon.subtext", "Accelerate as you sprint.");
-
-        add("enchantment.enchmod.tempest", "Tempest");
-        add("enchantment.enchmod.tempest.desc", "While shielding, being attacked forms a wind blast that knocks away nearby mobs.");
-        add("enchantment.enchmod.tempest.subtext", "Retaliate with a powerful wind.");
-
-        add("enchantment.enchmod.frenzy", "Frenzy");
-        add("enchantment.enchmod.frenzy.desc", "Critical or ranged attacks grant a burst of movement speed.");
-        add("enchantment.enchmod.frenzy.subtext", "Feel the flow of combat.");
-
-        add("enchantment.enchmod.soul_eater", "Soul Eater");
-        add("enchantment.enchmod.soul_eater.desc", "Slaying Undead Enemies recovers health and hunger.");
-        add("enchantment.enchmod.soul_eater.subtext", "Consume and incorporate.");
-
-        add("enchantment.enchmod.forward_strike", "Forward Strike");
-        add("enchantment.enchmod.forward_strike.desc", "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.");
-        add("enchantment.enchmod.forward_strike.subtext", "Jab, not sweep.");
-
-        add("enchantment.enchmod.grudge", "Grudge");
-        add("enchantment.enchmod.grudge.desc", "Hitting the same target consecutively increases damage dealt.");
-        add("enchantment.enchmod.grudge.subtext", "Focus.");
-
-        add("enchantment.enchmod.skull_breaker", "Skull Breaker");
-        add("enchantment.enchmod.skull_breaker.desc", "Dealing damage enables a strong directional knockback effect.");
-        add("enchantment.enchmod.skull_breaker.subtext", "Controlled knockback.");
-
-        add("enchantment.enchmod.suplex", "Suplex");
-        add("enchantment.enchmod.suplex.desc", "");
-        add("enchantment.enchmod.suplex.subtext", "");
-
-        add("enchantment.enchmod.spin_attack", "Spin Attack");
-        add("enchantment.enchmod.spin_attack.desc", "Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage");
-        add("enchantment.enchmod.spin_attack.subtext", "Whirlwind.");
-
-        add("enchantment.enchmod.arrow_preservation", "Arrow Preservation");
-        add("enchantment.enchmod.arrow_preservation.desc", "Arrows that hit a mob are returned to you.");
-        add("enchantment.enchmod.arrow_preservation.subtext", "Keep the quiver full.");
-
-        add("enchantment.enchmod.nailing", "Nailing");
-        add("enchantment.enchmod.nailing.desc", "Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.");
-        add("enchantment.enchmod.nailing.subtext", "Arrows pin mobs.");
-
-        add("enchantment.enchmod.eagles_eye", "Eagle's Eye");
-        add("enchantment.enchmod.eagles_eye.desc", "Fired arrows have less gravity.");
-        add("enchantment.enchmod.eagles_eye.subtext", "Your arrows feel lighter.");
-
-        add("enchantment.enchmod.recoil", "Recoil");
-        add("enchantment.enchmod.recoil.desc", "Flings the holder in the opposite direction of the shot.");
-        add("enchantment.enchmod.recoil.subtext", "Throw your weight around.");
-
-        add("enchantment.enchmod.ricochet", "Ricochet");
-        add("enchantment.enchmod.ricochet.desc", "Fired arrows from bows and crossbows bounce.");
-        add("enchantment.enchmod.ricochet.subtext", "Empowering bounces!");
-
-        add("enchantment.enchmod.growth", "Growth");
-        add("enchantment.enchmod.growth.desc", "Damage scales with distance.");
-        add("enchantment.enchmod.growth.subtext", "Your arrows strike like meteors.");
+        // Ranged
+        addEnchantmentKeys("recoil", "Recoil",
+                "Flings the holder in the opposite direction of the shot.",
+                "Throw your weight around.");
+        addEnchantmentKeys("growth", "Growth",
+                "Damage scales with distance.",
+                "Your arrows strike like meteors.");
+        addEnchantmentKeys("nailing", "Nailing",
+                "Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.",
+                "Arrows pin mobs.");
+        addEnchantmentKeys("ricochet", "Ricochet",
+                "Fired arrows from bows and crossbows bounce.",
+                "Empowering bounces!");
+        addEnchantmentKeys("eagles_eye", "Eagle's Eye",
+                "Fired arrows have less gravity.",
+                "Your arrows feel lighter.");
+        addEnchantmentKeys("arrow_preservation", "Arrow Preservation",
+                "Arrows that hit a mob are returned to you.",
+                "Keep the quiver full.");
 
 
         //Order; Protections, Lucks, Merged Enchantments, Curses, Everything else
@@ -225,6 +246,17 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.breach.subtext", "Shatter defences.");
         add("enchantment.minecraft.wind_burst.subtext", "Lift-off!");
         add("enchantment.minecraft.mending.subtext", "Gradual reinforcement.");
+    }
+
+    private void addEnchantmentKeys(String key, String name, String desc, String subtext) {
+        String base = "enchantment.enchmod." + key;
+        add(base, name);
+        add(base + ".desc", desc);
+        add(base + ".subtext", subtext);
+    }
+
+    private void addModifierKey(String key, String name) {
+        add(EnchantmentComponentDisplayDataReloadListener.createModifierLangKey(key), name + ": %1$s >> %2$s");
     }
 
     public String correctSoundName(String name) {

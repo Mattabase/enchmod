@@ -15,6 +15,9 @@ import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.TooltipImageButton;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
+import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipConfig;
+import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipHelper;
+import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
@@ -251,15 +254,26 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     public void renderTooltip(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y) {
-        renderTooltip(guiGraphics, brick.getEnchantmentBrickTooltip(1), x, y);
+        var config = EnchantmentTooltipConfig.createRune();
+        var stack = brick.asEnchantmentBook(1);
+        List<Component> tooltip = EnchantmentTooltipHelper.createTooltip(config, stack);
+        renderTooltip(guiGraphics, stack, tooltip, x, y);
+    }
+
+    public void renderTooltip(GuiGraphics guiGraphics, ItemStack stack, List<Component> components, int x, int y) {
+        renderTooltip(guiGraphics, stack, components, Optional.empty(), x, y);
+    }
+
+    public void renderTooltip(GuiGraphics guiGraphics, ItemStack stack, List<Component> components, Optional<TooltipComponent> tooltipComponent, int x, int y) {
+        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, tooltipComponent, stack, x, y);
     }
 
     public void renderTooltip(GuiGraphics guiGraphics, List<Component> components, int x, int y) {
         renderTooltip(guiGraphics, components, Optional.empty(), x, y);
     }
 
-    public void renderTooltip(GuiGraphics guiGraphics, List<Component> components, Optional<TooltipComponent> visualTooltipComponent, int x, int y) {
-        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, visualTooltipComponent, x, y);
+    public void renderTooltip(GuiGraphics guiGraphics, List<Component> components, Optional<TooltipComponent> tooltipComponent, int x, int y) {
+        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, tooltipComponent, x, y);
     }
 
     public static boolean isHovering(int mouseX, int mouseY, int posX, int posY, int width, int height) {
