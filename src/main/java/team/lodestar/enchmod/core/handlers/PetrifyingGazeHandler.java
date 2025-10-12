@@ -10,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.network.effects.pulse.PulseParticleEffect;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
@@ -81,7 +80,7 @@ public class PetrifyingGazeHandler {
         AbstractQueue<HitResult> hits = new PriorityQueue<>(Comparator.comparingDouble(o -> o.getLocation().distanceToSqr(start)));
         List<? extends Entity> entities = level.getEntities(originEntity, range, e -> e.isPickable() && e.isAlive());
         for (Entity target : entities) {
-            HitResult hit = checkEntityIntersecting(target, start, end, 0.5f);
+            HitResult hit = checkEntityEyeIntersecting(target, start, end);
             if (hit.getType() != HitResult.Type.MISS) {
                 hits.add(hit);
             }
@@ -95,22 +94,10 @@ public class PetrifyingGazeHandler {
         return BlockHitResult.miss(end, Direction.UP, BlockPos.containing(end));
     }
 
-    public static HitResult checkEntityIntersecting(Entity entity, Vec3 start, Vec3 end, float bbInflation) {
+    public static HitResult checkEntityEyeIntersecting(Entity entity, Vec3 start, Vec3 end) {
         Vec3 eyePos = entity.getEyePosition();
-        AABB eyeBB = AABB.ofSize(eyePos, 0.5, 0.5, 0.5);
-        Vec3 hitPos = null;
-        if (entity.isMultipartEntity()) {
-            for (PartEntity<?> part : entity.getParts()) {
-                var hit = part.getBoundingBox().inflate(bbInflation).clip(start, end).orElse(null);
-                if (hit != null) {
-                    hitPos = hit;
-                    break;
-                }
-            }
-        } else {
-            hitPos = entity.getBoundingBox().inflate(bbInflation).clip(start, end).orElse(null);
-        }
-        hitPos = eyeBB.inflate(bbInflation).clip(start, end).orElse(null);
+        AABB eyeBB = AABB.ofSize(eyePos, 1.5, 1.5, 1.5);
+        Vec3 hitPos = eyeBB.clip(start, end).orElse(null);
         if (hitPos != null)
             return new EntityHitResult(entity, hitPos);
         else
