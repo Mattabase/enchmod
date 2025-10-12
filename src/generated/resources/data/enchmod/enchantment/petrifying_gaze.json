@@ -8,10 +8,10 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": 0.5,
-          "per_level_above_first": 0.5
+          "base": 0.25,
+          "per_level_above_first": 0.25
         },
-        "attribute": "enchmod:petrifying_gaze",
+        "attribute": "enchmod:petrification_slowdown",
         "id": "enchmod:enchantment.petrifying_gaze",
         "operation": "add_value"
       }

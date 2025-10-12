@@ -50,7 +50,7 @@ public abstract class ItemStackMixin {
 
     /**
      * @author SammySemicolon
-     * @reason Instead of the game using the regular enchantments component, we redirect it to our own
+     * @reason Instead of the game using the regular enchantments effectType, we redirect it to our own
      */
     @ModifyArg(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 3))
     public DataComponentType<?> enchMod$replaceEnchantmentsTooltip(DataComponentType<?> component) {

@@ -10,14 +10,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.network.*;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.TooltipImageButton;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
-import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipConfig;
-import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipHelper;
-import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
+import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipRenderer;
+import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
@@ -166,7 +166,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         if (heldBrick != null) {
             int x = pMouseX - 8;
             int y = pMouseY - 10;
-            renderBrick(graphics, heldBrick, x, y, true, false, pMouseX, pMouseY);
+            renderBrick(graphics, heldBrick, x, y, true);
         }
         this.renderTooltip(graphics, pMouseX, pMouseY);
     }
@@ -240,32 +240,18 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (itemXp / neededXp * 162), 5);
     }
 
-    public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay, boolean hasTooltip, int pMouseX, int pMouseY) {
-        boolean canGrabBrick = heldBrick == null;
+    public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay) {
         int width = brick.shape().getWidthInPixels();
 
         guiGraphics.blitSprite(brick.icon(), x, y, width, 16);
         if (hasOverlay) {
-            if (hasTooltip && canGrabBrick) {
-                renderTooltip(guiGraphics, brick, pMouseX, pMouseY);
-            }
             guiGraphics.blitSprite(brick.shape().getHighlightTexture(), x, y, width, 16);
         }
     }
 
-    public void renderTooltip(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y) {
-        var config = EnchantmentTooltipConfig.createRune();
-        var stack = brick.asEnchantmentBook(1);
-        List<Component> tooltip = EnchantmentTooltipHelper.createTooltip(config, stack);
-        renderTooltip(guiGraphics, stack, tooltip, x, y);
-    }
-
-    public void renderTooltip(GuiGraphics guiGraphics, ItemStack stack, List<Component> components, int x, int y) {
-        renderTooltip(guiGraphics, stack, components, Optional.empty(), x, y);
-    }
-
-    public void renderTooltip(GuiGraphics guiGraphics, ItemStack stack, List<Component> components, Optional<TooltipComponent> tooltipComponent, int x, int y) {
-        tooltipDraw = () -> guiGraphics.renderTooltip(font, components, tooltipComponent, stack, x, y);
+    public void renderTooltip(GuiGraphics guiGraphics, EnchantmentBrick brick, EnchantmentTooltipType type, int displayedBrickLevel, int x, int y) {
+        var stack = brick.asEnchantmentBook(displayedBrickLevel);
+        tooltipDraw = () -> EnchantmentTooltipRenderer.renderTooltip(guiGraphics, stack, x, y, type, c -> c.withReferencedStack(heldItem).withDisplayLimit(brick.enchantment()));
     }
 
     public void renderTooltip(GuiGraphics guiGraphics, List<Component> components, int x, int y) {
@@ -276,7 +262,27 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         tooltipDraw = () -> guiGraphics.renderTooltip(font, components, tooltipComponent, x, y);
     }
 
-    public static boolean isHovering(int mouseX, int mouseY, int posX, int posY, int width, int height) {
-        return mouseX > posX && mouseX < posX + width && mouseY > posY && mouseY < posY + height;
+    public int getDisplayedEnchantmentLevel(Holder<Enchantment> enchantment, int limitingIndex) {
+        var bricks = new ArrayList<>(enchantmentBelt.bricks);
+        bricks.addAll(cursedBelt.bricks);
+        return getDisplayedEnchantmentLevel(bricks, enchantment, limitingIndex);
+    }
+
+    public static int getDisplayedEnchantmentLevel(List<Optional<EnchantmentBrick>> bricks, Holder<Enchantment> enchantment, int limitingIndex) {
+        int level = 0;
+        for (int i = 0; i < bricks.size(); i++) {
+            if (limitingIndex != -1 && i > limitingIndex) {
+                break;
+            }
+            var optional = bricks.get(i);
+            if (optional.isEmpty()) {
+                continue;
+            }
+            var otherBrick = optional.get();
+            if (otherBrick.enchantment().equals(enchantment)) {
+                level++;
+            }
+        }
+        return level;
     }
 }

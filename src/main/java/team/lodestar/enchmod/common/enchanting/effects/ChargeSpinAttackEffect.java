@@ -10,15 +10,12 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.SpinAttackData;
-import team.lodestar.enchmod.core.handlers.GrudgeHandler;
 import team.lodestar.enchmod.core.handlers.SpinAttackHandler;
-import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record ChargeSpinAttackEffect(LevelBasedValue power) implements EnchantmentEntityEffect {
+public record ChargeSpinAttackEffect(LevelBasedValue radius, LevelBasedValue power) implements EnchantmentEntityEffect {
 
     public static final MapCodec<ChargeSpinAttackEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("radius").forGetter(ChargeSpinAttackEffect::radius),
             LevelBasedValue.CODEC.fieldOf("power").forGetter(ChargeSpinAttackEffect::power)
     ).apply(obj, ChargeSpinAttackEffect::new));
 
@@ -30,7 +27,7 @@ public record ChargeSpinAttackEffect(LevelBasedValue power) implements Enchantme
                 if (player.getAttackStrengthScale(0.5F) <= 0.9F)
                     return;
             }
-            SpinAttackHandler.handleSpinAttack(level, item.itemStack(), attacker, power.calculate(enchantmentLevel));
+            SpinAttackHandler.handleSpinAttack(level, item.itemStack(), attacker, radius.calculate(enchantmentLevel), power.calculate(enchantmentLevel));
         }
     }
 

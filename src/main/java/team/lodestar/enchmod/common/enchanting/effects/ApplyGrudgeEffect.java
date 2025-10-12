@@ -13,10 +13,12 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.GrudgeHandler;
 
-public record ApplyGrudgeEffect() implements EnchantmentEntityEffect {
+public record ApplyGrudgeEffect(LevelBasedValue threshold, LevelBasedValue damage) implements EnchantmentEntityEffect {
 
-    public static final MapCodec<ApplyGrudgeEffect> CODEC = MapCodec.unit(ApplyGrudgeEffect::new);
-
+    public static final MapCodec<ApplyGrudgeEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("threshold").forGetter(ApplyGrudgeEffect::threshold),
+            LevelBasedValue.CODEC.fieldOf("damage").forGetter(ApplyGrudgeEffect::damage)
+    ).apply(obj, ApplyGrudgeEffect::new));
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof LivingEntity target) {
@@ -26,7 +28,9 @@ public record ApplyGrudgeEffect() implements EnchantmentEntityEffect {
                     if (player.getAttackStrengthScale(0.5F) <= 0.9F)
                         return;
                 }
-                GrudgeHandler.applyGrudge(level, attacker, target, item.itemStack());
+                float threshold = threshold().calculate(enchantmentLevel);
+                float damage = damage().calculate(enchantmentLevel);
+                GrudgeHandler.applyGrudge(level, attacker, target, threshold, damage);
             }
         }
     }

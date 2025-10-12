@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.client.tooltip;
 
-import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.client.Minecraft;
@@ -17,15 +16,15 @@ import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.Nullable;
+import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 
 import java.util.*;
 
 public class EnchantmentTooltipEntries {
     private final List<EnchantmentTooltipEntry> tooltipEntries;
-    private final Object2IntArrayMap<EnchantmentTooltipEntry> tooltipIndices = new Object2IntArrayMap<>();
 
-    public EnchantmentTooltipEntries(EnchantmentBrickDataComponent component) {
+    public EnchantmentTooltipEntries(EnchantmentBrickDataComponent component, EnchantmentTooltipConfig config) {
         List<EnchantmentTooltipEntry> tooltipEntries = new ArrayList<>();
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = component.getAllEnchantments();
         var holderlookup$provider = Minecraft.getInstance().level.registryAccess();
@@ -35,54 +34,21 @@ public class EnchantmentTooltipEntries {
         for (Holder<Enchantment> holder : holderset) {
             int i = enchantments.getInt(holder);
             if (i > 0) {
-                tooltipEntries.add(new EnchantmentTooltipEntry(holder, i));
+                tooltipEntries.add(new EnchantmentTooltipEntry(config, holder, i));
                 enchantments.remove(holder, i);
             }
         }
         //Adds the remaining enchantments in brick order to the list
         for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.object2IntEntrySet()) {
             Holder<Enchantment> holder = entry.getKey();
-            tooltipEntries.add(new EnchantmentTooltipEntry(holder, entry.getIntValue()));
+            tooltipEntries.add(new EnchantmentTooltipEntry(config, holder, entry.getIntValue()));
         }
+
         this.tooltipEntries = Collections.unmodifiableList(tooltipEntries);
     }
 
     public List<EnchantmentTooltipEntry> getTooltipEntries() {
         return tooltipEntries;
-    }
-
-    /**
-     * Finds the y index of each tooltip entry used by our enchantments.
-     * These are needed to properly orient the
-     *
-     * @param tooltip The components that make up an item's tooltip that's set out to be rendered
-     */
-    protected void figureOutTooltipIndices(List<Component> tooltip) {
-        if (tooltip == null || tooltip.isEmpty()) {
-            return;
-        }
-        var splitTooltip = splitComponent(tooltip);
-        for (EnchantmentTooltipEntry tooltipEntry : tooltipEntries) {
-            for (int i = 0; i < splitTooltip.size(); i++) {
-                //The components we are adding to the tooltip are entirely based on the sourced text from our tooltip entries
-                //By all means they are the same object, allowing us to search through the tooltip and figure out where we need to draw our category info
-                var sourcedText = tooltipEntry.getEnchantmentName();
-                String string = splitTooltip.get(i).getString();
-                String string1 = sourcedText.getString();
-                if (string.equals(string1)) {
-                    addTooltipIndex(tooltipEntry, i - 1);
-                    break;
-                }
-            }
-        }
-    }
-
-    private void addTooltipIndex(EnchantmentTooltipEntry entry, int index) {
-        tooltipIndices.put(entry, index);
-    }
-
-    public int getTooltipIndex(EnchantmentTooltipEntry entry, int fallback) {
-        return tooltipIndices.containsKey(entry) ? tooltipIndices.getInt(entry) : fallback;
     }
 
     @SuppressWarnings("unchecked")
@@ -98,7 +64,7 @@ public class EnchantmentTooltipEntries {
     }
 
     /**
-     * Splits each component where necessary into several components spanning across several lines.
+     * Splits each effectType where necessary into several components spanning across several lines.
      * Designed to mimic the behavior of {@link net.neoforged.neoforge.client.ClientHooks#gatherTooltipComponentsFromElements} with Components instead
      *
      * @param tooltip The tooltip to split
@@ -137,11 +103,11 @@ public class EnchantmentTooltipEntries {
     }
 
     /**
-     * Trims a component to a specified text width
+     * Trims a effectType to a specified text width
      *
-     * @param component The component to trim
+     * @param component The effectType to trim
      * @param width     The limiting width
-     * @return A list of components containing either the original component or a list of it in split form
+     * @return A list of components containing either the original effectType or a list of it in split form
      */
     public static List<Component> splitComponent(Component component, int width) {
         Font font = Minecraft.getInstance().font;

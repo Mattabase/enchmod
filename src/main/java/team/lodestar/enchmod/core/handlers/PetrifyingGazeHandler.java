@@ -5,28 +5,20 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import org.joml.Vector2f;
-import org.joml.Vector3f;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.network.effects.pulse.PulseParticleEffect;
-import team.lodestar.enchmod.common.network.effects.pulse.RecoilPulseParticleEffect;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.lodestone.systems.easing.Easing;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
-import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -37,12 +29,12 @@ public class PetrifyingGazeHandler {
         var entity = event.getEntity();
         if (entity.level() instanceof ServerLevel level) {
             if (entity instanceof LivingEntity theLooker) {
-                double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFYING_GAZE);
+                double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
                 if (gaze > 0) {
                     var hitResult = raycastForEntity(level, theLooker, 10, true);
                     if (hitResult instanceof EntityHitResult entityHit) {
                         if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
-                            int amplifier = Mth.floor(gaze * 2 - 1);
+                            int amplifier = Mth.floor(gaze * 4 - 1);
                             int duration = Mth.floor(gaze * 20);
                             boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
                             if (!hasEffect || level.getGameTime() % 24L == 0) {

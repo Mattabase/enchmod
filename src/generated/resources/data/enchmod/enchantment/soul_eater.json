@@ -8,14 +8,9 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "minecraft:all_of",
-          "effects": [
-            {
-              "type": "enchmod:soul_eater",
-              "health": 4.0,
-              "hunger": 2.0
-            }
-          ]
+          "type": "enchmod:soul_eater",
+          "health": 4.0,
+          "hunger": 2.0
         },
         "enchanted": "attacker",
         "requirements": {

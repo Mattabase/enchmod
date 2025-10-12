@@ -9,6 +9,7 @@ public class DamageTypeDatagen {
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
         register(context, ModDamageTypeKeys.SPIN_ATTACK);
+        register(context, ModDamageTypeKeys.GRUDGE);
     }
 
     private static void register(BootstrapContext<DamageType> context, ResourceKey<DamageType> key) {

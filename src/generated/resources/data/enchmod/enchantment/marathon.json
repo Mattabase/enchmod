@@ -4,6 +4,18 @@
     "translate": "enchantment.enchmod.marathon"
   },
   "effects": {
+    "enchmod:marathon_acceleration_duration": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 20.0,
+            "per_level_above_first": -4.0
+          }
+        }
+      }
+    ],
     "enchmod:marathon_acceleration_limit": [
       {
         "effect": {
@@ -12,18 +24,6 @@
             "type": "minecraft:linear",
             "base": 0.2,
             "per_level_above_first": 0.4
-          }
-        }
-      }
-    ],
-    "enchmod:marathon_acceleration_rate": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
-            "type": "minecraft:linear",
-            "base": 0.002,
-            "per_level_above_first": 0.01
           }
         }
       }

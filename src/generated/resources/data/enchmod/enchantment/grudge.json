@@ -4,35 +4,21 @@
     "translate": "enchantment.enchmod.grudge"
   },
   "effects": {
-    "enchmod:grudge_strength": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
-            "type": "minecraft:linear",
-            "base": 3.0,
-            "per_level_above_first": 0.5
-          }
-        }
-      }
-    ],
-    "enchmod:grudge_threshold": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
-            "type": "minecraft:linear",
-            "base": 5.0,
-            "per_level_above_first": -1.0
-          }
-        }
-      }
-    ],
     "minecraft:post_attack": [
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:apply_grudge"
+          "type": "enchmod:apply_grudge",
+          "damage": {
+            "type": "minecraft:linear",
+            "base": 5.0,
+            "per_level_above_first": -1.0
+          },
+          "threshold": {
+            "type": "minecraft:linear",
+            "base": 3.0,
+            "per_level_above_first": 1.0
+          }
         },
         "enchanted": "attacker"
       }

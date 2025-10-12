@@ -23,24 +23,23 @@ import static team.lodestar.enchmod.common.network.effects.SpinAttackParticleEff
 
 public class SpinAttackHandler {
 
-    public static void handleSpinAttack(ServerLevel level, ItemStack weapon, LivingEntity attacker, float power) {
+    public static void handleSpinAttack(ServerLevel level, ItemStack weapon, LivingEntity attacker, float size, float power) {
         var data = attacker.getData(ModAttachmentTypes.SPIN_ATTACK_DATA.get());
         if (data.incrementCharges()) {
             boolean hasForwardStrike = ForwardStrikeHandler.hasForwardStrike(level, weapon);
-            doSpinAttack(level, attacker, power, hasForwardStrike);
-            spawnParticle(level, attacker, power, hasForwardStrike);
+            doSpinAttack(level, attacker, size, power, hasForwardStrike);
+            spawnParticle(level, attacker, size, hasForwardStrike);
             float pitch = RandomHelper.randomBetween(attacker.getRandom(), 1.5f, 1.75f);
             SoundHelper.playSound(attacker, ModSoundEvents.SPIN_ATTACK.get(), 1f, pitch);
         }
     }
 
-    public static void doSpinAttack(ServerLevel level, LivingEntity attacker, float power, boolean hasForwardStrike) {
-        float size = 2 + power * 0.5f;
+    public static void doSpinAttack(ServerLevel level, LivingEntity attacker, float size, float power, boolean hasForwardStrike) {
         var area = attacker.getBoundingBox().inflate(size, 0.75f, size);
         if (hasForwardStrike) {
             area = area.move(attacker.getLookAngle().scale(2.5f));
         }
-        float damage = (float) attacker.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
+        float damage = (float) attacker.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * power;
         for (Entity otherTarget : level.getEntities(attacker, area, t -> spinAttackCanHitEntity(attacker, t))) {
             //TODO: implement line of sight checks
             var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.SPIN_ATTACK, attacker);

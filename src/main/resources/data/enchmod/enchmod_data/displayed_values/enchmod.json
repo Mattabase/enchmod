@@ -1,0 +1,122 @@
+{
+  "displayed_attributes": [
+    "enchmod:eating_speed",
+    "enchmod:detection_radius",
+    "enchmod:petrification_slowdown"
+  ],
+  "displayed_value_components": [
+    "enchmod:recoil_force",
+    "enchmod:growth_damage_per_stack",
+    "enchmod:growth_limit",
+    "enchmod:growth_interval",
+    "enchmod:grudge_strength",
+    "enchmod:grudge_threshold",
+    "enchmod:suplex_strength",
+    "enchmod:suplex_duration",
+    "enchmod:wind_up_cooldown",
+    "enchmod:head_stomper_base_damage",
+    "enchmod:head_stomper_damage_per_fallen_block",
+    "enchmod:head_stomper_knockback_force",
+    "enchmod:marathon_acceleration_rate",
+    "enchmod:marathon_acceleration_limit",
+    "enchmod:marathon_punt_damage"
+  ],
+  "displayed_entity_components": [
+    {
+      "effect_type" : "enchmod:add_ricochets_to_projectile",
+      "value_map" : [
+        {
+          "id" : "enchmod:ricochet_count",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:modify_projectile_gravity",
+      "value_map" : [
+        {
+          "id" : "enchmod:projectile_gravity",
+          "type" : "multiply",
+          "base" : 1
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:apply_grudge",
+      "value_map" : [
+        {
+          "id" : "enchmod:grudge_threshold",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:grudge_damage_bonus",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:skull_breaker",
+      "value_map" : [
+        {
+          "id" : "enchmod:shockwave_strength",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:stun_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:soul_eater",
+      "value_map" : [
+        {
+          "id" : "enchmod:restored_health",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:restored_hunger",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:charge_spin_attack",
+      "value_map" : [
+        {
+          "id" : "enchmod:spin_attack_size",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:spin_attack_damage",
+          "type" : "add",
+          "base" : 0,
+          "base_attribute": "generic.attack_damage"
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_wind_up",
+      "value_map" : [
+        {
+          "id" : "enchmod:wind_up_potency",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:wind_up_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    }
+  ]
+}

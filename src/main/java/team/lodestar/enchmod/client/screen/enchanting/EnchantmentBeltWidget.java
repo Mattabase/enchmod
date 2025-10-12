@@ -11,6 +11,7 @@ import org.jetbrains.annotations.*;
 import org.joml.Vector2i;
 import org.lwjgl.opengl.*;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
@@ -121,7 +122,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         var bricks = screen.heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
         int capacity = bricks.enchantmentBelt().getCapacity();
         for (int i = slot; i < slot + width; i++) {
-            if (i > capacity-1) {
+            if (i > capacity - 1) {
                 canInsert = false;
                 break;
             }
@@ -141,6 +142,17 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
         return EnchantmentTableMoveBrickPayload.BrickLocation.BELT;
     }
 
+    @Override
+    public int getDisplayedEnchantmentLevel(EnchantmentBrick brick, int index) {
+        Holder<Enchantment> enchantment = brick.enchantment();
+        return screen.getDisplayedEnchantmentLevel(enchantment, index);
+    }
+
+    @Override
+    public EnchantmentTooltipType getBrickTooltipType() {
+        return EnchantmentTooltipType.BELT_RUNE;
+    }
+
     private void applyScissorCut() {
         GL11.glEnable(GL_SCISSOR_TEST);
         var minecraft = Minecraft.getInstance();
@@ -155,7 +167,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     private int getScroll() {
         float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
         float scrollFac = Mth.lerp(partial, prevSmoothScrollFac, smoothScrollFac);
-        List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();
+        var enchantmentBricks = getEnchantmentBricks();
         if (enchantmentBricks.isEmpty()) {
             return 0;
         }

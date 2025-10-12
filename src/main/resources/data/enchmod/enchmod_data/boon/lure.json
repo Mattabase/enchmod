@@ -1,0 +1,7 @@
+{
+  "enchantment" : "minecraft:lure",
+  "suitableItems": {
+    "tag": "minecraft:enchantable/lure"
+  },
+  "levelRequirements" : [1, 3, 5, 7, 9]
+}

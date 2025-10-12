@@ -5,19 +5,16 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.*;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
-import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipConfig;
-import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 
 import java.util.*;
 import java.util.function.*;
 
-public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBelt, StoredEnchantmentBelt cursedBelt, List<Holder<Enchantment>> boons) implements TooltipComponent, TooltipProvider {
+public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBelt, StoredEnchantmentBelt cursedBelt, List<Holder<Enchantment>> boons) implements TooltipProvider {
 
     public static final Codec<EnchantmentBrickDataComponent> CODEC = RecordCodecBuilder.create(obj ->
             obj.group(
@@ -151,10 +148,10 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     }
 
     /**
-     * Limits the level of a specified enchantment on the component
+     * Limits the level of a specified enchantment on the effectType
      * @param enchantment The enchantment to reduce
      * @param level The level which to stop at
-     * @return The component with the specified enchantment reduced
+     * @return The effectType with the specified enchantment reduced
      */
     public EnchantmentBrickDataComponent limitEnchantment(Holder<Enchantment> enchantment, int level) {
         var component = this;
@@ -231,10 +228,5 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
 
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
-        var level = context.level();
-        if (level != null && level.isClientSide) {
-            var builder = EnchantmentTooltipConfig.createItem();
-            ItemEnchantmentBricksTooltipComponent.addToTooltip(builder, tooltipAdder);
-        }
     }
 }

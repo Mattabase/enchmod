@@ -5,32 +5,17 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.ConditionalEffect;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
-import org.apache.commons.lang3.mutable.MutableFloat;
-import team.lodestar.enchmod.client.FakeLootContext;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.core.listeners.EnchantmentComponentDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
-import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.function.BiConsumer;
 
 import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem;
-import static team.lodestar.enchmod.core.listeners.EnchantmentComponentDisplayDataReloadListener.createModifierLangKey;
+import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.createModifierLangKey;
 
 public class UpgradeButton extends ImageButton {
     private final NewEnchantingTableScreen screen;

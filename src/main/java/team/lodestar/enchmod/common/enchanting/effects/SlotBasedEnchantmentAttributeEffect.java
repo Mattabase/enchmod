@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -24,7 +25,7 @@ import java.util.Optional;
 /**
  * @author SammySemicolon
  * This is a copy of {@link net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect} that adds the attributes to the item's slot group, as opposed to a generic one
- * The only difference is that the attribute gets added to the "When on X:" tooltip component as opposed to the "When Worn:" one
+ * The only difference is that the attribute gets added to the "When on X:" tooltip effectType as opposed to the "When Worn:" one
  */
 public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<Attribute> attribute, LevelBasedValue amount, AttributeModifier.Operation operation)
     implements EnchantmentLocationBasedEffect {
@@ -41,32 +42,34 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
     public static void modifyAttributes(ItemAttributeModifierEvent event) {
         var stack = event.getItemStack();
         EnchantmentHelper.runIterationOnItem(stack, (holder, level) -> {
-            Enchantment enchantment = holder.value();
+            var enchantment = holder.value();
             enchantment.getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach((effect) -> {
                 EquipmentSlot equipmentSlot = stack.getEquipmentSlot();
                 if (equipmentSlot == null) {
                     if (stack.getItem() instanceof ArmorItem armorItem) {
                         equipmentSlot = armorItem.getEquipmentSlot();
                     }
-                    else {
-                        equipmentSlot = EquipmentSlot.MAINHAND;
+                }
+                EquipmentSlotGroup group = null;
+                if (equipmentSlot != null) {
+                    EquipmentSlot finalEquipmentSlot = equipmentSlot;
+                    if (enchantment.definition().slots().stream().anyMatch(g -> g.test(finalEquipmentSlot))) {
+                        group = EquipmentSlotGroup.bySlot(equipmentSlot);
                     }
                 }
-                EquipmentSlot finalEquipmentSlot = equipmentSlot;
-                if (enchantment.definition().slots().stream().anyMatch(g -> g.test(finalEquipmentSlot))) {
-                        EquipmentSlotGroup group = Optional.of(EquipmentSlotGroup.bySlot(equipmentSlot)).orElse(EquipmentSlotGroup.ANY);
-                        event.addModifier(effect.attribute(), effect.getModifier(level, equipmentSlot), group);
-                    }
-
+                if (group == null) {
+                    group = EquipmentSlotGroup.ANY;
+                }
+                event.addModifier(effect.attribute(), effect.getModifier(level, group), group);
             });
         });
     }
 
-    private ResourceLocation idForSlot(EquipmentSlot slot) {
+    private ResourceLocation idForSlot(StringRepresentable slot) {
         return this.id.withSuffix("/" + slot.getSerializedName());
     }
 
-    public AttributeModifier getModifier(int enchantmentLevel, EquipmentSlot slot) {
+    public AttributeModifier getModifier(int enchantmentLevel, StringRepresentable slot) {
         return new AttributeModifier(idForSlot(slot), amount().calculate(enchantmentLevel), operation());
     }
 

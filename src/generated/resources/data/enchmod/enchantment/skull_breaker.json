@@ -21,7 +21,16 @@
         "affected": "victim",
         "effect": {
           "type": "enchmod:skull_breaker",
-          "amount": 5.0
+          "force": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.25
+          },
+          "stunDuration": {
+            "type": "minecraft:linear",
+            "base": 12.0,
+            "per_level_above_first": 4.0
+          }
         },
         "enchanted": "attacker"
       }

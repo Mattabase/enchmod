@@ -28,7 +28,7 @@ public class SpinAttackParticleEffect extends WeaponParticleEffectType<SpinAttac
                 Vec3.CODEC.fieldOf("direction").forGetter(WeaponParticleEffectData::getDirection),
                 Codec.BOOL.fieldOf("mirror").forGetter(WeaponParticleEffectData::isMirrored),
                 Codec.FLOAT.fieldOf("slashRotation").forGetter(WeaponParticleEffectData::getSlashRotation),
-                Codec.FLOAT.fieldOf("size").forGetter(data -> data.power),
+                Codec.FLOAT.fieldOf("radius").forGetter(data -> data.power),
                 Codec.INT.fieldOf("entity").forGetter(data -> data.entity)
         ).apply(instance, SpinAttackParticleEffect.SpinAttackParticleEffectData::new));
 

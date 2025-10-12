@@ -32,18 +32,11 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_INTERVAL =
             valueEffect("growth_interval");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_DAMAGE =
-            valueEffect("grudge_strength");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GRUDGE_THRESHOLD =
-            valueEffect("grudge_threshold");
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> SUPLEX_STRENGTH =
             valueEffect("suplex_strength");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> SUPLEX_DURATION =
             valueEffect("suplex_duration");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_DURATION =
-            valueEffect("wind_up_duration");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");
 
@@ -51,9 +44,11 @@ public class ModEnchantmentComponents {
             valueEffect("head_stomper_base_damage");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_DAMAGE_PER_FALLEN_BLOCK =
             valueEffect("head_stomper_damage_per_fallen_block");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_KNOCKBACK_FORCE =
+            valueEffect("head_stomper_knockback_force");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_ACCELERATION_RATE =
-            valueEffect("marathon_acceleration_rate");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_ACCELERATION_DURATION =
+            valueEffect("marathon_acceleration_duration");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_ACCELERATION_LIMIT =
             valueEffect("marathon_acceleration_limit");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_PUNT_DAMAGE =

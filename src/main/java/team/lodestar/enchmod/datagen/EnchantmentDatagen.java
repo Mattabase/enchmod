@@ -61,7 +61,7 @@ public class EnchantmentDatagen {
         register(context, ModEnchantmentKeys.WIND_UP, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
-                    new AddValue(LevelBasedValue.constant(6.0f))
+                    new AddValue(LevelBasedValue.perLevel(10.0f, -0.5f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
@@ -112,8 +112,8 @@ public class EnchantmentDatagen {
                 addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.stealth"),
-                                ModAttributeTypes.STEALTH,
-                                LevelBasedValue.perLevel(0.2F),
+                                ModAttributeTypes.DETECTION_RADIUS,
+                                LevelBasedValue.perLevel(-0.2F),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
@@ -133,8 +133,8 @@ public class EnchantmentDatagen {
                 addSlotBoundAttributes(b,
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.petrifying_gaze"),
-                                ModAttributeTypes.PETRIFYING_GAZE,
-                                LevelBasedValue.perLevel(0.5f),
+                                ModAttributeTypes.PETRIFICATION_SLOWDOWN,
+                                LevelBasedValue.perLevel(0.25f),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
@@ -163,8 +163,8 @@ public class EnchantmentDatagen {
         //Marathon
         register(context, ModEnchantmentKeys.MARATHON, 3, EquipmentSlotGroup.FEET, b -> {
             b.withEffect(
-                    ModEnchantmentComponents.MARATHON_ACCELERATION_RATE.get(),
-                    new AddValue(LevelBasedValue.perLevel(0.002f, 0.01f))
+                    ModEnchantmentComponents.MARATHON_ACCELERATION_DURATION.get(),
+                    new AddValue(LevelBasedValue.perLevel(20, -4))
             );
             b.withEffect(
                     ModEnchantmentComponents.MARATHON_ACCELERATION_LIMIT.get(),
@@ -184,6 +184,10 @@ public class EnchantmentDatagen {
             b.withEffect(
                     ModEnchantmentComponents.HEAD_STOMPER_DAMAGE_PER_FALLEN_BLOCK.get(),
                     new AddValue(LevelBasedValue.perLevel(1.0F, 0.5f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.HEAD_STOMPER_KNOCKBACK_FORCE.get(),
+                    new AddValue(LevelBasedValue.perLevel(0.75f, 0.25f))
             );
         });
 
@@ -228,15 +232,7 @@ public class EnchantmentDatagen {
                     EnchantmentEffectComponents.POST_ATTACK,
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new ApplyGrudgeEffect()
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.GRUDGE_DAMAGE.get(),
-                    new AddValue(LevelBasedValue.perLevel(3.0F, 0.5f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.GRUDGE_THRESHOLD.get(),
-                    new AddValue(LevelBasedValue.perLevel(5.0F, -1f))
+                    new ApplyGrudgeEffect(LevelBasedValue.perLevel(3.0F, 1f), LevelBasedValue.perLevel(5.0F, -1f))
             );
         });
         //Suplex
@@ -262,9 +258,7 @@ public class EnchantmentDatagen {
                         ModEnchantmentComponents.ON_KILL.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.VICTIM,
-                        AllOf.entityEffects(
-                                new SoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2))
-                        ),
+                        new SoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
                         AllOfCondition.allOf(
                                 LootItemRandomChanceCondition.randomChance(
                                         EnchantmentLevelProvider.forEnchantmentLevel(
@@ -284,7 +278,7 @@ public class EnchantmentDatagen {
                         ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.ATTACKER,
-                        new ChargeSpinAttackEffect(LevelBasedValue.perLevel(1.5f))
+                        new ChargeSpinAttackEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
                 )
         );
         //Light Alloy
@@ -326,7 +320,7 @@ public class EnchantmentDatagen {
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new SkullBreakerEffect(LevelBasedValue.constant(5F))
+                    new SkullBreakerEffect(LevelBasedValue.perLevel(1f, 0.25f), LevelBasedValue.perLevel(12f, 4f))
             );
         });
         //Forward Strike
@@ -549,9 +543,21 @@ public class EnchantmentDatagen {
                 )
         );
 
+        register(context, PUNCH, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.KNOCKBACK,
+                        new AddValue(LevelBasedValue.perLevel(1.25F))
+                )
+        );
+
         //Can also go to crossbows, no longer exclusive with mending
         register(context, INFINITY, 1, EquipmentSlotGroup.MAINHAND, b -> {
         });
+
+        //Max level increased, effect adjusted to compensate
+        register(context, LURE, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0F)))
+        );
 
         //Max level set to 5, spread reduced
         register(context, Enchantments.MULTISHOT, 5, EquipmentSlotGroup.MAINHAND, b -> {

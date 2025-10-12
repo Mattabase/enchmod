@@ -21,9 +21,9 @@ import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.cr
 public class WindUpHandler {
 
     /**
-     * Every 20th tick of an item we check if the item has an existing wind up data component.
-     * If it does and enough time has passed, we check against the component and set it to a charged state, indicating the yellow glint present on the charged item
-     * If the data component is somehow leftover after the item has lost the enchantment, the {@link WindUpHandler#isWindUpReady} function will remove it
+     * Every 20th tick of an item we check if the item has an existing wind up data effectType.
+     * If it does and enough time has passed, we check against the effectType and set it to a charged state, indicating the yellow glint present on the charged item
+     * If the data effectType is somehow leftover after the item has lost the enchantment, the {@link WindUpHandler#isWindUpReady} function will remove it
      */
     public static void handleTick(ServerLevel level, Entity entity, ItemStack stack) {
         if (level.getGameTime() % 20L == 0) {
@@ -53,7 +53,7 @@ public class WindUpHandler {
                 SoundHelper.playSound(entity, SoundEvents.BLAZE_SHOOT, 1.0F, 1.5F);
             }
         }
-        //Regardless if wind up is activated, update the component
+        //Regardless if wind up is activated, update the effectType
         //This resets the timer needed for windup to activate
         if (stack.has(ModDataComponents.WIND_UP_STATUS)) {
             stack.set(ModDataComponents.WIND_UP_STATUS, new WindUpStatusDataComponent(level));
@@ -74,7 +74,7 @@ public class WindUpHandler {
             long timeSinceItemUsage = level.getGameTime() - data.mostRecentItemUsage();
             return timeSinceItemUsage >= cooldownTime;
         }
-        //If the item is no longer enchanted and as such has no cooldown, remove the component
+        //If the item is no longer enchanted and as such has no cooldown, remove the effectType
         if (stack.has(ModDataComponents.WIND_UP_STATUS)) {
             stack.remove(ModDataComponents.WIND_UP_STATUS);
         }

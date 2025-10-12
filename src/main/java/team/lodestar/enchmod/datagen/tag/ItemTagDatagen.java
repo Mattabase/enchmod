@@ -78,6 +78,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(Enchantments.EFFICIENCY, ItemTags.MINING_ENCHANTABLE);
         enchantmentTag(Enchantments.POWER, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(Enchantments.INFINITY, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(Enchantments.LURE, ItemTags.FISHING_ENCHANTABLE);
         enchantmentTag(Enchantments.MULTISHOT, ItemTags.CROSSBOW_ENCHANTABLE);
         enchantmentTag(Enchantments.PIERCING, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(Enchantments.DENSITY, ItemTags.MACE_ENCHANTABLE);

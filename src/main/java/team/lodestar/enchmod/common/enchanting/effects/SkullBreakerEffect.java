@@ -6,6 +6,7 @@ import net.minecraft.network.protocol.game.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -22,10 +23,11 @@ import team.lodestar.lodestone.helpers.*;
 
 import java.util.function.*;
 
-public record SkullBreakerEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
+public record SkullBreakerEffect(LevelBasedValue force, LevelBasedValue stunDuration) implements EnchantmentEntityEffect {
 
     public static final MapCodec<SkullBreakerEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("amount").forGetter(SkullBreakerEffect::force)
+            LevelBasedValue.CODEC.fieldOf("force").forGetter(SkullBreakerEffect::force),
+            LevelBasedValue.CODEC.fieldOf("stunDuration").forGetter(SkullBreakerEffect::stunDuration)
     ).apply(obj, SkullBreakerEffect::new));
 
 
@@ -39,19 +41,20 @@ public record SkullBreakerEffect(LevelBasedValue force) implements EnchantmentEn
         var area = entity.getBoundingBox().inflate(canSmash ? 3.5f : 1.5f);
         DamageSource source = attacker.damageSources().mobAttack(attacker);
         SoundHelper.playSound(entity, ModSoundEvents.SKULL_BREAKER.get(), attacker.getSoundSource(), 1.0f, RandomHelper.randomBetween(level.random, 0.9f, 1.1f));
+        int duration = Mth.floor(stunDuration.calculate(enchantmentLevel));
         level.getEntitiesOfClass(LivingEntity.class, area, knockbackPredicate(attacker, entity))
                 .forEach(target -> {
-                    Vec3 power = getKnockbackPower(attacker, target, source);
-                    if (power.length() > 0.0) {
+                    var knockbackVelocity = getKnockbackPower(attacker, target, source, force.calculate(enchantmentLevel));
+                    if (knockbackVelocity.length() > 0.0) {
                         if (canSmash) {
-                            StunnedEffect.applyStun(target, Vec3.ZERO, 36);
+                            StunnedEffect.applyStun(target, Vec3.ZERO, duration*3);
                         } else {
-                            target.push(power.add(0, 0.4f, 0));
+                            target.push(knockbackVelocity.add(0, 0.4f, 0));
                         }
                     }
                 });
         if (entity instanceof LivingEntity target) {
-            StunnedEffect.applyStun(target, Vec3.ZERO, 12);
+            StunnedEffect.applyStun(target, Vec3.ZERO, duration);
         }
     }
 
@@ -60,11 +63,11 @@ public record SkullBreakerEffect(LevelBasedValue force) implements EnchantmentEn
         return CODEC;
     }
 
-    private static Vec3 getKnockbackPower(LivingEntity attacker, LivingEntity target, DamageSource source) {
+    private static Vec3 getKnockbackPower(LivingEntity attacker, LivingEntity target, DamageSource source, float force) {
         Vec3 distance = target.position().subtract(attacker.position());
-        double power = (1.0 - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * (0.6f + attacker.getKnockback(target, source) * 0.2f);
+        double appliedForce = force * (1.0 - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * (0.6f + attacker.getKnockback(target, source) * 0.2f);
         var lookAngle = attacker.getLookAngle();
-        return distance.normalize().lerp(new Vec3(lookAngle.x, 0, lookAngle.z), 0.3f).scale(power);
+        return distance.normalize().lerp(new Vec3(lookAngle.x, 0, lookAngle.z), 0.3f).scale(appliedForce);
     }
 
     private static Predicate<LivingEntity> knockbackPredicate(LivingEntity attacker, Entity target) {

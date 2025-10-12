@@ -9,7 +9,7 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 /**
- * {@link StoredEnchantmentBelt} contains a list of enchantment bricks saved in an item's component
+ * {@link StoredEnchantmentBelt} contains a list of enchantment bricks saved in an item's effectType
  * {@link StoredEnchantmentBelt#enchantments} contains a list of Optionals. If empty, the optional represents an empty or reserved slot.
  */
 public class StoredEnchantmentBelt {
@@ -83,12 +83,12 @@ public class StoredEnchantmentBelt {
         int index = -1;
         for (int i = enchantments.size()-1; i >= 0; i--) {
             Optional<EnchantmentBrickStorage> storage = enchantments.get(i);
-            if (storage.isPresent() && storage.get().enchantmentBrick.enchantment().equals(enchantment)) {
+            if (storage.isPresent() && storage.get().enchantmentBrick.enchantment().is(enchantment)) {
                 index = i;
                 break;
             }
         }
-        if (index < 0) {
+        if (index != -1) {
             return removeBrick(index);
         }
         return this;

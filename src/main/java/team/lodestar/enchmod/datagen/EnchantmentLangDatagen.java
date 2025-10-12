@@ -1,17 +1,15 @@
 package team.lodestar.enchmod.datagen;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.PackOutput;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.enchantment.ConditionalEffect;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipHelper;
-import team.lodestar.enchmod.core.listeners.EnchantmentComponentDisplayDataReloadListener;
+import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 
@@ -45,12 +43,38 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
         add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
         add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %1$s >> %2$s");
-        add(EnchantmentTooltipHelper.ATTACK_SPEED, "Attack Speed: %1$s >> %2$s");
-        add(EnchantmentTooltipHelper.EFFICIENCY, "Efficiency: %1$s >> %2$s");
+
+        addModifierKey(Attributes.ARMOR, "Armor");
+        addModifierKey(Attributes.ARMOR_TOUGHNESS, "Armor Toughness");
+        addModifierKey(Attributes.ATTACK_DAMAGE, "Attack Damage");
+        addModifierKey(Attributes.ATTACK_SPEED, "Attack Speed");
+        addModifierKey(Attributes.BLOCK_BREAK_SPEED, "Block Break Speed");
+        addModifierKey(Attributes.BLOCK_INTERACTION_RANGE, "Block Interaction Range");
+        addModifierKey(Attributes.BURNING_TIME, "Burning Time");
+        addModifierKey(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, "Explosion Knockback Resistance");
+        addModifierKey(Attributes.ENTITY_INTERACTION_RANGE, "Entity Interaction Range");
+        addModifierKey(Attributes.FALL_DAMAGE_MULTIPLIER, "Fall Damage Multiplier");
+        addModifierKey(Attributes.GRAVITY, "Gravity");
+        addModifierKey(Attributes.JUMP_STRENGTH, "Jump Strength");
+        addModifierKey(Attributes.KNOCKBACK_RESISTANCE, "Knockback Resistance");
+        addModifierKey(Attributes.MAX_HEALTH, "Max Health");
+        addModifierKey(Attributes.MINING_EFFICIENCY, "Mining Efficiency");
+        addModifierKey(Attributes.MOVEMENT_SPEED, "Movement Speed");
+        addModifierKey(Attributes.OXYGEN_BONUS, "Oxygen Bonus");
+        addModifierKey(Attributes.SAFE_FALL_DISTANCE, "Safe Fall Distance");
+        addModifierKey(Attributes.SCALE, "Scale");
+        addModifierKey(Attributes.SNEAKING_SPEED, "Sneaking Speed");
+        addModifierKey(Attributes.STEP_HEIGHT, "Step Height");
+        addModifierKey(Attributes.SUBMERGED_MINING_SPEED, "Submerged Mining Speed");
+        addModifierKey(Attributes.SWEEPING_DAMAGE_RATIO, "Sweeping Damage Ratio");
+        addModifierKey(Attributes.WATER_MOVEMENT_EFFICIENCY, "Water Movement Efficiency");
+        addModifierKey(ModAttributeTypes.EATING_SPEED, "Eating Speed");
+        addModifierKey(ModAttributeTypes.DETECTION_RADIUS, "Detection Radius");
+        addModifierKey(ModAttributeTypes.PETRIFICATION_SLOWDOWN, "Petrification Slowdown");
 
         addModifierKey("damage_protection", "Protection");
         addModifierKey("damage", "Attack Damage");
-        addModifierKey("smash_damage_per_fallen_block", "Density Amplification");
+        addModifierKey("smash_damage_per_fallen_block", "Density Damage Gain");
         addModifierKey("knockback", "Knockback Strength");
         addModifierKey("item_damage", "Durability");
         addModifierKey("ammo_use", "Ammo Used");
@@ -65,6 +89,33 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("repair_with_xp", "Mending");
         addModifierKey("crossbow_charge_time", "Crossbow Draw Speed");
 
+        addModifierKey("enchmod:recoil_force", "Recoil Force");
+        addModifierKey("enchmod:growth_damage_per_stack", "Damage Gain");
+        addModifierKey("enchmod:growth_limit", "Gain Limit");
+        addModifierKey("enchmod:growth_interval", "Gain Interval");
+        addModifierKey("enchmod:suplex_strength", "Suplex Knockback Force");
+        addModifierKey("enchmod:suplex_duration", "Suplex Duration");
+        addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
+        addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
+        addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");
+        addModifierKey("enchmod:head_stomper_knockback_force", "Stomp Knockback Force");
+        addModifierKey("enchmod:marathon_acceleration_duration", "Acceleration Duration");
+        addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
+        addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
+
+        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
+        addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
+        addModifierKey("enchmod:grudge_threshold", "Hit Threshold");
+        addModifierKey("enchmod:grudge_damage_bonus", "Grudge Damage Bonus");
+        addModifierKey("enchmod:shockwave_strength", "Shockwave Strength");
+        addModifierKey("enchmod:stun_duration", "Stun Duration");
+        addModifierKey("enchmod:restored_health", "Health Gain");
+        addModifierKey("enchmod:restored_hunger", "Hunger Gain");
+        addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
+        addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
+        addModifierKey("enchmod:wind_up_potency", "Effect Potency");
+        addModifierKey("enchmod:wind_up_duration", "Effect Duration");
+
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
 
@@ -72,7 +123,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
         // Tool
         addEnchantmentKeys("wind_up", "Wind Up",
-                "An unused item winds up over time. On wind up completion, the item empowers.\n",
+                "An unused item winds up over time. On wind up completion, the item empowers.",
                 "Unused gear is empowered.");
         addEnchantmentKeys("bubble_preservation", "Bubble Preservation",
                 "Block and mob drops are preserved in floating bubbles.",
@@ -232,7 +283,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.efficiency.subtext", "Swiftier swinging.");
         add("enchantment.minecraft.silk_touch.subtext", "Extract and preserve.");
         add("enchantment.minecraft.unbreaking.subtext", "Maintenance.");
-        add("enchantment.minecraft.power.subtext", "Sharper arrows.");
+        add("enchantment.minecraft.radius.subtext", "Sharper arrows.");
         add("enchantment.minecraft.infinity.subtext", "Fills the empty quiver.");
         add("enchantment.minecraft.lure.subtext", "Magic bait.");
         add("enchantment.minecraft.loyalty.subtext", "Bound by chain.");
@@ -255,8 +306,11 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add(base + ".subtext", subtext);
     }
 
+    private void addModifierKey(Holder<Attribute> attribute, String name) {
+        add(EnchantmentModifierDisplayDataReloadListener.createModifierLangKey(attribute), name + ": %1$s >> %2$s");
+    }
     private void addModifierKey(String key, String name) {
-        add(EnchantmentComponentDisplayDataReloadListener.createModifierLangKey(key), name + ": %1$s >> %2$s");
+        add(EnchantmentModifierDisplayDataReloadListener.createModifierLangKey(key), name + ": %1$s >> %2$s");
     }
 
     public String correctSoundName(String name) {

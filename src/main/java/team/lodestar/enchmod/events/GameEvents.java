@@ -17,13 +17,12 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.effect.StunnedEffect;
 import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.core.listeners.EnchantmentCategoryDataReloadListener;
-import team.lodestar.enchmod.core.listeners.EnchantmentComponentDisplayDataReloadListener;
+import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -38,7 +37,7 @@ public class GameEvents {
         EnchantmentBoonDataReloadListener.register(event);
         EnchantmentBrickDataReloadListener.register(event);
         EnchantmentCategoryDataReloadListener.register(event);
-        EnchantmentComponentDisplayDataReloadListener.register(event);
+        EnchantmentModifierDisplayDataReloadListener.register(event);
     }
 
     @SubscribeEvent
@@ -115,7 +114,6 @@ public class GameEvents {
         RicochetHandler.handleRicochetDamage(event);
         InfinityHandler.handleInfinityDamage(event);
         GrowthHandler.handleGrowthDamage(event);
-        GrudgeHandler.handleGrudgeDamage(event);
         EnchantmentComponentHandler.handleArrowDamage(event);
     }
 

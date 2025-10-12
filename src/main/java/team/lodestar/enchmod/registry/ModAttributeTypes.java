@@ -18,11 +18,11 @@ public class ModAttributeTypes {
     public static final DeferredHolder<Attribute, Attribute> EATING_SPEED = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("eating_speed"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
 
-    public static final DeferredHolder<Attribute, Attribute> STEALTH = registerAttribute(ATTRIBUTES,
-            LodestoneRangedAttribute.create(EnchMod.path("stealth"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
+    public static final DeferredHolder<Attribute, Attribute> DETECTION_RADIUS = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("detection_radius"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
 
-    public static final DeferredHolder<Attribute, Attribute> PETRIFYING_GAZE = registerAttribute(ATTRIBUTES,
-            LodestoneRangedAttribute.create(EnchMod.path("petrifying_gaze"), 0.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
+    public static final DeferredHolder<Attribute, Attribute> PETRIFICATION_SLOWDOWN = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("petrification_slowdown"), 0.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
 
     @SubscribeEvent
     public static void modifyEntityAttributes(EntityAttributeModificationEvent event) {

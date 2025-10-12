@@ -5,6 +5,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import org.joml.Vector2i;
+import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
 
@@ -16,6 +17,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public int selectedBrick = -1;
 
     protected List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
+
     public BrickHolderWidget(NewEnchantingTableScreen screen, int x, int y, int width, int height) {
         super(x, y, width, height, Component.empty());
         this.screen = screen;
@@ -31,7 +33,10 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             if (selected) {
                 pos.add(0, -2);
             }
-            screen.renderBrick(guiGraphics, b, pos.x, pos.y, focused, focused, mouseX, mouseY);
+            screen.renderBrick(guiGraphics, b, pos.x, pos.y, focused);
+            if (focused && !selected) {
+                screen.renderTooltip(guiGraphics, b, getBrickTooltipType(), getDisplayedEnchantmentLevel(b, i), mouseX, mouseY);
+            }
             return null;
         });
         if (screen.heldBrick != null) {
@@ -49,8 +54,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 1) {
             deselectBrick();
-        }
-        else if (screen.heldBrick == null) {
+        } else if (screen.heldBrick == null) {
             return trySelectBrick((int) mouseX, (int) mouseY);
         } else {
             return tryInsertBrick((int) mouseX, (int) mouseY, screen.heldBrick);
@@ -73,6 +77,10 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public abstract boolean canInsertBrick(int slot, EnchantmentBrick brick);
 
     public abstract EnchantmentTableMoveBrickPayload.BrickLocation getBrickLocation();
+
+    public abstract int getDisplayedEnchantmentLevel(EnchantmentBrick brick, int index);
+
+    public abstract EnchantmentTooltipType getBrickTooltipType();
 
     public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
         return bricks;

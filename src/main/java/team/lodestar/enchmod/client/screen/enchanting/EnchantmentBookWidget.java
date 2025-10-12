@@ -10,6 +10,7 @@ import org.jetbrains.annotations.*;
 import org.joml.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.client.renderer.BookRenderer;
+import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
 
@@ -146,6 +147,16 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         } else {
             //guiGraphics.blitSprite(BOOK_CLOSED_TEXTURE, getX() + 31, getY() + 2, 69, 71);
         }
+    }
+
+    @Override
+    public int getDisplayedEnchantmentLevel(EnchantmentBrick brick, int index) {
+        return screen.getDisplayedEnchantmentLevel(brick.enchantment(), -1)+1;
+    }
+
+    @Override
+    public EnchantmentTooltipType getBrickTooltipType() {
+        return EnchantmentTooltipType.BOOK_RUNE;
     }
 
     private void renderBook(@NotNull GuiGraphics gui, int pMouseX, int pMouseY, float partial) {

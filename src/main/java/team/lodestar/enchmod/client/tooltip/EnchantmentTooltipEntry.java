@@ -1,11 +1,14 @@
 package team.lodestar.enchmod.client.tooltip;
 
+import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
 
 import java.util.ArrayList;
@@ -13,6 +16,7 @@ import java.util.List;
 
 public final class EnchantmentTooltipEntry {
 
+    private final EnchantmentTooltipConfig config;
     private final Holder<Enchantment> enchantment;
     private final int level;
 
@@ -22,9 +26,14 @@ public final class EnchantmentTooltipEntry {
     private Component enchantmentSubtext;
     private List<EnchantmentCategory> categories;
 
-    public EnchantmentTooltipEntry(Holder<Enchantment> enchantment, int level) {
+    public EnchantmentTooltipEntry(EnchantmentTooltipConfig config, Holder<Enchantment> enchantment, int level) {
+        this.config = config;
         this.enchantment = enchantment;
         this.level = level;
+    }
+
+    public EnchantmentTooltipConfig getConfig() {
+        return config;
     }
 
     public Holder<Enchantment> getEnchantment() {
@@ -37,7 +46,7 @@ public final class EnchantmentTooltipEntry {
 
     public Component getEnchantmentName() {
         if (enchantmentName == null) {
-            enchantmentName = EnchantmentTooltipHelper.getEnchantmentHeaderTooltip(enchantment, level);
+            enchantmentName = EnchantmentTooltipHelper.getEnchantmentHeaderTooltip(config, enchantment, level);
         }
         return enchantmentName;
     }
@@ -51,7 +60,7 @@ public final class EnchantmentTooltipEntry {
 
     public List<Component> getEnchantmentModifiers(ItemStack stack) {
         if (enchantmentModifiers == null) {
-            enchantmentModifiers = EnchantmentTooltipHelper.getEnchantmentEffectTooltip(stack, enchantment, level);
+            enchantmentModifiers = EnchantmentTooltipHelper.getEnchantmentEffectTooltip(config, stack, enchantment, level);
         }
         return enchantmentModifiers;
     }
@@ -70,21 +79,19 @@ public final class EnchantmentTooltipEntry {
         return categories;
     }
 
-    public void addToTooltip(List<Component> tooltip, EnchantmentTooltipConfig config, ItemStack stack) {
-        if (config.hasName()) {
-            tooltip.add(getEnchantmentName());
-        }
+    public void addToTooltip(List<Either<Component, ClientTooltipComponent>> tooltip, ItemStack stack) {
+        tooltip.add(Either.right(new EnchantmentTooltipComponent(this)));
         if (config.hasDescription()) {
-            tooltip.add(getEnchantmentDescription());
+            tooltip.add(Either.left(getEnchantmentDescription()));
         }
         if (config.hasModifiers()) {
             var modifiers = getEnchantmentModifiers(stack);
             for (Component modifier : modifiers) {
-                tooltip.add(modifier);
+                tooltip.add(Either.left(modifier));
             }
         }
         if (config.hasSubtext()) {
-            tooltip.add(getEnchantmentSubtext());
+            tooltip.add(Either.left(getEnchantmentSubtext()));
         }
     }
 

@@ -54,45 +54,6 @@ public class FakeLootContext extends LootContext {
         }
     }
 
-    /**
-     * Processes an enchantment's conditional value effects.
-     * If literally anything references the null level here we're fucked.
-     *
-     * @param item          The enchanted item.
-     * @param mutable       The starting value for enchantment value component operations
-     * @param componentType The value component to check.
-     */
-    public static float getFakeAsFuckComponentValue(ItemStack item, MutableFloat mutable, DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>> componentType) {
-        var getterLookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
-
-        try {
-            runIterationOnItem(item, (enchantment, enchantmentLevel) -> {
-                var optional = FakeLootContext.cookUpFakeAsFuckLootContext(getterLookup, item, enchantmentLevel);
-                optional.ifPresent(fakeLootContext -> {
-                    Enchantment.applyEffects(
-                            enchantment.value().getEffects(componentType),
-                            fakeLootContext,
-                            effect -> processComponent(mutable, effect, enchantmentLevel)
-                    );
-                });
-            });
-        } catch (Exception ignored) {
-        }
-        return mutable.getValue();
-    }
-
-    public static void processComponent(MutableFloat mutable, EnchantmentValueEffect effect, int enchantmentLevel) {
-        if (effect instanceof RemoveBinomial removeBinomial) {
-            //Compute the average when dealing with random components.
-            float f = removeBinomial.chance().calculate(enchantmentLevel);
-            if (f < 1) {
-                mutable.setValue(mutable.getValue() / (1 - f));
-                return;
-            }
-        }
-        mutable.setValue(effect.process(enchantmentLevel, FAKE_ASS_RANDOM_SOURCE, mutable.getValue()));
-    }
-
     public FakeLootContext(LootParams params, RandomSource random, HolderGetter.Provider lootDataResolver) {
         super(params, random, lootDataResolver);
     }

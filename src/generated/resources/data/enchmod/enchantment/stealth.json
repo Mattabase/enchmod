@@ -8,10 +8,10 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": 0.2,
-          "per_level_above_first": 0.2
+          "base": -0.2,
+          "per_level_above_first": -0.2
         },
-        "attribute": "enchmod:stealth",
+        "attribute": "enchmod:detection_radius",
         "id": "enchmod:enchantment.stealth",
         "operation": "add_value"
       }
