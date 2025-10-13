@@ -1,8 +1,6 @@
 {
   "values": [
-    "#minecraft:enchantable/sword",
-    "#minecraft:enchantable/axe",
-    "#minecraft:enchantable/trident",
+    "#minecraft:enchantable/melee",
     "#minecraft:enchantable/mining",
     "#minecraft:enchantable/ranged"
   ]

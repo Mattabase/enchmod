@@ -46,6 +46,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
     public static final ResourceKey<Enchantment> GRUDGE = keyOf("grudge");
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
+    public static final ResourceKey<Enchantment> SHOCKWAVE = keyOf("shockwave");
     public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
     public static final ResourceKey<Enchantment> SPIN_ATTACK = keyOf("spin_attack");
     public static final ResourceKey<Enchantment> LIGHT_ALLOY = keyOf("light_alloy");

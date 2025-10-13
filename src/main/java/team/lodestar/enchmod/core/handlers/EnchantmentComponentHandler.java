@@ -68,19 +68,7 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void handleCrit(CriticalHitEvent event) {
-        var attacker = event.getEntity();
-        if (attacker.level() instanceof ServerLevel level) {
-            if (event.isCriticalHit()) {
-                var weapon = attacker.getWeaponItem();
-                var target = event.getTarget();
-                var damageSource = attacker.damageSources().playerAttack(attacker); //TODO: this should be the DamageSource local variable defined in Player#attack
-                onCrit(level, attacker, target, damageSource, weapon);
-            }
-        }
-    }
-
-    public static void handleArrowDamage(LivingDamageEvent.Pre event) {
+    public static void handleArrowDamage(LivingDamageEvent.Post event) {
         var target = event.getEntity();
         if (target.level() instanceof ServerLevel level) {
             if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
@@ -109,7 +97,16 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void handleDirectHit(Player attacker, Entity target, ItemStack weapon, DamageSource damageSource) {
+    public static void handleCriticalHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
+        if (attacker.level() instanceof ServerLevel level) {
+            onCrit(level, attacker, target, damageSource, weapon);
+            createTargetedEffectActivator(ModEnchantmentComponents.ON_DIRECT_HIT.get(), level)
+                    .setDamageContext(level, target, damageSource)
+                    .triggerEntityEffects(weapon, attacker, target);
+        }
+    }
+
+    public static void handleDirectHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
         if (attacker.level() instanceof ServerLevel level) {
             createTargetedEffectActivator(ModEnchantmentComponents.ON_DIRECT_HIT.get(), level)
                     .setDamageContext(level, target, damageSource)
@@ -171,7 +168,6 @@ public class EnchantmentComponentHandler {
         createTargetedEffectActivator(ModEnchantmentComponents.ON_CRITICAL_HIT.get(), level)
                 .setDamageContext(level, target, source)
                 .triggerEntityEffects(weapon, attacker, target);
-
     }
 
     public static <T> EnchantmentActivator<T> createEffectActivator(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level) {

@@ -47,9 +47,8 @@ public class WindUpHandler {
 
     public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType, int amplifier, int duration) {
         if (isWindUpReady(level, entity, stack)) {
-            int boostTime = Mth.ceil(duration * 20);
             if (entity instanceof LivingEntity living) {
-                living.addEffect(new MobEffectInstance(effectType, boostTime, amplifier, true, true, true));
+                living.addEffect(new MobEffectInstance(effectType, duration, amplifier, true, true, true));
                 SoundHelper.playSound(entity, SoundEvents.BLAZE_SHOOT, 1.0F, 1.5F);
             }
         }

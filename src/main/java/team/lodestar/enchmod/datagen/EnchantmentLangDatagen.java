@@ -103,18 +103,24 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
         addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
 
+        addModifierKey("enchmod:min_effect_duration", "Min Duration");
+        addModifierKey("enchmod:max_effect_duration", "Max Duration");
+        addModifierKey("enchmod:min_effect_amplifier", "Min Potency");
+        addModifierKey("enchmod:max_effect_amplifier", "Max Amplifier");
+
         addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
+        addModifierKey("enchmod:stun_duration", "Stun Duration");
         addModifierKey("enchmod:grudge_threshold", "Hit Threshold");
         addModifierKey("enchmod:grudge_damage_bonus", "Grudge Damage Bonus");
-        addModifierKey("enchmod:shockwave_strength", "Shockwave Strength");
-        addModifierKey("enchmod:stun_duration", "Stun Duration");
+        addModifierKey("enchmod:shockwave_force", "Shockwave Force");
+        addModifierKey("enchmod:upwards_force", "Upwards Force");
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");
-        addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
-        addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
         addModifierKey("enchmod:wind_up_potency", "Effect Potency");
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
+        addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
+        addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
@@ -171,7 +177,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
         // Weapons
         addEnchantmentKeys("frenzy", "Frenzy",
-                "Critical or ranged attacks grant a burst of movement speed.",
+                "Critical or ranged attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting",
                 "Feel the flow of combat.");
         addEnchantmentKeys("grudge", "Grudge",
                 "Hitting the same target consecutively increases damage dealt.",
@@ -179,6 +185,9 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addEnchantmentKeys("suplex", "Suplex",
                 "",
                 "");
+        addEnchantmentKeys("shockwave", "Shockwave",
+                "Critical hits create a powerful wave that launches enemies up and away.",
+                "Shatter the earth.");
         addEnchantmentKeys("soul_eater", "Soul Eater",
                 "Slaying undead enemies recovers health and hunger.",
                 "Consume and incorporate.");
@@ -189,7 +198,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
                 "Increases attack speed at the cost of damage.",
                 "Fudging the numbers.");
         addEnchantmentKeys("skull_breaker", "Skull Breaker",
-                "Dealing damage enables a strong directional knockback effect.",
+                "Critical strikes stun the struck target.",
                 "Controlled knockback.");
         addEnchantmentKeys("forward_strike", "Forward Strike",
                 "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.",

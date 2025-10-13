@@ -32,7 +32,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
                 .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
-        enchantmentTag(ModEnchantmentKeys.WIND_UP, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.WIND_UP, ModTags.ItemTags.MELEE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.BUBBLE_PRESERVATION, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         enchantmentTag(ModEnchantmentKeys.SHRINK, ItemTags.ARMOR_ENCHANTABLE);
@@ -51,11 +51,12 @@ public class ItemTagDatagen extends ItemTagsProvider {
 
         enchantmentTag(ModEnchantmentKeys.FRENZY, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.GRUDGE, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.SUPLEX, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.SUPLEX, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.SHOCKWAVE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SOUL_EATER, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SPIN_ATTACK, ItemTags.SWORD_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.LIGHT_ALLOY, ModTags.ItemTags.MELEE_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.SKULL_BREAKER, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.SKULL_BREAKER, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.FORWARD_STRIKE, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
         enchantmentTag(ModEnchantmentKeys.RECOIL, ModTags.ItemTags.RANGED_ENCHANTABLE);

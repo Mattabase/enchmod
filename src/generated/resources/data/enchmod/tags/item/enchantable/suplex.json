@@ -1,6 +1,6 @@
 {
   "values": [
-    "#minecraft:enchantable/mace",
-    "#minecraft:enchantable/axe"
+    "#minecraft:enchantable/axe",
+    "#minecraft:enchantable/mace"
   ]
 }

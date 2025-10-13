@@ -21,7 +21,7 @@ public class RangedWindUpEffect extends MobEffect {
         var windUp = entity.getEffect(ModMobEffectTypes.RANGED_WIND_UP);
         if (windUp != null) {
             int duration = event.getDuration();
-            int reduction = Math.min((windUp.getAmplifier() + 1) * 3, 20);
+            int reduction = Math.min((windUp.getAmplifier() + 1) * 5, 20);
             event.setDuration(duration - reduction);
         }
     }

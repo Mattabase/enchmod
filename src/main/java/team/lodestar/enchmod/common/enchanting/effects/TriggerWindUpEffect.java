@@ -34,8 +34,10 @@ public record TriggerWindUpEffect(Holder<MobEffect> windUpType, LevelBasedValue 
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         LivingEntity attacker = item.owner();
         if (attacker != null) {
+            int amplifier = Mth.ceil(this.amplifier.calculate(enchantmentLevel) - 1);
+            int duration = Mth.ceil(this.duration.calculate(enchantmentLevel) * 20);
             WindUpHandler.tryApplyWindUp(level, entity, item.itemStack(), windUpType,
-                    Mth.ceil(amplifier.calculate(enchantmentLevel)), Mth.ceil(duration.calculate(enchantmentLevel)));
+                    amplifier, duration);
         }
     }
 

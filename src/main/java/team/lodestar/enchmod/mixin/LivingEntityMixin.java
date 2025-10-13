@@ -4,7 +4,7 @@ import net.minecraft.world.entity.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
-import team.lodestar.enchmod.common.effect.*;
+import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {

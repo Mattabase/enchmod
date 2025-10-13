@@ -61,14 +61,14 @@ public class EnchantmentDatagen {
         register(context, ModEnchantmentKeys.WIND_UP, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
-                    new AddValue(LevelBasedValue.perLevel(10.0f, -0.5f))
+                    new AddValue(LevelBasedValue.perLevel(20.0f, -1f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
                     new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP,
-                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 1.5f)),
+                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 0.5f)),
                     DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
                     )
@@ -76,14 +76,14 @@ public class EnchantmentDatagen {
             b.withEffect(
                     ModEnchantmentComponents.ON_BLOCK_BROKEN.get(),
                     new TriggerWindUpEffect(ModMobEffectTypes.TOOL_WIND_UP,
-                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(4, 2f))
+                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 1.5f))
             );
             b.withEffect(
                     ModEnchantmentComponents.ON_RANGED_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
                     new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP,
-                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 1.5f))
+                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 0.5f))
             );
         });
         //Bubble Preservation
@@ -220,8 +220,8 @@ public class EnchantmentDatagen {
                         EnchantmentTarget.ATTACKER,
                         new ApplyMobEffect(
                                 HolderSet.direct(ModMobEffectTypes.FRENZY),
-                                LevelBasedValue.constant(1F),
-                                LevelBasedValue.lookup(List.of(1f, 2f, 3f, 3.5f, 4f), LevelBasedValue.perLevel(1f)),
+                                LevelBasedValue.perLevel(0.75f),
+                                LevelBasedValue.perLevel(0.75f),
                                 LevelBasedValue.constant(0.0F),
                                 LevelBasedValue.constant(0.0F)
                         ))
@@ -252,13 +252,22 @@ public class EnchantmentDatagen {
                     new AddValue(LevelBasedValue.constant(8))
             );
         });
+        //Shockwave
+        register(context, ModEnchantmentKeys.SHOCKWAVE, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.75f, 0.25f), LevelBasedValue.perLevel(0.5f, 0.25f))
+            );
+        });
         //Soul Eater
         register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.ON_KILL.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.VICTIM,
-                        new SoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
+                        new TriggerSoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
                         AllOfCondition.allOf(
                                 LootItemRandomChanceCondition.randomChance(
                                         EnchantmentLevelProvider.forEnchantmentLevel(
@@ -303,24 +312,12 @@ public class EnchantmentDatagen {
             );
         });
         //Skull Breaker
-        register(context, ModEnchantmentKeys.SKULL_BREAKER, 1, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.SKULL_BREAKER, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new ApplyMobEffect(
-                            HolderSet.direct(ModMobEffectTypes.STUNNED),
-                            LevelBasedValue.constant(1F),
-                            LevelBasedValue.constant(1F),
-                            LevelBasedValue.constant(0.0F),
-                            LevelBasedValue.constant(0.0F)
-                    )
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new SkullBreakerEffect(LevelBasedValue.perLevel(1f, 0.25f), LevelBasedValue.perLevel(12f, 4f))
+                    new ApplyStunEffect(LevelBasedValue.perLevel(0.6f, 0.4f))
             );
         });
         //Forward Strike

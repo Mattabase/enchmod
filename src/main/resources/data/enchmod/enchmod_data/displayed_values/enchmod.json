@@ -24,7 +24,7 @@
   "displayed_entity_components": [
     {
       "effect_type" : "enchmod:add_ricochets_to_projectile",
-      "value_map" : [
+      "value_readers" : [
         {
           "id" : "enchmod:ricochet_count",
           "type" : "add",
@@ -34,7 +34,7 @@
     },
     {
       "effect_type" : "enchmod:modify_projectile_gravity",
-      "value_map" : [
+      "value_readers" : [
         {
           "id" : "enchmod:projectile_gravity",
           "type" : "multiply",
@@ -43,8 +43,18 @@
       ]
     },
     {
+      "effect_type" : "enchmod:apply_stun",
+      "value_readers" : [
+        {
+          "id" : "enchmod:stun_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:apply_grudge",
-      "value_map" : [
+      "value_readers" : [
         {
           "id" : "enchmod:grudge_threshold",
           "type" : "add",
@@ -58,23 +68,23 @@
       ]
     },
     {
-      "effect_type" : "enchmod:skull_breaker",
-      "value_map" : [
+      "effect_type" : "enchmod:trigger_shockwave",
+      "value_readers" : [
         {
-          "id" : "enchmod:shockwave_strength",
+          "id" : "enchmod:shockwave_force",
           "type" : "add",
           "base" : 0
         },
         {
-          "id" : "enchmod:stun_duration",
+          "id" : "enchmod:upwards_force",
           "type" : "add",
           "base" : 0
         }
       ]
     },
     {
-      "effect_type" : "enchmod:soul_eater",
-      "value_map" : [
+      "effect_type" : "enchmod:trigger_soul_eater",
+      "value_readers" : [
         {
           "id" : "enchmod:restored_health",
           "type" : "add",
@@ -88,24 +98,13 @@
       ]
     },
     {
-      "effect_type" : "enchmod:charge_spin_attack",
-      "value_map" : [
-        {
-          "id" : "enchmod:spin_attack_size",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:spin_attack_damage",
-          "type" : "add",
-          "base" : 0,
-          "base_attribute": "generic.attack_damage"
-        }
-      ]
-    },
-    {
       "effect_type" : "enchmod:trigger_wind_up",
-      "value_map" : [
+      "effect_filter" : [
+        "minecraft:enchantable/melee",
+        "minecraft:enchantable/mining",
+        "minecraft:enchantable/ranged"
+      ],
+      "value_readers" : [
         {
           "id" : "enchmod:wind_up_potency",
           "type" : "add",
@@ -115,6 +114,22 @@
           "id" : "enchmod:wind_up_duration",
           "type" : "add",
           "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:charge_spin_attack",
+      "value_readers" : [
+        {
+          "id" : "enchmod:spin_attack_size",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:spin_attack_damage",
+          "type" : "multiply",
+          "base" : 0,
+          "base_attribute": "generic.attack_damage"
         }
       ]
     }

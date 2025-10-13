@@ -9,6 +9,7 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -28,6 +29,7 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
 
         this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
         this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
+        this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
         this.add(ModSoundEvents.SPIN_ATTACK, s -> definition(s).with(sounds("enchant/spin_attack/spin_attack", 1)));
     }
 
@@ -40,7 +42,7 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
     }
 
     public static SoundDefinition.Sound sound(String name) {
-        return sound(EnchMod.path(name));
+        return sound(name.contains(":") ? ResourceLocation.parse(name) : EnchMod.path(name));
     }
 
     public SoundDefinition.Sound[] sounds(String name, int variants) {
@@ -48,6 +50,14 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
         for (int i = 0; i < variants; i++) {
             var resourceLocation = name.contains(":") ? ResourceLocation.parse(name + (i + 1)) : EnchMod.path(name + (i + 1));
             sounds[i] = sound(resourceLocation);
+        }
+        return sounds;
+    }
+
+    public SoundDefinition.Sound[] sounds(String name, int variants, Consumer<SoundDefinition.Sound> modifier) {
+        var sounds = sounds(name, variants);
+        for (SoundDefinition.Sound sound : sounds) {
+            modifier.accept(sound);
         }
         return sounds;
     }

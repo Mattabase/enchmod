@@ -4,10 +4,14 @@ import team.lodestar.enchmod.common.network.effects.*;
 import team.lodestar.enchmod.common.network.effects.pulse.PetrifyingGazeParticleEffect;
 import team.lodestar.enchmod.common.network.effects.pulse.PulseParticleEffect;
 import team.lodestar.enchmod.common.network.effects.pulse.RecoilPulseParticleEffect;
+import team.lodestar.enchmod.common.network.effects.shockwave.RadialShockwaveKnockbackParticleEffect;
+import team.lodestar.enchmod.common.network.effects.shockwave.ShockwaveKnockbackParticleEffect;
 
 public class ModParticleEffectTypes {
 
     public static final ForwardStrikeAttackParticleEffect FORWARD_STRIKE = new ForwardStrikeAttackParticleEffect("forward_strike");
+    public static final ShockwaveKnockbackParticleEffect SHOCKWAVE_KNOCKBACK = new ShockwaveKnockbackParticleEffect("shockwave_knockback");
+    public static final RadialShockwaveKnockbackParticleEffect RADIAL_SHOCKWAVE_KNOCKBACK = new RadialShockwaveKnockbackParticleEffect("radial_shockwave_knockback");
     public static final RicochetBounceParticleEffect RICOCHET_BOUNCE = new RicochetBounceParticleEffect("ricochet_bounce");
     public static final GrowthWaveParticleEffect GROWTH_WAVE = new GrowthWaveParticleEffect("growth_wave");
     public static final ThornsRetaliationParticleEffect THORN = new ThornsRetaliationParticleEffect("thorn");

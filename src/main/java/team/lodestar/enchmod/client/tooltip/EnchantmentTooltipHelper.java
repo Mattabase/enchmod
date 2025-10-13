@@ -25,7 +25,9 @@ import team.lodestar.enchmod.common.enchanting.modifier.ArbitraryEnchantmentValu
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentInternalsHelper;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueHelper;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
+import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 
 import java.text.DecimalFormat;
 import java.util.*;
@@ -133,7 +135,7 @@ public class EnchantmentTooltipHelper {
         for (MapCodec<? extends EnchantmentEntityEffect> effectType : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ENTITY_EFFECTS) {
             var interpreter = EnchantmentModifierDisplayDataReloadListener.ENTITY_EFFECT_INTERPRETERS.get(effectType);
             if (interpreter != null) {
-                addEntityModifierComponent(tooltip, oldStack, newStack, effectType);
+                addEntityModifierComponent(tooltip, reference, oldStack, newStack, effectType);
             }
         }
         return tooltip;
@@ -158,10 +160,10 @@ public class EnchantmentTooltipHelper {
         }
     }
 
-    public static void addEntityModifierComponent(Collection<Component> tooltip, ItemStack oldStack, ItemStack newStack, MapCodec<? extends EnchantmentEntityEffect> effectType) {
+    public static void addEntityModifierComponent(Collection<Component> tooltip, ItemStack reference, ItemStack oldStack, ItemStack newStack, MapCodec<? extends EnchantmentEntityEffect> effectType) {
         Player player = Minecraft.getInstance().player;
-        ArbitraryEnchantmentValues oldValues = EnchantmentInternalsHelper.findEntityComponentInterpretation(player, oldStack, effectType);
-        ArbitraryEnchantmentValues newValues = EnchantmentInternalsHelper.findEntityComponentInterpretation(player, newStack, effectType);
+        ArbitraryEnchantmentValues oldValues = EnchantmentInternalsHelper.findEntityComponentInterpretation(player, reference, oldStack, effectType);
+        ArbitraryEnchantmentValues newValues = EnchantmentInternalsHelper.findEntityComponentInterpretation(player, reference, newStack, effectType);
 
         for (int i = 0; i < newValues.size(); i++) {
             var enchantmentValue = newValues.get(i);

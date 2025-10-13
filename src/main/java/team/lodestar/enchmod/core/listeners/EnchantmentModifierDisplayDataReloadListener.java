@@ -17,7 +17,7 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentEffectComponentValueInterpreter;
+import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentEffectComponentValueProcessor;
 
 import java.util.*;
 
@@ -29,7 +29,7 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
     public static final HashMap<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>, String> VALUE_COMPONENT_NAMES = new HashMap<>();
 
     public static final ArrayList<MapCodec<? extends EnchantmentEntityEffect>> DISPLAYED_ENTITY_EFFECTS = new ArrayList<>();
-    public static final HashMap<MapCodec<? extends EnchantmentEntityEffect>, EnchantmentEffectComponentValueInterpreter> ENTITY_EFFECT_INTERPRETERS = new HashMap<>();
+    public static final HashMap<MapCodec<? extends EnchantmentEntityEffect>, EnchantmentEffectComponentValueProcessor> ENTITY_EFFECT_INTERPRETERS = new HashMap<>();
 
     private static final Gson GSON = new GsonBuilder().create();
 
@@ -110,7 +110,7 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
             for (JsonElement json : displayedComponents) {
                 try {
                     RegistryOps<JsonElement> context = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
-                    var result = EnchantmentEffectComponentValueInterpreter.CODEC.parse(context, json).result();
+                    var result = EnchantmentEffectComponentValueProcessor.CODEC.parse(context, json).result();
                     result.ifPresent(interpreter -> {
                         MapCodec<? extends EnchantmentEntityEffect> effectType = interpreter.effectType();
                         DISPLAYED_ENTITY_EFFECTS.add(effectType);

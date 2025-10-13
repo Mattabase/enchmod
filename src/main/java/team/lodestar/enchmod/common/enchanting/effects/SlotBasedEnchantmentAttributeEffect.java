@@ -60,7 +60,9 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
                 if (group == null) {
                     group = EquipmentSlotGroup.ANY;
                 }
-                event.addModifier(effect.attribute(), effect.getModifier(level, group), group);
+                AttributeModifier modifier = effect.getModifier(level, group);
+                event.addModifier(effect.attribute(), modifier, group);
+                var item = event.getItemStack();
             });
         });
     }

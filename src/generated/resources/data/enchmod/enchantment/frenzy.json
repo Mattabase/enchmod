@@ -11,22 +11,16 @@
           "type": "minecraft:apply_mob_effect",
           "max_amplifier": 0.0,
           "max_duration": {
-            "type": "minecraft:lookup",
-            "fallback": {
-              "type": "minecraft:linear",
-              "base": 1.0,
-              "per_level_above_first": 1.0
-            },
-            "values": [
-              1.0,
-              2.0,
-              3.0,
-              3.5,
-              4.0
-            ]
+            "type": "minecraft:linear",
+            "base": 0.75,
+            "per_level_above_first": 0.75
           },
           "min_amplifier": 0.0,
-          "min_duration": 1.0,
+          "min_duration": {
+            "type": "minecraft:linear",
+            "base": 0.75,
+            "per_level_above_first": 0.75
+          },
           "to_apply": "enchmod:frenzy"
         },
         "enchanted": "attacker"

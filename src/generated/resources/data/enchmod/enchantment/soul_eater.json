@@ -8,7 +8,7 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:soul_eater",
+          "type": "enchmod:trigger_soul_eater",
           "health": 4.0,
           "hunger": 2.0
         },

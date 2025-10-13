@@ -8,28 +8,11 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "minecraft:apply_mob_effect",
-          "max_amplifier": 0.0,
-          "max_duration": 1.0,
-          "min_amplifier": 0.0,
-          "min_duration": 1.0,
-          "to_apply": "enchmod:stunned"
-        },
-        "enchanted": "attacker"
-      },
-      {
-        "affected": "victim",
-        "effect": {
-          "type": "enchmod:skull_breaker",
-          "force": {
-            "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 0.25
-          },
+          "type": "enchmod:apply_stun",
           "stunDuration": {
             "type": "minecraft:linear",
-            "base": 12.0,
-            "per_level_above_first": 4.0
+            "base": 0.6,
+            "per_level_above_first": 0.4
           }
         },
         "enchanted": "attacker"
@@ -40,7 +23,7 @@
     "base": 20,
     "per_level_above_first": 10
   },
-  "max_level": 1,
+  "max_level": 2,
   "min_cost": {
     "base": 5,
     "per_level_above_first": 10

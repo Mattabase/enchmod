@@ -3,6 +3,7 @@ package team.lodestar.enchmod.common.enchanting.helper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -25,7 +26,7 @@ public class EnchantmentValueHelper {
     public static float getAttributeValue(ItemStack stack, Holder<Attribute> targetAttribute, float baseValue) {
         var value = new MutableFloat(baseValue);
         runIterationOnItem(stack, (enchantment, level) -> enchantment.value().getEffects(EnchantmentEffectComponents.ATTRIBUTES).forEach(effect -> {
-            var modifier = effect.getModifier(level, EquipmentSlot.MAINHAND);
+            var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
             if (effect.attribute().equals(targetAttribute)) {
                 value.setValue(compute(modifier, value.getValue()));
             }

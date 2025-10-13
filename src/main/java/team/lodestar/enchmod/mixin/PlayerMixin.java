@@ -42,10 +42,16 @@ public class PlayerMixin {
         ForwardStrikeHandler.spawnParticle(player, target);
     }
 
-    @Inject(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", ordinal = 0, shift = At.Shift.AFTER))
-    private void enchMod$attackDirect(Entity target, CallbackInfo ci, @Local ItemStack weapon, @Local DamageSource damageSource) {
+    @Inject(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getKnockback(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)F"))
+    private void enchMod$triggerDirectHit(Entity target, CallbackInfo ci, @Local(name = "itemstack") ItemStack weapon, @Local DamageSource damageSource) {
         Player player = (Player) (Object) this;
-        EnchantmentComponentHandler.handleDirectHit(player, target, weapon, damageSource);
+        EnchantmentComponentHandler.handleDirectHit(player, target, damageSource, weapon);
+    }
+
+    @Inject(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;crit(Lnet/minecraft/world/entity/Entity;)V"))
+    private void enchMod$triggerCrit(Entity target, CallbackInfo ci, @Local(name = "itemstack") ItemStack weapon, @Local DamageSource damageSource) {
+        Player player = (Player) (Object) this;
+        EnchantmentComponentHandler.handleCriticalHit(player, target, damageSource, weapon);
     }
 
     @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))

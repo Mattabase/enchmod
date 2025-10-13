@@ -1,23 +1,21 @@
-package team.lodestar.enchmod.common.effect;
+package team.lodestar.enchmod.common.effect.stun;
 
 import net.minecraft.server.level.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.*;
-import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.event.tick.*;
-import net.neoforged.neoforge.network.*;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.data.attachment.*;
-import team.lodestar.enchmod.common.network.payloads.*;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 
 public class StunnedEffect extends MobEffect {
     public StunnedEffect() {
-        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(80, 50 ,50));
+        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(522, 234 ,0));
         var id = EnchMod.path("stunned");
         addAttributeModifier(Attributes.MOVEMENT_SPEED, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         addAttributeModifier(Attributes.JUMP_STRENGTH, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -37,7 +35,12 @@ public class StunnedEffect extends MobEffect {
 
     public static void applyStun(LivingEntity entity, Vec3 velocity, int duration) {
         var data = entity.getData(ModAttachmentTypes.STUN_EFFECT_DATA);
-        entity.addEffect(new MobEffectInstance(ModMobEffectTypes.STUNNED, duration));
+        var effectType = ModMobEffectTypes.STUNNED;
+        if (entity instanceof Player) {
+            effectType = ModMobEffectTypes.DAZED;
+            duration *= 2;
+        }
+        entity.addEffect(new MobEffectInstance(effectType, duration));
         data.applyStun(entity, velocity, duration);
     }
 

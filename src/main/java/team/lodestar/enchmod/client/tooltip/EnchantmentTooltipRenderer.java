@@ -13,6 +13,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
@@ -43,7 +44,7 @@ public class EnchantmentTooltipRenderer {
     }
 
     @ApiStatus.Internal
-    public static List<ClientTooltipComponent> addToTooltip(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements, List<ClientTooltipComponent> components, boolean needsWrap, Font font, int textWidth) {
+    public static List<ClientTooltipComponent> addToTooltip(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements, List<ClientTooltipComponent> components, int mouseX, int screenWidth, Font font, RenderTooltipEvent.GatherComponents event) {
         EnchantmentBrickDataComponent component = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
         if (component != null) {
             ArrayList<ClientTooltipComponent> toAdd = new ArrayList<>();
@@ -51,10 +52,37 @@ public class EnchantmentTooltipRenderer {
             var tooltipComponent = new ItemEnchantmentBricksTooltipComponent(component, config);
             var tooltip = EnchantmentTooltipHelper.createTooltip(tooltipComponent, config, stack);
             toAdd.add(tooltipComponent);
+
+            boolean needsWrap = false;
+            int tooltipTextWidth = tooltip.stream()
+                    .mapToInt(either -> either.map(font::width, c -> 0))
+                    .max()
+                    .orElse(0);
+
+            int tooltipX = mouseX + 12;
+            if (tooltipX + tooltipTextWidth + 4 > screenWidth) {
+                tooltipX = mouseX - 16 - tooltipTextWidth;
+                if (tooltipX < 4) // if the tooltip doesn't fit on the screen
+                {
+                    if (mouseX > screenWidth / 2)
+                        tooltipTextWidth = mouseX - 12 - 8;
+                    else
+                        tooltipTextWidth = screenWidth - 16 - mouseX;
+                    needsWrap = true;
+                }
+            }
+
+            if (event.getMaxWidth() > 0 && tooltipTextWidth > event.getMaxWidth()) {
+                tooltipTextWidth = event.getMaxWidth();
+                needsWrap = true;
+            }
+
+            int tooltipTextWidthF = tooltipTextWidth;
+
             if (needsWrap) {
                 toAdd.addAll(tooltip.stream()
                         .flatMap(either -> either.map(
-                                text -> splitLine(text, font, textWidth),
+                                text -> splitLine(text, font, tooltipTextWidthF),
                                 Stream::of))
                         .toList());
             }

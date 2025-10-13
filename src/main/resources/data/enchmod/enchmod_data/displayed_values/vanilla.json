@@ -42,5 +42,32 @@
     "mob_experience",
     "repair_with_xp",
     "crossbow_charge_time"
+  ],
+  "displayed_entity_components": [
+    {
+      "effect_type" : "minecraft:apply_mob_effect",
+      "value_readers" : [
+        {
+          "id" : "enchmod:min_effect_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:max_effect_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:min_effect_amplifier",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:max_effect_amplifier",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    }
   ]
 }

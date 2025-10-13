@@ -5,6 +5,8 @@ import net.minecraft.world.effect.*;
 import net.neoforged.neoforge.registries.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.effect.*;
+import team.lodestar.enchmod.common.effect.stun.DazedEffect;
+import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
 import team.lodestar.enchmod.common.effect.windup.ToolWindUpEffect;
 import team.lodestar.enchmod.common.effect.windup.MeleeWindUpEffect;
@@ -15,6 +17,7 @@ public class ModMobEffectTypes {
 
     public static final DeferredHolder<MobEffect, MobEffect> FRENZY = EFFECT_TYPES.register("frenzy", FrenzyEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECT_TYPES.register("stunned", StunnedEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> DAZED = EFFECT_TYPES.register("dazed", DazedEffect::new);
 
     public static final DeferredHolder<MobEffect, MobEffect> GRUDGE = EFFECT_TYPES.register("grudge", GrudgeEffect::new);
 

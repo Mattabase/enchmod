@@ -15,7 +15,7 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.common.effect.StunnedEffect;
+import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
@@ -82,7 +82,6 @@ public class GameEvents {
     @SubscribeEvent
     public static void criticalHit(CriticalHitEvent event) {
         FrenzyHandler.enableSprintCrit(event);
-        EnchantmentComponentHandler.handleCrit(event);
     }
 
     @SubscribeEvent
@@ -114,6 +113,10 @@ public class GameEvents {
         RicochetHandler.handleRicochetDamage(event);
         InfinityHandler.handleInfinityDamage(event);
         GrowthHandler.handleGrowthDamage(event);
+    }
+
+    @SubscribeEvent
+    public static void livingDamage(LivingDamageEvent.Post event) {
         EnchantmentComponentHandler.handleArrowDamage(event);
     }
 

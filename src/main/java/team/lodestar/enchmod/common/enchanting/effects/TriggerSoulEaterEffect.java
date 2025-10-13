@@ -11,12 +11,12 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.entity.RippedSoul;
 
-public record SoulEaterEffect(LevelBasedValue health, LevelBasedValue hunger) implements EnchantmentEntityEffect {
+public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hunger) implements EnchantmentEntityEffect {
 
-    public static final MapCodec<SoulEaterEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("health").forGetter(SoulEaterEffect::health),
-            LevelBasedValue.CODEC.fieldOf("hunger").forGetter(SoulEaterEffect::hunger)
-    ).apply(obj, SoulEaterEffect::new));
+    public static final MapCodec<TriggerSoulEaterEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("health").forGetter(TriggerSoulEaterEffect::health),
+            LevelBasedValue.CODEC.fieldOf("hunger").forGetter(TriggerSoulEaterEffect::hunger)
+    ).apply(obj, TriggerSoulEaterEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
@@ -28,7 +28,7 @@ public record SoulEaterEffect(LevelBasedValue health, LevelBasedValue hunger) im
     }
 
     @Override
-    public MapCodec<SoulEaterEffect> codec() {
+    public MapCodec<TriggerSoulEaterEffect> codec() {
         return CODEC;
     }
 }
