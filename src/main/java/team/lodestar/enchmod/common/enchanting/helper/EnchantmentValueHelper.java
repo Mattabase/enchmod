@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.common.enchanting.helper;
 
+import com.google.common.collect.Multimap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,12 +16,11 @@ import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import org.apache.commons.lang3.mutable.MutableFloat;
+import team.lodestar.enchmod.client.tooltip.attribute.AttributeTooltipRenderer;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Predicate;
 
 import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem;
@@ -29,34 +29,34 @@ public class EnchantmentValueHelper {
 
     public static float getAttributeValue(ItemStack stack, Holder<Attribute> targetAttribute, float baseValue) {
         var value = new MutableFloat(baseValue);
-//        for (ItemAttributeModifiers.Entry entry : stack.getAttributeModifiers().modifiers()) {
-//            if (entry.attribute().equals(targetAttribute)) {
-//                value.setValue(compute(entry.modifier(), baseValue));
-//            }
-//        }
 
-            runIterationOnItem(stack, (enchantment, level) -> enchantment.value().getEffects(EnchantmentEffectComponents.ATTRIBUTES).forEach(effect -> {
+        runIterationOnItem(stack, (enchantment, level) -> enchantment.value().getEffects(EnchantmentEffectComponents.ATTRIBUTES).forEach(effect -> {
+            var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
+            if (effect.attribute().equals(targetAttribute)) {
+                value.setValue(compute(modifier, value.getValue()));
+            }
+        }));
+        if (stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER)) {
+            runIterationOnItem(stack, (enchantment, level) -> enchantment.value().getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach(effect -> {
                 var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
                 if (effect.attribute().equals(targetAttribute)) {
                     value.setValue(compute(modifier, value.getValue()));
                 }
             }));
-            if (stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER)) {
-                runIterationOnItem(stack, (enchantment, level) -> enchantment.value().getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach(effect -> {
-                    var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
-                    if (effect.attribute().equals(targetAttribute)) {
-                        value.setValue(compute(modifier, value.getValue()));
-                    }
-                }));
-            }
-
+        }
         return value.getValue();
     }
 
     public static float getBaseValue(Player player, ItemStack stack, Holder<Attribute> attribute) {
         double value = player.getAttributeBaseValue(attribute);
         //TODO: This could be faulty...
-        return compute(stack.getAttributeModifiers(), e -> e.attribute().equals(attribute) && !isEnchantmentAttribute(e), value);
+        ItemAttributeModifiers modifiers = stack.getAttributeModifiers();
+
+        Multimap<Holder<Attribute>, AttributeModifier> added = AttributeTooltipRenderer.addBaseModifiers(stack);
+        for (Map.Entry<Holder<Attribute>, AttributeModifier> entry : added.entries()) {
+            modifiers = modifiers.withModifierAdded(entry.getKey(), entry.getValue(), EquipmentSlotGroup.ANY);
+        }
+        return compute(modifiers, e -> e.attribute().equals(attribute) && !isEnchantmentAttribute(e), value);
     }
 
     public static float getBaseValue(ItemStack stack, DataComponentType<?> component) {

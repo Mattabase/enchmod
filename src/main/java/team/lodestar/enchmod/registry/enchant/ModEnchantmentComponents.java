@@ -32,11 +32,6 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> GROWTH_INTERVAL =
             valueEffect("growth_interval");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> SUPLEX_STRENGTH =
-            valueEffect("suplex_strength");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> SUPLEX_DURATION =
-            valueEffect("suplex_duration");
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");
 

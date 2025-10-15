@@ -73,7 +73,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(Enchantments.BLAST_PROTECTION, ItemTags.ARMOR_ENCHANTABLE);
         enchantmentTag(Enchantments.PROJECTILE_PROTECTION, ItemTags.ARMOR_ENCHANTABLE);
         enchantmentTag(Enchantments.THORNS, ItemTags.CHEST_ARMOR_ENCHANTABLE);
-        enchantmentTag(Enchantments.SHARPNESS, ItemTags.SWORD_ENCHANTABLE);
+        enchantmentTag(Enchantments.SHARPNESS, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         enchantmentTag(Enchantments.KNOCKBACK, ModTags.ItemTags.MELEE_ENCHANTABLE);
         enchantmentTag(Enchantments.SWEEPING_EDGE, ItemTags.SWORD_ENCHANTABLE);
         enchantmentTag(Enchantments.EFFICIENCY, ItemTags.MINING_ENCHANTABLE);

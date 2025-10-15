@@ -8,29 +8,19 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:apply_suplex"
-        },
-        "enchanted": "attacker"
-      }
-    ],
-    "enchmod:suplex_duration": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": 8.0
-        }
-      }
-    ],
-    "enchmod:suplex_strength": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
+          "type": "enchmod:apply_suplex",
+          "duration": {
             "type": "minecraft:linear",
-            "base": 1.0,
+            "base": 6.0,
+            "per_level_above_first": 2.0
+          },
+          "force": {
+            "type": "minecraft:linear",
+            "base": 1.25,
             "per_level_above_first": 0.5
           }
-        }
+        },
+        "enchanted": "attacker"
       }
     ]
   },

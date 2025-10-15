@@ -11,8 +11,6 @@
     "enchmod:growth_interval",
     "enchmod:grudge_strength",
     "enchmod:grudge_threshold",
-    "enchmod:suplex_strength",
-    "enchmod:suplex_duration",
     "enchmod:wind_up_cooldown",
     "enchmod:head_stomper_base_damage",
     "enchmod:head_stomper_damage_per_fallen_block",
@@ -67,6 +65,21 @@
         },
         {
           "id" : "enchmod:grudge_damage_bonus",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:apply_suplex",
+      "value_readers" : [
+        {
+          "id" : "enchmod:suplex_force",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:suplex_influence_duration",
           "type" : "add",
           "base" : 0
         }

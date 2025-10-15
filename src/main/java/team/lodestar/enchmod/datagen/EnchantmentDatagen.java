@@ -239,15 +239,7 @@ public class EnchantmentDatagen {
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new ApplySuplexEffect()
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.SUPLEX_STRENGTH.get(),
-                    new AddValue(LevelBasedValue.perLevel(1F, 0.5f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.SUPLEX_DURATION.get(),
-                    new AddValue(LevelBasedValue.constant(8))
+                    new ApplySuplexEffect(LevelBasedValue.perLevel(1.25F, 0.5f), LevelBasedValue.perLevel(0.3f, 0.1f))
             );
         });
         //Shockwave

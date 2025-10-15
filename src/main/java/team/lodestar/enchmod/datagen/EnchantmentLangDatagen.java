@@ -95,8 +95,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:growth_damage_per_stack", "Damage Gain");
         addModifierKey("enchmod:growth_limit", "Gain Limit");
         addModifierKey("enchmod:growth_interval", "Gain Interval");
-        addModifierKey("enchmod:suplex_strength", "Suplex Knockback Force");
-        addModifierKey("enchmod:suplex_duration", "Suplex Duration");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
         addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
         addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");
@@ -111,6 +109,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:stun_duration", "Stun Duration");
         addModifierKey("enchmod:grudge_threshold", "Hit Threshold");
         addModifierKey("enchmod:grudge_damage_bonus", "Grudge Damage Bonus");
+        addModifierKey("enchmod:suplex_force", "Suplex Force");
         addModifierKey("enchmod:shockwave_force", "Shockwave Force");
         addModifierKey("enchmod:upwards_force", "Upwards Force");
         addModifierKey("enchmod:restored_health", "Health Gain");
@@ -191,8 +190,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
                 "Hitting the same target consecutively increases damage dealt.",
                 "Focus.");
         addEnchantmentKeys("suplex", "Suplex",
-                "",
-                "");
+                "Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.",
+                "Controlled knockback");
         addEnchantmentKeys("shockwave", "Shockwave",
                 "Critical hits create a powerful wave that launches enemies up and away.",
                 "Shatter the earth.");
@@ -207,7 +206,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
                 "Fudging the numbers.");
         addEnchantmentKeys("skull_breaker", "Skull Breaker",
                 "Critical strikes stun the struck target.",
-                "Controlled knockback.");
+                "Cripple them.");
         addEnchantmentKeys("forward_strike", "Forward Strike",
                 "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.",
                 "Jab, not sweep.");

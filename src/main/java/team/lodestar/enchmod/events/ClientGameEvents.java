@@ -13,11 +13,7 @@ import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.systems.rendering.LodestoneRenderSystem;
 import team.lodestar.lodestone.systems.rendering.renderpass.RenderPassHandler;
 
-@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
-public class ClientGameEvents {
-
-    @SubscribeEvent
-    public static void addAttributeTooltip(AddAttributeTooltipsEvent event) {
-        AttributeTooltipRenderer.addAttributeTooltip(event);
-    }
-}
+//@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+//public class ClientGameEvents {
+//
+//}

@@ -28,14 +28,7 @@ import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.cr
 
 public class SuplexHandler {
 
-    public static void applySuplex(ServerLevel level, LivingEntity attacker, LivingEntity target, ItemStack weapon) {
-        float strength = createEffectActivator(ModEnchantmentComponents.SUPLEX_STRENGTH.get(), level)
-            .setItemContext(weapon)
-            .countValue(weapon, attacker);
-
-        int duration = (int)createEffectActivator(ModEnchantmentComponents.SUPLEX_DURATION.get(), level)
-                .setItemContext(weapon)
-                .countValue(weapon, attacker);
+    public static void applySuplex(ServerLevel level, LivingEntity attacker, LivingEntity target, float force, int duration) {
         var movement = attacker.getDeltaMovement();
         if (attacker instanceof ServerPlayer player) {
             movement = player.getKnownMovement();
@@ -48,7 +41,7 @@ public class SuplexHandler {
             float change = movement.y > 0 ? 0.5f : -0.5f;
             direction = direction.add(0, change, 0).normalize();
         }
-        float suplexStrength = strength * speed;
+        float suplexStrength = force * speed;
         if (target.isBaby()) {
             suplexStrength *= 3;
         }
@@ -61,22 +54,20 @@ public class SuplexHandler {
         if (!(entity.level() instanceof ServerLevel level)) return;
         if (!entity.hasData(ModAttachmentTypes.SUPLEX_DATA)) return;
 
-        SuplexData data = entity.getData(ModAttachmentTypes.SUPLEX_DATA);
-
-        boolean expired = data.decrementDuration();
-
-        Vec3 push = data.getVelocity();
-        Vec3 velocity = entity.getDeltaMovement();
-        velocity = velocity.add(push);
-        velocity = velocity.normalize().scale(push.length());
-        entity.setDeltaMovement(velocity);
-
-        Entity attacker = level.getEntity(data.getAttacker());
+        var data = entity.getData(ModAttachmentTypes.SUPLEX_DATA);
+        var attacker = level.getEntity(data.getAttacker());
         if (attacker != null && attacker.isAlive()) {
             data.interpolateDirection(attacker.getLookAngle());
         }
 
-        if (expired) {
+        var suplexVelocity = data.getVelocity();
+        var entityVelocity = entity.getDeltaMovement();
+        double scale = Math.max(suplexVelocity.length(), entityVelocity.length());
+        entityVelocity = entityVelocity.add(suplexVelocity);
+        entityVelocity = entityVelocity.normalize().scale(scale);
+        entity.setDeltaMovement(entityVelocity);
+
+        if (data.decrementDuration()) {
             entity.removeData(ModAttachmentTypes.SUPLEX_DATA);
         }
     }
