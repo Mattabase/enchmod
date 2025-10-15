@@ -8,8 +8,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
-import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipHelper;
-import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
+import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 

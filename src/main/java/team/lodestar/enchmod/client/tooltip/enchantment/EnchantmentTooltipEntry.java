@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.tooltip;
+package team.lodestar.enchmod.client.tooltip.enchantment;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
@@ -8,7 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
 
 import java.util.ArrayList;

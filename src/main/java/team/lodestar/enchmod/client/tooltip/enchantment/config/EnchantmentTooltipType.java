@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.tooltip.config;
+package team.lodestar.enchmod.client.tooltip.enchantment.config;
 
 import org.jetbrains.annotations.Nullable;
 

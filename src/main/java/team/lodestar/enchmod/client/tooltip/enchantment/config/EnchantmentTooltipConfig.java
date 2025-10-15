@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.tooltip.config;
+package team.lodestar.enchmod.client.tooltip.enchantment.config;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;

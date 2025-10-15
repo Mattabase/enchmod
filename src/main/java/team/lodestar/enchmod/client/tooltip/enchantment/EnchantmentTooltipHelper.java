@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.tooltip;
+package team.lodestar.enchmod.client.tooltip.enchantment;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
@@ -16,21 +16,16 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
-import net.minecraft.world.item.enchantment.effects.AllOf;
-import net.minecraft.world.item.enchantment.effects.DamageEntity;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import org.apache.commons.lang3.mutable.MutableFloat;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
+import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayedEnchantmentValues;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentInternalsHelper;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueHelper;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
-import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.text.DecimalFormat;

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipRenderer;
+import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipRenderer;
 
 import java.util.List;
 

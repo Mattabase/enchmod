@@ -6,7 +6,8 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.resources.*;
 import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.*;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
+import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipEntries;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 
 public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipComponent {

@@ -5,7 +5,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import org.joml.Vector2i;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipType;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
 

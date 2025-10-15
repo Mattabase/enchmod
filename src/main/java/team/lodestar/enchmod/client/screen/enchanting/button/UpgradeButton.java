@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.network.chat.Component;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
-import team.lodestar.enchmod.client.tooltip.EnchantmentTooltipHelper;
+import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
 

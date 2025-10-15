@@ -11,7 +11,7 @@ import org.jetbrains.annotations.*;
 import org.joml.Vector2i;
 import org.lwjgl.opengl.*;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipType;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;

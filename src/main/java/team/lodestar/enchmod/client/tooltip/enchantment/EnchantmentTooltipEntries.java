@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.tooltip;
+package team.lodestar.enchmod.client.tooltip.enchantment;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
@@ -16,7 +16,7 @@ import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.Nullable;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 
 import java.util.*;

@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.tooltip;
+package team.lodestar.enchmod.client.tooltip.enchantment;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.ChatFormatting;
@@ -16,8 +16,9 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipConfig;
-import team.lodestar.enchmod.client.tooltip.config.EnchantmentTooltipType;
+import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
+import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModTags;
