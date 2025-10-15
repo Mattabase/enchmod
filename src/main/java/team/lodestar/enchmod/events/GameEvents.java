@@ -59,10 +59,6 @@ public class GameEvents {
     public static void counterHit(LivingShieldBlockEvent event) {
         EnchantmentComponentHandler.handleShieldBlock(event);
     }
-    @SubscribeEvent
-    public static void itemUseStart(LivingEntityUseItemEvent.Start event) {
-        RangedWindUpEffect.onItemUseStart(event);
-    }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void getEnchantLevel(GetEnchantmentLevelEvent event) {

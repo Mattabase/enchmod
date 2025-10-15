@@ -39,7 +39,7 @@ public class ProjectileData {
     public ProjectileDataType ricochetDamageGain = new ProjectileDataType("ricochetDamageGain", 0.0f);
     public ProjectileDataType ricochetLimit = new ProjectileDataType("ricochetLimit", 0.0f);
 
-    private final List<ProjectileDataType> dataTypes = List.of(gravity, growthDamageGain, growthLimit, growthInterval, ricochetLimit);
+    private final List<ProjectileDataType> dataTypes = List.of(gravity, growthDamageGain, growthLimit, growthInterval, ricochetDamageGain, ricochetLimit);
     public int ricochetCounter;
 
     public double growthDistance;

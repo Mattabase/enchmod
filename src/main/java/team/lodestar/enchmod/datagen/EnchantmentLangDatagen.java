@@ -15,6 +15,8 @@ import team.lodestar.lodestone.helpers.*;
 
 import java.util.*;
 
+import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.*;
+
 public class EnchantmentLangDatagen extends LanguageProvider {
 
     public EnchantmentLangDatagen(PackOutput gen) {
@@ -42,7 +44,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         });
 
         add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
-        add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %1$s >> %2$s");
+        add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %2$s");
+        add(comparison(EnchantmentTooltipHelper.MAGIC_CAPACITY), "Magic Capacity: %1$s >> %2$s");
 
         addModifierKey(Attributes.ARMOR, "Armor");
         addModifierKey(Attributes.ARMOR_TOUGHNESS, "Armor Toughness");
@@ -103,12 +106,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
         addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
 
-        addModifierKey("enchmod:min_effect_duration", "Min Duration");
-        addModifierKey("enchmod:max_effect_duration", "Max Duration");
-        addModifierKey("enchmod:min_effect_amplifier", "Min Potency");
-        addModifierKey("enchmod:max_effect_amplifier", "Max Amplifier");
-
         addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
+        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
         addModifierKey("enchmod:stun_duration", "Stun Duration");
         addModifierKey("enchmod:grudge_threshold", "Hit Threshold");
@@ -121,6 +120,16 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
         addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
         addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
+
+        addModifierKey("enchmod:min_effect_duration", "Minimum Duration");
+        addModifierKey("enchmod:max_effect_duration", "Maximum Duration");
+        addModifierKey("enchmod:effect_duration", "Effect Duration");
+        addModifierKey("enchmod:min_effect_amplifier", "Minimum Potency");
+        addModifierKey("enchmod:max_effect_amplifier", "Maximum Potency");
+        addModifierKey("enchmod:effect_amplifier", "Effect Potency");
+        addModifierKey("enchmod:min_effect_damage", "Minimum Effect Damage");
+        addModifierKey("enchmod:max_effect_damage", "Maximum Effect Damage");
+
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
@@ -316,10 +325,12 @@ public class EnchantmentLangDatagen extends LanguageProvider {
     }
 
     private void addModifierKey(Holder<Attribute> attribute, String name) {
-        add(EnchantmentModifierDisplayDataReloadListener.createModifierLangKey(attribute), name + ": %1$s >> %2$s");
+        add(createModifierLangKey(attribute), name + ": %2$s");
+        add(comparison(createModifierLangKey(attribute)), name + ": %1$s >> %2$s");
     }
     private void addModifierKey(String key, String name) {
-        add(EnchantmentModifierDisplayDataReloadListener.createModifierLangKey(key), name + ": %1$s >> %2$s");
+        add(createModifierLangKey(key), name + ": %2$s");
+        add(comparison(createModifierLangKey(key)), name + ": %1$s >> %2$s");
     }
 
     public String correctSoundName(String name) {

@@ -1,4 +1,11 @@
 {
+  "remove": [
+    "minecraft:unbreaking",
+    "minecraft:efficiency",
+    "minecraft:sharpness",
+    "minecraft:power",
+    "minecraft:lure"
+  ],
   "values": [
     "enchmod:wind_up",
     "enchmod:bubble_preservation",

@@ -37,7 +37,7 @@ public class SpinAttackHandler {
     public static void doSpinAttack(ServerLevel level, LivingEntity attacker, float size, float power, boolean hasForwardStrike) {
         var area = attacker.getBoundingBox().inflate(size, 0.75f, size);
         if (hasForwardStrike) {
-            area = area.move(attacker.getLookAngle().scale(2.5f));
+            area = area.move(attacker.getLookAngle().scale(4f));
         }
         float damage = (float) attacker.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * power;
         for (Entity otherTarget : level.getEntities(attacker, area, t -> spinAttackCanHitEntity(attacker, t))) {

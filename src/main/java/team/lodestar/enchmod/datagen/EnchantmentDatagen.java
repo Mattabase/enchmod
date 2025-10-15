@@ -61,7 +61,7 @@ public class EnchantmentDatagen {
         register(context, ModEnchantmentKeys.WIND_UP, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
-                    new AddValue(LevelBasedValue.perLevel(20.0f, -1f))
+                    new AddValue(LevelBasedValue.perLevel(10.0f, -0.5f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
@@ -79,9 +79,7 @@ public class EnchantmentDatagen {
                             LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 1.5f))
             );
             b.withEffect(
-                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.ATTACKER,
+                    ModEnchantmentComponents.ON_SHOOT.get(),
                     new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP,
                             LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 0.5f))
             );
@@ -367,7 +365,7 @@ public class EnchantmentDatagen {
         register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f))
+                        new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
                 )
         );
         //Eagle’s Eye

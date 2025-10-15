@@ -16,15 +16,15 @@ public record LevelBasedValueReader(String id, OperationType type, float base, O
 
     public static final Codec<LevelBasedValueReader> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("id").forGetter(LevelBasedValueReader::id),
-            OperationType.CODEC.fieldOf("type").forGetter(LevelBasedValueReader::type),
+            OperationType.CODEC.optionalFieldOf("type", OperationType.ADD).forGetter(LevelBasedValueReader::type),
             Codec.FLOAT.fieldOf("base").forGetter(LevelBasedValueReader::base),
             Attribute.CODEC.optionalFieldOf("base_attribute").forGetter(LevelBasedValueReader::baseAttribute)
     ).apply(instance, LevelBasedValueReader::new));
 
-    public ArbitraryEnchantmentValues.ArbitraryEnchantmentValue process(Player player, ItemStack stack, Holder<Enchantment> enchantment, LevelBasedValue value, int enchantmentLevel) {
+    public DisplayedEnchantmentValue process(Player player, ItemStack stack, Holder<Enchantment> enchantment, LevelBasedValue value, int enchantmentLevel) {
         float baseValue = baseAttribute.map(a -> EnchantmentValueHelper.getBaseValue(player, stack, a)).orElse(base);
-        float wawa = enchantmentLevel == 1 ? 0 : baseValue;
-        return new ArbitraryEnchantmentValues.ArbitraryEnchantmentValue(enchantment, id, wawa, type.apply(baseValue, value.calculate(enchantmentLevel)));
+        float startingValue = enchantmentLevel == 1 ? 0 : baseValue;
+        return new DisplayedEnchantmentValue(enchantment, id, startingValue, type.apply(baseValue, value.calculate(enchantmentLevel)));
     }
 
 }

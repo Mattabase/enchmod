@@ -29,6 +29,11 @@
           "id" : "enchmod:ricochet_count",
           "type" : "add",
           "base" : 0
+        },
+        {
+          "id" : "enchmod:ricochet_damage_bonus",
+          "type" : "add",
+          "base" : 0
         }
       ]
     },
@@ -100,9 +105,9 @@
     {
       "effect_type" : "enchmod:trigger_wind_up",
       "effect_filter" : [
-        "minecraft:enchantable/melee",
         "minecraft:enchantable/mining",
-        "minecraft:enchantable/ranged"
+        "minecraft:enchantable/ranged",
+        "minecraft:enchantable/melee"
       ],
       "value_readers" : [
         {

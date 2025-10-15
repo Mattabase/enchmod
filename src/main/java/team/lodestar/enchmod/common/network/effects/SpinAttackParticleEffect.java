@@ -18,6 +18,7 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectC
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 
 import java.util.Optional;
@@ -77,13 +78,15 @@ public class SpinAttackParticleEffect extends WeaponParticleEffectType<SpinAttac
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, SpinAttackParticleEffectData extraData) {
         var direction = extraData.getDirection();
+        boolean flip = !(direction.y > 0);
         var right = direction.cross(new Vec3(0, 1, 0)).normalize();
-        direction = right.cross(direction).normalize();
+        var particleDirection = right.cross(direction).normalize();
         var position = positionData.getAsVector();
         var slash = WeaponParticleEffects.spawnSlashParticle(level, position, ModParticleTypes.SPIN_ATTACK, colorData);
         slash.getBuilder()
                 .setScaleData(GenericParticleData.create(1.5f + ((extraData.power - 1f) * 0.35f)).build())
-                .setBehavior(DirectionalParticleBehavior.directional(direction))
+                .setSpinData(SpinParticleData.create(0).setSpinOffset(flip ? 3.14f : 0))
+                .setBehavior(DirectionalParticleBehavior.directional(particleDirection))
                 .setLifetime(8);
         if (extraData.entity != -1) {
             var anchor = level.getEntity(extraData.entity);

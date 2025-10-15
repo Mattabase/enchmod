@@ -32,7 +32,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
                 .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
-        enchantmentTag(ModEnchantmentKeys.WIND_UP, ModTags.ItemTags.MELEE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.WIND_UP, ModTags.ItemTags.MELEE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ItemTags.CROSSBOW_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.BUBBLE_PRESERVATION, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         enchantmentTag(ModEnchantmentKeys.SHRINK, ItemTags.ARMOR_ENCHANTABLE);

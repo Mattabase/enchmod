@@ -25,8 +25,8 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
 
     public static final ArrayList<Holder<Attribute>> DISPLAYED_ATTRIBUTES = new ArrayList<>();
 
-    public static final ArrayList<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> DISPLAYED_VALUE_COMPONENTS = new ArrayList<>();
-    public static final HashMap<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>, String> VALUE_COMPONENT_NAMES = new HashMap<>();
+    public static final ArrayList<DataComponentType<?>> DISPLAYED_VALUE_COMPONENTS = new ArrayList<>();
+    public static final HashMap<DataComponentType<?>, String> VALUE_COMPONENT_NAMES = new HashMap<>();
 
     public static final ArrayList<MapCodec<? extends EnchantmentEntityEffect>> DISPLAYED_ENTITY_EFFECTS = new ArrayList<>();
     public static final HashMap<MapCodec<? extends EnchantmentEntityEffect>, EnchantmentEffectComponentValueProcessor> ENTITY_EFFECT_INTERPRETERS = new HashMap<>();
@@ -41,12 +41,16 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
         return createModifierLangKey(attribute.getKey().location().toString());
     }
 
-    public static String createModifierLangKey(DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>> component) {
+    public static String createModifierLangKey(DataComponentType<?> component) {
         return createModifierLangKey(EnchantmentModifierDisplayDataReloadListener.VALUE_COMPONENT_NAMES.get(component));
     }
 
     public static String createModifierLangKey(String name) {
         return "enchmod.container.enchant.modifier." + name;
+    }
+
+    public static String comparison(String key) {
+        return key + ".comparison";
     }
 
     public static void register(AddReloadListenerEvent event) {
@@ -93,9 +97,8 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
                     RegistryOps<JsonElement> context = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
                     var result = EnchantmentEffectComponents.COMPONENT_CODEC.parse(context, json).result();
                     result.ifPresent(c -> {
-                        var component = (DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>) c;
-                        DISPLAYED_VALUE_COMPONENTS.add(component);
-                        VALUE_COMPONENT_NAMES.put(component, json.getAsString());
+                        DISPLAYED_VALUE_COMPONENTS.add(c);
+                        VALUE_COMPONENT_NAMES.put(c, json.getAsString());
                     });
                 } catch (JsonParseException exception) {
                     EnchMod.LOGGER.info("Could not parse Component Display Data: ", exception);

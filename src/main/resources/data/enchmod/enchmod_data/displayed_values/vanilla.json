@@ -67,6 +67,40 @@
           "type" : "add",
           "base" : 0
         }
+      ],
+      "value_condensers" : [
+        {
+          "new_id" : "enchmod:effect_duration",
+          "indices" : [0, 1],
+          "condition" : "equal"
+        },
+        {
+          "new_id" : "enchmod:effect_amplifier",
+          "indices" : [2, 3],
+          "condition" : "equal"
+        }
+      ]
+    },
+    {
+      "effect_type" : "minecraft:damage_entity",
+      "value_readers" : [
+        {
+          "id" : "enchmod:min_effect_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:max_effect_damage",
+          "type" : "add",
+          "base" : 0
+        }
+      ],
+      "value_condensers" : [
+        {
+          "new_id" : "enchmod:effect_damage",
+          "indices" : [0, 1],
+          "condition" : "equal"
+        }
       ]
     }
   ]

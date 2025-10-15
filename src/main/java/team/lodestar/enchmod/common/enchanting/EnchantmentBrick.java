@@ -48,7 +48,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
 
     /**
      * @author SammySemicolon
-     * Returns an EnchantmentBrick tied to the networked enchantment id.
+     * Returns an EnchantmentBrick tied to the networked enchantment newId.
      */
     public static EnchantmentBrick getEnchantmentNetworkedBrick(RegistryAccess access, int id) {
         return getEnchantmentNetworkedBrick(access.registryOrThrow(Registries.ENCHANTMENT), id);
@@ -56,12 +56,12 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
 
     /**
      * @author SammySemicolon
-     * Returns an EnchantmentBrick tied to the networked enchantment id.
+     * Returns an EnchantmentBrick tied to the networked enchantment newId.
      */
     public static EnchantmentBrick getEnchantmentNetworkedBrick(Registry<Enchantment> registry, int id) {
         Enchantment enchantment = registry.byId(id);
         if (enchantment == null) {
-            throw new NoSuchElementException("Enchantment with numeral id: \"" + id + "\" does not exist. This is most likely a networking error");
+            throw new NoSuchElementException("Enchantment with numeral newId: \"" + id + "\" does not exist. This is most likely a networking error");
         }
         return getEnchantmentBrick(registry.getResourceKey(enchantment).orElseThrow());
     }

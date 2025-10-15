@@ -14,9 +14,6 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem;
-import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.createModifierLangKey;
-
 public class UpgradeButton extends ImageButton {
     private final NewEnchantingTableScreen screen;
 

@@ -18,9 +18,8 @@
         }
       }
     ],
-    "enchmod:on_ranged_hit": [
+    "enchmod:on_shoot": [
       {
-        "affected": "attacker",
         "effect": {
           "type": "enchmod:trigger_wind_up",
           "amplifier": 1.0,
@@ -30,8 +29,7 @@
             "per_level_above_first": 0.5
           },
           "wind_up_type": "enchmod:ranged_wind_up"
-        },
-        "enchanted": "attacker"
+        }
       }
     ],
     "enchmod:wind_up_cooldown": [
@@ -40,8 +38,8 @@
           "type": "minecraft:add",
           "value": {
             "type": "minecraft:linear",
-            "base": 20.0,
-            "per_level_above_first": -1.0
+            "base": 10.0,
+            "per_level_above_first": -0.5
           }
         }
       }
