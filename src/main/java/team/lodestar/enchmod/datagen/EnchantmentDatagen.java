@@ -234,7 +234,7 @@ public class EnchantmentDatagen {
             );
         });
         //Suplex
-        register(context, ModEnchantmentKeys.SUPLEX, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.SUPLEX, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
