@@ -14,14 +14,14 @@ import team.lodestar.enchmod.registry.*;
 public record CreateNailingArrowEffect(LevelBasedValue carryDuration, LevelBasedValue pinDuration) implements EnchantmentEntityEffect {
 
     public static final MapCodec<CreateNailingArrowEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("carryDuration").forGetter(CreateNailingArrowEffect::carryDuration),
-            LevelBasedValue.CODEC.fieldOf("pinDuration").forGetter(CreateNailingArrowEffect::pinDuration)
+            LevelBasedValue.CODEC.fieldOf("damageGain").forGetter(CreateNailingArrowEffect::carryDuration),
+            LevelBasedValue.CODEC.fieldOf("gainLimit").forGetter(CreateNailingArrowEffect::pinDuration)
     ).apply(obj, CreateNailingArrowEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        if (entity instanceof AbstractArrow) {
-            ProjectileData projectileData = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        if (entity instanceof AbstractArrow arrow) {
+            ProjectileData projectileData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
             projectileData.setNailing();
         }
     }

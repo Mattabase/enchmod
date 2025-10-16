@@ -14,16 +14,14 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.data.attachment.ProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record CreateHeavyArrowEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
+public record CreateHeavyArrowEffect() implements EnchantmentEntityEffect {
 
-    public static final MapCodec<CreateHeavyArrowEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("force").forGetter(CreateHeavyArrowEffect::force)
-    ).apply(obj, CreateHeavyArrowEffect::new));
+    public static final MapCodec<CreateHeavyArrowEffect> CODEC = MapCodec.unit(new CreateHeavyArrowEffect());
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        if (entity instanceof AbstractArrow) {
-            ProjectileData projectileData = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        if (entity instanceof AbstractArrow arrow) {
+            ProjectileData projectileData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
             projectileData.setHeavy();
         }
     }

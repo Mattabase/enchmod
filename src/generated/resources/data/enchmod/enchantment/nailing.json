@@ -16,12 +16,12 @@
       {
         "effect": {
           "type": "enchmod:create_nailing_arrow",
-          "carryDuration": {
+          "damageGain": {
             "type": "minecraft:linear",
             "base": 0.6,
             "per_level_above_first": 0.4
           },
-          "pinDuration": {
+          "gainLimit": {
             "type": "minecraft:linear",
             "base": 0.4,
             "per_level_above_first": 0.2

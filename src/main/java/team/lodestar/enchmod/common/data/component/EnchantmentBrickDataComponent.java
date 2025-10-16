@@ -169,7 +169,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     }
 
     /**
-     * Forcefully adds a brick onto the item stack, increasing capacity even past the natural limit if needed.
+     * Forcefully adds a brick onto the item stack, increasing capacity even past the natural gainLimit if needed.
      * This should only ever be called by exterior means, such as the enchant command or other mods.
      * @param brick The brick to add
      */

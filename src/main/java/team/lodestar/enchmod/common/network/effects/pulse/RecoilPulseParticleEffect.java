@@ -5,7 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -15,11 +14,9 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectC
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectType;
-import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
-import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 
 import java.util.Optional;
@@ -55,7 +52,7 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
         PulseParticleEffect.spawnPulse(level, positionData, colorData, scaleData, transparencyData, extraData.velocity(), 5);
 
         if (extraData.recoilStrength() >= 2) {
-            var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.RECOIL_PULSE_SIDE)
+            var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES)
                     .setLengthData(GenericParticleData.create((extraData.recoilStrength() - 1.0f) * 0.5f).build())
                     .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                     .setTransparencyData(transparencyData)

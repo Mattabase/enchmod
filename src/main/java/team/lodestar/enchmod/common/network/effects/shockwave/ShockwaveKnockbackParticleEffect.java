@@ -31,7 +31,7 @@ public class ShockwaveKnockbackParticleEffect extends WeaponParticleEffectType<W
     public static void spawnShockwaveGust(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, Vec3 direction) {
         var right = direction.cross(new Vec3(0, 1, 0)).normalize();
         var particleDirection = right.cross(direction).normalize();
-        var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.SHOCKWAVE_KNOCKBACK, colorData);
+        var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.SHOCKWAVE, colorData);
         boolean flip = !(direction.y > 0);
         slash.getBuilder()
                 .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.75f)).build())

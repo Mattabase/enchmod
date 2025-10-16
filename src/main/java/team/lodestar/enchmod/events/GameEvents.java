@@ -6,7 +6,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
@@ -16,7 +15,6 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
-import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
@@ -92,15 +90,10 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void entityJoinLevel(EntityJoinLevelEvent event) {
-        GrowthHandler.handleArrowSpawn(event);
-    }
-
-    @SubscribeEvent
     public static void entityTick(EntityTickEvent.Post event) {
         StunnedEffect.tickStun(event);
         PetrifyingGazeHandler.handleGaze(event);
-        GrowthHandler.arrowGrowth(event);
+        GrowthHandler.countGrowth(event);
         SuplexHandler.handleSuplex(event);
     }
 

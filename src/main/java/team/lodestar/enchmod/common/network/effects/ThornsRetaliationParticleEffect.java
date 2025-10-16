@@ -82,7 +82,7 @@ public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType<Th
                         .add(left.scale(Math.sin(thornAngle)))
                         .normalize();
             }
-            var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.THORNS_THORN, colorData);
+            var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.THORNS, colorData);
             slash.getBuilder()
                     .setSpinData(SpinParticleData.create(0).build())
                     .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.4f, 0.5f)).build())

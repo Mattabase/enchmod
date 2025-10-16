@@ -1,10 +1,10 @@
 {
   "textures": [
-    "enchmod:forward_slash_0",
-    "enchmod:forward_slash_1",
-    "enchmod:forward_slash_2",
-    "enchmod:forward_slash_3",
-    "enchmod:forward_slash_4",
-    "enchmod:forward_slash_5"
+    "enchmod:forward_strike/forward_strike_0",
+    "enchmod:forward_strike/forward_strike_1",
+    "enchmod:forward_strike/forward_strike_2",
+    "enchmod:forward_strike/forward_strike_3",
+    "enchmod:forward_strike/forward_strike_4",
+    "enchmod:forward_strike/forward_strike_5"
   ]
 }

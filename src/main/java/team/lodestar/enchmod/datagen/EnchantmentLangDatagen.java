@@ -92,9 +92,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("crossbow_charge_time", "Crossbow Draw Speed");
 
         addModifierKey("enchmod:recoil_force", "Recoil Force");
-        addModifierKey("enchmod:growth_damage_per_stack", "Damage Gain");
-        addModifierKey("enchmod:growth_limit", "Gain Limit");
-        addModifierKey("enchmod:growth_interval", "Gain Interval");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
         addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
         addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");
@@ -106,6 +103,11 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
         addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
+        addModifierKey("enchmod:growth_damage_gain", "Damage Gain");
+        addModifierKey("enchmod:growth_limit", "Gain Limit");
+        addModifierKey("enchmod:growth_interval", "Gain Interval");
+        addModifierKey("enchmod:carry_duration", "Carry Duration");
+        addModifierKey("enchmod:pin_duration", "Pin Duration");
         addModifierKey("enchmod:stun_duration", "Stun Duration");
         addModifierKey("enchmod:grudge_threshold", "Hit Threshold");
         addModifierKey("enchmod:grudge_damage_bonus", "Grudge Damage Bonus");

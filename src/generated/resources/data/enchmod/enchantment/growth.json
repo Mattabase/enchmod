@@ -4,35 +4,21 @@
     "translate": "enchantment.enchmod.growth"
   },
   "effects": {
-    "enchmod:growth_damage_per_stack": [
+    "minecraft:projectile_spawned": [
       {
         "effect": {
-          "type": "minecraft:add",
-          "value": {
+          "type": "enchmod:create_growth_arrow",
+          "damageGain": {
             "type": "minecraft:linear",
             "base": 2.0,
             "per_level_above_first": 1.0
-          }
-        }
-      }
-    ],
-    "enchmod:growth_interval": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
+          },
+          "gainInterval": {
             "type": "minecraft:linear",
             "base": 15.0,
             "per_level_above_first": -3.0
-          }
-        }
-      }
-    ],
-    "enchmod:growth_limit": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
+          },
+          "gainLimit": {
             "type": "minecraft:linear",
             "base": 5.0,
             "per_level_above_first": 5.0

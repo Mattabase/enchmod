@@ -15,12 +15,10 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectC
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectType;
-import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
-import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
 
 import java.util.Optional;
@@ -57,7 +55,7 @@ public class PulseParticleEffect extends NetworkedParticleEffectType<PulsePartic
     }
 
     public static void spawnPulse(Level level, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, GenericParticleData scaleData, GenericParticleData transparencyData, Vec3 velocity, int lifetime) {
-        spawnPulse(level, ModParticleTypes.RECOIL_PULSE.get(), positionData, colorData, scaleData, transparencyData, velocity, lifetime, b -> {
+        spawnPulse(level, ModParticleTypes.RECOIL.get(), positionData, colorData, scaleData, transparencyData, velocity, lifetime, b -> {
         });
     }
 

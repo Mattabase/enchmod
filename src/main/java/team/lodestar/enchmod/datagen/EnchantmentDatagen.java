@@ -334,16 +334,11 @@ public class EnchantmentDatagen {
         //Growth
         register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
-                    ModEnchantmentComponents.GROWTH_DAMAGE_PER_STACK.get(),
-                    new AddValue(LevelBasedValue.perLevel(2f, 1f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.GROWTH_LIMIT.get(),
-                    new AddValue(LevelBasedValue.perLevel(5F))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.GROWTH_INTERVAL.get(),
-                    new AddValue(LevelBasedValue.perLevel(15f, -3f))
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateGrowthArrowEffect(
+                            LevelBasedValue.perLevel(2f, 1f),
+                            LevelBasedValue.perLevel(5F),
+                            LevelBasedValue.perLevel(15f, -3f))
             );
         });
         //Nailing
@@ -368,11 +363,18 @@ public class EnchantmentDatagen {
         register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateHeavyArrowEffect(LevelBasedValue.perLevel(1f, 0.75f))
+                    new CreateHeavyArrowEffect()
             );
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new ModifyArrowGravityEffect(LevelBasedValue.perLevel(2f, 1f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.KNOCKBACK,
+                    new AddValue(LevelBasedValue.perLevel(1.5F)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,

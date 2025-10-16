@@ -59,7 +59,7 @@ public class EnchantmentValueEffectHelper {
     public static float getItemBaseValue(ItemStack stack, DataComponentType<?> component) {
         float baseValue = 0;
         Set<DataComponentType<?>> baseOne = new HashSet<>(List.of( //TODO: unhardcode this
-                EnchantmentEffectComponents.DAMAGE, EnchantmentEffectComponents.KNOCKBACK, EnchantmentEffectComponents.PROJECTILE_COUNT
+                EnchantmentEffectComponents.DAMAGE, EnchantmentEffectComponents.KNOCKBACK, EnchantmentEffectComponents.PROJECTILE_COUNT, EnchantmentEffectComponents.PROJECTILE_SPREAD
         ));
         if (baseOne.contains(component)) {
             baseValue = 1;

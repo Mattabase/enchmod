@@ -1,27 +1,13 @@
 package team.lodestar.enchmod.common.network.effects.pulse;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
-import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectType;
-import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
-import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
-import team.lodestar.lodestone.systems.particle.world.behaviors.BillboardParticleBehavior;
-import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
-
-import java.util.Optional;
 
 public class PetrifyingGazeParticleEffect extends PulseParticleEffect {
 
@@ -38,7 +24,7 @@ public class PetrifyingGazeParticleEffect extends PulseParticleEffect {
             int lifeDelay = i * 6;
             var velocity = extraData.velocity().scale((i+1) * 0.5f);
             var spin = SpinParticleData.create(0).randomSpinOffset(random);
-            PulseParticleEffect.spawnPulse(level, ModParticleTypes.PETRIFYING_PULSE.get(), positionData, colorData, scaleData, transparencyData, velocity, lifetime,
+            PulseParticleEffect.spawnPulse(level, ModParticleTypes.PETRIFYING_GAZE.get(), positionData, colorData, scaleData, transparencyData, velocity, lifetime,
                     b -> b.setSpinData(spin).setLifeDelay(lifeDelay));
         }
     }

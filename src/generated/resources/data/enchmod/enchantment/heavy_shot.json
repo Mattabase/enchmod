@@ -23,15 +23,29 @@
         }
       }
     ],
+    "minecraft:knockback": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.5,
+            "per_level_above_first": 1.5
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "direct_attacker",
+          "predicate": {
+            "type": "#minecraft:arrows"
+          }
+        }
+      }
+    ],
     "minecraft:projectile_spawned": [
       {
         "effect": {
-          "type": "enchmod:create_heavy_arrow",
-          "force": {
-            "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 0.75
-          }
+          "type": "enchmod:create_heavy_arrow"
         }
       },
       {

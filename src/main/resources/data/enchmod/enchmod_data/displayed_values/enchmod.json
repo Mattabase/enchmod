@@ -46,6 +46,41 @@
       ]
     },
     {
+      "effect_type" : "enchmod:create_growth_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:growth_damage_gain",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:growth_limit",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:growth_interval",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:create_nailing_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:carry_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:pin_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:apply_stun",
       "value_readers" : [
         {
