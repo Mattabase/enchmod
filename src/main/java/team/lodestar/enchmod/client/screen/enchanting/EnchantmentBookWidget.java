@@ -66,7 +66,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         int localX = mouseX - (getX() + 6);
         int localY = mouseY - (getY() + 6);
 
-        if (localY >= 54) {
+        if (localY >= 54 || localY < 0) {
             return -1;
         }
         else if (localX >= 68) {
