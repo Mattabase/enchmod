@@ -10,6 +10,8 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.entity.RippedSoul;
+import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.helpers.VecHelper;
 
 public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hunger) implements EnchantmentEntityEffect {
 
@@ -24,6 +26,12 @@ public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hun
             RippedSoul soul = new RippedSoul(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID(),
                     health.calculate(enchantmentLevel), (int)hunger.calculate(enchantmentLevel));
             level.addFreshEntity(soul);
+            soul.setDeltaMovement(
+                RandomHelper.randomBetween(level.random, -0.25f, 0.25f),
+                RandomHelper.randomBetween(level.random, 0.25f, 0.75f),
+                RandomHelper.randomBetween(level.random, -0.25f, 0.25f)
+            );
+            soul.hurtMarked = true;
         }
     }
 

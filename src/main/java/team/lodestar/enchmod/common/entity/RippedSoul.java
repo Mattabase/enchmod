@@ -13,11 +13,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.registry.ModEntityTypes;
 
 import javax.annotation.Nullable;
+import java.util.Deque;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -34,8 +36,8 @@ public class RippedSoul extends Entity {
     );
 
     private Entity cachedTarget = null;
-    private float soulHealth = 0f;
-    private int soulHunger = 0;
+
+    public final Deque<Vec3> trailPoints = new java.util.ArrayDeque<>();
 
     public RippedSoul(EntityType<? extends RippedSoul> entityType, Level level) {
         super(entityType, level);
@@ -97,7 +99,11 @@ public class RippedSoul extends Entity {
 
     @Override
     public void tick() {
+        trailPoints.addFirst(this.position());
         super.tick();
+        while (trailPoints.size() > 7) {
+            trailPoints.removeLast();
+        }
 
         Entity target = getTarget();
         if (target == null || target.isRemoved()) {
@@ -156,5 +162,10 @@ public class RippedSoul extends Entity {
         builder.define(DATA_TARGETUUID_ID, Optional.empty());
         builder.define(DATA_SOULHEALTH_ID, 0f);
         builder.define(DATA_SOULHUNGER_ID, 0);
+    }
+
+    @Override
+    public @NotNull AABB getBoundingBoxForCulling() {
+        return this.getBoundingBox().inflate(4.0);
     }
 }
