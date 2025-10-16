@@ -61,9 +61,10 @@ public class ItemTagDatagen extends ItemTagsProvider {
 
         enchantmentTag(ModEnchantmentKeys.RECOIL, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.GROWTH, ModTags.ItemTags.RANGED_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.NAILING, ModTags.ItemTags.RANGED_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.EAGLES_EYE, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.NAILING, ItemTags.CROSSBOW_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.RICOCHET, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.HEAVY_SHOT, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.EAGLES_EYE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.ARROW_PRESERVATION, ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         //We change the datagen of these enchantments to use unique tags instead of the default

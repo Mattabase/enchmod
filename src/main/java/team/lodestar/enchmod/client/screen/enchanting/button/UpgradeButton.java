@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.ArrayList;
@@ -30,8 +31,6 @@ public class UpgradeButton extends ImageButton {
     public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
         if (isHovered()) {
-            var minecraft = Minecraft.getInstance();
-            var player = minecraft.player;
             var menu = screen.getMenu();
             var oldStack = menu.getEnchantItemSlot().getItem();
             var component = oldStack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
@@ -40,7 +39,8 @@ public class UpgradeButton extends ImageButton {
             int capacity = component.getEnchantmentCapacity();
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(HEADER);
-            tooltip.addAll(EnchantmentTooltipHelper.getEnchantmentComparisonTooltip(oldStack, newStack, capacity));
+            EnchantmentModifierDataStack dataStack = new EnchantmentModifierDataStack();
+            tooltip.addAll(EnchantmentTooltipHelper.getEnchantmentComparisonTooltip(dataStack, oldStack, newStack, capacity));
 
             screen.renderTooltip(guiGraphics, tooltip, mouseX, mouseY);
         }

@@ -347,12 +347,16 @@ public class EnchantmentDatagen {
             );
         });
         //Nailing
-        register(context, ModEnchantmentKeys.NAILING, 1, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new CreateNailingArrowEffect(LevelBasedValue.constant(1f))
-                )
-        );
+        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.6f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_PIERCING,
+                    new AddValue(LevelBasedValue.constant(1.0F))
+            );
+        });
         //Ricochet
         register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -360,6 +364,24 @@ public class EnchantmentDatagen {
                         new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
                 )
         );
+        //Heavy Shot
+        register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateHeavyArrowEffect(LevelBasedValue.perLevel(1f, 0.75f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new ModifyArrowGravityEffect(LevelBasedValue.perLevel(2f, 1f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(3F)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
+            );
+        });
         //Eagle’s Eye
         register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(

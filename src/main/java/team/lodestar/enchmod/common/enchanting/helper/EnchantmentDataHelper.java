@@ -1,0 +1,126 @@
+package team.lodestar.enchmod.common.enchanting.helper;
+
+import com.mojang.datafixers.util.Either;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.item.enchantment.effects.AllOf;
+import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
+import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffect;
+import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
+import team.lodestar.enchmod.client.FakeLootContext;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.function.Predicate;
+
+public class EnchantmentDataHelper {
+
+    public static void runIterationOnItem(ItemStack stack, Holder<Enchantment> filter, EnchantmentHelper.EnchantmentVisitor visitor) {
+        ItemEnchantments itemenchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+
+        // Neo: Respect gameplay-only enchantments when doing iterations
+        var lookup = net.neoforged.neoforge.common.CommonHooks.resolveLookup(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        if (lookup != null) {
+            itemenchantments = stack.getAllEnchantments(lookup);
+        }
+
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : itemenchantments.entrySet()) {
+            Holder<Enchantment> enchantment = entry.getKey();
+            if (filter == null || filter.is(enchantment.getKey())) {
+                visitor.accept(enchantment, entry.getIntValue());
+            }
+        }
+    }
+
+    /**
+     * Sieves through a data map and finds all components, including nested ones, stored inside that match the given condition.
+     * We're basically going through a whole tree map of {@link AllOf} effects, lists, and other conditional effects and returning a raw list of pure effects.
+     * Order should be deterministic.
+     * @param context The context to use for any conditional effects, set to null to bypass
+     * @param map The enchantment data map to check.
+     * @param type The class type of effect we are looking for
+     * @param condition A condition for either the {@link TypedDataComponent} or the component object itself
+     * @return All matching enchantment entity effects stored in the data map.
+     */
+    public static<T> List<T> getMatchingEffects(@Nullable FakeLootContext context, DataComponentMap map, Class<T> type, Either<Predicate<TypedDataComponent<?>>, Predicate<T>> condition) {
+        ArrayList<Object> effectObjects = new ArrayList<>();
+        ArrayList<T> result = new ArrayList<>();
+        for (TypedDataComponent<?> component : map) {
+            Object value = component.value();
+            if (condition.left().map(e -> e.test(component)).orElse(true)) {
+                if (value instanceof Collection<?> effectList) {
+                    effectObjects.addAll(effectList);
+                }
+                else {
+                    effectObjects.add(value);
+                }
+            }
+        }
+        //We don't bother with conditions if there's just one effect carried by the enchantment.
+        boolean useContext = effectObjects.size() > 1;
+        for (Object object : effectObjects) {
+            var effects = getEffects(useContext ? context : null, object, type);
+            for (T effect : effects) {
+                if (condition.right().map(e -> e.test(effect)).orElse(true)) {
+                    result.add(effect);
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Finds all enchantment effects, going through conditions and lists if any are defined.
+     * @param context The context to use for any conditional effects, set to null to bypass
+     * @param object Any entity effect or effect container, be it a conditional effect or an effect list
+     * @param type The class type of effect we are looking for
+     * @return All real effects found on an enchantment data component map.
+     */
+    public static<T> List<T> getEffects(@Nullable FakeLootContext context, Object object, Class<T> type) {
+        ArrayList<T> effects = new ArrayList<>();
+        ArrayList<ConditionalEffect<?>> conditionalEffects = new ArrayList<>();
+        ArrayList<TargetedConditionalEffect<?>> targetedConditionalEffects = new ArrayList<>();
+        if (object instanceof AllOf.EntityEffects all) {
+            for (EnchantmentEntityEffect effect : all.effects()) {
+                effects.addAll(getEffects(context, effect, type));
+            }
+        }
+        else if (object instanceof AllOf.LocationBasedEffects all) {
+            for (EnchantmentLocationBasedEffect effect : all.effects()) {
+                effects.addAll(getEffects(context, effect, type));
+            }
+        }
+        else if (object instanceof AllOf.ValueEffects all) {
+            for (EnchantmentValueEffect effect : all.effects()) {
+                effects.addAll(getEffects(context, effect, type));
+            }
+        }
+        if (type.isInstance(object)) {
+            effects.add(type.cast(object));
+        }
+        else if (object instanceof TargetedConditionalEffect<?> conditionalEffect) {
+            targetedConditionalEffects.add(conditionalEffect);
+        }
+        else if (object instanceof ConditionalEffect<?> conditionalEffect) {
+            conditionalEffects.add(conditionalEffect);
+        }
+        for (ConditionalEffect<?> conditionalEffect : conditionalEffects) {
+            if (context == null || conditionalEffect.matches(context)) {
+                effects.addAll(getEffects(context, conditionalEffect.effect(), type));
+            }
+        }
+        for (TargetedConditionalEffect<?> conditionalEffect : targetedConditionalEffects) {
+            if (context == null || conditionalEffect.matches(context)) {
+                effects.addAll(getEffects(context, conditionalEffect.effect(), type));
+            }
+        }
+        return effects;
+    }
+}

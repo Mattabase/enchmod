@@ -5,9 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
@@ -22,16 +20,17 @@ import org.apache.commons.lang3.mutable.MutableFloat;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayedEnchantmentValues;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentInternalsHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueHelper;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentAttributeHelper;
+import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.text.DecimalFormat;
 import java.util.*;
 
-import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueHelper.getBaseValue;
 import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.createModifierLangKey;
 
 public class EnchantmentTooltipHelper {
@@ -88,6 +87,7 @@ public class EnchantmentTooltipHelper {
                 return tooltip;
             }
         }
+        EnchantmentModifierDataStack dataStack = new EnchantmentModifierDataStack();
         for (EnchantmentTooltipEntry entry : entries) {
             if (config.getDisplayLimit() != null) {
                 if (!entry.getEnchantment().equals(config.getDisplayLimit())) {
@@ -95,84 +95,92 @@ public class EnchantmentTooltipHelper {
                 }
             }
             if (entry.getLevel() > 0) {
-                entry.addToTooltip(tooltip, stack);
+                entry.addToTooltip(dataStack, tooltip, stack);
             }
         }
         return tooltip;
     }
 
-    public static List<Component> getEnchantmentEffectTooltip(EnchantmentTooltipConfig config, ItemStack stack, Holder<Enchantment> enchantment, int level) {
-        ItemStack reduced = stack.copy();
+    public static List<Component> getEnchantmentEffectTooltip(EnchantmentModifierDataStack dataStack, EnchantmentTooltipConfig config, ItemStack stack, Holder<Enchantment> enchantment, int level) {
+        var reduced = stack.copy();
         int reducedLevel = config.getLevelForComparison(level);
         var type = ModDataComponents.ENCHANTMENT_BRICKS;
         var component = stack.getOrDefault(type, EnchantmentBrickDataComponent.EMPTY);
         reduced.set(type, component.limitEnchantment(enchantment, reducedLevel));
-        return getEnchantmentComparisonTooltip(config.getReferencedStack(), reduced, stack, -1);
+        var args = dataStack.createMethodArgs(config.getReferencedStack(), reduced, stack, enchantment);
+        return getEnchantmentComparisonTooltip(args, -1);
     }
 
-    public static List<Component> getEnchantmentComparisonTooltip(ItemStack oldStack, ItemStack newStack, int capacity) {
-        return getEnchantmentComparisonTooltip(oldStack, oldStack, newStack, capacity);
+    public static List<Component> getEnchantmentComparisonTooltip(EnchantmentModifierDataStack dataStack, ItemStack oldStack, ItemStack newStack, int capacity) {
+        var args = dataStack.createMethodArgs(oldStack, oldStack, newStack);
+        return getEnchantmentComparisonTooltip(args, capacity);
     }
-    public static List<Component> getEnchantmentComparisonTooltip(ItemStack reference, ItemStack oldStack, ItemStack newStack, int capacity) {
+    public static List<Component> getEnchantmentComparisonTooltip(EnchantmentModifierDataStack.Args dataStack, int capacity) {
         List<Component> tooltip = new ArrayList<>();
         if (capacity != -1) {
             addModifierComponent(tooltip, MAGIC_CAPACITY, capacity, capacity + 1, true);
         }
-        if (reference.isEmpty()) {
-            reference = oldStack;
-        }
-        LocalPlayer player = Minecraft.getInstance().player;
         for (Holder<Attribute> attribute : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ATTRIBUTES) {
-            float baseValue = getBaseValue(player, reference, attribute);
-            addAttributeModifierComponent(tooltip, oldStack, newStack, attribute, baseValue);
+            addAttributeModifierComponent(tooltip, dataStack, attribute);
         }
         for (DataComponentType<?> component : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS) {
-            float baseValue = getBaseValue(oldStack, component);
-            addValueModifierComponent(tooltip, oldStack, newStack, component, baseValue);
+            addValueModifierComponent(tooltip, dataStack, component);
         }
         for (MapCodec<? extends EnchantmentEntityEffect> effectType : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ENTITY_EFFECTS) {
             var interpreter = EnchantmentModifierDisplayDataReloadListener.ENTITY_EFFECT_INTERPRETERS.get(effectType);
             if (interpreter != null) {
-                addEntityModifierComponent(tooltip, reference, oldStack, newStack, effectType);
+                addEntityModifierComponent(tooltip, dataStack, effectType);
             }
         }
         return tooltip;
     }
 
-    public static void addAttributeModifierComponent(Collection<Component> tooltip, ItemStack oldStack, ItemStack newStack, Holder<Attribute> attributeType, float baseValue) {
-        float oldValue = EnchantmentValueHelper.getAttributeValue(oldStack, attributeType, baseValue);
-        float newValue = EnchantmentValueHelper.getAttributeValue(newStack, attributeType, baseValue);
+    public static void addAttributeModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, Holder<Attribute> attribute) {
+        var filter = dataStack.getFilter();
+        var oldStack = dataStack.getOldStack();
+        var newStack = dataStack.getNewStack();
+        float baseValue = dataStack.getBaseValueOrDefault(attribute);
+        float oldValue = EnchantmentAttributeHelper.getAttributeValue(oldStack, filter, attribute, baseValue);
+        float newValue = EnchantmentAttributeHelper.getAttributeValue(newStack, filter, attribute, baseValue);
         if (oldValue != newValue) {
-            String key = createModifierLangKey(attributeType);
+            String key = createModifierLangKey(attribute);
             boolean isComparison = oldValue != 0;
             addModifierComponent(tooltip, key, oldValue, newValue, isComparison);
+            dataStack.setNewBaseValue(attribute, newValue);
         }
     }
 
-    public static void addValueModifierComponent(Collection<Component> tooltip, ItemStack oldStack, ItemStack newStack, DataComponentType<?> componentType, float baseValue) {
-        HolderGetter.Provider lookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
-        float oldValue = EnchantmentInternalsHelper.findComponentValue(lookup, oldStack, new MutableFloat(baseValue), componentType);
-        float newValue = EnchantmentInternalsHelper.findComponentValue(lookup, newStack, new MutableFloat(baseValue), componentType);
+    public static void addValueModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DataComponentType<?> componentType) {
+        var lookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
+        var oldStack = dataStack.getOldStack();
+        var filter = dataStack.getFilter();
+        var newStack = dataStack.getNewStack();
+        float baseValue = dataStack.getBaseValueOrDefault(componentType);
+        float oldValue = EnchantmentValueEffectHelper.findComponentValue(lookup, oldStack, filter, componentType, new MutableFloat(baseValue));
+        float newValue = EnchantmentValueEffectHelper.findComponentValue(lookup, newStack, filter, componentType, new MutableFloat(baseValue));
         if (oldValue != newValue) {
             String key = createModifierLangKey(componentType);
             boolean isComparison = oldValue != 0;
             addModifierComponent(tooltip, key, oldValue, newValue, isComparison);
+            dataStack.setNewBaseValue(componentType, newValue);
         }
     }
 
-    public static void addEntityModifierComponent(Collection<Component> tooltip, ItemStack reference, ItemStack oldStack, ItemStack newStack, MapCodec<? extends EnchantmentEntityEffect> effectType) {
-        Player player = Minecraft.getInstance().player;
-        DisplayedEnchantmentValues oldValues = EnchantmentInternalsHelper.findEntityComponentInterpretation(player, reference, oldStack, effectType);
-        DisplayedEnchantmentValues newValues = EnchantmentInternalsHelper.findEntityComponentInterpretation(player, reference, newStack, effectType);
+    public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, MapCodec<? extends EnchantmentEntityEffect> effectType) {
+        Holder<Enchantment> filter = dataStack.getFilter();
+        DisplayedEnchantmentValues oldValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getOldStack(), filter, effectType);
+        DisplayedEnchantmentValues newValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getNewStack(), filter, effectType);
 
         for (int i = 0; i < newValues.size(); i++) {
             var enchantmentValue = newValues.get(i);
             float oldValue = oldValues.size() > i ? oldValues.get(i).value() : enchantmentValue.baseValue();
             float newValue = enchantmentValue.value();
             if (oldValue != newValue) {
-                String key = createModifierLangKey(enchantmentValue.id());
+                String id = enchantmentValue.id();
+                String key = createModifierLangKey(id);
                 boolean isComparison = oldValue != 0;
                 addModifierComponent(tooltip, key, oldValue, newValue, isComparison);
+                dataStack.setNewBaseValue(id, newValue);
             }
         }
     }

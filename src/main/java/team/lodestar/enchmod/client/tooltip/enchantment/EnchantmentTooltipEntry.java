@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
+import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,9 +59,9 @@ public final class EnchantmentTooltipEntry {
         return enchantmentDescription;
     }
 
-    public List<Component> getEnchantmentModifiers(ItemStack stack) {
+    public List<Component> getEnchantmentModifiers(EnchantmentModifierDataStack dataStack, ItemStack stack) {
         if (enchantmentModifiers == null) {
-            enchantmentModifiers = EnchantmentTooltipHelper.getEnchantmentEffectTooltip(config, stack, enchantment, level);
+            enchantmentModifiers = EnchantmentTooltipHelper.getEnchantmentEffectTooltip(dataStack, config, stack, enchantment, level);
         }
         return enchantmentModifiers;
     }
@@ -79,13 +80,13 @@ public final class EnchantmentTooltipEntry {
         return categories;
     }
 
-    public void addToTooltip(List<Either<Component, ClientTooltipComponent>> tooltip, ItemStack stack) {
+    public void addToTooltip(EnchantmentModifierDataStack dataStack, List<Either<Component, ClientTooltipComponent>> tooltip, ItemStack stack) {
         tooltip.add(Either.right(new EnchantmentTooltipComponent(this)));
         if (config.hasDescription()) {
             tooltip.add(Either.left(getEnchantmentDescription()));
         }
         if (config.hasModifiers()) {
-            var modifiers = getEnchantmentModifiers(stack);
+            var modifiers = getEnchantmentModifiers(dataStack, stack);
             for (Component modifier : modifiers) {
                 tooltip.add(Either.left(modifier));
             }

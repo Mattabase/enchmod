@@ -11,8 +11,8 @@
           "type": "enchmod:apply_suplex",
           "duration": {
             "type": "minecraft:linear",
-            "base": 6.0,
-            "per_level_above_first": 2.0
+            "base": 0.3,
+            "per_level_above_first": 0.1
           },
           "force": {
             "type": "minecraft:linear",

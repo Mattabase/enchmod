@@ -4,11 +4,28 @@
     "translate": "enchantment.enchmod.nailing"
   },
   "effects": {
+    "minecraft:projectile_piercing": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": 1.0
+        }
+      }
+    ],
     "minecraft:projectile_spawned": [
       {
         "effect": {
           "type": "enchmod:create_nailing_arrow",
-          "someValue": 1.0
+          "carryDuration": {
+            "type": "minecraft:linear",
+            "base": 0.6,
+            "per_level_above_first": 0.4
+          },
+          "pinDuration": {
+            "type": "minecraft:linear",
+            "base": 0.4,
+            "per_level_above_first": 0.2
+          }
         }
       }
     ]
@@ -17,7 +34,7 @@
     "base": 20,
     "per_level_above_first": 10
   },
-  "max_level": 1,
+  "max_level": 2,
   "min_cost": {
     "base": 5,
     "per_level_above_first": 10

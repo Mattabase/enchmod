@@ -1,0 +1,133 @@
+package team.lodestar.enchmod.client.renderer;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.Util;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ArrowRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.registry.ModAttachmentTypes;
+
+import java.util.HashMap;
+import java.util.function.Function;
+
+public class CustomArrowRenderer {
+
+    public static final Function<ResourceLocation, ResourceLocation> HEAVY = Util.memoize(r ->
+            EnchMod.path(r.getPath().replace("arrow", "heavy_arrow")));
+    public static final Function<ResourceLocation, ResourceLocation> NAILING = Util.memoize(r ->
+            EnchMod.path(r.getPath().replace("arrow", "nailing_arrow")));
+    public static final Function<ResourceLocation, ResourceLocation> HEAVY_NAILING = Util.memoize(r ->
+            EnchMod.path(r.getPath().replace("arrow", "heavy_nailing_arrow")));
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        ProjectileData data = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        if (!data.isNailing && !data.isHeavy) {
+            return false;
+        }
+
+        ResourceLocation texture = original.getTextureLocation(entity);
+        float arrowLength = 16;
+        float arrowWidth = 5;
+        float fletchingSize = 5;
+        if (data.isHeavy && data.isNailing) {
+            arrowLength = 22;
+            arrowWidth = 6;
+            fletchingSize = 7;
+            texture = HEAVY_NAILING.apply(texture);
+        }
+        else if (data.isHeavy) {
+            arrowLength = 18;
+            arrowWidth = 6;
+            fletchingSize = 6;
+            texture = HEAVY.apply(texture);
+        }
+        else if (data.isNailing) {
+            arrowLength = 19;
+            texture = NAILING.apply(texture);
+        }
+        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
+        renderArrow(entity, poseStack, vertexConsumer, packedLight, partialTicks, arrowLength, arrowWidth, fletchingSize);
+        return true;
+    }
+
+    @SuppressWarnings("SuspiciousNameCombination")
+    private static void renderArrow(AbstractArrow entity, PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, float partialTicks,
+                                    float arrowLength, float arrowWidth, float fletchingSize) {
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
+        float f9 = (float)entity.shakeTime - partialTicks;
+        if (f9 > 0.0F) {
+            float f10 = -Mth.sin(f9 * 3.0F) * f9;
+            poseStack.mulPose(Axis.ZP.rotationDegrees(f10));
+        }
+
+        poseStack.mulPose(Axis.XP.rotationDegrees(45.0F));
+        poseStack.scale(0.05625F, 0.05625F, 0.05625F);
+        poseStack.translate(-4.0F, 0.0F, 0.0F);
+        PoseStack.Pose pose = poseStack.last();
+
+        int textureSize = 64;
+        float arrowLeft = 0.0F;
+        float arrowRight = arrowLength / textureSize;
+        float arrowTop = 0.0F;
+        float arrowBottom = arrowWidth / textureSize;
+
+        float fletchingLeft = 0.0F;
+        float fletchingRight = fletchingSize / textureSize;
+        float fletchingTop = arrowWidth / textureSize;
+        float fletchingBottom = fletchingTop + fletchingRight;
+
+        float halfLength = arrowLength/2;
+        float halfWidth = arrowWidth/2;
+        float halfSize = fletchingSize/2;
+        float fletchingOffset = -halfLength+1;
+        vertex(pose, vertexConsumer, fletchingOffset, -halfSize, -halfSize, fletchingLeft, fletchingTop, -1, 0, 0, packedLight);
+        vertex(pose, vertexConsumer, fletchingOffset, -halfSize, halfSize, fletchingRight, fletchingTop, -1, 0, 0, packedLight);
+        vertex(pose, vertexConsumer, fletchingOffset, halfSize, halfSize, fletchingRight, fletchingBottom, -1, 0, 0, packedLight);
+        vertex(pose, vertexConsumer, fletchingOffset, halfSize, -halfSize, fletchingLeft, fletchingBottom, -1, 0, 0, packedLight);
+        vertex(pose, vertexConsumer, fletchingOffset, halfSize, -halfSize, fletchingLeft, fletchingTop, 1, 0, 0, packedLight);
+        vertex(pose, vertexConsumer, fletchingOffset, halfSize, halfSize, fletchingRight, fletchingTop, 1, 0, 0, packedLight);
+        vertex(pose, vertexConsumer, fletchingOffset, -halfSize, halfSize, fletchingRight, fletchingBottom, 1, 0, 0, packedLight);
+        vertex(pose, vertexConsumer, fletchingOffset, -halfSize, -halfSize, fletchingLeft, fletchingBottom, 1, 0, 0, packedLight);
+
+        for (int j = 0; j < 4; j++) {
+            poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+            vertex(pose, vertexConsumer, -halfLength, -halfWidth, 0, arrowLeft, arrowTop, 0, 1, 0, packedLight);
+            vertex(pose, vertexConsumer, halfLength, -halfWidth, 0, arrowRight, arrowTop, 0, 1, 0, packedLight);
+            vertex(pose, vertexConsumer, halfLength, halfWidth, 0, arrowRight, arrowBottom, 0, 1, 0, packedLight);
+            vertex(pose, vertexConsumer, -halfLength, halfWidth, 0, arrowLeft, arrowBottom, 0, 1, 0, packedLight);
+        }
+        poseStack.popPose();
+    }
+
+    private static void vertex(
+            PoseStack.Pose pose,
+            VertexConsumer consumer,
+            float x,
+            float y,
+            float z,
+            float u,
+            float v,
+            int normalX,
+            int normalY,
+            int normalZ,
+            int packedLight
+    ) {
+        consumer.addVertex(pose, x, y, z)
+                .setColor(-1)
+                .setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(packedLight)
+                .setNormal(pose, (float) normalX, (float) normalZ, (float) normalY);
+    }
+}

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueHelper;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentAttributeHelper;
 
 import java.util.Optional;
 
@@ -21,9 +21,9 @@ public record LevelBasedValueReader(String id, OperationType type, float base, O
             Attribute.CODEC.optionalFieldOf("base_attribute").forGetter(LevelBasedValueReader::baseAttribute)
     ).apply(instance, LevelBasedValueReader::new));
 
-    public DisplayedEnchantmentValue process(Player player, ItemStack stack, Holder<Enchantment> enchantment, LevelBasedValue value, int enchantmentLevel) {
-        float baseValue = baseAttribute.map(a -> EnchantmentValueHelper.getBaseValue(player, stack, a)).orElse(base);
-        float startingValue = enchantmentLevel == 1 ? 0 : baseValue;
+    public DisplayedEnchantmentValue process(EnchantmentModifierDataStack.Args dataStack, Holder<Enchantment> enchantment, LevelBasedValue value, int enchantmentLevel) {
+        float baseValue = dataStack.getBaseValueOrDefault(this);
+        float startingValue = baseValue;
         return new DisplayedEnchantmentValue(enchantment, id, startingValue, type.apply(baseValue, value.calculate(enchantmentLevel)));
     }
 

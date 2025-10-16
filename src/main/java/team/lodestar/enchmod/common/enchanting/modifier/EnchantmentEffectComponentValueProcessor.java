@@ -32,13 +32,13 @@ public record EnchantmentEffectComponentValueProcessor(MapCodec<? extends Enchan
             ArbitraryEnchantmentValueCondenser.CODEC.listOf().optionalFieldOf("value_condensers", Collections.emptyList()).forGetter(EnchantmentEffectComponentValueProcessor::condensers)
     ).apply(instance, EnchantmentEffectComponentValueProcessor::new));
 
-    public Optional<DisplayedEnchantmentValues> getModifiers(Player player, ItemStack stack, Holder<Enchantment> enchantment, List<LevelBasedValue> values, int enchantmentLevel) {
+    public Optional<DisplayedEnchantmentValues> getModifiers(EnchantmentModifierDataStack.Args dataStack, Holder<Enchantment> enchantment, List<LevelBasedValue> values, int enchantmentLevel) {
         ArrayList<DisplayedEnchantmentValue> displayedValues = new ArrayList<>();
         int size = Math.min(values.size(), valueReaders.size());
         for (int i = 0; i < size; i++) {
             var value = values.get(i);
             var interpreter = valueReaders.get(i);
-            displayedValues.add(interpreter.process(player, stack, enchantment, value, enchantmentLevel));
+            displayedValues.add(interpreter.process(dataStack, enchantment, value, enchantmentLevel));
         }
         if (!condensers().isEmpty()) {
             var condensed = new ArrayList<DisplayedEnchantmentValue>();

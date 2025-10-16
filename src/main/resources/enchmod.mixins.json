@@ -21,6 +21,7 @@
     "client.ClientHooksMixin"
   ],
   "client": [
+    "client.ArrowRendererMixin",
     "client.ItemEntityRendererMixin"
   ]
 }

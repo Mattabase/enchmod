@@ -20,12 +20,15 @@ public class ProjectileData {
             ProjectileDataType.CODEC.fieldOf("growthDamageGain").forGetter(c -> c.growthDamageGain),
             ProjectileDataType.CODEC.fieldOf("growthInterval").forGetter(c -> c.growthInterval),
             ProjectileDataType.CODEC.fieldOf("growthLimit").forGetter(c -> c.growthLimit),
-            ProjectileDataType.CODEC.fieldOf("max_ricochet").forGetter(c -> c.ricochetLimit),
+            ProjectileDataType.CODEC.fieldOf("ricochetDamageGain").forGetter(c -> c.ricochetDamageGain),
+            ProjectileDataType.CODEC.fieldOf("ricochetLimit").forGetter(c -> c.ricochetLimit),
+            ProjectileDataType.CODEC.fieldOf("nailingCarryDuration").forGetter(c -> c.nailingCarryDuration),
+            ProjectileDataType.CODEC.fieldOf("nailingPinDuration").forGetter(c -> c.nailingPinDuration),
+            Codec.DOUBLE.fieldOf("growthDistance").forGetter(c -> c.growthDistance),
+            Codec.INT.fieldOf("growthCounter").forGetter(c -> c.growthCounter),
             Codec.INT.fieldOf("ricochet_counter").forGetter(c -> c.ricochetCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
-            Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
-            Codec.DOUBLE.fieldOf("growthDistance").forGetter(c -> c.growthDistance),
-            Codec.INT.fieldOf("growthCounter").forGetter(c -> c.growthCounter)
+            Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing)
     ).apply(obj, ProjectileData::new));
 
     public static final StreamCodec<ByteBuf, ProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -39,7 +42,11 @@ public class ProjectileData {
     public ProjectileDataType ricochetDamageGain = new ProjectileDataType("ricochetDamageGain", 0.0f);
     public ProjectileDataType ricochetLimit = new ProjectileDataType("ricochetLimit", 0.0f);
 
-    private final List<ProjectileDataType> dataTypes = List.of(gravity, growthDamageGain, growthLimit, growthInterval, ricochetDamageGain, ricochetLimit);
+    public ProjectileDataType nailingCarryDuration = new ProjectileDataType("nailingCarryDuration", 0.0f);
+    public ProjectileDataType nailingPinDuration = new ProjectileDataType("nailingPinDuration", 0.0f);
+
+
+    private final List<ProjectileDataType> dataTypes;
     public int ricochetCounter;
 
     public double growthDistance;
@@ -49,20 +56,34 @@ public class ProjectileData {
     public boolean isNailing;
     public boolean isDirty;
 
-    public ProjectileData() {}
+    public ProjectileData() {
+        dataTypes = List.of(gravity, growthDamageGain, growthInterval, growthLimit, ricochetDamageGain, ricochetLimit, nailingCarryDuration, nailingPinDuration);
+    }
 
-    public ProjectileData(ProjectileDataType gravity, ProjectileDataType growthDamageGain, ProjectileDataType growthInterval, ProjectileDataType growthLimit, ProjectileDataType ricochetLimit,
-                          int ricochetCounter, boolean isHeavy, boolean isNailing, double growthDistance, int growthCounter) {
+    public ProjectileData(ProjectileDataType gravity,
+                          ProjectileDataType growthDamageGain, ProjectileDataType growthInterval, ProjectileDataType growthLimit,
+                          ProjectileDataType ricochetDamageGain, ProjectileDataType ricochetLimit,
+                          ProjectileDataType nailingCarryDuration, ProjectileDataType nailingPinDuration,
+                          double growthDistance, int growthCounter, int ricochetCounter, boolean isHeavy, boolean isNailing) {
         this.gravity = gravity;
         this.growthDamageGain = growthDamageGain;
         this.growthInterval = growthInterval;
         this.growthLimit = growthLimit;
+        this.ricochetDamageGain = ricochetDamageGain;
         this.ricochetLimit = ricochetLimit;
+        this.nailingCarryDuration = nailingCarryDuration;
+        this.nailingPinDuration = nailingPinDuration;
         this.ricochetCounter = ricochetCounter;
         this.isHeavy = isHeavy;
         this.isNailing = isNailing;
         this.growthDistance = growthDistance;
         this.growthCounter = growthCounter;
+        dataTypes = List.of(gravity, growthDamageGain, growthInterval, growthLimit, ricochetDamageGain, ricochetLimit, nailingCarryDuration, nailingPinDuration);
+    }
+
+    public void increaseGrowthCounter() {
+        growthCounter++;
+        markDirty();
     }
 
     public boolean canRicochet() {
@@ -73,18 +94,8 @@ public class ProjectileData {
         return (float) ricochetCounter / ricochetLimit.getValue();
     }
 
-    public void addMaxRicochet(int maxRicochet) {
-        this.ricochetLimit.setValue(this.ricochetLimit.getValue() + maxRicochet);
-        markDirty();
-    }
-
     public void incrementRicochetCounter() {
         ricochetCounter++;
-        markDirty();
-    }
-
-    public void increaseGrowthCounter() {
-        growthCounter++;
         markDirty();
     }
 
@@ -121,8 +132,8 @@ public class ProjectileData {
                 }
             }
         }
-        ricochetCounter = payloadData.ricochetCounter();
         growthCounter = payloadData.growthCounter();
+        ricochetCounter = payloadData.ricochetCounter();
         isHeavy = payloadData.isHeavy();
         isNailing = payloadData.isNailing();
         isDirty = false;

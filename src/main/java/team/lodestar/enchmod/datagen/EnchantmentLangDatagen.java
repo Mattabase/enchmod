@@ -224,6 +224,9 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addEnchantmentKeys("ricochet", "Ricochet",
                 "Fired arrows from bows and crossbows bounce.",
                 "Empowering bounces!");
+        addEnchantmentKeys("heavy_shot", "Heavy Shot",
+                "Fired arrows are significantly heavier and deal more damage. Reduces bow draw speed",
+                "Greater Weight, Greater Damage");
         addEnchantmentKeys("eagles_eye", "Eagle's Eye",
                 "Fired arrows have less gravity.",
                 "Your arrows feel lighter.");
