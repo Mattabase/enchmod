@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.ProjectileData;
-import team.lodestar.enchmod.common.network.effects.GrowthWaveParticleEffect;
+import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 
@@ -16,7 +16,7 @@ import java.awt.*;
 
 public class GrowthHandler {
 
-    public static final Color GROWTH_COLOR = new Color(0, 167, 109);
+    public static final Color GROWTH_COLOR = new Color(0, 186, 2);
 
     public static void countGrowth(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof AbstractArrow arrow)) return;
@@ -42,8 +42,8 @@ public class GrowthHandler {
                 level.playSound(null, arrow, SoundEvents.ENDER_EYE_DEATH, arrow.getSoundSource(),
                         2.0f, pitch);
                 Color color = InfinityHandler.isInfinityArrow(arrow) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
-                ModParticleEffectTypes.GROWTH_WAVE.createEffect(arrow.position())
-                        .customData(new GrowthWaveParticleEffect.GrowthWaveBounceParticleEffectData(arrow.getDeltaMovement()))
+                ModParticleEffectTypes.GROWTH.createEffect(arrow.position())
+                        .customData(new GrowthParticleEffect.GrowthParticleEffectData(arrow.getDeltaMovement()))
                         .color(color)
                         .spawn(level);
                 data.increaseGrowthCounter();
