@@ -60,6 +60,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
     public static final ResourceKey<Enchantment> HEAVY_SHOT = keyOf("heavy_shot");
     public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
+    public static final ResourceKey<Enchantment> BOMB_ARROWS = keyOf("bomb_arrows");
+    public static final ResourceKey<Enchantment> BUBBLE_ARROWS = keyOf("bubble_arrows");
     public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
 
     static ResourceKey<Enchantment> keyOf(String id) {

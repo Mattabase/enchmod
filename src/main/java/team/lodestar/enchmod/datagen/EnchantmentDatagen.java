@@ -338,14 +338,14 @@ public class EnchantmentDatagen {
                     new CreateGrowthArrowEffect(
                             LevelBasedValue.perLevel(2f, 1f),
                             LevelBasedValue.perLevel(5F),
-                            LevelBasedValue.perLevel(15f, -3f))
+                            LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
             );
         });
         //Nailing
         register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.6f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
+                    new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.8f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_PIERCING,

@@ -7,7 +7,7 @@ import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.entity.*;
 
 public class InfinityArrowRenderer extends ArrowRenderer<InfinityArrow> {
-    public static final ResourceLocation INFINITY_ARROW_LOCATION = EnchMod.path("textures/entity/infinity_arrow.png");
+    public static final ResourceLocation INFINITY_ARROW_LOCATION = EnchMod.path("textures/entity/projectiles/infinity_arrow.png");
 
     public InfinityArrowRenderer(EntityRendererProvider.Context context) {
         super(context);

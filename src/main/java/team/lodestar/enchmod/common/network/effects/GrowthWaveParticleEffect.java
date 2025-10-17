@@ -47,7 +47,7 @@ public class GrowthWaveParticleEffect extends NetworkedParticleEffectType<Growth
         Vec3 velocity = extraData.velocity();
         Vec3 offset = new Vec3(velocity.x(), velocity.y(), velocity.z());
         Vec3 pos = positionData.getAsVector();
-        WorldParticleBuilder.create(ModParticleTypes.RICOCHET)
+        WorldParticleBuilder.create(ModParticleTypes.GROWTH)
                 .setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
                 .setColorData(colorData.getColor())
                 .setLifetime(10)

@@ -27,7 +27,6 @@ public record CreateGrowthArrowEffect(LevelBasedValue damageGain, LevelBasedValu
             projectileData.growthDamageGain.setValue(damageGain.calculate(enchantmentLevel));
             projectileData.growthGainLimit.setValue(gainLimit.calculate(enchantmentLevel));
             projectileData.growthGainInterval.setValue(gainInterval.calculate(enchantmentLevel));
-            projectileData.setHeavy();
         }
     }
 

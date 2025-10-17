@@ -41,11 +41,10 @@ public class SyncProjectileData extends OneSidedPayloadData {
         SyncProjectilePayloadData.STREAM_CODEC.encode(buf, data);
     }
 
-    public record SyncProjectilePayloadData(List<ProjectileDataType> data, int ricochetCounter, int growthCounter, boolean isHeavy, boolean isNailing) {
+    public record SyncProjectilePayloadData(List<ProjectileDataType> data, int ricochetCounter, boolean isHeavy, boolean isNailing) {
         public static final Codec<SyncProjectilePayloadData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 ProjectileDataType.LIST_CODEC.fieldOf("data").forGetter(SyncProjectilePayloadData::data),
                 Codec.INT.fieldOf("ricochetCounter").forGetter(SyncProjectilePayloadData::ricochetCounter),
-                Codec.INT.fieldOf("growthCounter").forGetter(SyncProjectilePayloadData::growthCounter),
                 Codec.BOOL.fieldOf("isHeavy").forGetter(SyncProjectilePayloadData::isHeavy),
                 Codec.BOOL.fieldOf("isNailing").forGetter(SyncProjectilePayloadData::isNailing)
         ).apply(instance, SyncProjectilePayloadData::new));

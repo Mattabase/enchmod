@@ -185,15 +185,12 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             getLapisSlot().remove(1);
         }
         playSound(ModSoundEvents.ENCHANTMENT_TABLE_REROLL);
-        RegistryAccess registryAccess = player.registryAccess();
         List<Optional<EnchantmentBrick>> rowBricks = new ArrayList<>();
         for (int i = 0; i < BRICK_SLOTS; i++) {
             rowBricks.add(Optional.empty());
         }
 
-        List<EnchantmentBrick> rollResult = access.evaluate(
-                        (level, pos) -> EnchantRollProvider.rollRandomBricks(level, pos, getEnchantItemSlot().getItem(), registryAccess))
-                .orElseThrow();
+        List<EnchantmentBrick> rollResult = access.evaluate((level, pos) -> EnchantRollProvider.rollRandomBricks(level, this)).orElseThrow();
 
 
         while (!rollResult.isEmpty()) {

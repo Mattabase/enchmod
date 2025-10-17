@@ -58,7 +58,7 @@ public class RicochetHandler {
                 if (level instanceof ServerLevel serverLevel) {
                     serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(),
                             1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + projectileData.getRicochetFactor());
-                    Color color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
+                    var color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(newPos)
                             .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
                             .color(color)
