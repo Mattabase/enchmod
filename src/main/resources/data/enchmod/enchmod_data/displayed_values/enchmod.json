@@ -77,6 +77,11 @@
           "id" : "enchmod:bubble_damage",
           "type" : "add",
           "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_lifetime",
+          "type" : "add",
+          "base" : 0
         }
       ]
     },

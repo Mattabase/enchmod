@@ -175,6 +175,8 @@
   "enchmod.container.enchant.modifier.enchmod:bubble_count.comparison": "Bubble Count: %1$s >> %2$s",
   "enchmod.container.enchant.modifier.enchmod:bubble_damage": "Bubble Damage: %2$s",
   "enchmod.container.enchant.modifier.enchmod:bubble_damage.comparison": "Bubble Damage: %1$s >> %2$s",
+  "enchmod.container.enchant.modifier.enchmod:bubble_lifespan": "Bubble Lifespan: %2$s",
+  "enchmod.container.enchant.modifier.enchmod:bubble_lifespan.comparison": "Bubble Lifespan: %1$s >> %2$s",
   "enchmod.container.enchant.modifier.enchmod:carry_duration": "Carry Duration: %2$s",
   "enchmod.container.enchant.modifier.enchmod:carry_duration.comparison": "Carry Duration: %1$s >> %2$s",
   "enchmod.container.enchant.modifier.enchmod:detection_radius": "Detection Radius: %2$s",

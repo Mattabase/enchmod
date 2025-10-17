@@ -12,11 +12,12 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record CreateBubbleArrowEffect(LevelBasedValue bubbleCount, LevelBasedValue bubbleDamage) implements EnchantmentEntityEffect {
+public record CreateBubbleArrowEffect(LevelBasedValue bubbleCount, LevelBasedValue bubbleDamage, LevelBasedValue bubbleLifetime) implements EnchantmentEntityEffect {
 
     public static final MapCodec<CreateBubbleArrowEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             LevelBasedValue.CODEC.fieldOf("bubbleCount").forGetter(CreateBubbleArrowEffect::bubbleCount),
-            LevelBasedValue.CODEC.fieldOf("bubbleDamage").forGetter(CreateBubbleArrowEffect::bubbleDamage)
+            LevelBasedValue.CODEC.fieldOf("bubbleDamage").forGetter(CreateBubbleArrowEffect::bubbleDamage),
+            LevelBasedValue.CODEC.fieldOf("bubbleLifetime").forGetter(CreateBubbleArrowEffect::bubbleLifetime)
     ).apply(obj, CreateBubbleArrowEffect::new));
 
     @Override
@@ -25,6 +26,7 @@ public record CreateBubbleArrowEffect(LevelBasedValue bubbleCount, LevelBasedVal
             ArrowProjectileData arrowData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
             arrowData.bubbleCount.setValue(bubbleCount.calculate(enchantmentLevel));
             arrowData.bubbleDamage.setValue(bubbleDamage.calculate(enchantmentLevel));
+            arrowData.bubbleLifetime.setValue(bubbleLifetime.calculate(enchantmentLevel));
             arrowData.setBubble();
         }
     }

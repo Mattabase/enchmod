@@ -395,7 +395,7 @@ public class EnchantmentDatagen {
         register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2, 1), LevelBasedValue.constant(2.0f))
+                    new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2, 1), LevelBasedValue.constant(2.0f), LevelBasedValue.perLevel(10f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,

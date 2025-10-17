@@ -108,6 +108,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:growth_interval", "Gain Interval");
         addModifierKey("enchmod:bubble_count", "Bubble Count");
         addModifierKey("enchmod:bubble_damage", "Bubble Damage");
+        addModifierKey("enchmod:bubble_lifespan", "Bubble Lifespan");
         addModifierKey("enchmod:carry_duration", "Carry Duration");
         addModifierKey("enchmod:pin_duration", "Pin Duration");
         addModifierKey("enchmod:stun_duration", "Stun Duration");

@@ -226,7 +226,7 @@ public class SoftAndWetBubble extends Entity {
                 return null;
             }
         }
-        if (level.getGameTime() % 4L == 0) {
+        if ((level.getGameTime() + hashCode() % 400) % 24L == 0) {
             var aabb = getBoundingBox().inflate(20);
             List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, aabb,
                     target -> isValidTarget(level, target, owner));

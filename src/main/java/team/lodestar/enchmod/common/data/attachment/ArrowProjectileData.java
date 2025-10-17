@@ -45,6 +45,7 @@ public class ArrowProjectileData extends AbstractProjectileData{
 
     public ProjectileDataType bubbleCount = addDataType("bubbleCount", 0.0f);
     public ProjectileDataType bubbleDamage = addDataType("bubbleDamage", 0.0f);
+    public ProjectileDataType bubbleLifetime = addDataType("bubbleLifetime", 0.0f);
 
     public ProjectileDataType bombCountdown = addDataType("bombCountdown", 0.0f);
     public ProjectileDataType bombDamage = addDataType("bombDamage", 0.0f);
