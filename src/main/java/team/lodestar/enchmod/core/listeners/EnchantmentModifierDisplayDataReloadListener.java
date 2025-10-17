@@ -34,7 +34,7 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
     private static final Gson GSON = new GsonBuilder().create();
 
     public EnchantmentModifierDisplayDataReloadListener() {
-        super(GSON, "enchmod_data/displayed_values");
+        super(GSON, "enchmod_data/value_display");
     }
 
     public static String createModifierLangKey(Holder<Attribute> attribute) {

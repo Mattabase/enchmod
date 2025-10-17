@@ -43,9 +43,8 @@ public abstract class ItemStackMixin {
      */
     @Overwrite
     public void enchant(Holder<Enchantment> enchantment, int level) {
-        var component = getComponents().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
-        component = component.forceAddBrick(EnchantmentBrick.getEnchantmentBrick(enchantment), level);
-        set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+        ItemStack stack = (ItemStack) ((Object)this);
+        EnchantmentBrickDataComponent.redirectEnchanting(stack, enchantment, level);
     }
 
     /**

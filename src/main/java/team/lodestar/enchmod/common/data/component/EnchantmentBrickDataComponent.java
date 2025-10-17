@@ -9,7 +9,9 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
+import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
 import java.util.function.*;
@@ -28,6 +30,14 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
 
     public EnchantmentBrickDataComponent() {
         this(StoredEnchantmentBelt.EMPTY, StoredEnchantmentBelt.EMPTY, Collections.emptyList());
+    }
+
+    public static void redirectEnchanting(ItemStack stack, Holder<Enchantment> enchantment, int enchantmentLevel) {
+        Optional<Holder<Enchantment>> conversion = EnchantmentConversion.tryFindAppropriateEnchantment(stack, enchantment);
+        var appliedEnchantment = conversion.orElse(enchantment);
+        var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
+        component = component.forceAddBrick(EnchantmentBrick.getEnchantmentBrick(appliedEnchantment), enchantmentLevel);
+        stack.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
     }
 
     public ItemEnchantments asItemEnchantments() {

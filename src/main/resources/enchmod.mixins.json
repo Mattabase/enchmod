@@ -18,10 +18,11 @@
     "ProjectileWeaponItemMixin",
     "ServerEntityMixin",
     "ServerPlayerMixin",
-    "client.ClientHooksMixin"
+    "server.EnchantCommandMixin"
   ],
   "client": [
     "client.ArrowRendererMixin",
+    "client.ClientHooksMixin",
     "client.ItemEntityRendererMixin"
   ]
 }

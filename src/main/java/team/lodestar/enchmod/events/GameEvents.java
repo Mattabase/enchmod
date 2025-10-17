@@ -17,10 +17,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
-import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
-import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
-import team.lodestar.enchmod.core.listeners.EnchantmentCategoryDataReloadListener;
-import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
+import team.lodestar.enchmod.core.listeners.*;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
 public class GameEvents {
@@ -32,10 +29,11 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void registerListeners(AddReloadListenerEvent event) {
-        EnchantmentModifierDisplayDataReloadListener.register(event);
-        EnchantmentCategoryDataReloadListener.register(event);
-        EnchantmentBrickDataReloadListener.register(event);
         EnchantmentBoonDataReloadListener.register(event);
+        EnchantmentBrickDataReloadListener.register(event);
+        EnchantmentCategoryDataReloadListener.register(event);
+        EnchantmentConversionDataReloadListener.register(event);
+        EnchantmentModifierDisplayDataReloadListener.register(event);
     }
 
     @SubscribeEvent
@@ -54,7 +52,7 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void counterHit(LivingShieldBlockEvent event) {
+    public static void shieldBlock(LivingShieldBlockEvent event) {
         EnchantmentComponentHandler.handleShieldBlock(event);
     }
 
