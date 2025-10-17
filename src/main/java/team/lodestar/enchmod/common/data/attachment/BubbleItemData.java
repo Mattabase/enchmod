@@ -15,7 +15,7 @@ public class BubbleItemData {
             Codec.BOOL.fieldOf("isBubbled").forGetter(c -> c.isBubbled),
             Codec.INT.fieldOf("duration").forGetter(c -> c.age),
             Codec.INT.fieldOf("lifetime").forGetter(c -> c.lifetime),
-            Codec.FLOAT.fieldOf("velocity").forGetter(c -> c.velocity),
+            Codec.FLOAT.fieldOf("direction").forGetter(c -> c.velocity),
             UUIDUtil.CODEC.optionalFieldOf("owner").forGetter(c -> Optional.ofNullable(c.owner))
     ).apply(obj, BubbleItemData::new));
 

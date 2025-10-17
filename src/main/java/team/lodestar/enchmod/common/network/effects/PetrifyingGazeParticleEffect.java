@@ -1,11 +1,10 @@
-package team.lodestar.enchmod.common.network.effects.pulse;
+package team.lodestar.enchmod.common.network.effects;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -17,18 +16,17 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectP
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectType;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
-import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
 
 import java.util.Optional;
-import java.util.function.Consumer;
 
-public class PulseParticleEffect extends NetworkedParticleEffectType<PulseParticleEffect.PulseParticleEffectData> {
+public class PetrifyingGazeParticleEffect extends NetworkedParticleEffectType<PetrifyingGazeParticleEffect.PulseParticleEffectData> {
 
     public record PulseParticleEffectData(Vec3 velocity, float alpha, float scale, int lifetime) implements NetworkedParticleEffectExtraData {
         public static final Codec<PulseParticleEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Vec3.CODEC.fieldOf("velocity").forGetter(PulseParticleEffectData::velocity),
+                Vec3.CODEC.fieldOf("direction").forGetter(PulseParticleEffectData::velocity),
                 Codec.FLOAT.fieldOf("alpha").forGetter(PulseParticleEffectData::alpha),
                 Codec.FLOAT.fieldOf("scale").forGetter(PulseParticleEffectData::scale),
                 Codec.INT.fieldOf("lifetime").forGetter(PulseParticleEffectData::lifetime)
@@ -36,8 +34,8 @@ public class PulseParticleEffect extends NetworkedParticleEffectType<PulsePartic
 
         public static final StreamCodec<ByteBuf, PulseParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
     }
-
-    public PulseParticleEffect(String id) {
+    
+    public PetrifyingGazeParticleEffect(String id) {
         super(id);
     }
 
@@ -45,34 +43,31 @@ public class PulseParticleEffect extends NetworkedParticleEffectType<PulsePartic
     public Optional<StreamCodec<ByteBuf, ? extends NetworkedParticleEffectExtraData>> getExtraCodec() {
         return Optional.of(PulseParticleEffectData.STREAM_CODEC);
     }
-
+    
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, PulseParticleEffectData extraData) {
-        float alpha = extraData.alpha();
-        var scaleData = GenericParticleData.create(extraData.scale).build();
-        var transparencyData = GenericParticleData.create(alpha, alpha * 0.75f).setEasing(Easing.QUAD_IN).build();
-        spawnPulse(level, positionData, colorData, scaleData, transparencyData, extraData.velocity(), Mth.floor(extraData.lifetime));
-    }
-
-    public static void spawnPulse(Level level, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, GenericParticleData scaleData, GenericParticleData transparencyData, Vec3 velocity, int lifetime) {
-        spawnPulse(level, ModParticleTypes.RECOIL.get(), positionData, colorData, scaleData, transparencyData, velocity, lifetime, b -> {
-        });
-    }
-
-    public static void spawnPulse(Level level, LodestoneWorldParticleType particleType, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, GenericParticleData scaleData, GenericParticleData transparencyData, Vec3 velocity, int lifetime, Consumer<WorldParticleBuilder> modifier) {
-        var direction = velocity.normalize();
-        var pos = positionData.getAsVector().subtract(velocity);
-        WorldParticleBuilder.create(particleType)
-                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
-                .setBehavior(DirectionalParticleBehavior.directional(direction))
-                .setTransparencyData(transparencyData)
-                .setColorData(colorData.getColor())
-                .setLifetime(lifetime)
-                .setScaleData(scaleData)
-                .setMotion(velocity)
-                .enableForcedSpawn()
-                .enableNoClip()
-                .act(modifier)
-                .spawn(level, pos.x(), pos.y(), pos.z());
+        var transparencyData = GenericParticleData.create(extraData.alpha(), 0.25f * extraData.alpha()).setEasing(Easing.QUAD_IN).build();
+        for (int i = 0; i < 4; i++) {
+            var scaleData = GenericParticleData.create(extraData.scale() * (1f + i * 0.2f)).build();
+            int lifetime = extraData.lifetime() + i * 2;
+            int lifeDelay = i * 6;
+            var velocity = extraData.velocity().scale((i+1) * 0.5f);
+            var spin = SpinParticleData.create(0).randomSpinOffset(random);
+            var direction = velocity.normalize();
+            var pos = positionData.getAsVector().subtract(velocity);
+            WorldParticleBuilder.create(ModParticleTypes.PETRIFYING_GAZE.get())
+                    .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
+                    .setBehavior(DirectionalParticleBehavior.directional(direction))
+                    .setTransparencyData(transparencyData)
+                    .setColorData(colorData.getColor())
+                    .setLifeDelay(lifeDelay)
+                    .setScaleData(scaleData)
+                    .setLifetime(lifetime)
+                    .setMotion(velocity)
+                    .enableForcedSpawn()
+                    .setSpinData(spin)
+                    .enableNoClip()
+                    .spawn(level, pos.x(), pos.y(), pos.z());
+        }
     }
 }

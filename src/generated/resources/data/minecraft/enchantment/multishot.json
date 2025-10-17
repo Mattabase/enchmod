@@ -4,6 +4,14 @@
     "translate": "enchantment.minecraft.multishot"
   },
   "effects": {
+    "minecraft:crossbow_charge_time": {
+      "type": "minecraft:add",
+      "value": {
+        "type": "minecraft:linear",
+        "base": 0.1,
+        "per_level_above_first": 0.1
+      }
+    },
     "minecraft:projectile_count": [
       {
         "effect": {

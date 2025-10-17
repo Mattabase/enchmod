@@ -21,8 +21,8 @@ public record CreateNailingArrowEffect(LevelBasedValue carryDuration, LevelBased
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
-            ProjectileData projectileData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-            projectileData.setNailing();
+            ArrowProjectileData arrowData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            arrowData.setNailing();
         }
     }
 

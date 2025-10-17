@@ -14,20 +14,17 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectC
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectType;
-import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
-import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
-import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 
 import java.util.Optional;
 
 public class GrowthParticleEffect extends NetworkedParticleEffectType<GrowthParticleEffect.GrowthParticleEffectData> {
 
-    public record GrowthParticleEffectData(Vec3 velocity) implements NetworkedParticleEffectExtraData {
+    public record GrowthParticleEffectData(Vec3 direction) implements NetworkedParticleEffectExtraData {
         public static final Codec<GrowthParticleEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Vec3.CODEC.fieldOf("velocity").forGetter(GrowthParticleEffectData::velocity)
+                Vec3.CODEC.fieldOf("direction").forGetter(GrowthParticleEffectData::direction)
         ).apply(instance, GrowthParticleEffectData::new));
 
         public static final StreamCodec<ByteBuf, GrowthParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -44,19 +41,15 @@ public class GrowthParticleEffect extends NetworkedParticleEffectType<GrowthPart
 
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, GrowthParticleEffectData extraData) {
-        Vec3 velocity = extraData.velocity();
-        Vec3 offset = new Vec3(velocity.x(), velocity.y(), velocity.z());
         Vec3 pos = positionData.getAsVector();
         WorldParticleBuilder.create(ModParticleTypes.GROWTH)
-                .setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
+                .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.SINE_IN).build())
+                .setBehavior(DirectionalParticleBehavior.directional(extraData.direction()))
+                .setScaleData(GenericParticleData.create(0.25f).build())
                 .setColorData(colorData.getColor())
+                .enableForcedSpawn()
                 .setLifetime(10)
                 .enableNoClip()
-                .enableForcedSpawn()
-                .setScaleData(GenericParticleData.create(0.25f).build())
-                .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.SINE_IN).build())
-                .setBehavior(DirectionalParticleBehavior.directional(offset))
-                .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .spawn(level, pos.x(), pos.y(), pos.z());
     }
 }

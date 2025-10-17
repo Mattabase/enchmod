@@ -115,6 +115,7 @@ public class EnchantmentTooltipHelper {
         var args = dataStack.createMethodArgs(oldStack, oldStack, newStack);
         return getEnchantmentComparisonTooltip(args, capacity);
     }
+
     public static List<Component> getEnchantmentComparisonTooltip(EnchantmentModifierDataStack.Args dataStack, int capacity) {
         List<Component> tooltip = new ArrayList<>();
         if (capacity != -1) {

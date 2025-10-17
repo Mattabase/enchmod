@@ -12,11 +12,10 @@ import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
 import team.lodestar.enchmod.common.network.payloads.SyncProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class ProjectileData {
-    public static final Codec<ProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
+public class ArrowProjectileData extends AbstractProjectileData{
+    public static final Codec<ArrowProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             ProjectileDataType.CODEC.listOf().fieldOf("data").forGetter(c -> c.dataTypes),
             Codec.INT.fieldOf("ricochetCounter").forGetter(c -> c.ricochetCounter),
             Codec.DOUBLE.fieldOf("growthDistance").forGetter(c -> c.growthDistance),
@@ -28,11 +27,9 @@ public class ProjectileData {
             Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
             Codec.BOOL.fieldOf("isBubble").forGetter(c -> c.isBubble),
             Codec.BOOL.fieldOf("isBomb").forGetter(c -> c.isBomb)
-    ).apply(obj, ProjectileData::new));
+    ).apply(obj, ArrowProjectileData::new));
 
-    public static final StreamCodec<ByteBuf, ProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
-
-    private List<ProjectileDataType> dataTypes = new ArrayList<>();
+    public static final StreamCodec<ByteBuf, ArrowProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     public ProjectileDataType gravity = addDataType("gravity", 1.0f);
 
@@ -67,21 +64,17 @@ public class ProjectileData {
     public boolean isBubble;
     public boolean isBomb;
 
-
-    public boolean isDirty;
-
-    public ProjectileData() {
+    public ArrowProjectileData() {
     }
 
-    public ProjectileData(List<ProjectileDataType> dataTypes,
-                          int ricochetCounter,
-                          double growthDistance, int growthCounter,
-                          int bubbleCounter, int bubbleTimer,
-                          int bombTimer,
-                          boolean isHeavy, boolean isNailing,
-                          boolean isBubble, boolean isBomb) {
-        syncDataTypes(dataTypes);
-        this.dataTypes = dataTypes;
+    public ArrowProjectileData(List<ProjectileDataType> dataTypes,
+                               int ricochetCounter,
+                               double growthDistance, int growthCounter,
+                               int bubbleCounter, int bubbleTimer,
+                               int bombTimer,
+                               boolean isHeavy, boolean isNailing,
+                               boolean isBubble, boolean isBomb) {
+        super(dataTypes);
         this.ricochetCounter = ricochetCounter;
         this.growthDistance = growthDistance;
         this.growthCounter = growthCounter;
@@ -114,11 +107,6 @@ public class ProjectileData {
 
     public void incrementBubbleCounter() {
         bubbleCounter++;
-        markDirty();
-    }
-
-    public void incrementBubbleTimer() {
-        bubbleTimer++;
     }
 
     public void setHeavy() {
@@ -128,6 +116,16 @@ public class ProjectileData {
 
     public void setNailing() {
         isNailing = true;
+        markDirty();
+    }
+
+    public void setBubble() {
+        isBubble = true;
+        markDirty();
+    }
+
+    public void setBomb() {
+        isBomb = true;
         markDirty();
     }
 
@@ -151,21 +149,6 @@ public class ProjectileData {
         isHeavy = payloadData.isHeavy();
         isNailing = payloadData.isNailing();
         isDirty = false;
-    }
-
-    private void syncDataTypes(List<ProjectileDataType> inbound) {
-        for (ProjectileDataType type : dataTypes) {
-            for (ProjectileDataType inboundType : inbound) {
-                if (type.getType().equals(inboundType.getType())) {
-                    type.setValue(inboundType.getValue());
-                }
-            }
-        }
-    }
-    private ProjectileDataType addDataType(String name, float defaultValue) {
-        var data = new ProjectileDataType(name, defaultValue);
-        dataTypes.add(data);
-        return data;
     }
 
     public void markDirty() {

@@ -7,7 +7,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
 import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
@@ -43,7 +43,7 @@ public class GrowthHandler {
                         2.0f, pitch);
                 Color color = InfinityHandler.isInfinityArrow(arrow) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
                 ModParticleEffectTypes.GROWTH.createEffect(arrow.position())
-                        .customData(new GrowthParticleEffect.GrowthParticleEffectData(arrow.getDeltaMovement()))
+                        .customData(new GrowthParticleEffect.GrowthParticleEffectData(arrow.getDeltaMovement().normalize()))
                         .color(color)
                         .spawn(level);
                 data.increaseGrowthCounter();
@@ -55,7 +55,7 @@ public class GrowthHandler {
         if (!(event.getSource().getDirectEntity() instanceof AbstractArrow arrow)) return;
         if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
 
-        ProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        ArrowProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
         float growthDamage = data.growthDamageGain.getValue();
         if (growthDamage <= 0) return;
 

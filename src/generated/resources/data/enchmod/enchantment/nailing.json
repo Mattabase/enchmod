@@ -18,7 +18,7 @@
           "type": "enchmod:create_nailing_arrow",
           "damageGain": {
             "type": "minecraft:linear",
-            "base": 0.6,
+            "base": 0.8,
             "per_level_above_first": 0.4
           },
           "gainLimit": {

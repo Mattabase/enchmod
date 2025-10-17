@@ -32,10 +32,10 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void registerListeners(AddReloadListenerEvent event) {
-        EnchantmentBoonDataReloadListener.register(event);
-        EnchantmentBrickDataReloadListener.register(event);
-        EnchantmentCategoryDataReloadListener.register(event);
         EnchantmentModifierDisplayDataReloadListener.register(event);
+        EnchantmentCategoryDataReloadListener.register(event);
+        EnchantmentBrickDataReloadListener.register(event);
+        EnchantmentBoonDataReloadListener.register(event);
     }
 
     @SubscribeEvent
@@ -91,10 +91,11 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void entityTick(EntityTickEvent.Post event) {
-        StunnedEffect.tickStun(event);
+        BubbleArrowsHandler.tickBubbleArrows(event);
         PetrifyingGazeHandler.handleGaze(event);
-        GrowthHandler.countGrowth(event);
         SuplexHandler.handleSuplex(event);
+        GrowthHandler.countGrowth(event);
+        StunnedEffect.tickStun(event);
     }
 
     @SubscribeEvent

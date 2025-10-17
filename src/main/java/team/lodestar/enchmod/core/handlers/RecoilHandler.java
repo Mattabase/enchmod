@@ -7,7 +7,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
-import team.lodestar.enchmod.common.network.effects.pulse.RecoilPulseParticleEffect;
+import team.lodestar.enchmod.common.network.effects.RecoilPulseParticleEffect;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.*;
 

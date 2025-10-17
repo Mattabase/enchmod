@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.network.effects.pulse;
+package team.lodestar.enchmod.common.network.effects;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -17,17 +17,18 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectT
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
+import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 
 import java.util.Optional;
 
 public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<RecoilPulseParticleEffect.RecoilPulseParticleEffectData> {
 
-    public record RecoilPulseParticleEffectData(Vec3 velocity, float alpha, float recoilStrength) implements NetworkedParticleEffectExtraData {
+    public record RecoilPulseParticleEffectData(Vec3 velocity, float alpha, float scale) implements NetworkedParticleEffectExtraData {
         public static final Codec<RecoilPulseParticleEffectData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Vec3.CODEC.fieldOf("velocity").forGetter(RecoilPulseParticleEffectData::velocity),
+                Vec3.CODEC.fieldOf("direction").forGetter(RecoilPulseParticleEffectData::velocity),
                 Codec.FLOAT.fieldOf("alpha").forGetter(RecoilPulseParticleEffectData::alpha),
-                Codec.FLOAT.fieldOf("recoilStrength").forGetter(RecoilPulseParticleEffectData::recoilStrength)
+                Codec.FLOAT.fieldOf("scale").forGetter(RecoilPulseParticleEffectData::scale)
         ).apply(instance, RecoilPulseParticleEffectData::new));
 
         public static final StreamCodec<ByteBuf, RecoilPulseParticleEffectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -47,13 +48,23 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
         var velocity = extraData.velocity();
         var direction = velocity.normalize();
         var pos = positionData.getAsVector().subtract(velocity);
-        var scaleData = GenericParticleData.create(1.0f).build();
+        var scaleData = GenericParticleData.create(Math.min(extraData.scale(), 1.0f)).build();
         var transparencyData = GenericParticleData.create(extraData.alpha(), 0.5f * extraData.alpha()).setEasing(Easing.QUAD_IN).build();
-        PulseParticleEffect.spawnPulse(level, positionData, colorData, scaleData, transparencyData, extraData.velocity(), 5);
+        WorldParticleBuilder.create(ModParticleTypes.RECOIL.get())
+                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
+                .setBehavior(DirectionalParticleBehavior.directional(direction))
+                .setTransparencyData(transparencyData)
+                .setColorData(colorData.getColor())
+                .setLifetime(5)
+                .setScaleData(scaleData)
+                .setMotion(velocity)
+                .enableForcedSpawn()
+                .enableNoClip()
+                .spawn(level, pos.x(), pos.y(), pos.z());
 
-        if (extraData.recoilStrength() >= 2) {
+        if (extraData.scale() >= 2) {
             var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES)
-                    .setLengthData(GenericParticleData.create((extraData.recoilStrength() - 1.0f) * 0.5f).build())
+                    .setLengthData(GenericParticleData.create((extraData.scale() - 1.0f) * 0.5f).build())
                     .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                     .setTransparencyData(transparencyData)
                     .setColorData(colorData.getColor())

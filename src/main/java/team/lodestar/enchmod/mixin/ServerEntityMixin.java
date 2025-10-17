@@ -18,6 +18,6 @@ public class ServerEntityMixin {
     @Inject(method = "sendPairingData", at = @At("TAIL"))
     private void enchMod$sendPairingData(ServerPlayer player, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor, CallbackInfo ci) {
         BubblePreservationHandler.syncBubble(entity, acceptor);
-        ProjectileData.sync(entity, acceptor);
+        ArrowProjectileData.sync(entity, acceptor);
     }
 }

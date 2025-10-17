@@ -18,6 +18,7 @@ import team.lodestar.enchmod.registry.ModTags;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static net.darkhax.bookshelf.common.api.util.MathsHelper.RANDOM;
 import static team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo.getNearbyInfo;
@@ -30,39 +31,39 @@ public class EnchantRollProvider {
     public static final int BOOKSHELVES_PER_ROLL = 5;
     public static final int MAXIMUM_ROLLS = 6;
     public static final int MAXIMUM_EFFECTIVE_BOOKSHELVES = (MAXIMUM_ROLLS - BASE_MAXIMUM_ROLLS) * BOOKSHELVES_PER_ROLL;
-    public static final float FAVORABLE_ROLL_CHANCE = 0.5f;
-    public static final int MINIMUM_FAVORED_ROLLS = 1;
-    public static final int MAXIMUM_FAVORED_ROLLS = 2;
 
-    public static List<EnchantmentBrick> rollRandomBricks(Level level, NewEnchantingTableMenu menu) {
-        var stack = menu.getEnchantItemSlot().getItem();
-        var position = menu.getEnchantingTablePos();
-        var nearby = getNearbyInfo(level, position);
+    public static final float FAVORABLE_ROLL_MINIMUM_BOOKSHELVES = 10;
+    public static final float FAVORABLE_ROLL_CHANCE = 0.2f;
+
+    public static List<EnchantmentBrick> rollRandomBricks(Level level, ItemStack stack, BlockPos pos) {
+        var nearby = getNearbyInfo(level, pos);
         var access = level.registryAccess();
         var availableEnchantments = getApplicableEnchantments(access, stack);
         var chosenEnchantments = new ArrayList<Holder<Enchantment>>();
-        RandomSource random = level.getRandom();
-        int rolls = random.nextInt(BASE_MINIMUM_ROLLS, BASE_MAXIMUM_ROLLS + 1) + nearby.bookshelfCount() / BOOKSHELVES_PER_ROLL;
+        var random = level.getRandom();
+        int bookshelfCount = nearby.bookshelfCount();
+        int rolls = random.nextInt(BASE_MINIMUM_ROLLS, BASE_MAXIMUM_ROLLS + 1) + bookshelfCount / BOOKSHELVES_PER_ROLL;
         if (rolls > MAXIMUM_ROLLS) {
             rolls = MAXIMUM_ROLLS;
         }
-        List<EnchantmentBrick> bricks = new ArrayList<>();
-        if (random.nextFloat() < FAVORABLE_ROLL_CHANCE) {
-            var component = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
-            var favorableEnchantments = new ArrayList<Holder<Enchantment>>();
-            if (component != null) {
-                for (Holder<Enchantment> availableEnchantment : availableEnchantments) {
-                    if (component.hasEnchantment(availableEnchantment)) {
-                        favorableEnchantments.add(availableEnchantment);
+        if (bookshelfCount >= FAVORABLE_ROLL_MINIMUM_BOOKSHELVES) {
+            if (random.nextFloat() < FAVORABLE_ROLL_CHANCE) {
+                var component = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
+                var presentEnchantments = new ArrayList<Holder<Enchantment>>();
+                if (component != null) {
+                    if (!component.isEmpty()) {
+                        for (Holder<Enchantment> availableEnchantment : availableEnchantments) {
+                            if (component.hasEnchantment(availableEnchantment)) {
+                                presentEnchantments.add(availableEnchantment);
+                            }
+                        }
                     }
-                }
-            }
-            if (!favorableEnchantments.isEmpty()) {
-                int favorableRolls = random.nextInt(MINIMUM_FAVORED_ROLLS, MAXIMUM_FAVORED_ROLLS + 1);
-                for (int i = 0; i < favorableRolls; i++) {
-                    int index = random.nextInt(favorableEnchantments.size());
-                    chosenEnchantments.add(favorableEnchantments.get(index));
-                    rolls--;
+                    if (!presentEnchantments.isEmpty()) {
+                        int index = random.nextInt(presentEnchantments.size());
+
+                        chosenEnchantments.add(presentEnchantments.get(index));
+                        rolls--;
+                    }
                 }
             }
         }
@@ -74,7 +75,7 @@ public class EnchantRollProvider {
         for (int i = chosenEnchantments.size() - 1; i > 0; i--) {
             Collections.swap(chosenEnchantments, i, (int) (random.nextDouble() * (i + 1)));
         }
-        return chosenEnchantments.stream().map(EnchantmentBrick::getEnchantmentBrick).toList();
+        return chosenEnchantments.stream().map(EnchantmentBrick::getEnchantmentBrick).collect(Collectors.toCollection(ArrayList::new));
     }
 
     public static List<Holder<Enchantment>> getApplicableEnchantments(RegistryAccess access, ItemStack stack) {

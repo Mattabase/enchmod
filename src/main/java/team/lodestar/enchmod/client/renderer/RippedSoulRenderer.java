@@ -13,7 +13,6 @@ import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 
 public class RippedSoulRenderer extends EntityRenderer<RippedSoul> {
-    private static final ResourceLocation RIPPED_SOUL_LOCATION = ResourceLocation.fromNamespaceAndPath(EnchMod.MOD_ID, "textures/entity/ripped_soul.png");
     private static final RenderTypeToken RIPPED_SOUL = RenderTypeToken.createToken(EnchMod.path("textures/entity/ripped_soul.png"));
     private static final VFXBuilders.WorldVFXBuilder BUILDER = VFXBuilders.createWorld();
 
@@ -23,26 +22,26 @@ public class RippedSoulRenderer extends EntityRenderer<RippedSoul> {
 
     @Override
     public ResourceLocation getTextureLocation(RippedSoul entity) {
-        return RIPPED_SOUL_LOCATION;
+        return RIPPED_SOUL.getTexture();
     }
 
     @Override
-    public void render(RippedSoul soul, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void render(RippedSoul entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
 
         renderBlob(this, 0, Vec3.ZERO, poseStack);
 
-        if (soul.trailPoints.size() < 2) return;
-        Vec3[] points = soul.trailPoints.toArray(new Vec3[0]);
+        if (entity.trailPoints.size() < 2) return;
+        Vec3[] points = entity.trailPoints.toArray(new Vec3[0]);
         int max = Math.min(6, points.length - 1);
         for (int i = 1; i <= max; i++) {
             Vec3 pos1 = points[i - 1];
             Vec3 pos2 = points[i];
             Vec3 pos = pos1.scale(partialTicks).add(pos2.scale(1f - partialTicks));
-            Vec3 offset = pos.subtract(soul.getPosition(partialTicks));
+            Vec3 offset = pos.subtract(entity.getPosition(partialTicks));
             renderBlob(this, (i + 1) / 2, offset, poseStack);
         }
 
-        super.render(soul, entityYaw, partialTicks, poseStack, buffer, packedLight);
+        super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
     }
 
     private static void renderBlob(RippedSoulRenderer renderer, int frame, Vec3 offset, PoseStack poseStack) {

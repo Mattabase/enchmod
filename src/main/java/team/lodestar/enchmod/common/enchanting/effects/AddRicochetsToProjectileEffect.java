@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record AddRicochetsToProjectileEffect(LevelBasedValue amount, LevelBasedValue damage) implements EnchantmentEntityEffect {
@@ -22,9 +22,9 @@ public record AddRicochetsToProjectileEffect(LevelBasedValue amount, LevelBasedV
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof Projectile) {
-            ProjectileData projectileData = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
-            projectileData.ricochetLimit.setValue(amount.calculate(enchantmentLevel));
-            projectileData.ricochetDamageGain.setValue(damage.calculate(enchantmentLevel));
+            ArrowProjectileData arrowData = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            arrowData.ricochetLimit.setValue(amount.calculate(enchantmentLevel));
+            arrowData.ricochetDamageGain.setValue(damage.calculate(enchantmentLevel));
         }
     }
 

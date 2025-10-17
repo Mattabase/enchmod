@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record CreateGrowthArrowEffect(LevelBasedValue damageGain, LevelBasedValue gainLimit, LevelBasedValue gainInterval) implements EnchantmentEntityEffect {
@@ -23,10 +23,10 @@ public record CreateGrowthArrowEffect(LevelBasedValue damageGain, LevelBasedValu
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
-            ProjectileData projectileData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
-            projectileData.growthDamageGain.setValue(damageGain.calculate(enchantmentLevel));
-            projectileData.growthGainLimit.setValue(gainLimit.calculate(enchantmentLevel));
-            projectileData.growthGainInterval.setValue(gainInterval.calculate(enchantmentLevel));
+            ArrowProjectileData arrowData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            arrowData.growthDamageGain.setValue(damageGain.calculate(enchantmentLevel));
+            arrowData.growthGainLimit.setValue(gainLimit.calculate(enchantmentLevel));
+            arrowData.growthGainInterval.setValue(gainInterval.calculate(enchantmentLevel));
         }
     }
 

@@ -190,8 +190,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             rowBricks.add(Optional.empty());
         }
 
-        List<EnchantmentBrick> rollResult = access.evaluate((level, pos) -> EnchantRollProvider.rollRandomBricks(level, this)).orElseThrow();
-
+        List<EnchantmentBrick> rollResult = access.evaluate(
+                        (level, pos) -> EnchantRollProvider.rollRandomBricks(level, getEnchantItemSlot().getItem(), pos))
+                .orElseThrow();
 
         while (!rollResult.isEmpty()) {
             int i = random.nextInt(BRICK_SLOTS);

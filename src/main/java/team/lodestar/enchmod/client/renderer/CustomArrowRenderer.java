@@ -12,10 +12,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.ProjectileData;
+import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-import java.util.HashMap;
 import java.util.function.Function;
 
 public class CustomArrowRenderer {
@@ -29,7 +28,7 @@ public class CustomArrowRenderer {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        ProjectileData data = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        ArrowProjectileData data = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
         if (!data.isNailing && !data.isHeavy) {
             return false;
         }

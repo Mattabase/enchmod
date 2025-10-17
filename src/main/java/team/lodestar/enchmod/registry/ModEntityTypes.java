@@ -14,8 +14,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.renderer.InfinityArrowRenderer;
 import team.lodestar.enchmod.client.renderer.RippedSoulRenderer;
+import team.lodestar.enchmod.client.renderer.SoftAndWetBubbleRenderer;
 import team.lodestar.enchmod.common.entity.InfinityArrow;
 import team.lodestar.enchmod.common.entity.RippedSoul;
+import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 
 public class ModEntityTypes {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, EnchMod.MOD_ID);
@@ -26,6 +28,9 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<RippedSoul>> RIPPED_SOUL = register("ripped_soul",
             EntityType.Builder.<RippedSoul>of(RippedSoul::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).clientTrackingRange(4).fireImmune());
 
+    public static final DeferredHolder<EntityType<?>, EntityType<SoftAndWetBubble>> SOFT_AND_WET_BUBBLE = register("soft_and_wet_bubble",
+            EntityType.Builder.<SoftAndWetBubble>of(SoftAndWetBubble::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).clientTrackingRange(3).fireImmune());
+
     public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
     }
@@ -34,6 +39,7 @@ public class ModEntityTypes {
     public static class ClientOnly {
         @SubscribeEvent
         public static void bindEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            EntityRenderers.register(ModEntityTypes.SOFT_AND_WET_BUBBLE.get(), SoftAndWetBubbleRenderer::new);
             EntityRenderers.register(ModEntityTypes.INFINITY_ARROW.get(), InfinityArrowRenderer::new);
             EntityRenderers.register(ModEntityTypes.RIPPED_SOUL.get(), RippedSoulRenderer::new);
         }

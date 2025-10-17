@@ -8,15 +8,15 @@
       {
         "effect": {
           "type": "enchmod:put_item_in_bubble",
+          "direction": {
+            "type": "minecraft:linear",
+            "base": 0.02,
+            "per_level_above_first": 0.04
+          },
           "lifetime": {
             "type": "minecraft:linear",
             "base": 20.0,
             "per_level_above_first": 20.0
-          },
-          "velocity": {
-            "type": "minecraft:linear",
-            "base": 0.02,
-            "per_level_above_first": 0.04
           }
         }
       }

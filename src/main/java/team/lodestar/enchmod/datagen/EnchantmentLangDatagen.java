@@ -106,6 +106,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:growth_damage_gain", "Damage Gain");
         addModifierKey("enchmod:growth_limit", "Gain Limit");
         addModifierKey("enchmod:growth_interval", "Gain Interval");
+        addModifierKey("enchmod:bubble_count", "Bubble Count");
+        addModifierKey("enchmod:bubble_damage", "Bubble Damage");
         addModifierKey("enchmod:carry_duration", "Carry Duration");
         addModifierKey("enchmod:pin_duration", "Pin Duration");
         addModifierKey("enchmod:stun_duration", "Stun Duration");
@@ -232,6 +234,12 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addEnchantmentKeys("eagles_eye", "Eagle's Eye",
                 "Fired arrows have less gravity.",
                 "Your arrows feel lighter.");
+        addEnchantmentKeys("bomb_arrows", "Bomb Arrows",
+                "Fired arrows carry an explosive charge.",
+                "Tick Tock.");
+        addEnchantmentKeys("bubble_arrows", "Bubble Arrows",
+                "Fired arrows create bubbles when embedded into ground. Bubbles home in on nearby targets and deal chip damage.",
+                "Soft and Wet.");
         addEnchantmentKeys("arrow_preservation", "Arrow Preservation",
                 "Arrows that hit a mob are returned to you.",
                 "Keep the quiver full.");

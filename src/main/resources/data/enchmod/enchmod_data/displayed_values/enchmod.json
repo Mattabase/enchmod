@@ -66,6 +66,21 @@
       ]
     },
     {
+      "effect_type" : "enchmod:create_bubble_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:bubble_count",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_damage",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:create_nailing_arrow",
       "value_readers" : [
         {

@@ -391,6 +391,34 @@ public class EnchantmentDatagen {
                         new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                 )
         );
+        //Bubble Arrows
+        register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2, 1), LevelBasedValue.constant(2.0f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(-2f, -1f)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
+            );
+        });
+        //Bomb Arrows
+        register(context, ModEnchantmentKeys.BOMB_ARROWS, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateBombArrowEffect(LevelBasedValue.perLevel(3, 2), LevelBasedValue.perLevel(6.0f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(-4f, -2f)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
+            );
+        });
         //Arrow Preservation
         register(context, ModEnchantmentKeys.ARROW_PRESERVATION, 1, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -570,10 +598,12 @@ public class EnchantmentDatagen {
                 b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0F)))
         );
 
-        //Max level set to 5, spread reduced
+        //Max level set to 5, spread reduced, increases charge time slightly
         register(context, Enchantments.MULTISHOT, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)));
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)));
+            b.withSpecialEffect(EnchantmentEffectComponents.CROSSBOW_CHARGE_TIME, new AddValue(LevelBasedValue.perLevel(0.1F)));
+
         });
 
         //Max level set to 5, up from 4, can also go on bows.

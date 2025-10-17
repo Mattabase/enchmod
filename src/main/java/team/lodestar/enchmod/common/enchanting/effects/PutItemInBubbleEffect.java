@@ -15,7 +15,7 @@ public record PutItemInBubbleEffect(LevelBasedValue lifetime, LevelBasedValue ve
 
     public static final MapCodec<PutItemInBubbleEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             LevelBasedValue.CODEC.fieldOf("lifetime").forGetter(PutItemInBubbleEffect::lifetime),
-            LevelBasedValue.CODEC.fieldOf("velocity").forGetter(PutItemInBubbleEffect::velocity)
+            LevelBasedValue.CODEC.fieldOf("direction").forGetter(PutItemInBubbleEffect::velocity)
     ).apply(obj, PutItemInBubbleEffect::new));
 
     @Override

@@ -5,6 +5,14 @@
     ],
     "subtitle": "enchmod.subtitle.arrow_bounces"
   },
+  "bubble_pops": {
+    "sounds": [
+      "enchmod:enchant/bubble_arrows/pop1",
+      "enchmod:enchant/bubble_arrows/pop2",
+      "enchmod:enchant/bubble_arrows/pop3"
+    ],
+    "subtitle": "enchmod.subtitle.bubble_pops"
+  },
   "enchantment_table_closed": {
     "sounds": [
       "enchmod:ui/close1",

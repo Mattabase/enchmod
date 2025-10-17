@@ -31,6 +31,9 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
         this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
         this.add(ModSoundEvents.SPIN_ATTACK, s -> definition(s).with(sounds("enchant/spin_attack/spin_attack", 1)));
+
+        this.add(ModSoundEvents.SOFT_AND_WET_POP, s -> definition(s).with(sounds("enchant/bubble_arrows/pop", 3)));
+//        this.add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> definition(s).with(sounds("enchant/bubble_arrows/explode", 3)));
     }
 
     protected SoundDefinition definition(SoundEvent soundEvent) {

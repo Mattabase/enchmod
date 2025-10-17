@@ -51,8 +51,10 @@ public class EnchantmentComponentHandler {
             var source = event.getSource();
             if (source.getEntity() instanceof LivingEntity livingEntity) {
                 var weapon = source.getWeaponItem();
-                for (var drop : event.getDrops()) {
-                    onDropSpawn(serverLevel, drop, livingEntity, weapon);
+                if (weapon != null) {
+                    for (var drop : event.getDrops()) {
+                        onDropSpawn(serverLevel, drop, livingEntity, weapon);
+                    }
                 }
             }
         }

@@ -11,7 +11,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.common.network.effects.pulse.PulseParticleEffect;
+import team.lodestar.enchmod.common.network.effects.PetrifyingGazeParticleEffect;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
@@ -57,7 +57,7 @@ public class PetrifyingGazeHandler {
         ModParticleEffectTypes.PETRIFYING_PULSE.createEffect(target)
                 .at(target.getEyePosition().add(offset))
                 .color(ColorParticleData.create(new Color(18, 22, 44), new Color(1, 4, 8)).setEasing(Easing.SINE_OUT))
-                .customData(new PulseParticleEffect.PulseParticleEffectData(velocity, alpha, scale, lifetime))
+                .customData(new PetrifyingGazeParticleEffect.PulseParticleEffectData(velocity, alpha, scale, lifetime))
                 .spawn(level);
     }
 
