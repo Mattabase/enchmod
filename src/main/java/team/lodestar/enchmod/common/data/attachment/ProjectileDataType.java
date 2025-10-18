@@ -35,6 +35,10 @@ public class ProjectileDataType {
         this.value = value;
     }
 
+    public ProjectileDataType(ProjectileDataType other) {
+        this(other.getType(), other.getValue());
+    }
+
     public String getType() {
         return type;
     }

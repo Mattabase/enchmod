@@ -29,7 +29,7 @@ public class SoftAndWetPopParticleEffect extends NetworkedParticleEffectType<Net
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, NetworkedParticleEffectExtraData extraData) {
         Vec3 pos = positionData.getAsVector();
-        WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET)
+        WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_POP)
                 .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.SINE_IN).build())
                 .setScaleData(GenericParticleData.create(0.35f).build())
                 .setColorData(colorData.getColor())

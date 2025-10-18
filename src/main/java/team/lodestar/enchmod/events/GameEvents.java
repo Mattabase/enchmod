@@ -17,6 +17,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
+import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
 import team.lodestar.enchmod.core.listeners.*;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
@@ -44,11 +45,6 @@ public class GameEvents {
     @SubscribeEvent
     public static void getProjectile(LivingGetProjectileEvent event) {
         InfinityHandler.getProjectile(event);
-    }
-
-    @SubscribeEvent
-    public static void postDamage(LivingDamageEvent.Post event) {
-        ThornsHandler.spawnParticle(event);
     }
 
     @SubscribeEvent
@@ -106,6 +102,8 @@ public class GameEvents {
     @SubscribeEvent
     public static void livingDamage(LivingDamageEvent.Post event) {
         EnchantmentComponentHandler.handleArrowDamage(event);
+        FireAspectHandler.triggerFireAspect(event);
+        ThornsHandler.spawnParticle(event);
     }
 
     @SubscribeEvent

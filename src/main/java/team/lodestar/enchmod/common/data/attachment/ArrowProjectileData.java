@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
-import team.lodestar.enchmod.common.network.payloads.SyncProjectileData;
+import team.lodestar.enchmod.common.network.payloads.projectile.SyncProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 import java.util.List;
@@ -133,9 +133,9 @@ public class ArrowProjectileData extends AbstractProjectileData{
     @SuppressWarnings("UnstableApiUsage")
     public static void sync(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
         if (!(entity instanceof AbstractArrow arrow)) return;
-        if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
+        if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
-        var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         var dirty = data.dataTypes.stream().filter(ProjectileDataType::isDirty).toList();
         if (dirty.isEmpty() && !data.isDirty) return;
 

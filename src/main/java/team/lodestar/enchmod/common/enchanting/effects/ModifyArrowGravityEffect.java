@@ -20,7 +20,7 @@ public record ModifyArrowGravityEffect(LevelBasedValue multiplier) implements En
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow) {
-            var data = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            var data = entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
             data.gravity.multiplyValue(multiplier.calculate(enchantmentLevel));
         }
     }

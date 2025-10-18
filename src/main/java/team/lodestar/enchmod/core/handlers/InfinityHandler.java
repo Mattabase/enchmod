@@ -53,10 +53,22 @@ public class InfinityHandler {
     }
 
     public static void handleInfinityDamage(LivingDamageEvent.Pre event) {
-        if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
+        boolean isInfinity = false;
+        Entity directEntity = event.getSource().getDirectEntity();
+        if (directEntity instanceof AbstractArrow arrow) {
             if (arrow.getPickupItem().has(DataComponents.INTANGIBLE_PROJECTILE)) {
-                event.setNewDamage(event.getNewDamage() * 0.9f);
+                isInfinity = true;
             }
         }
+        else if (directEntity instanceof IInfinityState state) {
+            isInfinity = state.isInfinitySourced();
+        }
+        if (isInfinity) {
+            event.setNewDamage(event.getNewDamage() * 0.9f);
+        }
+    }
+
+    public interface IInfinityState {
+        boolean isInfinitySourced();
     }
 }

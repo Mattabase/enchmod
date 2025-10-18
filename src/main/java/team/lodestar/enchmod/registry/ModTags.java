@@ -78,6 +78,7 @@ public class ModTags {
     public static class DamageTypeTags {
 
         public static final TagKey<DamageType> IS_CONTACT_DAMAGE = tag("is_contact_damage");
+        public static final TagKey<DamageType> TRIGGERS_FIRE_ASPECT = tag("triggers_fire_aspect");
 
         public static TagKey<DamageType> tag(String path) {
             return ModTags.tag(Registries.DAMAGE_TYPE, path);

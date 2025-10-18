@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
@@ -38,6 +39,10 @@ public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue laun
         LivingEntity attacker = item.owner();
         if (attacker == null) {
             return;
+        }
+        if (attacker instanceof Player player) {
+            if (player.getAttackStrengthScale(0.5F) <= 0.9F)
+                return;
         }
         boolean canSmash = item.itemStack().is(ItemTags.MACE_ENCHANTABLE) && MaceItem.canSmashAttack(attacker);
         var area = attacker.getBoundingBox().inflate(1.25f, 0.5, 1.25f);

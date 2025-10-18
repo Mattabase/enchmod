@@ -1,17 +1,5 @@
 package team.lodestar.enchmod.common.data.attachment;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
-import team.lodestar.enchmod.common.network.payloads.SyncProjectileData;
-import team.lodestar.enchmod.registry.ModAttachmentTypes;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,8 +12,8 @@ public abstract class AbstractProjectileData {
     }
 
     public AbstractProjectileData(List<ProjectileDataType> dataTypes) {
-        syncDataTypes(dataTypes);
         this.dataTypes = dataTypes;
+        syncDataTypes(dataTypes);
     }
 
     protected void syncDataTypes(List<ProjectileDataType> inbound) {
@@ -39,6 +27,11 @@ public abstract class AbstractProjectileData {
     }
 
     protected ProjectileDataType addDataType(String name, float defaultValue) {
+        for (ProjectileDataType dataType : dataTypes) {
+            if (dataType.getType().equals(name)) {
+                return dataType;
+            }
+        }
         var data = new ProjectileDataType(name, defaultValue);
         dataTypes.add(data);
         return data;

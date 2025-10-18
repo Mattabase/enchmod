@@ -9,6 +9,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effects.rage.ApplyRageEffect;
+import team.lodestar.enchmod.common.enchanting.effects.rage.TriggerRageDamageEffect;
 
 public class ModEnchantmentEffects {
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MOD_ID);
@@ -17,26 +19,28 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentLocationBasedEffect>> ATTRIBUTES = registerLocationBasedEffect("attributes", SlotBasedEnchantmentAttributeEffect.CODEC);
 
     //Generic
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> PUT_ITEM_IN_BUBBLE = registerEntityEffect("put_item_in_bubble", PutItemInBubbleEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DROP_ARROW = registerEntityEffect("drop_arrow", DropArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForwardEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> PUT_ITEM_IN_BUBBLE = registerEntityEffect("put_item_in_bubble", PutItemInBubbleEffect.CODEC);
 
     //Ranged
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS_TO_PROJECTILE = registerEntityEffect("add_ricochets_to_projectile", AddRicochetsToProjectileEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BOMB_ARROW = registerEntityEffect("create_bomb_arrow", CreateBombArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_HEAVY_ARROW = registerEntityEffect("create_heavy_arrow", CreateHeavyArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_GROWTH_ARROW = registerEntityEffect("create_growth_arrow", CreateGrowthArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BUBBLE_ARROW = registerEntityEffect("create_bubble_arrow", CreateBubbleArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_NAILING_ARROW = registerEntityEffect("create_nailing_arrow", CreateNailingArrowEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BURNING_ARROW = registerEntityEffect("create_burning_arrow", CreateBurningArrowEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS_TO_PROJECTILE = registerEntityEffect("add_ricochets_to_projectile", AddRicochetsToProjectileEffect.CODEC);
 
     //Enchantment Specific
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_GRUDGE = registerEntityEffect("apply_grudge", ApplyGrudgeEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_RAGE = registerEntityEffect("apply_rage", ApplyRageEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_RAGE = registerEntityEffect("trigger_rage", TriggerRageDamageEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHOCKWAVE = registerEntityEffect("trigger_shockwave", TriggerShockwaveEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_EATER = registerEntityEffect("trigger_soul_eater", TriggerSoulEaterEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_SPIN_ATTACK = registerEntityEffect("charge_spin_attack", ChargeSpinAttackEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {

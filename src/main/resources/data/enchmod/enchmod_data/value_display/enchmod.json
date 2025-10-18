@@ -9,8 +9,6 @@
     "enchmod:growth_damage_per_stack",
     "enchmod:growth_limit",
     "enchmod:growth_interval",
-    "enchmod:grudge_strength",
-    "enchmod:grudge_threshold",
     "enchmod:wind_up_cooldown",
     "enchmod:head_stomper_base_damage",
     "enchmod:head_stomper_damage_per_fallen_block",
@@ -20,31 +18,6 @@
     "enchmod:marathon_punt_damage"
   ],
   "displayed_entity_components": [
-    {
-      "effect_type" : "enchmod:add_ricochets_to_projectile",
-      "value_readers" : [
-        {
-          "id" : "enchmod:ricochet_count",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:ricochet_damage_bonus",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
-      "effect_type" : "enchmod:modify_projectile_gravity",
-      "value_readers" : [
-        {
-          "id" : "enchmod:projectile_gravity",
-          "type" : "multiply",
-          "base" : 1
-        }
-      ]
-    },
     {
       "effect_type" : "enchmod:create_growth_arrow",
       "value_readers" : [
@@ -101,6 +74,41 @@
       ]
     },
     {
+      "effect_type" : "enchmod:create_burning_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:ignite_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:modify_projectile_gravity",
+      "value_readers" : [
+        {
+          "id" : "enchmod:projectile_gravity",
+          "type" : "multiply",
+          "base" : 1
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:add_ricochets_to_projectile",
+      "value_readers" : [
+        {
+          "id" : "enchmod:ricochet_count",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:ricochet_damage_bonus",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:apply_stun",
       "value_readers" : [
         {
@@ -111,15 +119,25 @@
       ]
     },
     {
-      "effect_type" : "enchmod:apply_grudge",
+      "effect_type" : "enchmod:apply_rage",
       "value_readers" : [
         {
-          "id" : "enchmod:grudge_threshold",
+          "id" : "enchmod:rage_duration",
           "type" : "add",
           "base" : 0
         },
         {
-          "id" : "enchmod:grudge_damage_bonus",
+          "id" : "enchmod:rage_limit",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_rage",
+      "value_readers" : [
+        {
+          "id" : "enchmod:rage_damage",
           "type" : "add",
           "base" : 0
         }
@@ -156,21 +174,6 @@
       ]
     },
     {
-      "effect_type" : "enchmod:trigger_soul_eater",
-      "value_readers" : [
-        {
-          "id" : "enchmod:restored_health",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:restored_hunger",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
       "effect_type" : "enchmod:trigger_wind_up",
       "effect_filter" : [
         "minecraft:enchantable/mining",
@@ -185,6 +188,21 @@
         },
         {
           "id" : "enchmod:wind_up_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_soul_eater",
+      "value_readers" : [
+        {
+          "id" : "enchmod:restored_health",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:restored_hunger",
           "type" : "add",
           "base" : 0
         }

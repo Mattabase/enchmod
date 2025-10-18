@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.network.payloads;
+package team.lodestar.enchmod.common.network.payloads.projectile;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
@@ -13,6 +13,7 @@ import team.lodestar.lodestone.systems.network.OneSidedPayloadData;
 
 import java.util.*;
 
+//TODO: Switch over to the Neoforge synced data attachment thing
 public class SyncProjectileData extends OneSidedPayloadData {
     private final int entityId;
 
@@ -31,7 +32,7 @@ public class SyncProjectileData extends OneSidedPayloadData {
     public void handle(IPayloadContext context) {
         Entity entity = context.player().level().getEntity(entityId);
         if (entity != null) {
-            entity.getData(ModAttachmentTypes.PROJECTILE_DATA).sync(data);
+            entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA).sync(data);
         }
     }
 

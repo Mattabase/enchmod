@@ -23,7 +23,7 @@ public record CreateGrowthArrowEffect(LevelBasedValue damageGain, LevelBasedValu
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
-            ArrowProjectileData arrowData = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            ArrowProjectileData arrowData = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
             arrowData.growthDamageGain.setValue(damageGain.calculate(enchantmentLevel));
             arrowData.growthGainLimit.setValue(gainLimit.calculate(enchantmentLevel));
             arrowData.growthGainInterval.setValue(gainInterval.calculate(enchantmentLevel));

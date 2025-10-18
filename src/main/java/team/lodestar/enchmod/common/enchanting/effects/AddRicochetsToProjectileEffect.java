@@ -16,13 +16,13 @@ public record AddRicochetsToProjectileEffect(LevelBasedValue amount, LevelBasedV
 
     public static final MapCodec<AddRicochetsToProjectileEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             LevelBasedValue.CODEC.fieldOf("amount").forGetter(AddRicochetsToProjectileEffect::amount),
-            LevelBasedValue.CODEC.fieldOf("damage").forGetter(AddRicochetsToProjectileEffect::damage)
+            LevelBasedValue.CODEC.fieldOf("duration").forGetter(AddRicochetsToProjectileEffect::damage)
     ).apply(obj, AddRicochetsToProjectileEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof Projectile) {
-            ArrowProjectileData arrowData = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            ArrowProjectileData arrowData = entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
             arrowData.ricochetLimit.setValue(amount.calculate(enchantmentLevel));
             arrowData.ricochetDamageGain.setValue(damage.calculate(enchantmentLevel));
         }

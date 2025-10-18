@@ -22,9 +22,9 @@ public class GrowthHandler {
         if (!(event.getEntity() instanceof AbstractArrow arrow)) return;
         if (!(arrow.level() instanceof ServerLevel level)) return;
         if (arrow.inGround) return;
-        if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
+        if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
-        var data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         float growthDamage = data.growthDamageGain.getValue();
         float growthInterval = data.growthGainInterval.getValue();
         int growthLimit = Mth.floor(data.growthGainLimit.getValue());
@@ -53,9 +53,9 @@ public class GrowthHandler {
 
     public static void handleGrowthDamage(LivingDamageEvent.Pre event) {
         if (!(event.getSource().getDirectEntity() instanceof AbstractArrow arrow)) return;
-        if (!arrow.hasData(ModAttachmentTypes.PROJECTILE_DATA)) return;
+        if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
-        ArrowProjectileData data = arrow.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        ArrowProjectileData data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         float growthDamage = data.growthDamageGain.getValue();
         if (growthDamage <= 0) return;
 

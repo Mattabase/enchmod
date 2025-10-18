@@ -102,6 +102,16 @@
           "condition" : "equal"
         }
       ]
+    },
+    {
+      "effect_type" : "minecraft:ignite",
+      "value_readers" : [
+        {
+          "id" : "enchmod:ignite_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
     }
   ]
 }

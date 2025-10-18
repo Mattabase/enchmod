@@ -26,8 +26,8 @@ public class RicochetHandler {
     public static void handleRicochet(Projectile projectile) {
 
         var level = projectile.level();
-        if (projectile.hasData(ModAttachmentTypes.PROJECTILE_DATA)) {
-            ArrowProjectileData arrowData = projectile.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        if (projectile.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) {
+            ArrowProjectileData arrowData = projectile.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
 
             HitResult hitResult = getHitResult(projectile);
             while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
@@ -87,7 +87,7 @@ public class RicochetHandler {
 
     public static void handleRicochetDamage(LivingDamageEvent.Pre event) {
         if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
-            ArrowProjectileData data = projectile.getData(ModAttachmentTypes.PROJECTILE_DATA);
+            ArrowProjectileData data = projectile.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
             int ricochets = data.ricochetCounter;
             if (ricochets > 0) {
                 event.setNewDamage(event.getNewDamage() + ricochets * data.ricochetDamageGain.getValue());

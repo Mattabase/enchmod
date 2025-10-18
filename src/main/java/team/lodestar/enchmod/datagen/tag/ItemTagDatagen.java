@@ -50,7 +50,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(ModEnchantmentKeys.TEMPEST, ModTags.ItemTags.SHIELD_ENCHANTABLE);
 
         enchantmentTag(ModEnchantmentKeys.FRENZY, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.GRUDGE, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.RAGE, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SUPLEX, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SHOCKWAVE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SOUL_EATER, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
@@ -78,9 +78,11 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(Enchantments.THORNS, ItemTags.CHEST_ARMOR_ENCHANTABLE);
         enchantmentTag(Enchantments.SHARPNESS, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         enchantmentTag(Enchantments.KNOCKBACK, ModTags.ItemTags.MELEE_ENCHANTABLE);
+        enchantmentTag(Enchantments.FIRE_ASPECT, ModTags.ItemTags.AXE_ENCHANTABLE);
         enchantmentTag(Enchantments.SWEEPING_EDGE, ItemTags.SWORD_ENCHANTABLE);
         enchantmentTag(Enchantments.EFFICIENCY, ItemTags.MINING_ENCHANTABLE);
         enchantmentTag(Enchantments.POWER, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(Enchantments.FLAME, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(Enchantments.INFINITY, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(Enchantments.LURE, ItemTags.FISHING_ENCHANTABLE);
         enchantmentTag(Enchantments.MULTISHOT, ItemTags.CROSSBOW_ENCHANTABLE);

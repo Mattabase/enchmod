@@ -3,15 +3,12 @@ package team.lodestar.enchmod.registry.enchant;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import team.lodestar.enchmod.EnchMod;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class ModEnchantmentKeys {
 
@@ -43,8 +40,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
 
     //Weapons
+    public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
-    public static final ResourceKey<Enchantment> GRUDGE = keyOf("grudge");
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
     public static final ResourceKey<Enchantment> SHOCKWAVE = keyOf("shockwave");
     public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");

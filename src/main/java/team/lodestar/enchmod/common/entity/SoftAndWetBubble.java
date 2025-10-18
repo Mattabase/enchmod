@@ -6,7 +6,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,38 +16,38 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
-import team.lodestar.enchmod.core.handlers.GrowthHandler;
+import team.lodestar.enchmod.client.particle.effects.SoftAndWetBubbleParticles;
+import team.lodestar.enchmod.common.data.attachment.AspectProjectileData;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
-import team.lodestar.enchmod.registry.ModDamageTypeKeys;
-import team.lodestar.enchmod.registry.ModEntityTypes;
-import team.lodestar.enchmod.registry.ModParticleEffectTypes;
-import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.enchmod.registry.*;
+import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.systems.easing.Easing;
 
 import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.List;
 import java.util.UUID;
 
-public class SoftAndWetBubble extends Entity {
+public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinityState {
 
     private static final EntityDataAccessor<Integer> DATA_SPAWN_DELAY = SynchedEntityData.defineId(
             SoftAndWetBubble.class, EntityDataSerializers.INT
     );
-
     private static final EntityDataAccessor<Boolean> DATA_IS_INFINITY = SynchedEntityData.defineId(
             SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
     );
     private static final EntityDataAccessor<Boolean> DATA_IS_EXPLOSIVE = SynchedEntityData.defineId(
             SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
     );
+    private static final EntityDataAccessor<Boolean> DATA_IS_ACIDIC = SynchedEntityData.defineId(
+            SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
+    );
 
-    public static final Color BUBBLE_COLOR = new Color(119, 217, 255);
+    public static final Color BUBBLE_COLOR = new Color(33, 181, 255);
     public static final Color EXPLOSION_COLOR = new Color(255, 119, 137);
-
 
     private UUID ownerUUID;
     private Entity cachedOwner;
@@ -78,6 +77,11 @@ public class SoftAndWetBubble extends Entity {
         setExplosive(isExplosive);
     }
 
+    @Override
+    public boolean isInfinitySourced() {
+        return isInfinity();
+    }
+
     public int getSpawnDelay() {
         return getEntityData().get(DATA_SPAWN_DELAY);
     }
@@ -102,11 +106,20 @@ public class SoftAndWetBubble extends Entity {
         getEntityData().set(DATA_IS_EXPLOSIVE, explosive);
     }
 
+    public boolean isAcidic() {
+        return getEntityData().get(DATA_IS_ACIDIC);
+    }
+
+    public void setAcidic(boolean acidic) {
+        getEntityData().set(DATA_IS_ACIDIC, acidic);
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_SPAWN_DELAY, 0);
         builder.define(DATA_IS_INFINITY, false);
         builder.define(DATA_IS_EXPLOSIVE, false);
+        builder.define(DATA_IS_ACIDIC, false);
     }
 
     @Override
@@ -114,10 +127,11 @@ public class SoftAndWetBubble extends Entity {
         setSpawnDelay(compound.getInt("spawnDelay"));
         setInfinity(compound.getBoolean("isInfinity"));
         setExplosive(compound.getBoolean("isExplosive"));
+        setAcidic(compound.getBoolean("isAcidic"));
 
         ownerUUID = compound.getUUID("owner");
         speed = compound.getFloat("speed");
-        damage = compound.getFloat("damage");
+        damage = compound.getFloat("duration");
         lifetime = compound.getInt("lifetime");
         age = compound.getInt("age");
     }
@@ -127,11 +141,12 @@ public class SoftAndWetBubble extends Entity {
         compound.putInt("spawnDelay", getSpawnDelay());
         compound.putBoolean("isInfinity", isInfinity());
         compound.putBoolean("isExplosive", isExplosive());
+        compound.putBoolean("isAcidic", isAcidic());
         if (ownerUUID != null) {
             compound.putUUID("owner", ownerUUID);
         }
         compound.putFloat("speed", speed);
-        compound.putFloat("damage", damage);
+        compound.putFloat("duration", damage);
         compound.putInt("lifetime", lifetime);
         compound.putInt("age", age);
     }
@@ -152,6 +167,9 @@ public class SoftAndWetBubble extends Entity {
                 pop(level);
                 return;
             }
+        }
+        else {
+            SoftAndWetBubbleParticles.spawnBubbleTrail(this);
         }
 
         //The same as bubble preservation
@@ -182,19 +200,26 @@ public class SoftAndWetBubble extends Entity {
         var bubblePos = position().add(0, getBbHeight() / 2f, 0);
         var sound = isExplosive() ? ModSoundEvents.SOFT_AND_WET_EXPLODE : ModSoundEvents.SOFT_AND_WET_POP;
         hurtNearbyEntities(level);
-
         SoundHelper.playSound(this, sound.get(), 0.8f, RandomHelper.randomBetween(random, 0.8f, 1.2f));
-        var color = BUBBLE_COLOR;
+        ModParticleEffectTypes.SOFT_AND_WET_POP.createEffect(bubblePos)
+                .color(getBubbleColor())
+                .spawn(level);
+        discard();
+    }
+
+    public Color getBubbleColor() {
+        var color = isInfinity() ? InfinityHandler.INFINITY_COLOR : BUBBLE_COLOR;
         if (isInfinity()) {
             color = InfinityHandler.INFINITY_COLOR;
         }
-        else if (isExplosive()) {
-            color = EXPLOSION_COLOR;
+        if (isExplosive()) {
+            color = ColorHelper.colorLerp(Easing.LINEAR, 0.5f, color, EXPLOSION_COLOR);
         }
-        ModParticleEffectTypes.SOFT_AND_WET_POP.createEffect(bubblePos)
-                .color(color)
-                .spawn(level);
-        discard();
+        if (isAcidic()) {
+            //TODO: Acid Color!!
+//            color = ColorHelper.colorLerp(Easing.LINEAR, 0.5f, color, AcidRainHandler.ACID_COLOR);
+        }
+        return AspectProjectileData.getAspectColor(this, color);
     }
 
     public void hurtNearbyEntities(ServerLevel level) {
@@ -268,7 +293,7 @@ public class SoftAndWetBubble extends Entity {
                 return false;
             }
         }
-        if (target.distanceTo(this) > 4f) {
+        if (target.distanceTo(this) > 6f) {
             return false;
         }
         return hasLineOfSight(level, target);

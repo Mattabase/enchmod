@@ -28,7 +28,7 @@ public class CustomArrowRenderer {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        ArrowProjectileData data = entity.getData(ModAttachmentTypes.PROJECTILE_DATA);
+        ArrowProjectileData data = entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         if (!data.isNailing && !data.isHeavy) {
             return false;
         }

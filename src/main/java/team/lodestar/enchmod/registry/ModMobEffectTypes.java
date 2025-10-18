@@ -19,7 +19,7 @@ public class ModMobEffectTypes {
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECT_TYPES.register("stunned", StunnedEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> DAZED = EFFECT_TYPES.register("dazed", DazedEffect::new);
 
-    public static final DeferredHolder<MobEffect, MobEffect> GRUDGE = EFFECT_TYPES.register("grudge", GrudgeEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> RAGE = EFFECT_TYPES.register("rage", RageEffect::new);
 
     public static final DeferredHolder<MobEffect, MobEffect> TOOL_WIND_UP = EFFECT_TYPES.register("tool_wind_up", ToolWindUpEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> WEAPON_WIND_UP = EFFECT_TYPES.register("weapon_wind_up", MeleeWindUpEffect::new);

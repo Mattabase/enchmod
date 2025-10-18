@@ -46,6 +46,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %2$s");
         add(comparison(EnchantmentTooltipHelper.MAGIC_CAPACITY), "Magic Capacity: %1$s >> %2$s");
 
+        //Attribute Effects
         addModifierKey(Attributes.ARMOR, "Armor");
         addModifierKey(Attributes.ARMOR_TOUGHNESS, "Armor Toughness");
         addModifierKey(Attributes.ATTACK_DAMAGE, "Attack Damage");
@@ -70,12 +71,15 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey(Attributes.SUBMERGED_MINING_SPEED, "Submerged Mining Speed");
         addModifierKey(Attributes.SWEEPING_DAMAGE_RATIO, "Sweeping Damage Ratio");
         addModifierKey(Attributes.WATER_MOVEMENT_EFFICIENCY, "Water Movement Efficiency");
+
+        //Modded Attribute Effects
         addModifierKey(ModAttributeTypes.EATING_SPEED, "Eating Speed");
         addModifierKey(ModAttributeTypes.DETECTION_RADIUS, "Detection Radius");
         addModifierKey(ModAttributeTypes.PETRIFICATION_SLOWDOWN, "Petrification Slowdown");
 
+        //Value Effects
         addModifierKey("damage_protection", "Protection");
-        addModifierKey("damage", "Attack Damage");
+        addModifierKey("duration", "Attack Damage");
         addModifierKey("smash_damage_per_fallen_block", "Density Damage Gain");
         addModifierKey("knockback", "Knockback Strength");
         addModifierKey("item_damage", "Durability");
@@ -91,6 +95,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("repair_with_xp", "Mending");
         addModifierKey("crossbow_charge_time", "Crossbow Draw Speed");
 
+        //Modded Value Effects
         addModifierKey("enchmod:recoil_force", "Recoil Force");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
         addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
@@ -100,38 +105,56 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
         addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
 
-        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
-        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
-        addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
+        //Growth
         addModifierKey("enchmod:growth_damage_gain", "Damage Gain");
         addModifierKey("enchmod:growth_limit", "Gain Limit");
         addModifierKey("enchmod:growth_interval", "Gain Interval");
+        //Bubble Arrows
         addModifierKey("enchmod:bubble_count", "Bubble Count");
         addModifierKey("enchmod:bubble_damage", "Bubble Damage");
         addModifierKey("enchmod:bubble_lifespan", "Bubble Lifespan");
+        //Nailing
         addModifierKey("enchmod:carry_duration", "Carry Duration");
         addModifierKey("enchmod:pin_duration", "Pin Duration");
+        //Gravity
+        addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
+        //Ricochet
+        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
+        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
+
+        //Stun
         addModifierKey("enchmod:stun_duration", "Stun Duration");
-        addModifierKey("enchmod:grudge_threshold", "Hit Threshold");
-        addModifierKey("enchmod:grudge_damage_bonus", "Grudge Damage Bonus");
+        //Rage
+        addModifierKey("enchmod:rage_duration", "Rage Duration");
+        addModifierKey("enchmod:rage_limit", "Rage Potency Limit");
+        addModifierKey("enchmod:rage_damage", "Rage Damage");
+        //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
-        addModifierKey("enchmod:shockwave_force", "Shockwave Force");
-        addModifierKey("enchmod:upwards_force", "Upwards Force");
-        addModifierKey("enchmod:restored_health", "Health Gain");
-        addModifierKey("enchmod:restored_hunger", "Hunger Gain");
+        //Wind Up
         addModifierKey("enchmod:wind_up_potency", "Effect Potency");
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
+        //Shockwave
+        addModifierKey("enchmod:shockwave_force", "Shockwave Force");
+        addModifierKey("enchmod:upwards_force", "Upwards Force");
+        //Soul Eater
+        addModifierKey("enchmod:restored_health", "Health Gain");
+        addModifierKey("enchmod:restored_hunger", "Hunger Gain");
+        //Spin Attack
         addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
         addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
 
+        //Apply Effect
         addModifierKey("enchmod:min_effect_duration", "Minimum Duration");
         addModifierKey("enchmod:max_effect_duration", "Maximum Duration");
         addModifierKey("enchmod:effect_duration", "Effect Duration");
         addModifierKey("enchmod:min_effect_amplifier", "Minimum Potency");
         addModifierKey("enchmod:max_effect_amplifier", "Maximum Potency");
         addModifierKey("enchmod:effect_amplifier", "Effect Potency");
+        //Damage Entity
         addModifierKey("enchmod:min_effect_damage", "Minimum Effect Damage");
         addModifierKey("enchmod:max_effect_damage", "Maximum Effect Damage");
+        //Ignite
+        addModifierKey("enchmod:ignite_duration", "Ignite Duration");
 
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
@@ -179,7 +202,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
                 "Sprinting gradually accelerates, jumping or halting undoes the benefit.",
                 "Accelerate as you sprint.");
         addEnchantmentKeys("head_stomper", "Head Stomper",
-                "Falling on a mob causes you to jump, dealing damage and knockback in the process.",
+                "Falling on a mob causes you to jump, dealing duration and knockback in the process.",
                 "Improvised parkour.");
 
         // Shields
@@ -189,11 +212,11 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
         // Weapons
         addEnchantmentKeys("frenzy", "Frenzy",
-                "Critical or ranged attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting",
+                "Attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting",
                 "Feel the flow of combat.");
-        addEnchantmentKeys("grudge", "Grudge",
-                "Hitting the same target consecutively increases damage dealt.",
-                "Focus.");
+        addEnchantmentKeys("rage", "Rage",
+                "Kills increase damage dealt.",
+                "Berserk.");
         addEnchantmentKeys("suplex", "Suplex",
                 "Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.",
                 "Controlled knockback");
@@ -204,10 +227,10 @@ public class EnchantmentLangDatagen extends LanguageProvider {
                 "Slaying undead enemies recovers health and hunger.",
                 "Consume and incorporate.");
         addEnchantmentKeys("spin_attack", "Spin Attack",
-                "Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage",
+                "Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased duration",
                 "Whirlwind.");
         addEnchantmentKeys("light_alloy", "Light Alloy",
-                "Increases attack speed at the cost of damage.",
+                "Increases attack speed at the cost of duration.",
                 "Fudging the numbers.");
         addEnchantmentKeys("skull_breaker", "Skull Breaker",
                 "Critical strikes stun the struck target.",
@@ -224,13 +247,13 @@ public class EnchantmentLangDatagen extends LanguageProvider {
                 "Damage scales with distance.",
                 "Your arrows strike like meteors.");
         addEnchantmentKeys("nailing", "Nailing",
-                "Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.",
+                "Fired Arrows are longer and bulkier, dealing more duration and carrying hit target with them. Pin enemies to walls for a brief stun.",
                 "Arrows pin mobs.");
         addEnchantmentKeys("ricochet", "Ricochet",
                 "Fired arrows from bows and crossbows bounce.",
                 "Empowering bounces!");
         addEnchantmentKeys("heavy_shot", "Heavy Shot",
-                "Fired arrows are significantly heavier and deal more damage. Reduces bow draw speed",
+                "Fired arrows are significantly heavier and deal more duration. Reduces bow draw speed",
                 "Greater Weight, Greater Damage");
         addEnchantmentKeys("eagles_eye", "Eagle's Eye",
                 "Fired arrows have less gravity.",
@@ -239,7 +262,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
                 "Fired arrows carry an explosive charge.",
                 "Tick Tock.");
         addEnchantmentKeys("bubble_arrows", "Bubble Arrows",
-                "Fired arrows create bubbles when embedded into ground. Bubbles home in on nearby targets and deal chip damage.",
+                "Fired arrows create bubbles when embedded into ground. Bubbles home in on nearby targets and deal chip duration.",
                 "Soft and Wet.");
         addEnchantmentKeys("arrow_preservation", "Arrow Preservation",
                 "Arrows that hit a mob are returned to you.",
@@ -261,23 +284,23 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.flame", "Fire Aspect");
 
         //Changed Enchantment Descriptions
-        add("enchantment.minecraft.protection.desc", "Reduces damage from physical attacks.");
-        add("enchantment.minecraft.fire_protection.desc", "Reduces the effects of fire damage and burn time. Ignites attackers.");
-        add("enchantment.minecraft.blast_protection.desc", "Reduces damage and knockback from explosions. Contact damage creates a retaliatory non-griefing explosion.");
-        add("enchantment.minecraft.projectile_protection.desc", "Deflects incoming projectiles on a cooldown. Otherwise, reduces the damage from projectiles such as arrows.");
+        add("enchantment.minecraft.protection.desc", "Reduces duration from physical attacks.");
+        add("enchantment.minecraft.fire_protection.desc", "Reduces the effects of fire duration and burn time. Ignites attackers.");
+        add("enchantment.minecraft.blast_protection.desc", "Reduces duration and knockback from explosions. Contact duration creates a retaliatory non-griefing explosion.");
+        add("enchantment.minecraft.projectile_protection.desc", "Deflects incoming projectiles on a cooldown. Otherwise, reduces the duration from projectiles such as arrows.");
 
         add("enchantment.minecraft.looting.desc", "Grants extra loot from various sources.");
         add("enchantment.minecraft.fortune.desc", "Grants extra loot from various sources.");
         add("enchantment.minecraft.luck_of_the_sea.desc", "Grants extra loot from various sources.");
 
-        add("enchantment.minecraft.thorns.desc", "Causes damage to direct attackers.");
+        add("enchantment.minecraft.thorns.desc", "Causes duration to direct attackers.");
         add("enchantment.minecraft.smite.desc", "Needs a description.");
         add("enchantment.minecraft.bane_of_arthropods.desc", "Kills spawn friendly silverfishes :)");
-        add("enchantment.minecraft.sweeping_edge.desc", "Increases the damage and radius of sweeping attacks.");
-        add("enchantment.minecraft.impaling.desc", "Increases damage to wet targets.");
+        add("enchantment.minecraft.sweeping_edge.desc", "Increases the duration and radius of sweeping attacks.");
+        add("enchantment.minecraft.impaling.desc", "Increases duration to wet targets.");
 
         add("enchantment.minecraft.punch.desc", "Increases the knockback strength of the weapon.");
-        add("enchantment.minecraft.flame.desc", "Causes additional fire damage when used to attack an enemy.");
+        add("enchantment.minecraft.flame.desc", "Causes additional fire duration when used to attack an enemy.");
 
         //Enchantment Subtexts
         add("enchantment.minecraft.protection.subtext", "Endure punches & strikes.");

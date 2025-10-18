@@ -1,0 +1,51 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.rage"
+  },
+  "effects": {
+    "enchmod:on_kill": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:apply_rage",
+          "duration": {
+            "type": "minecraft:linear",
+            "base": 4.0,
+            "per_level_above_first": 2.0
+          },
+          "limit": {
+            "type": "minecraft:linear",
+            "base": 6.0,
+            "per_level_above_first": 2.0
+          }
+        },
+        "enchanted": "attacker"
+      }
+    ],
+    "minecraft:post_attack": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:trigger_rage",
+          "damageRatio": 1.0
+        },
+        "enchanted": "attacker"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/rage",
+  "weight": 1
+}

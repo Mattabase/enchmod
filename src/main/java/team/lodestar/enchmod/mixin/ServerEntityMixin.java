@@ -19,5 +19,6 @@ public class ServerEntityMixin {
     private void enchMod$sendPairingData(ServerPlayer player, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor, CallbackInfo ci) {
         BubblePreservationHandler.syncBubble(entity, acceptor);
         ArrowProjectileData.sync(entity, acceptor);
+        AspectProjectileData.sync(entity, acceptor);
     }
 }

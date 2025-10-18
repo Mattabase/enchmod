@@ -22,14 +22,13 @@ import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
-import net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effects.rage.ApplyRageEffect;
+import team.lodestar.enchmod.common.enchanting.effects.rage.TriggerRageDamageEffect;
 import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
@@ -213,7 +212,7 @@ public class EnchantmentDatagen {
         //Frenzy
         register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
-                        ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
+                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.ATTACKER,
                         new ApplyMobEffect(
@@ -224,13 +223,19 @@ public class EnchantmentDatagen {
                                 LevelBasedValue.constant(0.0F)
                         ))
         );
-        //Grudge
-        register(context, ModEnchantmentKeys.GRUDGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        //Rage
+        register(context, ModEnchantmentKeys.RAGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new ApplyGrudgeEffect(LevelBasedValue.perLevel(3.0F, 1f), LevelBasedValue.perLevel(5.0F, -1f))
+                    new TriggerRageDamageEffect(LevelBasedValue.constant(1f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_KILL.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new ApplyRageEffect(LevelBasedValue.perLevel(4f, 2f), LevelBasedValue.perLevel(6f, 2f))
             );
         });
         //Suplex
@@ -430,11 +435,49 @@ public class EnchantmentDatagen {
         );
     }
 
+    public static void vanillaCondensedEnchantments(BootstrapContext<Enchantment> context) {
+
+    }
     public static void vanillaTweaks(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
         HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
+
+        //Condensed tweaks first, then regular tweaks
+
+
+        //Can now go on tridents, axes and maces, 25% more effective
+        register(context, KNOCKBACK, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.KNOCKBACK,
+                        new AddValue(LevelBasedValue.perLevel(1.25F))
+                )
+        );
+        register(context, PUNCH, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.KNOCKBACK,
+                        new AddValue(LevelBasedValue.perLevel(1.25F))
+                )
+        );
+
+        //Can now go on tridents and axes
+        register(context, FIRE_ASPECT, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.POST_ATTACK,
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.VICTIM,
+                        new Ignite(LevelBasedValue.perLevel(4f)),
+                        DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_FIRE_ASPECT)))
+                )
+        );
+        register(context, FLAME, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                        new CreateBurningArrowEffect(
+                                LevelBasedValue.perLevel(4f))
+                )
+        );
 
         //Max level halved, Effectiveness doubled, added Contact Damage Requirement
         register(context, PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> b
@@ -515,7 +558,7 @@ public class EnchantmentDatagen {
         );
         //Max level increased by one, Chance changed from 15% per level to a flat 40%, with an added 10% per level
         //Damage originally 1-5, now 1-2 per level
-        register(context, THORNS, 4, EquipmentSlotGroup.ANY, b ->
+        register(context, THORNS, 3, EquipmentSlotGroup.ANY, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.VICTIM,
@@ -535,14 +578,6 @@ public class EnchantmentDatagen {
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F))
-                )
-        );
-
-        //Can now go on tridents, axes and maces, 25% more effective
-        register(context, KNOCKBACK, 2, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.KNOCKBACK,
-                        new AddValue(LevelBasedValue.perLevel(1.25F))
                 )
         );
 
@@ -582,13 +617,6 @@ public class EnchantmentDatagen {
                 )
         );
 
-        register(context, PUNCH, 2, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.KNOCKBACK,
-                        new AddValue(LevelBasedValue.perLevel(1.25F))
-                )
-        );
-
         //Can also go to crossbows, no longer exclusive with mending
         register(context, INFINITY, 1, EquipmentSlotGroup.MAINHAND, b -> {
         });
@@ -614,7 +642,7 @@ public class EnchantmentDatagen {
                 )
         );
 
-        //Max level set to 3 down from 5, originally each level gave 50% extra damage per block, not the first gives 100% while the latter two grant 75%
+        //Max level set to 3 down from 5, originally each level gave 50% extra duration per block, not the first gives 100% while the latter two grant 75%
         register(context, Enchantments.DENSITY, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK,

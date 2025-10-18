@@ -23,6 +23,13 @@ public record EnchantmentConversion(List<Holder<Enchantment>> matchingEnchantmen
     );
 
     public static Optional<Holder<Enchantment>> tryFindAppropriateEnchantment(ItemStack stack, Holder<Enchantment> original) {
+        EnchantmentBrickDataComponent component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        if (stack.supportsEnchantment(original)) {
+            if (EnchantmentHelper.isEnchantmentCompatible(component.getAllEnchantments().keySet(), original)) {
+                return Optional.of(original);
+            }
+        }
+
         var conversions = EnchantmentConversionDataReloadListener.ENCHANTMENT_CONVERSIONS;
         for (EnchantmentConversion conversion : conversions) {
             List<Holder<Enchantment>> matchingEnchantments = conversion.matchingEnchantments;
@@ -33,7 +40,6 @@ public record EnchantmentConversion(List<Holder<Enchantment>> matchingEnchantmen
                 if (!stack.supportsEnchantment(matchingEnchantment)) {
                     continue;
                 }
-                EnchantmentBrickDataComponent component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
                 if (matchingEnchantment.equals(original)) {
                     if (!EnchantmentHelper.isEnchantmentCompatible(component.getAllEnchantments().keySet(), matchingEnchantment)) {
                         continue;

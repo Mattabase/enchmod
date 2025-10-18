@@ -7,6 +7,7 @@ import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.systems.network.*;
 
+//TODO: Switch over to the Neoforge synced data attachment thing
 public class SyncStunEffectDataPayload extends OneSidedPayloadData {
     private final int entityId;
     private final StunEffectData data;

@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.core.handlers.*;
+import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
 
 @Mixin(AbstractArrow.class)
 public class AbstractArrowMixin {
@@ -19,14 +20,21 @@ public class AbstractArrowMixin {
 
     /**
      * @author SammySemicolon
-     * @reason Replace the crit particle for Infinity Arrows, for the sake of compatibility with other mixins we're not going to override the entire tick method just for that
+     * @reason Replaces the crit particle for Infinity Arrows.
+     * For the sake of compatibility with other mixins we're not going to override the entire tick method in our {@link InfinityArrow} class just for that
      */
     @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V", ordinal = 0))
-    private ParticleOptions enchMod$replaceCritParticle(ParticleOptions particleData) {
+    private ParticleOptions enchmod$replaceCritParticle(ParticleOptions particleData) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
         if (arrow instanceof InfinityArrow infinityArrow) {
             return infinityArrow.getCritParticle();
         }
         return particleData;
+    }
+
+    @ModifyArg(method = "onHitEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;igniteForSeconds(F)V"))
+    private float enchmod$replaceBurnDuration(float seconds) {
+        AbstractArrow arrow = (AbstractArrow) (Object) this;
+        return FireAspectHandler.getBurnDuration(arrow);
     }
 }
