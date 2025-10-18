@@ -210,7 +210,7 @@ public class EnchantmentTooltipHelper {
             component = Component.literal(name + ": ").withStyle(ChatFormatting.DARK_GRAY)
                     .append(isComparison ? left : right);
             if (isComparison) {
-                component.append(Component.literal(">>").withStyle(ChatFormatting.DARK_GRAY))
+                component.append(Component.literal(" >> ").withStyle(ChatFormatting.DARK_GRAY))
                         .append(right);
             }
         }

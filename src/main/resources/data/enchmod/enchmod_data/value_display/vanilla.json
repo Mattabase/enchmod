@@ -112,6 +112,21 @@
           "base" : 0
         }
       ]
+    },
+    {
+      "effect_type" : "minecraft:explode",
+      "value_readers" : [
+        {
+          "id" : "enchmod:explosion_knockback",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:explosion_radius",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
     }
   ]
 }
