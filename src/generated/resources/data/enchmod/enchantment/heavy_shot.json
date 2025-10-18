@@ -53,8 +53,8 @@
           "type": "enchmod:modify_projectile_gravity",
           "multiplier": {
             "type": "minecraft:linear",
-            "base": 2.0,
-            "per_level_above_first": 1.0
+            "base": 3.0,
+            "per_level_above_first": 1.5
           }
         }
       }

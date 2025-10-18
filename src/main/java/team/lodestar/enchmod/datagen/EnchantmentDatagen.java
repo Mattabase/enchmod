@@ -372,7 +372,7 @@ public class EnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new ModifyArrowGravityEffect(LevelBasedValue.perLevel(2f, 1f))
+                    new ModifyArrowGravityEffect(LevelBasedValue.perLevel(3f, 1.5f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.KNOCKBACK,
