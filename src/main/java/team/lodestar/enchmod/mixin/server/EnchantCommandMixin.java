@@ -17,7 +17,7 @@ import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 public class EnchantCommandMixin {
 
     @Unique
-    private static Holder<Enchantment> converted;
+    private static Holder<Enchantment> enchmod$converted;
 
     @WrapOperation(method = "enchant", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;supportsEnchantment(Lnet/minecraft/core/Holder;)Z"))
     private static boolean enchmod$checkForAppropriateConversion(ItemStack stack, Holder<Enchantment> holder, Operation<Boolean> original) {
@@ -25,7 +25,7 @@ public class EnchantCommandMixin {
         if (!success) {
             var conversion = EnchantmentConversion.tryFindAppropriateEnchantment(stack, holder);
             if (conversion.isPresent()) {
-                converted = conversion.get();
+                enchmod$converted = conversion.get();
                 return true;
             }
         }
@@ -34,9 +34,9 @@ public class EnchantCommandMixin {
 
     @ModifyArg(method = "enchant", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;enchant(Lnet/minecraft/core/Holder;I)V"))
     private static Holder<Enchantment> enchmod$useConversionsForEnchanting(Holder<Enchantment> enchantment) {
-        if (converted != null) {
-            Holder<Enchantment> cache = converted;
-            converted = null;
+        if (enchmod$converted != null) {
+            Holder<Enchantment> cache = enchmod$converted;
+            enchmod$converted = null;
             EnchMod.LOGGER.info("Substituting Enchantment: {} for: {}", enchantment.getKey().location(), cache.getKey().location());
             return cache;
         }
