@@ -66,9 +66,7 @@ public class AcidDroplet extends Projectile {
         }
         else {
             if (level().isClientSide) {
-                if (puddleAge % 3 == 0) {
-                    AcidDropletParticles.spawnAcidPuddle(this);
-                }
+                AcidDropletParticles.spawnAcidPuddle(this);
             }
             else {
                 puddleAge++;

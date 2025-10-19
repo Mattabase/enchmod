@@ -438,22 +438,19 @@ public class EnchantmentDatagen {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateAcidRainArrowEffect(
-                            LevelBasedValue.perLevel(5F),
-                            LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
+                            LevelBasedValue.perLevel(8f, 4f),
+                            LevelBasedValue.constant(2f))
             );
         });
     }
 
-    public static void vanillaCondensedEnchantments(BootstrapContext<Enchantment> context) {
-
-    }
     public static void vanillaTweaks(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
         HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
-        //Condensed tweaks first, then regular tweaks
+        //Condensed enchantments first, then regular tweaks
 
 
         //Can now go on tridents, axes and maces, 25% more effective

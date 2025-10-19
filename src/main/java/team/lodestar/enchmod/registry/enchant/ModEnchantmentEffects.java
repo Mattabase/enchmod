@@ -30,9 +30,9 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BUBBLE_ARROW = registerEntityEffect("create_bubble_arrow", CreateBubbleArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_NAILING_ARROW = registerEntityEffect("create_nailing_arrow", CreateNailingArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BURNING_ARROW = registerEntityEffect("create_burning_arrow", CreateBurningArrowEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_ACID_RAIN_ARROW = registerEntityEffect("create_acid_rain_arrow", CreateAcidRainArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS_TO_PROJECTILE = registerEntityEffect("add_ricochets_to_projectile", AddRicochetsToProjectileEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_ACID_RAIN_ARROW = registerEntityEffect("create_acid_rain_arrow", CreateAcidRainArrowEffect.CODEC);
 
     //Enchantment Specific
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);

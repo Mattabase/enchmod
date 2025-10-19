@@ -1,4 +1,13 @@
 {
+  "acid_drips": {
+    "sounds": [
+      "enchmod:enchant/acid_rain/drip1",
+      "enchmod:enchant/acid_rain/drip2",
+      "enchmod:enchant/acid_rain/drip3",
+      "enchmod:enchant/acid_rain/drip4"
+    ],
+    "subtitle": "enchmod.subtitle.acid_drips"
+  },
   "arrow_bounces": {
     "sounds": [
       "enchmod:enchant/ricochet/bounce1"

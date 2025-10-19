@@ -19,8 +19,11 @@ import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReload
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.RecordComponent;
 import java.util.*;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem;
 
@@ -90,47 +93,47 @@ public class EnchantmentEntityEffectHelper {
         var values = new ArrayList<LevelBasedValue>();
         var clazz = effect.getClass();
 
+        record Accessor(Class<?> type, Supplier<Object> getter) {}
+
+        List<Accessor> accessors = new ArrayList<>();
+
         if (clazz.isRecord()) {
             for (RecordComponent component : clazz.getRecordComponents()) {
-                if (Optional.class.isAssignableFrom(component.getType())) {
-                    try {
-                        var accessor = component.getAccessor();
-                        var optional = (Optional<?>) accessor.invoke(effect);
-                        if (optional.isPresent()) {
-                            if (optional.get() instanceof LevelBasedValue value) {
-                                values.add(value);
+                var accessor = component.getAccessor();
+                accessors.add(
+                        new Accessor(component.getType(), () -> {
+                            try {
+                                return accessor.invoke(effect);
+                            } catch (Exception e) {
+                                throw new RuntimeException("Failed to access record: " + component.getName(), e);
                             }
-                        }
-                    } catch (Exception e) {
-                        throw new RuntimeException("Failed to access record effectType: " + component.getName(), e);
-                    }
-                }
-
-                if (LevelBasedValue.class.isAssignableFrom(component.getType())) {
-                    try {
-                        var accessor = component.getAccessor();
-                        var value = (LevelBasedValue) accessor.invoke(effect);
-                        if (value != null) {
-                            values.add(value);
-                        }
-                    } catch (Exception e) {
-                        throw new RuntimeException("Failed to access record effectType: " + component.getName(), e);
-                    }
-                }
+                        })
+                );
             }
         } else {
             // Enchantment Components generally don't use classes but let's just be safe
             for (Field field : clazz.getDeclaredFields()) {
-                if (LevelBasedValue.class.isAssignableFrom(field.getType())) {
-                    try {
-                        field.setAccessible(true);
-                        var value = (LevelBasedValue) field.get(effect);
-                        if (value != null) {
-                            values.add(value);
-                        }
-                    } catch (Exception e) {
-                        throw new RuntimeException("Failed to access field: " + field.getName(), e);
-                    }
+                field.setAccessible(true);
+                accessors.add(
+                        new Accessor(field.getType(), () -> {
+                            try {
+                                return field.get(effect);
+                            } catch (Exception e) {
+                                throw new RuntimeException("Failed to access field: " + field.getName(), e);
+                            }
+                        })
+                );
+            }
+        }
+
+        for (Accessor accessor : accessors) {
+            Object object = accessor.getter.get();
+            if (object instanceof LevelBasedValue value) {
+                values.add(value);
+            }
+            else if (object instanceof Optional<?> optional) {
+                if (optional.isPresent() && optional.get() instanceof LevelBasedValue value) {
+                    values.add(value);
                 }
             }
         }

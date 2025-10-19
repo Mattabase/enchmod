@@ -28,6 +28,9 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_POP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_pops")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_EXPLODE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_explodes")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACID_RAIN_DRIP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("acid_drips")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACID_RAIN_SIZZLE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("acid_sizzles")));
+
 
 
     public static DeferredHolder<SoundEvent, SoundEvent> register(SoundEvent soundEvent) {
