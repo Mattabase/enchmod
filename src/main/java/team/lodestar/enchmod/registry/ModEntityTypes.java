@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.registry;
 
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -15,6 +16,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.renderer.InfinityArrowRenderer;
 import team.lodestar.enchmod.client.renderer.RippedSoulRenderer;
 import team.lodestar.enchmod.client.renderer.SoftAndWetBubbleRenderer;
+import team.lodestar.enchmod.common.entity.AcidDroplet;
 import team.lodestar.enchmod.common.entity.InfinityArrow;
 import team.lodestar.enchmod.common.entity.RippedSoul;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
@@ -31,6 +33,9 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<SoftAndWetBubble>> SOFT_AND_WET_BUBBLE = register("soft_and_wet_bubble",
             EntityType.Builder.<SoftAndWetBubble>of(SoftAndWetBubble::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).fireImmune());
 
+    public static final DeferredHolder<EntityType<?>, EntityType<AcidDroplet>> ACID_DROPLET = register("acid_droplet",
+            EntityType.Builder.<AcidDroplet>of(AcidDroplet::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).clientTrackingRange(4));
+
     public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
     }
@@ -42,6 +47,7 @@ public class ModEntityTypes {
             EntityRenderers.register(ModEntityTypes.SOFT_AND_WET_BUBBLE.get(), SoftAndWetBubbleRenderer::new);
             EntityRenderers.register(ModEntityTypes.INFINITY_ARROW.get(), InfinityArrowRenderer::new);
             EntityRenderers.register(ModEntityTypes.RIPPED_SOUL.get(), RippedSoulRenderer::new);
+            EntityRenderers.register(ModEntityTypes.ACID_DROPLET.get(), NoopRenderer::new);
         }
     }
 }

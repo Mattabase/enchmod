@@ -63,6 +63,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(ModEnchantmentKeys.GROWTH, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.NAILING, ItemTags.CROSSBOW_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.RICOCHET, ModTags.ItemTags.RANGED_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.ACID_RAIN, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.HEAVY_SHOT, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.EAGLES_EYE, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.BOMB_ARROWS, ModTags.ItemTags.RANGED_ENCHANTABLE);

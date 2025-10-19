@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.entity.RippedSoul;
+import team.lodestar.lodestone.helpers.RenderHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
@@ -56,7 +57,7 @@ public class RippedSoulRenderer extends EntityRenderer<RippedSoul> {
         poseStack.mulPose(renderer.entityRenderDispatcher.cameraOrientation());
 
         var rippedSoul = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(RIPPED_SOUL);
-        BUILDER.setRenderType(rippedSoul).setLight(255).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
+        BUILDER.setRenderType(rippedSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
 
         poseStack.popPose();
     }

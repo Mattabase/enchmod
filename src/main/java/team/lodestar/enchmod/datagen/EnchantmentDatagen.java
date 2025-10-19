@@ -433,6 +433,15 @@ public class EnchantmentDatagen {
                         new DropArrowEffect(LevelBasedValue.constant(1f))
                 )
         );
+        //Acid Rain
+        register(context, ModEnchantmentKeys.ACID_RAIN, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateAcidRainArrowEffect(
+                            LevelBasedValue.perLevel(5F),
+                            LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
+            );
+        });
     }
 
     public static void vanillaCondensedEnchantments(BootstrapContext<Enchantment> context) {

@@ -55,6 +55,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
     public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
+    public static final ResourceKey<Enchantment> ACID_RAIN = keyOf("acid_rain");
     public static final ResourceKey<Enchantment> HEAVY_SHOT = keyOf("heavy_shot");
     public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
     public static final ResourceKey<Enchantment> BOMB_ARROWS = keyOf("bomb_arrows");

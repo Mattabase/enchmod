@@ -89,6 +89,7 @@ public class GameEvents {
         PetrifyingGazeHandler.handleGaze(event);
         SuplexHandler.handleSuplex(event);
         GrowthHandler.countGrowth(event);
+        AcidRainHandler.countAcidRain(event);
         StunnedEffect.tickStun(event);
     }
 

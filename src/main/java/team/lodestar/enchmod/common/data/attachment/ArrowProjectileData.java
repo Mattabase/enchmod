@@ -23,6 +23,8 @@ public class ArrowProjectileData extends AbstractProjectileData{
             Codec.INT.fieldOf("bubbleCounter").forGetter(c -> c.bubbleCounter),
             Codec.INT.fieldOf("bubbleTimer").forGetter(c -> c.bubbleTimer),
             Codec.INT.fieldOf("bombTimer").forGetter(c -> c.bombTimer),
+            Codec.DOUBLE.fieldOf("growthDistance").forGetter(c -> c.growthDistance),
+            Codec.INT.fieldOf("growthCounter").forGetter(c -> c.growthCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
             Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
             Codec.BOOL.fieldOf("isBubble").forGetter(c -> c.isBubble),
@@ -50,6 +52,9 @@ public class ArrowProjectileData extends AbstractProjectileData{
     public ProjectileDataType bombCountdown = addDataType("bombCountdown", 0.0f);
     public ProjectileDataType bombDamage = addDataType("bombDamage", 0.0f);
 
+    public ProjectileDataType acidDropletInterval = addDataType("acidDropletInterval", 0.0f);
+    public ProjectileDataType acidDropletLimit = addDataType("acidDropletLimit", 0.0f);
+
     public int ricochetCounter;
 
     public double growthDistance;
@@ -59,6 +64,9 @@ public class ArrowProjectileData extends AbstractProjectileData{
     public int bubbleTimer;
 
     public int bombTimer;
+
+    public double acidRainDistance;
+    public int acidRainCounter;
 
     public boolean isHeavy;
     public boolean isNailing;
@@ -70,9 +78,10 @@ public class ArrowProjectileData extends AbstractProjectileData{
 
     public ArrowProjectileData(List<ProjectileDataType> dataTypes,
                                int ricochetCounter,
-                               double growthDistance, int growthCounter,
+                               double acidRainDistance, int acidRainCounter,
                                int bubbleCounter, int bubbleTimer,
                                int bombTimer,
+                               double growthDistance, int growthCounter,
                                boolean isHeavy, boolean isNailing,
                                boolean isBubble, boolean isBomb) {
         super(dataTypes);
@@ -82,6 +91,8 @@ public class ArrowProjectileData extends AbstractProjectileData{
         this.bubbleCounter = bubbleCounter;
         this.bubbleTimer = bubbleTimer;
         this.bombTimer = bombTimer;
+        this.acidRainDistance = acidRainDistance;
+        this.acidRainCounter = acidRainCounter;
         this.isHeavy = isHeavy;
         this.isNailing = isNailing;
         this.isBubble = isBubble;
@@ -108,6 +119,11 @@ public class ArrowProjectileData extends AbstractProjectileData{
 
     public void incrementBubbleCounter() {
         bubbleCounter++;
+    }
+
+    public void increaseAcidRainCounter() {
+        acidRainCounter++;
+        markDirty();
     }
 
     public void setHeavy() {
