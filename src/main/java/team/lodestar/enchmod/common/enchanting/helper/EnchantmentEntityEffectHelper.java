@@ -87,11 +87,25 @@ public class EnchantmentEntityEffectHelper {
      * @return All {@link LevelBasedValue} instances stored on an {@link EnchantmentEntityEffect} in order of definition
      */
     public static List<LevelBasedValue> findEntityEffectValues(EnchantmentEntityEffect effect) {
-        List<LevelBasedValue> values = new ArrayList<>();
+        var values = new ArrayList<LevelBasedValue>();
         var clazz = effect.getClass();
 
         if (clazz.isRecord()) {
             for (RecordComponent component : clazz.getRecordComponents()) {
+                if (Optional.class.isAssignableFrom(component.getType())) {
+                    try {
+                        var accessor = component.getAccessor();
+                        var optional = (Optional<?>) accessor.invoke(effect);
+                        if (optional.isPresent()) {
+                            if (optional.get() instanceof LevelBasedValue value) {
+                                values.add(value);
+                            }
+                        }
+                    } catch (Exception e) {
+                        throw new RuntimeException("Failed to access record effectType: " + component.getName(), e);
+                    }
+                }
+
                 if (LevelBasedValue.class.isAssignableFrom(component.getType())) {
                     try {
                         var accessor = component.getAccessor();

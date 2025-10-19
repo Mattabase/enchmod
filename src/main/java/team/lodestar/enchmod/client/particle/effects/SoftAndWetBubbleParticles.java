@@ -23,16 +23,22 @@ public class SoftAndWetBubbleParticles {
                 var bubbleY = bubblePos.y + RandomHelper.randomBetween(random, -offset, offset);
                 var bubbleZ = bubblePos.z + RandomHelper.randomBetween(random, -offset, offset);
 
-                WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
-                        .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                        .setTransparencyData(GenericParticleData.create(0.8f, 0f).setEasing(Easing.SINE_IN_OUT).build())
-                        .setScaleData(GenericParticleData.create(0.3f).build())
-                        .setSpinData(SpinParticleData.createRandomDirection(random, 0.1f, 0.05f).randomSpinOffset(random))
-                        .setColorData(ColorParticleData.create(entity.getBubbleColor().darker()))
-                        .enableForcedSpawn()
-                        .setLifetime(24)
-                        .enableNoClip()
-                        .spawn(level, bubbleX, bubbleY, bubbleZ);
+                for (int i = 0; i < 2; i++) {
+                    var renderType = i == 0 ? LodestoneWorldParticleRenderType.ADDITIVE : LodestoneWorldParticleRenderType.TRANSPARENT;
+                    int lifetime = 24 * (i+1);
+                    float alpha = i == 0 ? 0.8f : 0.5f;
+                    float scale = i == 0 ? 0.15f : 0.125f;
+                    WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
+                            .setTransparencyData(GenericParticleData.create(alpha, 0f).setEasing(Easing.SINE_IN_OUT).build())
+                            .setColorData(ColorParticleData.create(entity.getBubbleColor().brighter()))
+                            .setScaleData(GenericParticleData.create(scale).build())
+                            .setRenderType(renderType)
+                            .setLifetime(lifetime)
+                            .enableForcedSpawn()
+                            .enableNoClip()
+                            .spawn(level, bubbleX, bubbleY, bubbleZ);
+
+                }
             }
         }
     }
