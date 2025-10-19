@@ -12,6 +12,8 @@ import team.lodestar.enchmod.common.entity.AcidDroplet;
 import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.lodestone.helpers.SoundHelper;
 
 import java.awt.*;
 
@@ -36,10 +38,10 @@ public class AcidRainHandler {
             var currentPos = arrow.position();
             double movedDistance = currentPos.distanceTo(lastPos);
             data.acidRainDistance += movedDistance;
-            double threshold = (counter + 0.75f) * dropletInterval;
+            double threshold = (counter + 2f) * dropletInterval;
             if (data.acidRainDistance > threshold) {
-                level.playSound(null, arrow, SoundEvents.LLAMA_SPIT, arrow.getSoundSource(),
-                        0.5f, 1.5f);
+                float pitch = 1f + counter/(float)dropletLimit * 0.4f;
+                SoundHelper.playSound(arrow, ModSoundEvents.ACID_RAIN_DRIP.get(), 4f, pitch);
                 AcidDroplet droplet = new AcidDroplet(level, arrow.position());
                 level.addFreshEntity(droplet);
                 data.increaseAcidRainCounter();

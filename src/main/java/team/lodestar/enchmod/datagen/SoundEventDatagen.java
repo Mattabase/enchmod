@@ -34,6 +34,10 @@ public class SoundEventDatagen extends SoundDefinitionsProvider {
 
         this.add(ModSoundEvents.SOFT_AND_WET_POP, s -> definition(s).with(sounds("enchant/bubble_arrows/pop", 3)));
 //        this.add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> definition(s).with(sounds("enchant/bubble_arrows/explode", 3)));
+
+        this.add(ModSoundEvents.ACID_RAIN_DRIP, s -> definition(s).with(sounds("enchant/acid_rain/drip", 4)));
+//        this.add(ModSoundEvents.ACID_RAIN_SIZZLE, s -> definition(s).with(sounds("enchant/acid_rain/sizzle", 4)));
+
     }
 
     protected SoundDefinition definition(SoundEvent soundEvent) {
