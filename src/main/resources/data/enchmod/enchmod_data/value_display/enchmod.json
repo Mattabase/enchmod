@@ -15,7 +15,9 @@
     "enchmod:head_stomper_knockback_force",
     "enchmod:marathon_acceleration_rate",
     "enchmod:marathon_acceleration_limit",
-    "enchmod:marathon_punt_damage"
+    "enchmod:marathon_punt_damage",
+    "enchmod:droplet_limit",
+    "enchmod:droplet_interval"
   ],
   "displayed_entity_components": [
     {
@@ -221,6 +223,21 @@
           "type" : "multiply",
           "base" : 0,
           "base_attribute": "generic.attack_damage"
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:create_acid_rain_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:droplet_limit",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:droplet_interval",
+          "type" : "add",
+          "base" : 0
         }
       ]
     }

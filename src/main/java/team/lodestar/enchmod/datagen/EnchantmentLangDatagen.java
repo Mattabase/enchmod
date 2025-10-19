@@ -121,6 +121,9 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         //Ricochet
         addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
         addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
+        //Acid Rain
+        addModifierKey("enchmod:droplet_limit", "Droplet Limit");
+        addModifierKey("enchmod:droplet_interval", "Droplet Interval");
 
         //Stun
         addModifierKey("enchmod:stun_duration", "Stun Duration");
