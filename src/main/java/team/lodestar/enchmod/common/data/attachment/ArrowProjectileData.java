@@ -28,6 +28,7 @@ public class ArrowProjectileData extends AbstractProjectileData{
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
             Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
             Codec.BOOL.fieldOf("isBubble").forGetter(c -> c.isBubble),
+            Codec.BOOL.fieldOf("isAcid").forGetter(c -> c.isAcid),
             Codec.BOOL.fieldOf("isBomb").forGetter(c -> c.isBomb)
     ).apply(obj, ArrowProjectileData::new));
 
@@ -70,7 +71,9 @@ public class ArrowProjectileData extends AbstractProjectileData{
 
     public boolean isHeavy;
     public boolean isNailing;
+
     public boolean isBubble;
+    public boolean isAcid;
     public boolean isBomb;
 
     public ArrowProjectileData() {
@@ -83,7 +86,7 @@ public class ArrowProjectileData extends AbstractProjectileData{
                                int bombTimer,
                                double growthDistance, int growthCounter,
                                boolean isHeavy, boolean isNailing,
-                               boolean isBubble, boolean isBomb) {
+                               boolean isBubble, boolean isAcid, boolean isBomb) {
         super(dataTypes);
         this.ricochetCounter = ricochetCounter;
         this.growthDistance = growthDistance;
@@ -96,6 +99,7 @@ public class ArrowProjectileData extends AbstractProjectileData{
         this.isHeavy = isHeavy;
         this.isNailing = isNailing;
         this.isBubble = isBubble;
+        this.isAcid = isAcid;
         this.isBomb = isBomb;
     }
 
@@ -138,6 +142,11 @@ public class ArrowProjectileData extends AbstractProjectileData{
 
     public void setBubble() {
         isBubble = true;
+        markDirty();
+    }
+
+    public void setAcid() {
+        isAcid = true;
         markDirty();
     }
 

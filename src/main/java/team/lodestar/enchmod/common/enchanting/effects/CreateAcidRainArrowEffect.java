@@ -25,6 +25,7 @@ public record CreateAcidRainArrowEffect(LevelBasedValue dropletLimit, LevelBased
             ArrowProjectileData arrowData = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
             arrowData.acidDropletLimit.setValue(dropletLimit.calculate(enchantmentLevel));
             arrowData.acidDropletInterval.setValue(dropletInterval.calculate(enchantmentLevel));
+            arrowData.setAcid();
         }
     }
 

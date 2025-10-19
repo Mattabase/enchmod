@@ -3,7 +3,9 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -40,12 +42,16 @@ public class AcidRainHandler {
             data.acidRainDistance += movedDistance;
             double threshold = (counter + 2f) * dropletInterval;
             if (data.acidRainDistance > threshold) {
-                float pitch = 1f + counter/(float)dropletLimit * 0.4f;
-                SoundHelper.playSound(arrow, ModSoundEvents.ACID_RAIN_DRIP.get(), 4f, pitch);
-                AcidDroplet droplet = new AcidDroplet(level, arrow.position());
-                level.addFreshEntity(droplet);
+                spawnAcidDroplet(arrow);
                 data.increaseAcidRainCounter();
             }
         }
+    }
+
+    public static void spawnAcidDroplet(Entity entity) {
+        Level level = entity.level();
+        SoundHelper.playSound(entity, ModSoundEvents.ACID_RAIN_DRIP.get(), 4f, 1f);
+        AcidDroplet droplet = new AcidDroplet(level, entity.position());
+        level.addFreshEntity(droplet);
     }
 }

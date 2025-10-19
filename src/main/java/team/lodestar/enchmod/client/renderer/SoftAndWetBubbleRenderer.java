@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.AspectProjectileData;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
+import team.lodestar.enchmod.core.handlers.AcidRainHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.lodestone.helpers.RenderHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;

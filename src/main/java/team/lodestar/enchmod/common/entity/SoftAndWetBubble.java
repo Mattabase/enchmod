@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.client.particle.effects.SoftAndWetBubbleParticles;
 import team.lodestar.enchmod.common.data.attachment.AspectProjectileData;
+import team.lodestar.enchmod.core.handlers.AcidRainHandler;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.ColorHelper;
@@ -40,9 +41,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
             SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
     );
     private static final EntityDataAccessor<Boolean> DATA_IS_EXPLOSIVE = SynchedEntityData.defineId(
-            SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
-    );
-    private static final EntityDataAccessor<Boolean> DATA_IS_ACIDIC = SynchedEntityData.defineId(
             SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
     );
 
@@ -106,20 +104,11 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         getEntityData().set(DATA_IS_EXPLOSIVE, explosive);
     }
 
-    public boolean isAcidic() {
-        return getEntityData().get(DATA_IS_ACIDIC);
-    }
-
-    public void setAcidic(boolean acidic) {
-        getEntityData().set(DATA_IS_ACIDIC, acidic);
-    }
-
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_SPAWN_DELAY, 0);
         builder.define(DATA_IS_INFINITY, false);
         builder.define(DATA_IS_EXPLOSIVE, false);
-        builder.define(DATA_IS_ACIDIC, false);
     }
 
     @Override
@@ -127,7 +116,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         setSpawnDelay(compound.getInt("spawnDelay"));
         setInfinity(compound.getBoolean("isInfinity"));
         setExplosive(compound.getBoolean("isExplosive"));
-        setAcidic(compound.getBoolean("isAcidic"));
 
         ownerUUID = compound.getUUID("owner");
         speed = compound.getFloat("speed");
@@ -141,7 +129,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         compound.putInt("spawnDelay", getSpawnDelay());
         compound.putBoolean("isInfinity", isInfinity());
         compound.putBoolean("isExplosive", isExplosive());
-        compound.putBoolean("isAcidic", isAcidic());
         if (ownerUUID != null) {
             compound.putUUID("owner", ownerUUID);
         }
@@ -214,10 +201,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         }
         if (isExplosive()) {
             color = ColorHelper.colorLerp(Easing.LINEAR, 0.5f, color, EXPLOSION_COLOR);
-        }
-        if (isAcidic()) {
-            //TODO: Acid Color!!
-//            color = ColorHelper.colorLerp(Easing.LINEAR, 0.5f, color, AcidRainHandler.ACID_COLOR);
         }
         return AspectProjectileData.getAspectColor(this, color);
     }

@@ -46,7 +46,9 @@ public class BubbleArrowsHandler {
         var spawnDelay = RandomHelper.randomBetween(level.getRandom(), 4, 16);
         int lifetime = Mth.floor(20 * bubbleLifetime * RandomHelper.randomBetween(level.getRandom(), 0.8f, 1.2f));
         boolean isInfinity = arrow instanceof InfinityArrow;
-        var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, arrow.getOwner(), speed, bubbleDamage, lifetime, spawnDelay, isInfinity, false);
+        boolean isExplosive = false;
+        var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, arrow.getOwner(),
+                speed, bubbleDamage, lifetime, spawnDelay, isInfinity, isExplosive);
         AspectProjectileData.copyOver(arrow, bubble, 0.5f);
         bubble.setDeltaMovement(
                 RandomHelper.randomBetween(level.random, -0.1f, 0.1f),
