@@ -26,6 +26,9 @@ public class ModAttachmentTypes {
     public static final Supplier<AttachmentType<SpinAttackData>> SPIN_ATTACK_DATA = ATTACHMENT_TYPES.register(
             "spin_attack_data", () -> AttachmentType.builder(() -> new SpinAttackData()).serialize(SpinAttackData.CODEC).build());
 
+    public static final Supplier<AttachmentType<DrawSpeedData>> DRAW_SPEED_DATA = ATTACHMENT_TYPES.register(
+            "draw_speed_data", () -> AttachmentType.builder(() -> new DrawSpeedData()).serialize(DrawSpeedData.CODEC).build());
+
     public static final Supplier<AttachmentType<SuplexData>> SUPLEX_DATA = ATTACHMENT_TYPES.register(
             "suplex_data", () -> AttachmentType.builder(SuplexData::new).serialize(SuplexData.CODEC).build());
 }

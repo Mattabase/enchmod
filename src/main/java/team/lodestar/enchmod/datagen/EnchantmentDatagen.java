@@ -16,6 +16,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
@@ -292,7 +293,7 @@ public class EnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.light_alloy"),
                             Attributes.ATTACK_SPEED,
-                            LevelBasedValue.perLevel(0.1f),
+                            LevelBasedValue.perLevel(0.15f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
@@ -330,14 +331,14 @@ public class EnchantmentDatagen {
 
 
         //Recoil
-        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.RECOIL_FORCE.get(),
                         new AddValue(LevelBasedValue.perLevel(1F))
                 )
         );
         //Growth
-        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateGrowthArrowEffect(
@@ -347,7 +348,7 @@ public class EnchantmentDatagen {
             );
         });
         //Nailing
-        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.8f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
@@ -358,21 +359,21 @@ public class EnchantmentDatagen {
             );
         });
         //Ricochet
-        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                         new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
                 )
         );
         //Heavy Shot
-        register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateHeavyArrowEffect()
             );
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new ModifyArrowGravityEffect(LevelBasedValue.perLevel(3f, 1.5f))
+                    new ModifyArrowGravityEffect(LevelBasedValue.perLevel(4f, 2f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.KNOCKBACK,
@@ -383,21 +384,30 @@ public class EnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(3F)),
+                    new AddValue(LevelBasedValue.perLevel(1F)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
             );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.heavy_shot"),
+                            ModAttributeTypes.DRAW_SPEED,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0F), LevelBasedValue.perLevel(4.0F, 1.0F)),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
         });
         //Eagle’s Eye
-        register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                         new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                 )
         );
         //Bubble Arrows
-        register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2, 1), LevelBasedValue.constant(2.0f), LevelBasedValue.perLevel(10f))
@@ -411,7 +421,7 @@ public class EnchantmentDatagen {
             );
         });
         //Bomb Arrows
-        register(context, ModEnchantmentKeys.BOMB_ARROWS, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.BOMB_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateBombArrowEffect(LevelBasedValue.perLevel(3, 2), LevelBasedValue.perLevel(6.0f))
@@ -425,7 +435,7 @@ public class EnchantmentDatagen {
             );
         });
         //Arrow Preservation
-        register(context, ModEnchantmentKeys.ARROW_PRESERVATION, 1, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.ARROW_PRESERVATION, 1, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.ATTACKER,
@@ -434,7 +444,7 @@ public class EnchantmentDatagen {
                 )
         );
         //Acid Rain
-        register(context, ModEnchantmentKeys.ACID_RAIN, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.ACID_RAIN, 3, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateAcidRainArrowEffect(
@@ -613,7 +623,7 @@ public class EnchantmentDatagen {
         );
 
         //Max level reduced by 2, can also go on crossbows
-        register(context, Enchantments.POWER, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, Enchantments.POWER, 3, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(0.5F)),
@@ -624,24 +634,59 @@ public class EnchantmentDatagen {
         );
 
         //Can also go to crossbows, no longer exclusive with mending
-        register(context, INFINITY, 1, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, INFINITY, 1, EquipmentSlotGroup.HAND, b -> {
         });
 
         //Max level increased, effect adjusted to compensate
-        register(context, LURE, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, LURE, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0F)))
         );
 
         //Max level set to 5, spread reduced, increases charge time slightly
-        register(context, Enchantments.MULTISHOT, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, MULTISHOT, 5, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)));
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)));
-            b.withSpecialEffect(EnchantmentEffectComponents.CROSSBOW_CHARGE_TIME, new AddValue(LevelBasedValue.perLevel(0.1F)));
 
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.multishot"),
+                            ModAttributeTypes.DRAW_SPEED,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0F), LevelBasedValue.constant(20.0f)),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+        });
+
+        //Charge Time component replaced for attribute
+        register(context, QUICK_CHARGE, 5, EquipmentSlotGroup.HAND, b -> {
+            b.withSpecialEffect(
+                    EnchantmentEffectComponents.CROSSBOW_CHARGING_SOUNDS,
+                    List.of(
+                            new CrossbowItem.ChargingSounds(
+                                    Optional.of(SoundEvents.CROSSBOW_QUICK_CHARGE_1), Optional.empty(), Optional.of(SoundEvents.CROSSBOW_LOADING_END)
+                            ),
+                            new CrossbowItem.ChargingSounds(
+                                    Optional.of(SoundEvents.CROSSBOW_QUICK_CHARGE_2), Optional.empty(), Optional.of(SoundEvents.CROSSBOW_LOADING_END)
+                            ),
+                            new CrossbowItem.ChargingSounds(
+                                    Optional.of(SoundEvents.CROSSBOW_QUICK_CHARGE_3), Optional.empty(), Optional.of(SoundEvents.CROSSBOW_LOADING_END)
+                            )
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.quick_charge"),
+                            ModAttributeTypes.DRAW_SPEED,
+                            LevelBasedValue.perLevel(0.25f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
         });
 
         //Max level set to 5, up from 4, can also go on bows.
-        register(context, PIERCING, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, PIERCING, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_PIERCING,
                         new AddValue(LevelBasedValue.perLevel(1.0F))

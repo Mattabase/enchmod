@@ -49,6 +49,8 @@ public class ModTags {
 
         public static final TagKey<Item> ENCHANTMENT_HOLDER = tag("enchantment_holder");
 
+        public static final TagKey<Item> AFFECTED_BY_DRAW_SPEED = tag("affected_by_draw_speed");
+
         public static final TagKey<Item> AXE_ENCHANTABLE = vanilla("enchantable/axe");
         public static final TagKey<Item> MELEE_ENCHANTABLE = vanilla("enchantable/melee");
         public static final TagKey<Item> RANGED_ENCHANTABLE = vanilla("enchantable/ranged");

@@ -1,5 +1,6 @@
 {
   "attribute.name.enchmod.detection_radius": "Detection Radius",
+  "attribute.name.enchmod.draw_speed": "Draw Speed",
   "attribute.name.enchmod.eating_speed": "Eating Speed",
   "attribute.name.enchmod.petrification_slowdown": "Petrification Slowdown",
   "effect.enchmod.dazed": "Dazed",
