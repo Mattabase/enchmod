@@ -1,5 +1,6 @@
 {
   "displayed_attributes": [
+    "enchmod:draw_speed",
     "enchmod:eating_speed",
     "enchmod:detection_radius",
     "enchmod:petrification_slowdown"

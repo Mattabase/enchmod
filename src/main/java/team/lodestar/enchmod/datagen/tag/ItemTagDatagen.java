@@ -55,7 +55,7 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(ModEnchantmentKeys.SHOCKWAVE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SOUL_EATER, ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SPIN_ATTACK, ItemTags.SWORD_ENCHANTABLE);
-        enchantmentTag(ModEnchantmentKeys.LIGHT_ALLOY, ModTags.ItemTags.MELEE_ENCHANTABLE);
+        enchantmentTag(ModEnchantmentKeys.LIGHT_ALLOY, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.SKULL_BREAKER, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(ModEnchantmentKeys.FORWARD_STRIKE, ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
@@ -87,10 +87,13 @@ public class ItemTagDatagen extends ItemTagsProvider {
         enchantmentTag(Enchantments.INFINITY, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(Enchantments.LURE, ItemTags.FISHING_ENCHANTABLE);
         enchantmentTag(Enchantments.MULTISHOT, ItemTags.CROSSBOW_ENCHANTABLE);
+        enchantmentTag(Enchantments.QUICK_CHARGE, ItemTags.CROSSBOW_ENCHANTABLE);
         enchantmentTag(Enchantments.PIERCING, ModTags.ItemTags.RANGED_ENCHANTABLE);
         enchantmentTag(Enchantments.DENSITY, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(Enchantments.BREACH, ItemTags.MACE_ENCHANTABLE);
         enchantmentTag(Enchantments.WIND_BURST, ItemTags.MACE_ENCHANTABLE);
+
+        tag(ModTags.ItemTags.AFFECTED_BY_DRAW_SPEED).addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         tag(ModTags.ItemTags.AXE_ENCHANTABLE).addTags(ItemTags.AXES);
         tag(ModTags.ItemTags.MELEE_ENCHANTABLE).addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);

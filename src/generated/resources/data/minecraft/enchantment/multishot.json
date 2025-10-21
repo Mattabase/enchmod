@@ -4,14 +4,22 @@
     "translate": "enchantment.minecraft.multishot"
   },
   "effects": {
-    "minecraft:crossbow_charge_time": {
-      "type": "minecraft:add",
-      "value": {
-        "type": "minecraft:linear",
-        "base": 0.1,
-        "per_level_above_first": 0.1
+    "minecraft:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:fraction",
+          "denominator": 20.0,
+          "numerator": {
+            "type": "minecraft:linear",
+            "base": -1.0,
+            "per_level_above_first": -1.0
+          }
+        },
+        "attribute": "enchmod:draw_speed",
+        "id": "enchmod:enchantment.multishot",
+        "operation": "add_value"
       }
-    },
+    ],
     "minecraft:projectile_count": [
       {
         "effect": {
@@ -47,7 +55,7 @@
     "per_level_above_first": 10
   },
   "slots": [
-    "mainhand"
+    "hand"
   ],
   "supported_items": "#minecraft:enchantable/multishot",
   "weight": 1
