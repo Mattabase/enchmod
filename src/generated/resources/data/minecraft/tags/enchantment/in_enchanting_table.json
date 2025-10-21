@@ -6,36 +6,5 @@
     "minecraft:power",
     "minecraft:lure"
   ],
-  "values": [
-    "enchmod:wind_up",
-    "enchmod:bubble_preservation",
-    "enchmod:shrink",
-    "enchmod:stealth",
-    "enchmod:quick_eater",
-    "enchmod:petrifying_gaze",
-    "enchmod:reach",
-    "enchmod:iron_stance",
-    "enchmod:marathon",
-    "enchmod:head_stomper",
-    "enchmod:tempest",
-    "enchmod:rage",
-    "enchmod:frenzy",
-    "enchmod:suplex",
-    "enchmod:shockwave",
-    "enchmod:soul_eater",
-    "enchmod:spin_attack",
-    "enchmod:light_alloy",
-    "enchmod:skull_breaker",
-    "enchmod:forward_strike",
-    "enchmod:recoil",
-    "enchmod:growth",
-    "enchmod:nailing",
-    "enchmod:ricochet",
-    "enchmod:acid_rain",
-    "enchmod:heavy_shot",
-    "enchmod:eagles_eye",
-    "enchmod:bomb_arrows",
-    "enchmod:bubble_arrows",
-    "enchmod:arrow_preservation"
-  ]
+  "values": []
 }

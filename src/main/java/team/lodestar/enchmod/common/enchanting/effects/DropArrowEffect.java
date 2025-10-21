@@ -9,7 +9,7 @@ import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.phys.*;
-import team.lodestar.enchmod.core.handlers.*;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 
 public record DropArrowEffect(LevelBasedValue chance) implements EnchantmentEntityEffect {
 

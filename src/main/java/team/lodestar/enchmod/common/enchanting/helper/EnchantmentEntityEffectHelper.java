@@ -5,12 +5,12 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayedEnchantmentValues;
 import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentEffectComponentValueProcessor;
 import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
@@ -19,10 +19,8 @@ import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReload
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.RecordComponent;
 import java.util.*;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem;
@@ -30,20 +28,18 @@ import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIteratio
 public class EnchantmentEntityEffectHelper {
 
     @Nonnull
-    public static DisplayedEnchantmentValues findEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack componentHolder, @Nullable Holder<Enchantment> filter, MapCodec<? extends EnchantmentEntityEffect> effectType) {
+    public static DisplayedEnchantmentValues findEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack componentHolder, @Nullable Holder<Enchantment> filter, DisplayTypes.DisplayedEntityEffect effect) {
         DisplayedEnchantmentValues interpretation = new DisplayedEnchantmentValues(new ArrayList<>());
         try {
             EnchantmentDataHelper.runIterationOnItem(componentHolder, filter, (enchantment, enchantmentLevel) -> {
-                var processor = EnchantmentModifierDisplayDataReloadListener.ENTITY_EFFECT_INTERPRETERS.get(effectType);
-                if (processor != null) {
-                    var componentMap = enchantment.value().effects();
-                    var values = getEntityEffectLevelBasedValues(processor, componentMap, componentHolder, effectType);
-                    if (!values.isEmpty()) {
-                        var optional = processor.getModifiers(dataStack, enchantment, values, enchantmentLevel);
-                        if (optional.isPresent()) {
-                            DisplayedEnchantmentValues result = optional.get();
-                            interpretation.fuse(result);
-                        }
+                var interpreter = effect.interpreter();
+                var componentMap = enchantment.value().effects();
+                var values = getEntityEffectLevelBasedValues(interpreter, componentMap, componentHolder, effect.entityEffect());
+                if (!values.isEmpty()) {
+                    var optional = interpreter.getModifiers(dataStack, enchantment, values, enchantmentLevel);
+                    if (optional.isPresent()) {
+                        DisplayedEnchantmentValues result = optional.get();
+                        interpretation.fuse(result);
                     }
                 }
             });

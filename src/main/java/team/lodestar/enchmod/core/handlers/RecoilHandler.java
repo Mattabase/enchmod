@@ -13,7 +13,7 @@ import team.lodestar.enchmod.registry.enchant.*;
 
 import java.awt.*;
 
-import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
+import static team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler.createEffectActivator;
 
 public class RecoilHandler {
 

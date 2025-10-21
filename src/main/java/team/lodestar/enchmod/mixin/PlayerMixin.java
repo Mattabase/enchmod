@@ -3,10 +3,10 @@ package team.lodestar.enchmod.mixin;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +14,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import team.lodestar.enchmod.core.handlers.*;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
+import team.lodestar.enchmod.core.handlers.vanilla.SweepAttackHandler;
+import team.lodestar.enchmod.registry.ModAttributeTypes;
 
 import java.util.Optional;
 
@@ -60,10 +63,9 @@ public class PlayerMixin {
         Optional<AABB> forwardStrike = ForwardStrikeHandler.modifySweepingArea(player, enchMod$target, aabb);
         if (forwardStrike.isPresent()) {
             enchMod$cancelParticle = true;
-            return forwardStrike.get();
+            aabb = forwardStrike.get();
         }
-        float scaleBonus = (float)player.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO)*4f;
-        return aabb.inflate(scaleBonus, scaleBonus*0.3f, scaleBonus);
+        return SweepAttackHandler.modifySweepingArea(player, aabb);
     }
 
     @Inject(method = "sweepAttack", at = @At("HEAD"), cancellable = true)

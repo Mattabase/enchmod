@@ -18,6 +18,8 @@ import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentLookupHandler;
 import team.lodestar.enchmod.core.listeners.*;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)

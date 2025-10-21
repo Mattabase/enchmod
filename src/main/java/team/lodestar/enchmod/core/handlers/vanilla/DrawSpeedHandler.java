@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.core.handlers;
+package team.lodestar.enchmod.core.handlers.vanilla;
 
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -6,14 +6,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModTags;
-import team.lodestar.lodestone.systems.item.LodestoneItemProperties;
 
 public class DrawSpeedHandler {
 

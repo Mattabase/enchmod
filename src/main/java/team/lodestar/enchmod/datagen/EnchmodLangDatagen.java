@@ -1,0 +1,222 @@
+package team.lodestar.enchmod.datagen;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.*;
+import net.minecraft.data.PackOutput;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
+import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenData;
+import team.lodestar.enchmod.registry.*;
+import team.lodestar.lodestone.helpers.*;
+
+import java.util.*;
+
+import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.*;
+
+public class EnchmodLangDatagen extends LanguageProvider {
+
+    public EnchmodLangDatagen(PackOutput gen) {
+        super(gen, EnchMod.MOD_ID, "en_us");
+    }
+
+    @Override
+    protected void addTranslations() {
+        var sounds = new HashSet<>(ModSoundEvents.SOUNDS.getEntries());
+        var effects = new HashSet<>(ModMobEffectTypes.EFFECT_TYPES.getEntries());
+        var attributes = new HashSet<>(ModAttributeTypes.ATTRIBUTES.getEntries());
+        sounds.forEach(s -> {
+            String name = correctSoundName(s.getId().getPath()).replaceAll("_", " ");
+            name = name.substring(0, 1).toUpperCase() + name.substring(1);
+            add(EnchMod.MOD_ID + ".subtitle." + s.getId().getPath(), name);
+        });
+
+        effects.forEach(e -> {
+            var name = DataHelper.toTitleCase(makeProperEnglish(e.getId().getPath()), "_");
+            add("effect." + EnchMod.MOD_ID + "." + e.getId().getPath(), name);
+        });
+
+        attributes.forEach(a -> {
+            String name = DataHelper.toTitleCase(a.getId().getPath(), "_");
+            add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
+        });
+
+        for (EnchantmentDatagenData.LangDataBuilder lang : EnchantmentDatagenData.DATA) {
+            lang.addLang(this);
+        }
+
+        add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
+        add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %2$s");
+        add(comparison(EnchantmentTooltipHelper.MAGIC_CAPACITY), "Magic Capacity: %1$s >> %2$s");
+
+        //Attribute Effects
+        addModifierKey(Attributes.ARMOR, "Armor");
+        addModifierKey(Attributes.ARMOR_TOUGHNESS, "Armor Toughness");
+        addModifierKey(Attributes.ATTACK_DAMAGE, "Attack Damage");
+        addModifierKey(Attributes.ATTACK_SPEED, "Attack Speed");
+        addModifierKey(Attributes.BLOCK_BREAK_SPEED, "Block Break Speed");
+        addModifierKey(Attributes.BLOCK_INTERACTION_RANGE, "Block Interaction Range");
+        addModifierKey(Attributes.BURNING_TIME, "Burn Time");
+        addModifierKey(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, "Explosion Knockback Resistance");
+        addModifierKey(Attributes.ENTITY_INTERACTION_RANGE, "Entity Interaction Range");
+        addModifierKey(Attributes.FALL_DAMAGE_MULTIPLIER, "Fall Damage Multiplier");
+        addModifierKey(Attributes.GRAVITY, "Gravity");
+        addModifierKey(Attributes.JUMP_STRENGTH, "Jump Strength");
+        addModifierKey(Attributes.KNOCKBACK_RESISTANCE, "Knockback Resistance");
+        addModifierKey(Attributes.MAX_HEALTH, "Max Health");
+        addModifierKey(Attributes.MINING_EFFICIENCY, "Mining Efficiency");
+        addModifierKey(Attributes.MOVEMENT_SPEED, "Movement Speed");
+        addModifierKey(Attributes.OXYGEN_BONUS, "Oxygen Bonus");
+        addModifierKey(Attributes.SAFE_FALL_DISTANCE, "Safe Fall Distance");
+        addModifierKey(Attributes.SCALE, "Scale");
+        addModifierKey(Attributes.SNEAKING_SPEED, "Sneaking Speed");
+        addModifierKey(Attributes.STEP_HEIGHT, "Step Height");
+        addModifierKey(Attributes.SUBMERGED_MINING_SPEED, "Submerged Mining Speed");
+        addModifierKey(Attributes.SWEEPING_DAMAGE_RATIO, "Sweeping Damage Ratio");
+        addModifierKey(Attributes.WATER_MOVEMENT_EFFICIENCY, "Water Movement Efficiency");
+
+        //Modded Attribute Effects
+        addModifierKey(ModAttributeTypes.DRAW_SPEED, "Draw Speed");
+        addModifierKey(ModAttributeTypes.SWEEPING_DAMAGE_RADIUS, "Sweep Radius");
+
+        addModifierKey(ModAttributeTypes.EATING_SPEED, "Eating Speed");
+        addModifierKey(ModAttributeTypes.DETECTION_RADIUS, "Detection Radius");
+        addModifierKey(ModAttributeTypes.PETRIFICATION_SLOWDOWN, "Petrification Slowdown");
+
+        //Value Effects
+        addModifierKey("damage_protection", "Protection");
+        addModifierKey("damage", "Attack Damage");
+        addModifierKey("smash_damage_per_fallen_block", "Density Damage Gain");
+        addModifierKey("knockback", "Knockback Strength");
+        addModifierKey("item_damage", "Durability");
+        addModifierKey("ammo_use", "Ammo Used");
+        addModifierKey("projectile_piercing", "Pierce");
+        addModifierKey("projectile_spread", "Spread");
+        addModifierKey("projectile_count", "Projectiles");
+        addModifierKey("trident_return_acceleration", "Trident Speed");
+        addModifierKey("fishing_time_reduction", "Fishing Speed");
+        addModifierKey("fishing_luck_bonus", "Fishing Luck");
+        addModifierKey("block_experience", "Experience Prospecting");
+        addModifierKey("mob_experience", "Experience Looting");
+        addModifierKey("repair_with_xp", "Mending");
+        addModifierKey("crossbow_charge_time", "Crossbow Draw Speed");
+
+        //Modded Value Effects
+        addModifierKey("enchmod:recoil_force", "Recoil Force");
+        addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
+        addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
+        addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");
+        addModifierKey("enchmod:head_stomper_knockback_force", "Stomp Knockback Force");
+        addModifierKey("enchmod:marathon_acceleration_duration", "Acceleration Duration");
+        addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
+        addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
+
+
+        //Apply Effect
+        addModifierKey("enchmod:min_effect_duration", "Minimum Duration");
+        addModifierKey("enchmod:max_effect_duration", "Maximum Duration");
+        addModifierKey("enchmod:effect_duration", "Effect Duration");
+        addModifierKey("enchmod:min_effect_amplifier", "Minimum Potency");
+        addModifierKey("enchmod:max_effect_amplifier", "Maximum Potency");
+        addModifierKey("enchmod:effect_amplifier", "Effect Potency");
+        //Damage Entity
+        addModifierKey("enchmod:min_effect_damage", "Minimum Effect Damage");
+        addModifierKey("enchmod:max_effect_damage", "Maximum Effect Damage");
+        //Ignite
+        addModifierKey("enchmod:ignite_duration", "Ignite Duration");
+
+        //Gravity
+        addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
+        //Ricochet
+        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
+        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
+
+        //Bomb Arrows
+        addModifierKey("enchmod:detonation_countdown", "Detonation Countdown");
+        addModifierKey("enchmod:detonation_damage", "Detonation Damage");
+        //Growth Arrows
+        addModifierKey("enchmod:growth_damage_gain", "Damage Gain");
+        addModifierKey("enchmod:growth_limit", "Gain Limit");
+        addModifierKey("enchmod:growth_interval", "Gain Interval");
+        //Bubble Arrows
+        addModifierKey("enchmod:bubble_count", "Bubble Count");
+        addModifierKey("enchmod:bubble_damage", "Bubble Damage");
+        addModifierKey("enchmod:bubble_lifespan", "Bubble Lifespan");
+        //Nailing
+        addModifierKey("enchmod:carry_duration", "Carry Duration");
+        addModifierKey("enchmod:pin_duration", "Pin Duration");
+        //Acid Rain
+        addModifierKey("enchmod:droplet_limit", "Droplet Limit");
+        addModifierKey("enchmod:droplet_interval", "Droplet Interval");
+
+        //Stun
+        addModifierKey("enchmod:stun_duration", "Stun Duration");
+        //Rage
+        addModifierKey("enchmod:rage_duration", "Rage Duration");
+        addModifierKey("enchmod:rage_limit", "Rage Potency Limit");
+        addModifierKey("enchmod:rage_damage", "Rage Damage");
+        //Suplex
+        addModifierKey("enchmod:suplex_force", "Suplex Force");
+        //Wind Up
+        addModifierKey("enchmod:wind_up_potency", "Effect Potency");
+        addModifierKey("enchmod:wind_up_duration", "Effect Duration");
+        //Shockwave
+        addModifierKey("enchmod:shockwave_force", "Shockwave Force");
+        addModifierKey("enchmod:upwards_force", "Upwards Force");
+        //Soul Eater
+        addModifierKey("enchmod:restored_health", "Health Gain");
+        addModifierKey("enchmod:restored_hunger", "Hunger Gain");
+        //Spin Attack
+        addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
+        addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
+
+
+        add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
+        add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
+
+        add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
+
+        add("attribute.name.player.sweeping_damage_ratio", "Sweeping Damage");
+    }
+
+    private void addModifierKey(Holder<Attribute> attribute, String name) {
+        add(createModifierLangKey(attribute), name + ": %2$s");
+        add(comparison(createModifierLangKey(attribute)), name + ": %1$s >> %2$s");
+    }
+    private void addModifierKey(String key, String name) {
+        add(createModifierLangKey(key), name + ": %2$s");
+        add(comparison(createModifierLangKey(key)), name + ": %1$s >> %2$s");
+    }
+
+    public String correctSoundName(String name) {
+        if ((name.endsWith("_step"))) {
+            return "footsteps";
+        }
+        if ((name.endsWith("_place"))) {
+            return "block_placed";
+        }
+        if ((name.endsWith("_break"))) {
+            return "block_broken";
+        }
+        if ((name.endsWith("_hit"))) {
+            return "block_breaking";
+        }
+        return name;
+    }
+
+    public String makeProperEnglish(String name) {
+        String[] replacements = new String[]{"ns_", "rs_", "ts_"};
+        String properName = name;
+        for (String replacement : replacements) {
+            int index = properName.indexOf(replacement);
+            if (index != -1) {
+                properName = properName.replaceFirst("s_", "'s_");
+                break;
+            }
+        }
+        return properName;
+    }
+}

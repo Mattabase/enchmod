@@ -48,6 +48,11 @@ public class RippedSoul extends Entity {
         this.targetUUID = targetUUID;
         this.recoveredHealth = recoveredHealth;
         this.recoveredHunger = recoveredHunger;
+
+        LivingEntity target = getTarget();
+        if (target != null) {
+            setTargetId(target.getId());
+        }
     }
 
     public int getTargetId() {
@@ -86,14 +91,13 @@ public class RippedSoul extends Entity {
     }
 
     public LivingEntity getTarget() {
-        if (targetUUID == null) {
-            return level().getNearestPlayer(this, 32F);
-        }
-
         if (cachedTarget != null && !cachedTarget.isRemoved() && cachedTarget.level() == level()) {
             return cachedTarget;
         }
         if (level() instanceof ServerLevel level) {
+            if (targetUUID == null) {
+                return level.getNearestPlayer(this, 32F);
+            }
             if (level.getEntity(targetUUID) instanceof LivingEntity living) {
                 setTargetId(living.getId());
                 return cachedTarget = living;

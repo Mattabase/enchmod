@@ -9,9 +9,9 @@ import team.lodestar.enchmod.EnchMod;
 import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
-public class BlockTagDatagen extends BlockTagsProvider {
+public class EnchmodBlockTagDatagen extends BlockTagsProvider {
 
-    public BlockTagDatagen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
+    public EnchmodBlockTagDatagen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, EnchMod.MOD_ID, existingFileHelper);
     }
 

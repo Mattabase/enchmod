@@ -13,9 +13,9 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-public class SoundEventDatagen extends SoundDefinitionsProvider {
+public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
 
-    public SoundEventDatagen(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
+    public EnchmodSoundEventDatagen(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
         super(packOutput, EnchMod.MOD_ID, existingFileHelper);
     }
 

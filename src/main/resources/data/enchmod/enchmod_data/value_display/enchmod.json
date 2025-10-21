@@ -1,6 +1,7 @@
 {
   "displayed_attributes": [
     "enchmod:draw_speed",
+    "enchmod:sweeping_damage_radius",
     "enchmod:eating_speed",
     "enchmod:detection_radius",
     "enchmod:petrification_slowdown"
@@ -21,6 +22,46 @@
     "enchmod:droplet_interval"
   ],
   "displayed_entity_components": [
+    {
+      "effect_type" : "enchmod:modify_projectile_gravity",
+      "value_readers" : [
+        {
+          "id" : "enchmod:projectile_gravity",
+          "type" : "multiply",
+          "base" : 1
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:add_ricochets_to_projectile",
+      "value_readers" : [
+        {
+          "id" : "enchmod:ricochet_count",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:ricochet_damage_bonus",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:create_bomb_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:detonation_countdown",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:detonation_damage",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
     {
       "effect_type" : "enchmod:create_growth_arrow",
       "value_readers" : [
@@ -81,31 +122,6 @@
       "value_readers" : [
         {
           "id" : "enchmod:ignite_duration",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
-      "effect_type" : "enchmod:modify_projectile_gravity",
-      "value_readers" : [
-        {
-          "id" : "enchmod:projectile_gravity",
-          "type" : "multiply",
-          "base" : 1
-        }
-      ]
-    },
-    {
-      "effect_type" : "enchmod:add_ricochets_to_projectile",
-      "value_readers" : [
-        {
-          "id" : "enchmod:ricochet_count",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:ricochet_damage_bonus",
           "type" : "add",
           "base" : 0
         }

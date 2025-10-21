@@ -1,14 +1,8 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.item.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import team.lodestar.enchmod.registry.*;
-import team.lodestar.enchmod.registry.enchant.*;
-import team.lodestar.lodestone.helpers.*;
-
-import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
 
 public class QuickEaterHandler {
 

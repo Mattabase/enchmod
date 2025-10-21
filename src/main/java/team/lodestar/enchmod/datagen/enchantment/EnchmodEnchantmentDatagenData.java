@@ -1,0 +1,189 @@
+package team.lodestar.enchmod.datagen.enchantment;
+
+import net.minecraft.tags.ItemTags;
+import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+
+import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenData.addEnchantmentKeys;
+
+public class EnchmodEnchantmentDatagenData {
+
+    public static void init() {
+        // Tool
+        addEnchantmentKeys(ModEnchantmentKeys.WIND_UP)
+                .description("An unused item winds up over time. On wind up completion, the item empowers.")
+                .subtext("Unused gear is empowered.")
+                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ItemTags.CROSSBOW_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_PRESERVATION)
+                .description("Block and mob drops are preserved in floating bubbles.")
+                .subtext("Keeps your drops safe.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
+
+        // Armor
+        addEnchantmentKeys(ModEnchantmentKeys.SHRINK)
+                .description("Shrink in scale.")
+                .subtext("You're tiny!")
+                .validItems(ItemTags.ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.STEALTH)
+                .description("Enemy aggression range is hindered.")
+                .subtext("Shadows conceal you.")
+                .validItems(ItemTags.ARMOR_ENCHANTABLE);
+
+        // Helmet
+        addEnchantmentKeys(ModEnchantmentKeys.QUICK_EATER)
+                .description("Food eating is accelerated")
+                .subtext("Consume.")
+                .validItems(ItemTags.HEAD_ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.PETRIFYING_GAZE)
+                .description("Enemies caught by your eyes are slowed for a short time.")
+                .subtext("Your stare instills fear.")
+                .validItems(ItemTags.HEAD_ARMOR_ENCHANTABLE);
+
+        // Chestplate
+        addEnchantmentKeys(ModEnchantmentKeys.REACH)
+                .description("Increases block reach.")
+                .subtext("Your hands reach further.")
+                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.IRON_STANCE)
+                .description("Knockback taken is reduced.")
+                .subtext("Stand your ground.")
+                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+
+        // Leggings
+
+        // Boots
+        addEnchantmentKeys(ModEnchantmentKeys.MARATHON)
+                .description("Sprinting gradually accelerates, jumping or halting undoes the benefit.")
+                .subtext("Accelerate as you sprint.")
+                .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.HEAD_STOMPER)
+                .description("Falling on a mob causes you to jump, dealing damage and knockback in the process.")
+                .subtext("Improvised parkour.")
+                .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
+
+        // Shields
+        addEnchantmentKeys(ModEnchantmentKeys.TEMPEST)
+                .description("While shielding, being attacked forms a wind blast that knocks away nearby mobs.")
+                .subtext("Retaliate with a powerful wind.")
+                .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
+
+        // Axes & Maces
+        addEnchantmentKeys(ModEnchantmentKeys.SUPLEX)
+                .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")
+                .subtext("Controlled knockback")
+                .validItems(ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SHOCKWAVE)
+                .description("Critical hits create a powerful wave that launches enemies up and away.")
+                .subtext("Shatter the earth.")
+                .validItems(ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SKULL_BREAKER)
+                .description("Critical strikes stun the struck target.")
+                .subtext("Cripple them.")
+                .validItems(ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
+
+        // Maces
+        addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY)
+                .description("Increases attack speed at the cost of damage.")
+                .subtext("Fudging the numbers.")
+                .validItems(ItemTags.MACE_ENCHANTABLE);
+
+        // Swords
+        addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT)
+                .description("Increases attack speed at the cost of attack reach and sweep radius.")
+                .subtext("Stab, Shank, Skewer.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.LONGSWORD)
+                .description("Increases attack reach and sweep radius at the cost of attack speed.")
+                .subtext("A blade most trusted.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SPIN_ATTACK)
+                .description("Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage")
+                .subtext("Whirlwind.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE);
+
+        //Swords & Tridents
+        addEnchantmentKeys(ModEnchantmentKeys.FORWARD_STRIKE)
+                .description("Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.")
+                .subtext("Jab, not sweep.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+
+        //Tridents
+
+        //All Weapons
+        addEnchantmentKeys(ModEnchantmentKeys.FRENZY)
+                .description("Attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting")
+                .subtext("Feel the flow of combat.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SOUL_EATER)
+                .description("Slaying undead enemies recovers health and hunger.")
+                .subtext("Consume and incorporate.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
+
+        //Melee Weapons
+        addEnchantmentKeys(ModEnchantmentKeys.RAGE)
+                .description("Kills increase damage dealt.")
+                .subtext("Berserk.")
+                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE);
+
+        //Ranged Weapons
+        addEnchantmentKeys(ModEnchantmentKeys.RECOIL)
+                .description("Flings the holder in the opposite direction of the shot.")
+                .subtext("Throw your weight around.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.GROWTH)
+                .description("Damage scales with distance.")
+                .subtext("Your arrows strike like meteors.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.NAILING)
+                .description("Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.")
+                .subtext("Arrows pin mobs.")
+                .validItems(ItemTags.CROSSBOW_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.RICOCHET)
+                .description("Fired arrows from bows and crossbows bounce.")
+                .subtext("Empowering bounces!")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.ACID_RAIN)
+                .description("Fired arrows leave behind a trailing puddle of short-lived acid puddles.")
+                .subtext("Snail trail.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.HEAVY_SHOT)
+                .description("Fired arrows are significantly heavier and deal more damage. Reduces bow draw speed")
+                .subtext("Greater Weight, Greater Damage")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.EAGLES_EYE)
+                .description("Fired arrows have less gravity.")
+                .subtext("Your arrows feel lighter.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.BOMB_ARROWS)
+                .description("Fired arrows carry an explosive charge.")
+                .subtext("Tick Tock.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_ARROWS)
+                .description("Fired arrows create bubbles when embedded into ground. Bubbles home in on nearby targets and deal chip damage.")
+                .subtext("Soft and Wet.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.ARROW_PRESERVATION)
+                .description("Arrows that hit a mob are returned to you.")
+                .subtext("Keep the quiver full.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+    }
+}

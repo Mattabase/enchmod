@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.core.listeners;
 
 import com.google.gson.*;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
@@ -11,25 +12,23 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentEffectComponentValueProcessor;
+import team.lodestar.enchmod.common.enchanting.modifier.OperationType;
 
 import java.util.*;
 
 public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonResourceReloadListener {
 
-    public static final ArrayList<Holder<Attribute>> DISPLAYED_ATTRIBUTES = new ArrayList<>();
+    public static final ArrayList<DisplayTypes.DisplayedAttribute> DISPLAYED_ATTRIBUTES = new ArrayList<>();
 
-    public static final ArrayList<DataComponentType<?>> DISPLAYED_VALUE_COMPONENTS = new ArrayList<>();
-    public static final HashMap<DataComponentType<?>, String> VALUE_COMPONENT_NAMES = new HashMap<>();
+    public static final ArrayList<DisplayTypes.DisplayedValueComponent> DISPLAYED_VALUE_COMPONENTS = new ArrayList<>();
 
-    public static final ArrayList<MapCodec<? extends EnchantmentEntityEffect>> DISPLAYED_ENTITY_EFFECTS = new ArrayList<>();
-    public static final HashMap<MapCodec<? extends EnchantmentEntityEffect>, EnchantmentEffectComponentValueProcessor> ENTITY_EFFECT_INTERPRETERS = new HashMap<>();
+    public static final ArrayList<DisplayTypes.DisplayedEntityEffect> DISPLAYED_ENTITY_EFFECTS = new ArrayList<>();
 
     private static final Gson GSON = new GsonBuilder().create();
 
@@ -42,7 +41,8 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
     }
 
     public static String createModifierLangKey(DataComponentType<?> component) {
-        return createModifierLangKey(EnchantmentModifierDisplayDataReloadListener.VALUE_COMPONENT_NAMES.get(component));
+        var displayedComponent = DISPLAYED_VALUE_COMPONENTS.stream().filter(c -> c.valueComponent().equals(component)).findAny().orElseThrow();
+        return createModifierLangKey(displayedComponent.name());
     }
 
     public static String createModifierLangKey(String name) {
@@ -62,9 +62,7 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
     protected void apply(Map<ResourceLocation, JsonElement> objectIn, ResourceManager resourceManagerIn, ProfilerFiller profilerIn) {
         DISPLAYED_ATTRIBUTES.clear();
         DISPLAYED_VALUE_COMPONENTS.clear();
-        VALUE_COMPONENT_NAMES.clear();
         DISPLAYED_ENTITY_EFFECTS.clear();
-        ENTITY_EFFECT_INTERPRETERS.clear();
         for (int i = 0; i < objectIn.size(); i++) {
             var location = (ResourceLocation) objectIn.keySet().toArray()[i];
             var object = objectIn.get(location).getAsJsonObject();
@@ -78,10 +76,21 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
         if (object.has("displayed_attributes")) {
             var displayedAttributes = object.get("displayed_attributes").getAsJsonArray();
             for (JsonElement json : displayedAttributes) {
+
                 try {
                     RegistryOps<JsonElement> context = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
-                    var result = Attribute.CODEC.parse(context, json).result();
-                    result.ifPresent(DISPLAYED_ATTRIBUTES::add);
+                    DisplayTypes.DisplayedAttribute displayedAttribute = null;
+                    if (json.isJsonObject()) {
+                        var asObject = json.getAsJsonObject();
+                        var attribute = Attribute.CODEC.parse(context, asObject.get("attribute")).result().orElseThrow();
+                        var referenced = Attribute.CODEC.parse(context, asObject.get("base")).result().orElseThrow();
+                        displayedAttribute = new DisplayTypes.DisplayedAttribute(attribute, Optional.of(referenced));
+                    }
+                    else {
+                        var attribute = Attribute.CODEC.parse(context, json).result().orElseThrow();
+                        displayedAttribute = new DisplayTypes.DisplayedAttribute(attribute, Optional.empty());
+                    }
+                    DISPLAYED_ATTRIBUTES.add(displayedAttribute);
                 } catch (JsonParseException exception) {
                     EnchMod.LOGGER.info("Could not parse Component Display Data: ", exception);
                 }
@@ -96,10 +105,7 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
                 try {
                     RegistryOps<JsonElement> context = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
                     var result = EnchantmentEffectComponents.COMPONENT_CODEC.parse(context, json).result();
-                    result.ifPresent(c -> {
-                        DISPLAYED_VALUE_COMPONENTS.add(c);
-                        VALUE_COMPONENT_NAMES.put(c, json.getAsString());
-                    });
+                    result.ifPresent(c -> DISPLAYED_VALUE_COMPONENTS.add(new DisplayTypes.DisplayedValueComponent(c, json.getAsString())));
                 } catch (JsonParseException exception) {
                     EnchMod.LOGGER.info("Could not parse Component Display Data: ", exception);
                 }
@@ -116,8 +122,7 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
                     var result = EnchantmentEffectComponentValueProcessor.CODEC.parse(context, json).result();
                     result.ifPresent(interpreter -> {
                         MapCodec<? extends EnchantmentEntityEffect> effectType = interpreter.effectType();
-                        DISPLAYED_ENTITY_EFFECTS.add(effectType);
-                        ENTITY_EFFECT_INTERPRETERS.put(effectType, interpreter);
+                        DISPLAYED_ENTITY_EFFECTS.add(new DisplayTypes.DisplayedEntityEffect(effectType, interpreter));
                     });
                 } catch (JsonParseException exception) {
                     EnchMod.LOGGER.info("Could not parse Entity Component Display Data: ", exception);

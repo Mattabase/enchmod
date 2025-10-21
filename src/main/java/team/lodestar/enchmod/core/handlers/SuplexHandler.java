@@ -1,30 +1,11 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.SuplexData;
-import team.lodestar.enchmod.common.network.payloads.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.enchmod.registry.ModMobEffectTypes;
-import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-
-import java.util.UUID;
-
-import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
 
 public class SuplexHandler {
 
