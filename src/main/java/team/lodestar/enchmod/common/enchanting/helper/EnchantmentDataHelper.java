@@ -6,6 +6,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.AllOf;
@@ -22,6 +24,13 @@ import java.util.function.Predicate;
 
 public class EnchantmentDataHelper {
 
+    /**
+     * A modified version of {@link EnchantmentHelper#runIterationOnItem(ItemStack, EquipmentSlot, LivingEntity, EnchantmentHelper.EnchantmentInSlotVisitor)}
+     * @param stack The enchanted stack to run enchantment logic on
+     * @param filter The enchantment to search for
+     * @param visitor The enchantment consumer to run
+     */
+    @SuppressWarnings("DataFlowIssue")
     public static void runIterationOnItem(ItemStack stack, Holder<Enchantment> filter, EnchantmentHelper.EnchantmentVisitor visitor) {
         ItemEnchantments itemenchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
 

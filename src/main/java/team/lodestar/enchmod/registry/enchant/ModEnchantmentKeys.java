@@ -51,7 +51,12 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> CUTTHROAT = keyOf("cutthroat");
     public static final ResourceKey<Enchantment> LONGSWORD = keyOf("longsword");
     public static final ResourceKey<Enchantment> SPIN_ATTACK = keyOf("spin_attack");
+
+    //Swords & Tridents
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
+
+    //Tridents
+
 
     //All Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");

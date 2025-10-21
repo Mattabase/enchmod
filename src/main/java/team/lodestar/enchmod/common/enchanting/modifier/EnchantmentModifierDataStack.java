@@ -69,7 +69,7 @@ public class EnchantmentModifierDataStack {
 
         public float getBaseValueOrDefault(Holder<Attribute> key) {
             float playerBase = (float) getPlayer().getAttributeBaseValue(key);
-            float itemBase = EnchantmentAttributeHelper.getItemBaseValue(playerBase, getEnchantedStack(), key);
+            float itemBase = EnchantmentAttributeHelper.getBaseItemValue(getEnchantedStack().getAttributeModifiers(), playerBase, key);
             return getBaseValueOrDefault(key, itemBase);
         }
 

@@ -1,14 +1,20 @@
 package team.lodestar.enchmod.core.handlers.vanilla;
 
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.core.handlers.ForwardStrikeHandler;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
-
-import java.util.Optional;
+import team.lodestar.lodestone.systems.item.LodestoneItemProperties;
 
 public class SweepAttackHandler {
+
+    public static final ResourceLocation BASE_SWEEP_DAMAGE = ResourceLocation.withDefaultNamespace("base_sweeping_damage_ratio");
+    public static final ResourceLocation BASE_SWEEP_RADIUS = ResourceLocation.withDefaultNamespace("base_sweeping_damage_radius");
 
     public static AABB modifySweepingArea(Player player, AABB aabb) {
         float radius = (float) player.getAttributeValue(ModAttributeTypes.SWEEPING_DAMAGE_RADIUS);
@@ -21,5 +27,17 @@ public class SweepAttackHandler {
         var newMin = center.add(minOffset.multiply(radius, vertical, radius));
         var newMax = center.add(maxOffset.multiply(radius, vertical, radius));
         return new AABB(newMin, newMax);
+    }
+
+    public static Item.Properties addSwordSweeping(Item.Properties properties) {
+        return addDrawSpeed(properties, 0.25f, 0.75f);
+    }
+
+    public static Item.Properties addDrawSpeed(Item.Properties properties, float damage, float radius) {
+        return LodestoneItemProperties.mergeAttributes(properties,
+                ItemAttributeModifiers.builder()
+                        .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(BASE_SWEEP_DAMAGE, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                        .add(ModAttributeTypes.SWEEPING_DAMAGE_RADIUS, new AttributeModifier(BASE_SWEEP_RADIUS, radius, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                        .build());
     }
 }

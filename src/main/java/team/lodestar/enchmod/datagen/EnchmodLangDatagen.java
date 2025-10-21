@@ -17,9 +17,9 @@ import java.util.*;
 
 import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.*;
 
-public class EnchantmentLangDatagen extends LanguageProvider {
+public class EnchmodLangDatagen extends LanguageProvider {
 
-    public EnchantmentLangDatagen(PackOutput gen) {
+    public EnchmodLangDatagen(PackOutput gen) {
         super(gen, EnchMod.MOD_ID, "en_us");
     }
 
@@ -44,8 +44,8 @@ public class EnchantmentLangDatagen extends LanguageProvider {
             add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
-        for (EnchantmentDatagenData.LangData lang : EnchantmentDatagenData.DATA) {
-            lang.addKeys(this);
+        for (EnchantmentDatagenData.LangDataBuilder lang : EnchantmentDatagenData.DATA) {
+            lang.addLang(this);
         }
 
         add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
@@ -179,87 +179,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
 
         add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
 
-        //Order; Protections, Lucks, Merged Enchantments, Curses, Everything else
-        //Use order as defined in Enchantments.java
-        //This is important
-
-        //Changed Enchantment Names
-        add("enchantment.minecraft.looting", "Luck");
-        add("enchantment.minecraft.fortune", "Luck");
-        add("enchantment.minecraft.luck_of_the_sea", "Luck");
-
-        add("enchantment.minecraft.protection", "Contact Protection");
-        add("enchantment.minecraft.bane_of_arthropods", "Anthropaws");
-        add("enchantment.minecraft.punch", "Knockback");
-        add("enchantment.minecraft.flame", "Fire Aspect");
-
-        //Changed Enchantment Descriptions
-        add("enchantment.minecraft.protection.desc", "Reduces damage from physical attacks.");
-        add("enchantment.minecraft.fire_protection.desc", "Reduces the effects of fire damage and burn time. Ignites attackers.");
-        add("enchantment.minecraft.blast_protection.desc", "Reduces damage and knockback from explosions. Contact damage creates a retaliatory non-griefing explosion.");
-        add("enchantment.minecraft.projectile_protection.desc", "Deflects incoming projectiles on a cooldown. Otherwise, reduces the damage from projectiles such as arrows.");
-
-        add("enchantment.minecraft.looting.desc", "Grants extra loot from various sources.");
-        add("enchantment.minecraft.fortune.desc", "Grants extra loot from various sources.");
-        add("enchantment.minecraft.luck_of_the_sea.desc", "Grants extra loot from various sources.");
-
-        add("enchantment.minecraft.thorns.desc", "Causes damage to direct attackers.");
-        add("enchantment.minecraft.smite.desc", "Needs a description.");
-        add("enchantment.minecraft.bane_of_arthropods.desc", "Kills spawn friendly silverfishes :)");
-        add("enchantment.minecraft.sweeping_edge.desc", "Increases the damage and radius of sweeping attacks.");
-        add("enchantment.minecraft.impaling.desc", "Increases damage to wet targets.");
-
-        add("enchantment.minecraft.punch.desc", "Increases the knockback strength of the weapon.");
-        add("enchantment.minecraft.flame.desc", "Causes additional fire damage when used to attack an enemy.");
-
-        //Enchantment Subtexts
-        add("enchantment.minecraft.protection.subtext", "Endure punches & strikes.");
-        add("enchantment.minecraft.fire_protection.subtext", "Embrace warmth.");
-        add("enchantment.minecraft.blast_protection.subtext", "Volatile defense.");
-        add("enchantment.minecraft.projectile_protection.subtext", "Back to sender!");
-
-        add("enchantment.minecraft.looting.subtext", "Is on your side.");
-        add("enchantment.minecraft.fortune.subtext", "Is on your side.");
-        add("enchantment.minecraft.luck_of_the_sea.subtext", "Is on your side.");
-
-        add("enchantment.minecraft.fire_aspect.subtext", "IT BURNS.");
-        add("enchantment.minecraft.flame.subtext", "IT BURNS.");
-
-        add("enchantment.minecraft.knockback.subtext", "Blunt amount trauma.");
-        add("enchantment.minecraft.punch.subtext", "Blunt amount trauma.");
-
-        add("enchantment.minecraft.binding_curse.subtext", "Binding chains.");
-        add("enchantment.minecraft.vanishing_curse.subtext", "Forever gone.");
-
-        add("enchantment.minecraft.feather_falling.subtext", "Softens the fall.");
-        add("enchantment.minecraft.respiration.subtext", "Gills.");
-        add("enchantment.minecraft.aqua_affinity.subtext", "Hydrodynamic swinging.");
-        add("enchantment.minecraft.thorns.subtext", "Retaliation.");
-        add("enchantment.minecraft.depth_strider.subtext", "Aquatic maneuverability.");
-        add("enchantment.minecraft.frost_walker.subtext", "Cold feet.");
-        add("enchantment.minecraft.soul_speed.subtext", "Dead run.");
-        add("enchantment.minecraft.swift_sneak.subtext", "Sneaky.");
-        add("enchantment.minecraft.sharpness.subtext", "Deep cut.");
-        add("enchantment.minecraft.smite.subtext", "Needs a sub.");
-        add("enchantment.minecraft.bane_of_arthropods.subtext", "Bugs.");
-        add("enchantment.minecraft.sweeping_edge.subtext", "Crowd control.");
-        add("enchantment.minecraft.efficiency.subtext", "Swiftier swinging.");
-        add("enchantment.minecraft.silk_touch.subtext", "Extract and preserve.");
-        add("enchantment.minecraft.unbreaking.subtext", "Maintenance.");
-        add("enchantment.minecraft.power.subtext", "Sharper arrows.");
-        add("enchantment.minecraft.infinity.subtext", "Fills the empty quiver.");
-        add("enchantment.minecraft.lure.subtext", "Magic bait.");
-        add("enchantment.minecraft.loyalty.subtext", "Bound by chain.");
-        add("enchantment.minecraft.impaling.subtext", "Creatures sub-aqueous begone.");
-        add("enchantment.minecraft.riptide.subtext", "Catch the rainbow.");
-        add("enchantment.minecraft.channeling.subtext", "Feel the thunder.");
-        add("enchantment.minecraft.multishot.subtext", "The more, the merrier.");
-        add("enchantment.minecraft.quick_charge.subtext", "A lighter string.");
-        add("enchantment.minecraft.piercing.subtext", "Going through.");
-        add("enchantment.minecraft.density.subtext", "Exponential recoil.");
-        add("enchantment.minecraft.breach.subtext", "Shatter defences.");
-        add("enchantment.minecraft.wind_burst.subtext", "Lift-off!");
-        add("enchantment.minecraft.mending.subtext", "Gradual reinforcement.");
+        add("attribute.name.player.sweeping_damage_ratio", "Sweeping Damage");
     }
 
     private void addModifierKey(Holder<Attribute> attribute, String name) {

@@ -21,6 +21,7 @@
     "ProjectileWeaponItemMixin",
     "ServerEntityMixin",
     "ServerPlayerMixin",
+    "SwordItemMixin",
     "server.EnchantCommandMixin"
   ],
   "client": [

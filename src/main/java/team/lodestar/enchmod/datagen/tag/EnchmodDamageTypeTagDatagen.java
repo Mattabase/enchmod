@@ -13,9 +13,9 @@ import team.lodestar.lodestone.registry.common.tag.LodestoneDamageTypeTags;
 
 import java.util.concurrent.CompletableFuture;
 
-public class DamageTypeTagDatagen extends DamageTypeTagsProvider {
+public class EnchmodDamageTypeTagDatagen extends DamageTypeTagsProvider {
 
-    public DamageTypeTagDatagen(PackOutput pOutput, CompletableFuture<Provider> pProvider, ExistingFileHelper existingFileHelper) {
+    public EnchmodDamageTypeTagDatagen(PackOutput pOutput, CompletableFuture<Provider> pProvider, ExistingFileHelper existingFileHelper) {
         super(pOutput, pProvider, EnchMod.MOD_ID, existingFileHelper);
     }
 

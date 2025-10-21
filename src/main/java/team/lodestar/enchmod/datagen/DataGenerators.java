@@ -25,18 +25,18 @@ public class DataGenerators {
         boolean includeClient = event.includeClient();
         boolean includeServer = event.includeServer();
 
-        var registryDataDatagen = new RegistryDataGenerator(output, provider);
+        var registryDataDatagen = new EnchmodRegistryDataGenerator(output, provider);
         var registryProvider = registryDataDatagen.getRegistryProvider();
         generator.addProvider(includeServer, registryDataDatagen);
-        generator.addProvider(includeServer, new EnchantmentLangDatagen(output));
+        generator.addProvider(includeServer, new EnchmodLangDatagen(output));
 
-        var soundDatagen = new SoundEventDatagen(output, helper);
+        var soundDatagen = new EnchmodSoundEventDatagen(output, helper);
 
-        var blockTagDatagen = new BlockTagDatagen(output, registryProvider, helper);
-        var itemTagDatagen = new ItemTagDatagen(output, registryProvider, blockTagDatagen.contentsGetter(), helper);
-        var enchantmentTagDatagen = new EnchantmentTagDatagen(output, registryProvider, helper);
-        var damageTypeTagDatagen = new DamageTypeTagDatagen(output, registryProvider, helper);
-        var entityTypeTagDatagen = new EntityTypeTagDatagen(output, registryProvider, helper);
+        var blockTagDatagen = new EnchmodBlockTagDatagen(output, registryProvider, helper);
+        var itemTagDatagen = new EnchModItemTagDatagen(output, registryProvider, blockTagDatagen.contentsGetter(), helper);
+        var enchantmentTagDatagen = new EnchmodEnchantmentTagDatagen(output, registryProvider, helper);
+        var damageTypeTagDatagen = new EnchmodDamageTypeTagDatagen(output, registryProvider, helper);
+        var entityTypeTagDatagen = new EnchmodEntityTypeTagDatagen(output, registryProvider, helper);
 
         generator.addProvider(includeClient, soundDatagen);
 

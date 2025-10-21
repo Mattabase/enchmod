@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.datagen.tag;
 
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.*;
 import net.minecraft.data.*;
 import net.minecraft.data.tags.*;
@@ -16,9 +15,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-public class EnchantmentTagDatagen extends EnchantmentTagsProvider {
+public class EnchmodEnchantmentTagDatagen extends EnchantmentTagsProvider {
 
-    public EnchantmentTagDatagen(PackOutput pOutput, CompletableFuture<Provider> pProvider, ExistingFileHelper existingFileHelper) {
+    public EnchmodEnchantmentTagDatagen(PackOutput pOutput, CompletableFuture<Provider> pProvider, ExistingFileHelper existingFileHelper) {
         super(pOutput, pProvider, EnchMod.MOD_ID, existingFileHelper);
     }
 

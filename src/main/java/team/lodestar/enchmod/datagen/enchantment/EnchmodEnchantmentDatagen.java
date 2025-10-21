@@ -44,7 +44,7 @@ import java.util.function.Function;
 
 import static net.minecraft.world.item.enchantment.Enchantments.*;
 
-public class EnchantmentDatagen {
+public class EnchmodEnchantmentDatagen {
 
     public static void bootstrap(BootstrapContext<Enchantment> context) {
         newEnchantments(context);
@@ -267,8 +267,8 @@ public class EnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.cutthroat"),
                             Attributes.ENTITY_INTERACTION_RANGE,
-                            LevelBasedValue.perLevel(-0.2f),
-                            AttributeModifier.Operation.ADD_VALUE
+                            LevelBasedValue.perLevel(-0.12f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
 
@@ -277,7 +277,7 @@ public class EnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.cutthroat"),
                             ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
-                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(5.0f, 0.75f)),
+                            LevelBasedValue.perLevel(-0.12f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
@@ -286,7 +286,7 @@ public class EnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.cutthroat"),
                             Attributes.ATTACK_SPEED,
-                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f, 0.5f), LevelBasedValue.lookup(List.of(5f, 4.5f, 4f, 3.5f, 3f), LevelBasedValue.constant(3f))),
+                            LevelBasedValue.perLevel(0.2f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
@@ -298,16 +298,7 @@ public class EnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.longsword"),
                             Attributes.ENTITY_INTERACTION_RANGE,
-                            LevelBasedValue.perLevel(0.5f, 0.25f),
-                            AttributeModifier.Operation.ADD_VALUE
-                    )
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.ATTRIBUTES,
-                    new EnchantmentAttributeEffect(
-                            EnchMod.path("enchantment.longsword"),
-                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
-                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f, 1.0f)),
+                            LevelBasedValue.perLevel(0.1f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
@@ -315,8 +306,17 @@ public class EnchantmentDatagen {
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.longsword"),
+                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
+                            LevelBasedValue.perLevel(0.25f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.longsword"),
                             Attributes.ATTACK_SPEED,
-                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(4.0f, 1.0f)),
+                            LevelBasedValue.perLevel(-0.2f, -0.1f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
