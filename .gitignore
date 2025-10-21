@@ -22,8 +22,11 @@ eclipse
 run
 runs
 run-data
+.vscode/launch.json
+.vscode/settings.json
 
 repo
 
 # datagen cache
 /src/generated/resources/.cache/
+
