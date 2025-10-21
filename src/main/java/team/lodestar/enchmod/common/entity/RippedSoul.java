@@ -33,8 +33,8 @@ public class RippedSoul extends Entity {
     private UUID targetUUID;
     private LivingEntity cachedTarget;
 
-    private float recoveredHealth;
-    private int recoveredHunger;
+    private float recoveredHealth = 1;
+    private int recoveredHunger = 1;
 
     public final Deque<Vec3> trailPoints = new ArrayDeque<>();
 
@@ -65,10 +65,14 @@ public class RippedSoul extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
-        setTargetId(compound.getInt("targetId"));
-        targetUUID = compound.getUUID("target");
-        recoveredHealth = compound.getFloat("recoveredHealth");
-        recoveredHunger = compound.getInt("recoveredHunger");
+        if (compound.contains("targetId"))
+            setTargetId(compound.getInt("targetId"));
+        if (compound.contains("target"))
+            targetUUID = compound.getUUID("target");
+        if (compound.contains("recoveredHealth"))
+            recoveredHealth = compound.getFloat("recoveredHealth");
+        if (compound.contains("recoveredHunger"))
+            recoveredHunger = compound.getInt("recoveredHunger");
     }
 
     @Override
@@ -83,7 +87,7 @@ public class RippedSoul extends Entity {
 
     public LivingEntity getTarget() {
         if (targetUUID == null) {
-            return null;
+            return level().getNearestPlayer(this, 32F);
         }
 
         if (cachedTarget != null && !cachedTarget.isRemoved() && cachedTarget.level() == level()) {
