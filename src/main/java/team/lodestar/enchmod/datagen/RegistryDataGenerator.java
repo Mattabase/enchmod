@@ -7,6 +7,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.registries.RegistryPatchGenerator;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagen;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;

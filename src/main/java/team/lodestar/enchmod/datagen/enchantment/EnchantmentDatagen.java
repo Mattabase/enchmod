@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.datagen;
+package team.lodestar.enchmod.datagen.enchantment;
 
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderGetter;
@@ -101,7 +101,7 @@ public class EnchantmentDatagen {
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.shrink.scale"),
                                 Attributes.SCALE,
-                                LevelBasedValue.perLevel(-0.05F),
+                                LevelBasedValue.perLevel(-0.05f),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
@@ -111,7 +111,7 @@ public class EnchantmentDatagen {
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.stealth"),
                                 ModAttributeTypes.DETECTION_RADIUS,
-                                LevelBasedValue.perLevel(-0.2F),
+                                LevelBasedValue.perLevel(-0.2f),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
@@ -122,7 +122,7 @@ public class EnchantmentDatagen {
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.quick_eater"),
                                 ModAttributeTypes.EATING_SPEED,
-                                LevelBasedValue.perLevel(0.5F),
+                                LevelBasedValue.perLevel(0.5f),
                                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         ))
         );
@@ -153,7 +153,7 @@ public class EnchantmentDatagen {
                         new SlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.iron_stance"),
                                 Attributes.KNOCKBACK_RESISTANCE,
-                                LevelBasedValue.perLevel(0.25F),
+                                LevelBasedValue.perLevel(0.25f),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
         );
@@ -166,22 +166,22 @@ public class EnchantmentDatagen {
             );
             b.withEffect(
                     ModEnchantmentComponents.MARATHON_ACCELERATION_LIMIT.get(),
-                    new AddValue(LevelBasedValue.perLevel(0.2F, 0.4f))
+                    new AddValue(LevelBasedValue.perLevel(0.2f, 0.4f))
             );
             b.withEffect(
                     ModEnchantmentComponents.MARATHON_PUNT_DAMAGE.get(),
-                    new AddValue(LevelBasedValue.perLevel(6.0F, 3f))
+                    new AddValue(LevelBasedValue.perLevel(6.0f, 3f))
             );
         });
         //Head Stomper
         register(context, ModEnchantmentKeys.HEAD_STOMPER, 3, EquipmentSlotGroup.FEET, b -> {
             b.withEffect(
                     ModEnchantmentComponents.HEAD_STOMPER_BASE_DAMAGE.get(),
-                    new AddValue(LevelBasedValue.perLevel(4.0F, 3f))
+                    new AddValue(LevelBasedValue.perLevel(4.0f, 3f))
             );
             b.withEffect(
                     ModEnchantmentComponents.HEAD_STOMPER_DAMAGE_PER_FALLEN_BLOCK.get(),
-                    new AddValue(LevelBasedValue.perLevel(1.0F, 0.5f))
+                    new AddValue(LevelBasedValue.perLevel(1.0f, 0.5f))
             );
             b.withEffect(
                     ModEnchantmentComponents.HEAD_STOMPER_KNOCKBACK_FORCE.get(),
@@ -210,42 +210,13 @@ public class EnchantmentDatagen {
                     ));
         });
 
-        //Frenzy
-        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.ATTACKER,
-                        new ApplyMobEffect(
-                                HolderSet.direct(ModMobEffectTypes.FRENZY),
-                                LevelBasedValue.perLevel(0.75f),
-                                LevelBasedValue.perLevel(0.75f),
-                                LevelBasedValue.constant(0.0F),
-                                LevelBasedValue.constant(0.0F)
-                        ))
-        );
-        //Rage
-        register(context, ModEnchantmentKeys.RAGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.POST_ATTACK,
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new TriggerRageDamageEffect(LevelBasedValue.constant(1f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.ON_KILL.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new ApplyRageEffect(LevelBasedValue.perLevel(4f, 2f), LevelBasedValue.perLevel(6f, 2f))
-            );
-        });
         //Suplex
         register(context, ModEnchantmentKeys.SUPLEX, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new ApplySuplexEffect(LevelBasedValue.perLevel(2F, 0.5f), LevelBasedValue.perLevel(0.3f, 0.1f))
+                    new ApplySuplexEffect(LevelBasedValue.perLevel(2f, 0.5f), LevelBasedValue.perLevel(0.3f, 0.1f))
             );
         });
         //Shockwave
@@ -257,35 +228,16 @@ public class EnchantmentDatagen {
                     new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.75f, 0.25f), LevelBasedValue.perLevel(0.5f, 0.25f))
             );
         });
-        //Soul Eater
-        register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.ON_KILL.get(),
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.VICTIM,
-                        new TriggerSoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
-                        AllOfCondition.allOf(
-                                LootItemRandomChanceCondition.randomChance(
-                                        EnchantmentLevelProvider.forEnchantmentLevel(
-                                                LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
-                                        )
-                                ),
-                                LootItemEntityPropertyCondition.hasProperties(
-                                        LootContext.EntityTarget.THIS,
-                                        EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
-                                )
-                        )
-                )
-        );
-        //Spin Attack
-        register(context, ModEnchantmentKeys.SPIN_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.ATTACKER,
-                        new ChargeSpinAttackEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
-                )
-        );
+        //Skull Breaker
+        register(context, ModEnchantmentKeys.SKULL_BREAKER, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new ApplyStunEffect(LevelBasedValue.perLevel(0.6f, 0.4f))
+            );
+        });
+
         //Light Alloy
         register(context, ModEnchantmentKeys.LIGHT_ALLOY, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
@@ -307,15 +259,78 @@ public class EnchantmentDatagen {
                     )
             );
         });
-        //Skull Breaker
-        register(context, ModEnchantmentKeys.SKULL_BREAKER, 2, EquipmentSlotGroup.MAINHAND, b -> {
+
+        //Cutthroat
+        register(context, ModEnchantmentKeys.CUTTHROAT, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
-                    ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new ApplyStunEffect(LevelBasedValue.perLevel(0.6f, 0.4f))
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.cutthroat"),
+                            Attributes.ENTITY_INTERACTION_RANGE,
+                            LevelBasedValue.perLevel(-0.2f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.cutthroat"),
+                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(5.0f, 0.75f)),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.cutthroat"),
+                            Attributes.ATTACK_SPEED,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f, 0.5f), LevelBasedValue.lookup(List.of(5f, 4.5f, 4f, 3.5f, 3f), LevelBasedValue.constant(3f))),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
             );
         });
+        //Long Sword
+        register(context, ModEnchantmentKeys.LONGSWORD, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.longsword"),
+                            Attributes.ENTITY_INTERACTION_RANGE,
+                            LevelBasedValue.perLevel(0.5f, 0.25f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.longsword"),
+                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f, 1.0f)),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.longsword"),
+                            Attributes.ATTACK_SPEED,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(4.0f, 1.0f)),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+
+        });
+        //Spin Attack
+        register(context, ModEnchantmentKeys.SPIN_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new ChargeSpinAttackEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
+                )
+        );
         //Forward Strike
         register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -323,18 +338,69 @@ public class EnchantmentDatagen {
                         new EnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.forward_strike"),
                                 Attributes.SWEEPING_DAMAGE_RATIO,
-                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F, 1.0F)),
+                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f, 1.0f)),
                                 AttributeModifier.Operation.ADD_VALUE
                         )
                 )
         );
+
+        //Frenzy
+        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new ApplyMobEffect(
+                                HolderSet.direct(ModMobEffectTypes.FRENZY),
+                                LevelBasedValue.perLevel(0.75f),
+                                LevelBasedValue.perLevel(0.75f),
+                                LevelBasedValue.constant(0.0f),
+                                LevelBasedValue.constant(0.0f)
+                        ))
+        );
+        //Soul Eater
+        register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_KILL.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.VICTIM,
+                        new TriggerSoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
+                        AllOfCondition.allOf(
+                                LootItemRandomChanceCondition.randomChance(
+                                        EnchantmentLevelProvider.forEnchantmentLevel(
+                                                LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
+                                        )
+                                ),
+                                LootItemEntityPropertyCondition.hasProperties(
+                                        LootContext.EntityTarget.THIS,
+                                        EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
+                                )
+                        )
+                )
+        );
+
+        //Rage
+        register(context, ModEnchantmentKeys.RAGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new TriggerRageDamageEffect(LevelBasedValue.constant(1f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_KILL.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new ApplyRageEffect(LevelBasedValue.perLevel(4f, 2f), LevelBasedValue.perLevel(6f, 2f))
+            );
+        });
 
 
         //Recoil
         register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.RECOIL_FORCE.get(),
-                        new AddValue(LevelBasedValue.perLevel(1F))
+                        new AddValue(LevelBasedValue.perLevel(1f))
                 )
         );
         //Growth
@@ -343,7 +409,7 @@ public class EnchantmentDatagen {
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateGrowthArrowEffect(
                             LevelBasedValue.perLevel(2f, 1f),
-                            LevelBasedValue.perLevel(5F),
+                            LevelBasedValue.perLevel(5f),
                             LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
             );
         });
@@ -355,7 +421,7 @@ public class EnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_PIERCING,
-                    new AddValue(LevelBasedValue.constant(1.0F))
+                    new AddValue(LevelBasedValue.constant(1.0f))
             );
         });
         //Ricochet
@@ -377,14 +443,14 @@ public class EnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.KNOCKBACK,
-                    new AddValue(LevelBasedValue.perLevel(1.5F)),
+                    new AddValue(LevelBasedValue.perLevel(1.5f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(1F)),
+                    new AddValue(LevelBasedValue.perLevel(1f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
@@ -394,7 +460,7 @@ public class EnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.heavy_shot"),
                             ModAttributeTypes.DRAW_SPEED,
-                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0F), LevelBasedValue.perLevel(4.0F, 1.0F)),
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(4.0f, 1.0f)),
                             AttributeModifier.Operation.ADD_VALUE
                     )
             );
@@ -467,13 +533,13 @@ public class EnchantmentDatagen {
         register(context, KNOCKBACK, 2, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.KNOCKBACK,
-                        new AddValue(LevelBasedValue.perLevel(1.25F))
+                        new AddValue(LevelBasedValue.perLevel(1.25f))
                 )
         );
         register(context, PUNCH, 2, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.KNOCKBACK,
-                        new AddValue(LevelBasedValue.perLevel(1.25F))
+                        new AddValue(LevelBasedValue.perLevel(1.25f))
                 )
         );
 
@@ -499,7 +565,7 @@ public class EnchantmentDatagen {
         register(context, PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> b
                 .withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                        new AddValue(LevelBasedValue.perLevel(2.0F)),
+                        new AddValue(LevelBasedValue.perLevel(2.0f)),
                         DamageSourceCondition.hasDamageSource(
                                 DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
                         )
@@ -509,7 +575,7 @@ public class EnchantmentDatagen {
         register(context, FIRE_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> b
                 .withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                        new AddValue(LevelBasedValue.perLevel(4.0F)),
+                        new AddValue(LevelBasedValue.perLevel(4.0f)),
                         AllOfCondition.allOf(
                                 DamageSourceCondition.hasDamageSource(
                                         DamageSourcePredicate.Builder.damageType()
@@ -535,7 +601,7 @@ public class EnchantmentDatagen {
                         new EnchantmentAttributeEffect(
                                 ResourceLocation.withDefaultNamespace("enchantment.fire_protection"),
                                 Attributes.BURNING_TIME,
-                                LevelBasedValue.perLevel(-0.2F),
+                                LevelBasedValue.perLevel(-0.2f),
                                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         )
                 ));
@@ -543,7 +609,7 @@ public class EnchantmentDatagen {
         register(context, BLAST_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                    new AddValue(LevelBasedValue.perLevel(4.0F)),
+                    new AddValue(LevelBasedValue.perLevel(4.0f)),
                     DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
                                     .tag(TagPredicate.is(DamageTypeTags.IS_EXPLOSION))
@@ -555,7 +621,7 @@ public class EnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             ResourceLocation.withDefaultNamespace("enchantment.blast_protection"),
                             Attributes.EXPLOSION_KNOCKBACK_RESISTANCE,
-                            LevelBasedValue.perLevel(0.3F),
+                            LevelBasedValue.perLevel(0.3f),
                             AttributeModifier.Operation.ADD_VALUE
                     )
             );
@@ -564,7 +630,7 @@ public class EnchantmentDatagen {
         register(context, PROJECTILE_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                        new AddValue(LevelBasedValue.perLevel(4.0F)),
+                        new AddValue(LevelBasedValue.perLevel(4.0f)),
                         DamageSourceCondition.hasDamageSource(
                                 DamageSourcePredicate.Builder.damageType()
                                         .tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE))
@@ -580,10 +646,10 @@ public class EnchantmentDatagen {
                         EnchantmentTarget.VICTIM,
                         EnchantmentTarget.ATTACKER,
                         AllOf.entityEffects(
-                                new DamageEntity(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(2.0F), damageTypes.getOrThrow(DamageTypes.THORNS))
+                                new DamageEntity(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f), damageTypes.getOrThrow(DamageTypes.THORNS))
                         ),
                         AllOfCondition.allOf(
-                                LootItemRandomChanceCondition.randomChance(EnchantmentLevelProvider.forEnchantmentLevel(LevelBasedValue.perLevel(0.4F, 0.1F))),
+                                LootItemRandomChanceCondition.randomChance(EnchantmentLevelProvider.forEnchantmentLevel(LevelBasedValue.perLevel(0.4f, 0.1f))),
                                 DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)))
                         )
                 )
@@ -593,22 +659,31 @@ public class EnchantmentDatagen {
         register(context, Enchantments.SHARPNESS, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
-                        new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F))
+                        new AddValue(LevelBasedValue.perLevel(1.0f, 0.5f))
                 )
         );
 
         //Max level is now 5, effect scaling adjusted accordingly
-        register(context, SWEEPING_EDGE, 5, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.ATTRIBUTES,
-                        new EnchantmentAttributeEffect(
-                                ResourceLocation.withDefaultNamespace("enchantment.sweeping_edge"),
-                                Attributes.SWEEPING_DAMAGE_RATIO,
-                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0F), LevelBasedValue.perLevel(1.0F, 0.75F)),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                )
-        );
+        register(context, SWEEPING_EDGE, 5, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            ResourceLocation.withDefaultNamespace("enchantment.sweeping_edge"),
+                            Attributes.SWEEPING_DAMAGE_RATIO,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f, 0.5f), LevelBasedValue.constant(4f)),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            ResourceLocation.withDefaultNamespace("enchantment.sweeping_edge"),
+                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f, 0.5f), LevelBasedValue.constant(4f)),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+        });
 
         register(context, EFFICIENCY, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -616,7 +691,7 @@ public class EnchantmentDatagen {
                         new EnchantmentAttributeEffect(
                                 ResourceLocation.withDefaultNamespace("enchantment.efficiency"),
                                 Attributes.MINING_EFFICIENCY,
-                                new LevelBasedValue.LevelsSquared(1.0F),
+                                new LevelBasedValue.LevelsSquared(1.0f),
                                 AttributeModifier.Operation.ADD_VALUE
                         )
                 )
@@ -626,7 +701,7 @@ public class EnchantmentDatagen {
         register(context, Enchantments.POWER, 3, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
-                        new AddValue(LevelBasedValue.perLevel(0.5F)),
+                        new AddValue(LevelBasedValue.perLevel(0.5f)),
                         LootItemEntityPropertyCondition.hasProperties(
                                 LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                         )
@@ -639,20 +714,20 @@ public class EnchantmentDatagen {
 
         //Max level increased, effect adjusted to compensate
         register(context, LURE, 5, EquipmentSlotGroup.HAND, b ->
-                b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0F)))
+                b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0f)))
         );
 
         //Max level set to 5, spread reduced, increases charge time slightly
         register(context, MULTISHOT, 5, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0F)));
-            b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0F)));
+            b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0f)));
+            b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0f)));
 
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.multishot"),
                             ModAttributeTypes.DRAW_SPEED,
-                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0F), LevelBasedValue.constant(20.0f)),
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.constant(20.0f)),
                             AttributeModifier.Operation.ADD_VALUE
                     )
             );
@@ -689,7 +764,7 @@ public class EnchantmentDatagen {
         register(context, PIERCING, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_PIERCING,
-                        new AddValue(LevelBasedValue.perLevel(1.0F))
+                        new AddValue(LevelBasedValue.perLevel(1.0f))
                 )
         );
 
@@ -697,7 +772,7 @@ public class EnchantmentDatagen {
         register(context, Enchantments.DENSITY, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK,
-                        new AddValue(LevelBasedValue.perLevel(1.0F, 0.75F))
+                        new AddValue(LevelBasedValue.perLevel(1.0f, 0.75f))
                 )
         );
 
@@ -718,10 +793,10 @@ public class EnchantmentDatagen {
                         new ExplodeEffect(
                                 false,
                                 Optional.empty(),
-                                Optional.of(LevelBasedValue.lookup(List.of(1.2F, 1.6F, 2F), LevelBasedValue.perLevel(1.2F, 0.4F))),
+                                Optional.of(LevelBasedValue.lookup(List.of(1.2f, 1.6f, 2f), LevelBasedValue.perLevel(1.2f, 0.4f))),
                                 blocks.get(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()),
                                 Vec3.ZERO,
-                                LevelBasedValue.constant(3.5F),
+                                LevelBasedValue.constant(3.5f),
                                 false,
                                 Level.ExplosionInteraction.TRIGGER,
                                 ParticleTypes.GUST_EMITTER_SMALL,

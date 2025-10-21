@@ -39,18 +39,28 @@ public class ModEnchantmentKeys {
     //Shields
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
 
-    //Weapons
-    public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
-    public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
+    //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
     public static final ResourceKey<Enchantment> SHOCKWAVE = keyOf("shockwave");
-    public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
-    public static final ResourceKey<Enchantment> SPIN_ATTACK = keyOf("spin_attack");
-    public static final ResourceKey<Enchantment> LIGHT_ALLOY = keyOf("light_alloy");
     public static final ResourceKey<Enchantment> SKULL_BREAKER = keyOf("skull_breaker");
+
+    //Maces
+    public static final ResourceKey<Enchantment> LIGHT_ALLOY = keyOf("light_alloy");
+
+    //Swords
+    public static final ResourceKey<Enchantment> CUTTHROAT = keyOf("cutthroat");
+    public static final ResourceKey<Enchantment> LONGSWORD = keyOf("longsword");
+    public static final ResourceKey<Enchantment> SPIN_ATTACK = keyOf("spin_attack");
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
 
-    //Ranged
+    //All Weapons
+    public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
+    public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
+
+    //Melee Weapons
+    public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
+
+    //Ranged Weapons
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
     public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
@@ -75,5 +85,9 @@ public class ModEnchantmentKeys {
     }
     public static boolean hasEnchantment(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
         return getEnchantmentLevel(level, key, stack) > 0;
+    }
+
+    public static record RegisteredEnchantment (ResourceKey<Enchantment> key, String description, String subtext) {
+
     }
 }

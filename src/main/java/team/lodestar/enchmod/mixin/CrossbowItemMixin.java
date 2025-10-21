@@ -5,7 +5,7 @@ import net.minecraft.world.item.Item;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import team.lodestar.enchmod.core.handlers.DrawSpeedHandler;
+import team.lodestar.enchmod.core.handlers.vanilla.DrawSpeedHandler;
 
 @Mixin(CrossbowItem.class)
 public class CrossbowItemMixin {

@@ -1,0 +1,76 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.cutthroat"
+  },
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.2,
+          "per_level_above_first": -0.2
+        },
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "enchmod:enchantment.cutthroat",
+        "operation": "add_value"
+      },
+      {
+        "amount": {
+          "type": "minecraft:fraction",
+          "denominator": {
+            "type": "minecraft:linear",
+            "base": 5.0,
+            "per_level_above_first": 0.75
+          },
+          "numerator": {
+            "type": "minecraft:linear",
+            "base": -1.0,
+            "per_level_above_first": -1.0
+          }
+        },
+        "attribute": "enchmod:sweeping_damage_radius",
+        "id": "enchmod:enchantment.cutthroat",
+        "operation": "add_multiplied_total"
+      },
+      {
+        "amount": {
+          "type": "minecraft:fraction",
+          "denominator": {
+            "type": "minecraft:lookup",
+            "fallback": 3.0,
+            "values": [
+              5.0,
+              4.5,
+              4.0,
+              3.5,
+              3.0
+            ]
+          },
+          "numerator": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.5
+          }
+        },
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "enchmod:enchantment.cutthroat",
+        "operation": "add_multiplied_total"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 5,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/cutthroat",
+  "weight": 1
+}

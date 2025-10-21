@@ -15,9 +15,11 @@ import static team.lodestar.lodestone.registry.common.LodestoneAttributes.*;
 public class ModAttributeTypes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, EnchMod.MOD_ID);
 
-
     public static final DeferredHolder<Attribute, Attribute> DRAW_SPEED = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("draw_speed"), 0.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
+
+    public static final DeferredHolder<Attribute, Attribute> SWEEPING_DAMAGE_RADIUS = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("sweeping_damage_radius"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));
 
     public static final DeferredHolder<Attribute, Attribute> EATING_SPEED = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("eating_speed"), 1.0D, 0.0D, 2048.0D).setAsBaseAttribute().forcePercentageDisplay().setSyncable(true));

@@ -9,6 +9,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenData;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 
@@ -37,10 +38,15 @@ public class EnchantmentLangDatagen extends LanguageProvider {
             var name = DataHelper.toTitleCase(makeProperEnglish(e.getId().getPath()), "_");
             add("effect." + EnchMod.MOD_ID + "." + e.getId().getPath(), name);
         });
+
         attributes.forEach(a -> {
             String name = DataHelper.toTitleCase(a.getId().getPath(), "_");
             add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
+
+        for (EnchantmentDatagenData.LangData lang : EnchantmentDatagenData.DATA) {
+            lang.addKeys(this);
+        }
 
         add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
         add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %2$s");
@@ -53,7 +59,7 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey(Attributes.ATTACK_SPEED, "Attack Speed");
         addModifierKey(Attributes.BLOCK_BREAK_SPEED, "Block Break Speed");
         addModifierKey(Attributes.BLOCK_INTERACTION_RANGE, "Block Interaction Range");
-        addModifierKey(Attributes.BURNING_TIME, "Burning Time");
+        addModifierKey(Attributes.BURNING_TIME, "Burn Time");
         addModifierKey(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, "Explosion Knockback Resistance");
         addModifierKey(Attributes.ENTITY_INTERACTION_RANGE, "Entity Interaction Range");
         addModifierKey(Attributes.FALL_DAMAGE_MULTIPLIER, "Fall Damage Multiplier");
@@ -73,6 +79,9 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey(Attributes.WATER_MOVEMENT_EFFICIENCY, "Water Movement Efficiency");
 
         //Modded Attribute Effects
+        addModifierKey(ModAttributeTypes.DRAW_SPEED, "Draw Speed");
+        addModifierKey(ModAttributeTypes.SWEEPING_DAMAGE_RADIUS, "Sweep Radius");
+
         addModifierKey(ModAttributeTypes.EATING_SPEED, "Eating Speed");
         addModifierKey(ModAttributeTypes.DETECTION_RADIUS, "Detection Radius");
         addModifierKey(ModAttributeTypes.PETRIFICATION_SLOWDOWN, "Petrification Slowdown");
@@ -105,7 +114,30 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
         addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
 
-        //Growth
+
+        //Apply Effect
+        addModifierKey("enchmod:min_effect_duration", "Minimum Duration");
+        addModifierKey("enchmod:max_effect_duration", "Maximum Duration");
+        addModifierKey("enchmod:effect_duration", "Effect Duration");
+        addModifierKey("enchmod:min_effect_amplifier", "Minimum Potency");
+        addModifierKey("enchmod:max_effect_amplifier", "Maximum Potency");
+        addModifierKey("enchmod:effect_amplifier", "Effect Potency");
+        //Damage Entity
+        addModifierKey("enchmod:min_effect_damage", "Minimum Effect Damage");
+        addModifierKey("enchmod:max_effect_damage", "Maximum Effect Damage");
+        //Ignite
+        addModifierKey("enchmod:ignite_duration", "Ignite Duration");
+
+        //Gravity
+        addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
+        //Ricochet
+        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
+        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
+
+        //Bomb Arrows
+        addModifierKey("enchmod:detonation_countdown", "Detonation Countdown");
+        addModifierKey("enchmod:detonation_damage", "Detonation Damage");
+        //Growth Arrows
         addModifierKey("enchmod:growth_damage_gain", "Damage Gain");
         addModifierKey("enchmod:growth_limit", "Gain Limit");
         addModifierKey("enchmod:growth_interval", "Gain Interval");
@@ -116,11 +148,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         //Nailing
         addModifierKey("enchmod:carry_duration", "Carry Duration");
         addModifierKey("enchmod:pin_duration", "Pin Duration");
-        //Gravity
-        addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
-        //Ricochet
-        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
-        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
         //Acid Rain
         addModifierKey("enchmod:droplet_limit", "Droplet Limit");
         addModifierKey("enchmod:droplet_interval", "Droplet Interval");
@@ -146,134 +173,11 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
         addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
 
-        //Apply Effect
-        addModifierKey("enchmod:min_effect_duration", "Minimum Duration");
-        addModifierKey("enchmod:max_effect_duration", "Maximum Duration");
-        addModifierKey("enchmod:effect_duration", "Effect Duration");
-        addModifierKey("enchmod:min_effect_amplifier", "Minimum Potency");
-        addModifierKey("enchmod:max_effect_amplifier", "Maximum Potency");
-        addModifierKey("enchmod:effect_amplifier", "Effect Potency");
-        //Damage Entity
-        addModifierKey("enchmod:min_effect_damage", "Minimum Effect Damage");
-        addModifierKey("enchmod:max_effect_damage", "Maximum Effect Damage");
-        //Ignite
-        addModifierKey("enchmod:ignite_duration", "Ignite Duration");
-
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
 
         add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
-
-        // Tool
-        addEnchantmentKeys("wind_up", "Wind Up",
-                "An unused item winds up over time. On wind up completion, the item empowers.",
-                "Unused gear is empowered.");
-        addEnchantmentKeys("bubble_preservation", "Bubble Preservation",
-                "Block and mob drops are preserved in floating bubbles.",
-                "Keeps your drops safe.");
-
-        // Armor
-        addEnchantmentKeys("shrink", "Shrink",
-                "Shrink in scale.",
-                "You're tiny!");
-        addEnchantmentKeys("stealth", "Stealth",
-                "Enemy aggression range is hindered.",
-                "Shadows conceal you.");
-
-        // Helmet
-        addEnchantmentKeys("quick_eater", "Quick Eater",
-                "Food eating is accelerated",
-                "Consume.");
-        addEnchantmentKeys("petrifying_gaze", "Petrifying Gaze",
-                "Enemies caught by your eyes are slowed for a short time.",
-                "Your stare instills fear.");
-
-        // Chestplate
-        addEnchantmentKeys("reach", "Reach",
-                "Increases block reach.",
-                "Your hands reach further.");
-        addEnchantmentKeys("iron_stance", "Iron Stance",
-                "Knockback taken is reduced.",
-                "Stand your ground.");
-
-        // Leggings
-        // (none)
-
-        // Boots
-        addEnchantmentKeys("marathon", "Marathon",
-                "Sprinting gradually accelerates, jumping or halting undoes the benefit.",
-                "Accelerate as you sprint.");
-        addEnchantmentKeys("head_stomper", "Head Stomper",
-                "Falling on a mob causes you to jump, dealing damage and knockback in the process.",
-                "Improvised parkour.");
-
-        // Shields
-        addEnchantmentKeys("tempest", "Tempest",
-                "While shielding, being attacked forms a wind blast that knocks away nearby mobs.",
-                "Retaliate with a powerful wind.");
-
-        // Weapons
-        addEnchantmentKeys("frenzy", "Frenzy",
-                "Attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting",
-                "Feel the flow of combat.");
-        addEnchantmentKeys("rage", "Rage",
-                "Kills increase damage dealt.",
-                "Berserk.");
-        addEnchantmentKeys("suplex", "Suplex",
-                "Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.",
-                "Controlled knockback");
-        addEnchantmentKeys("shockwave", "Shockwave",
-                "Critical hits create a powerful wave that launches enemies up and away.",
-                "Shatter the earth.");
-        addEnchantmentKeys("soul_eater", "Soul Eater",
-                "Slaying undead enemies recovers health and hunger.",
-                "Consume and incorporate.");
-        addEnchantmentKeys("spin_attack", "Spin Attack",
-                "Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage",
-                "Whirlwind.");
-        addEnchantmentKeys("light_alloy", "Light Alloy",
-                "Increases attack speed at the cost of damage.",
-                "Fudging the numbers.");
-        addEnchantmentKeys("skull_breaker", "Skull Breaker",
-                "Critical strikes stun the struck target.",
-                "Cripple them.");
-        addEnchantmentKeys("forward_strike", "Forward Strike",
-                "Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.",
-                "Jab, not sweep.");
-
-        // Ranged
-        addEnchantmentKeys("recoil", "Recoil",
-                "Flings the holder in the opposite direction of the shot.",
-                "Throw your weight around.");
-        addEnchantmentKeys("growth", "Growth",
-                "Damage scales with distance.",
-                "Your arrows strike like meteors.");
-        addEnchantmentKeys("nailing", "Nailing",
-                "Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.",
-                "Arrows pin mobs.");
-        addEnchantmentKeys("ricochet", "Ricochet",
-                "Fired arrows from bows and crossbows bounce.",
-                "Empowering bounces!");
-        addEnchantmentKeys("acid_rain", "Acid Rain",
-                "Fired arrows leave behind a trailing puddle of short-lived acid puddles.",
-                "Snail trail.");
-        addEnchantmentKeys("heavy_shot", "Heavy Shot",
-                "Fired arrows are significantly heavier and deal more damage. Reduces bow draw speed",
-                "Greater Weight, Greater Damage");
-        addEnchantmentKeys("eagles_eye", "Eagle's Eye",
-                "Fired arrows have less gravity.",
-                "Your arrows feel lighter.");
-        addEnchantmentKeys("bomb_arrows", "Bomb Arrows",
-                "Fired arrows carry an explosive charge.",
-                "Tick Tock.");
-        addEnchantmentKeys("bubble_arrows", "Bubble Arrows",
-                "Fired arrows create bubbles when embedded into ground. Bubbles home in on nearby targets and deal chip damage.",
-                "Soft and Wet.");
-        addEnchantmentKeys("arrow_preservation", "Arrow Preservation",
-                "Arrows that hit a mob are returned to you.",
-                "Keep the quiver full.");
-
 
         //Order; Protections, Lucks, Merged Enchantments, Curses, Everything else
         //Use order as defined in Enchantments.java
@@ -356,13 +260,6 @@ public class EnchantmentLangDatagen extends LanguageProvider {
         add("enchantment.minecraft.breach.subtext", "Shatter defences.");
         add("enchantment.minecraft.wind_burst.subtext", "Lift-off!");
         add("enchantment.minecraft.mending.subtext", "Gradual reinforcement.");
-    }
-
-    private void addEnchantmentKeys(String key, String name, String desc, String subtext) {
-        String base = "enchantment.enchmod." + key;
-        add(base, name);
-        add(base + ".desc", desc);
-        add(base + ".subtext", subtext);
     }
 
     private void addModifierKey(Holder<Attribute> attribute, String name) {

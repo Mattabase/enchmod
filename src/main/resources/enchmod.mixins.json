@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "AbstractArrowMixin",
+    "AttributesMixin",
     "AttributeUtilMixin",
     "BowItemMixin",
     "CrossbowItemMixin",

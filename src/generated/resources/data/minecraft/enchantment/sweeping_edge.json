@@ -8,18 +8,28 @@
       {
         "amount": {
           "type": "minecraft:fraction",
-          "denominator": {
-            "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 0.75
-          },
+          "denominator": 4.0,
           "numerator": {
             "type": "minecraft:linear",
             "base": 1.0,
-            "per_level_above_first": 1.0
+            "per_level_above_first": 0.5
           }
         },
         "attribute": "minecraft:player.sweeping_damage_ratio",
+        "id": "minecraft:enchantment.sweeping_edge",
+        "operation": "add_value"
+      },
+      {
+        "amount": {
+          "type": "minecraft:fraction",
+          "denominator": 4.0,
+          "numerator": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.5
+          }
+        },
+        "attribute": "enchmod:sweeping_damage_radius",
         "id": "minecraft:enchantment.sweeping_edge",
         "operation": "add_value"
       }

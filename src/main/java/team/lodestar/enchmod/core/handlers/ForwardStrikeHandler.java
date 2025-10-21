@@ -43,16 +43,15 @@ public class ForwardStrikeHandler {
         if (!hasForwardStrike(player.level(), player.getWeaponItem())) {
             return Optional.empty();
         }
-        float scaleBonus = 0.7f + (float) player.getAttributeValue(Attributes.SWEEPING_DAMAGE_RATIO);
-        var lookAngle = player.getLookAngle();
-        var forwardsOffset = lookAngle.scale(scaleBonus);
+        float offsetStrength = 0.7f;
         var targetPosition = target.position().add(0, target.getBbHeight() / 2f, 0);
-        float offset = 0.6f + scaleBonus * 0.5f;
-        var bottomLeft = targetPosition.subtract(offset, offset, offset);
-        var topRight = targetPosition.add(offset, offset, offset);
-        AABB forwardStrikeRadius = new AABB(bottomLeft, topRight)
-                .move(forwardsOffset)
-                .expandTowards(forwardsOffset.scale(0.5f));
+        var playerPosition = player.position().add(0, player.getBbHeight() / 2f, 0);
+        var direction = targetPosition.subtract(playerPosition).normalize();
+        var lookOffset = player.getLookAngle().scale(offsetStrength);
+        var targetOffset = direction.scale(offsetStrength);
+        AABB forwardStrikeRadius = aabb
+                .move(targetOffset)
+                .move(lookOffset);
         return Optional.of(forwardStrikeRadius);
     }
 

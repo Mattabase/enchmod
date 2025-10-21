@@ -11,15 +11,17 @@
     "enchmod:marathon",
     "enchmod:head_stomper",
     "enchmod:tempest",
-    "enchmod:rage",
-    "enchmod:frenzy",
     "enchmod:suplex",
     "enchmod:shockwave",
-    "enchmod:soul_eater",
-    "enchmod:spin_attack",
-    "enchmod:light_alloy",
     "enchmod:skull_breaker",
+    "enchmod:light_alloy",
+    "enchmod:cutthroat",
+    "enchmod:longsword",
+    "enchmod:spin_attack",
     "enchmod:forward_strike",
+    "enchmod:frenzy",
+    "enchmod:soul_eater",
+    "enchmod:rage",
     "enchmod:recoil",
     "enchmod:growth",
     "enchmod:nailing",
@@ -29,6 +31,7 @@
     "enchmod:eagles_eye",
     "enchmod:bomb_arrows",
     "enchmod:bubble_arrows",
-    "enchmod:arrow_preservation"
+    "enchmod:arrow_preservation",
+    "minecraft:mending"
   ]
 }
