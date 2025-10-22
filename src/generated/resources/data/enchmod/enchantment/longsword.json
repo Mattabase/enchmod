@@ -1,0 +1,54 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.longsword"
+  },
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.1,
+          "per_level_above_first": 0.1
+        },
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "enchmod:enchantment.longsword",
+        "operation": "add_multiplied_total"
+      },
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.25,
+          "per_level_above_first": 0.25
+        },
+        "attribute": "enchmod:sweeping_damage_radius",
+        "id": "enchmod:enchantment.longsword",
+        "operation": "add_value"
+      },
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.2,
+          "per_level_above_first": -0.1
+        },
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "enchmod:enchantment.longsword",
+        "operation": "add_multiplied_total"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/longsword",
+  "weight": 1
+}

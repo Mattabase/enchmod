@@ -5,7 +5,7 @@ import net.minecraft.resources.*;
 import net.minecraft.world.damagesource.*;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 
-public class DamageTypeDatagen {
+public class EnchmodDamageTypeDatagen {
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
         register(context, ModDamageTypeKeys.SPIN_ATTACK);

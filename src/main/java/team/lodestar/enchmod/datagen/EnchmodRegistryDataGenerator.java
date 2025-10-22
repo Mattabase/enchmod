@@ -7,17 +7,18 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.registries.RegistryPatchGenerator;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.datagen.enchantment.EnchmodEnchantmentDatagen;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
-public class RegistryDataGenerator extends DatapackBuiltinEntriesProvider {
+public class EnchmodRegistryDataGenerator extends DatapackBuiltinEntriesProvider {
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-            .add(Registries.ENCHANTMENT, EnchantmentDatagen::bootstrap)
-            .add(Registries.DAMAGE_TYPE, DamageTypeDatagen::bootstrap);
+            .add(Registries.ENCHANTMENT, EnchmodEnchantmentDatagen::bootstrap)
+            .add(Registries.DAMAGE_TYPE, EnchmodDamageTypeDatagen::bootstrap);
 
-    public RegistryDataGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+    public EnchmodRegistryDataGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, RegistryPatchGenerator.createLookup(registries, BUILDER), Set.of("minecraft", EnchMod.MOD_ID));
     }
 }

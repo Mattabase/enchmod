@@ -1,7 +1,6 @@
-package team.lodestar.enchmod.core.handlers;
+package team.lodestar.enchmod.core.handlers.enchantment;
 
 import com.mojang.datafixers.util.*;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.damagesource.*;
@@ -22,7 +21,6 @@ import org.apache.commons.lang3.mutable.*;
 import team.lodestar.enchmod.registry.enchant.*;
 
 import java.util.*;
-import java.util.stream.Stream;
 
 public class EnchantmentComponentHandler {
 

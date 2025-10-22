@@ -3,20 +3,16 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.core.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import team.lodestar.enchmod.common.data.component.WindUpStatusDataComponent;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.*;
 
-import static team.lodestar.enchmod.core.handlers.EnchantmentComponentHandler.createEffectActivator;
+import static team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler.createEffectActivator;
 
 public class WindUpHandler {
 
