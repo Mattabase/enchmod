@@ -94,10 +94,10 @@ public class RippedSoul extends Entity {
         if (cachedTarget != null && !cachedTarget.isRemoved() && cachedTarget.level() == level()) {
             return cachedTarget;
         }
+        if (targetUUID == null) {
+            return level().getNearestPlayer(this, 32F);
+        }
         if (level() instanceof ServerLevel level) {
-            if (targetUUID == null) {
-                return level.getNearestPlayer(this, 32F);
-            }
             if (level.getEntity(targetUUID) instanceof LivingEntity living) {
                 setTargetId(living.getId());
                 return cachedTarget = living;
