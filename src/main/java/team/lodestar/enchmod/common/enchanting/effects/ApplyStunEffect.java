@@ -37,10 +37,10 @@ public record ApplyStunEffect(LevelBasedValue stunDuration) implements Enchantme
         if (canSmash) {
             var area = entity.getBoundingBox().inflate(3.5f);
             level.getEntitiesOfClass(LivingEntity.class, area, stunPredicate(attacker, entity))
-                    .forEach(target -> StunnedEffect.applyStun(target, Vec3.ZERO, duration * 3));
+                    .forEach(target -> StunnedEffect.applyStun(target, duration * 3));
         }
         if (entity instanceof LivingEntity target) {
-            StunnedEffect.applyStun(target, Vec3.ZERO, duration);
+            StunnedEffect.applyStun(target, duration);
         }
     }
 

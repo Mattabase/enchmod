@@ -11,12 +11,12 @@
           "type": "enchmod:apply_rage",
           "duration": {
             "type": "minecraft:linear",
-            "base": 4.0,
-            "per_level_above_first": 2.0
+            "base": 5.0,
+            "per_level_above_first": 2.5
           },
           "limit": {
             "type": "minecraft:linear",
-            "base": 6.0,
+            "base": 4.0,
             "per_level_above_first": 2.0
           }
         },

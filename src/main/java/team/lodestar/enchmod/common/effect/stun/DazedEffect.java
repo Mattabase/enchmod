@@ -23,5 +23,6 @@ public class DazedEffect extends MobEffect {
         addAttributeModifier(Attributes.MOVEMENT_SPEED, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         addAttributeModifier(Attributes.JUMP_STRENGTH, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         addAttributeModifier(Attributes.ENTITY_INTERACTION_RANGE, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 }

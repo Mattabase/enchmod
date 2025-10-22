@@ -15,11 +15,12 @@ import team.lodestar.lodestone.helpers.*;
 
 public class StunnedEffect extends MobEffect {
     public StunnedEffect() {
-        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(522, 234 ,0));
+        super(MobEffectCategory.HARMFUL, ColorHelper.getColor(255, 234 ,0));
         var id = EnchMod.path("stunned");
         addAttributeModifier(Attributes.MOVEMENT_SPEED, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         addAttributeModifier(Attributes.JUMP_STRENGTH, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         addAttributeModifier(Attributes.ENTITY_INTERACTION_RANGE, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     public static void tickStun(EntityTickEvent.Post event) {
@@ -33,7 +34,7 @@ public class StunnedEffect extends MobEffect {
         }
     }
 
-    public static void applyStun(LivingEntity entity, Vec3 velocity, int duration) {
+    public static void applyStun(LivingEntity entity, int duration) {
         var data = entity.getData(ModAttachmentTypes.STUN_EFFECT_DATA);
         var effectType = ModMobEffectTypes.STUNNED;
         if (entity instanceof Player) {
@@ -41,7 +42,7 @@ public class StunnedEffect extends MobEffect {
             duration *= 2;
         }
         entity.addEffect(new MobEffectInstance(effectType, duration));
-        data.applyStun(entity, velocity, duration);
+        data.applyStun(entity, duration);
     }
 
     public static boolean isStunned(LivingEntity entity) {

@@ -156,9 +156,6 @@ public class EnchantmentComponentHandler {
     public static void handleCriticalHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
         if (attacker.level() instanceof ServerLevel level) {
             onCrit(level, attacker, target, damageSource, weapon);
-            createTargetedEffectActivator(ModEnchantmentComponents.ON_CRITICAL_HIT.get(), level)
-                    .setDamageContext(level, target, damageSource)
-                    .triggerEntityEffects(weapon, attacker, target);
         }
     }
 
