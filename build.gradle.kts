@@ -149,19 +149,26 @@ repositories {
 }
 
 dependencies {
-
     accessTransformers(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
 
     // JEI Dependency
     compileOnlyApi(("mezz.jei:jei-${project.property("minecraft_version")}-neoforge-api:${project.property("jei_version")}"))
     runtimeOnly(("mezz.jei:jei-${project.property("minecraft_version")}-neoforge:${project.property("jei_version")}"))
 
+    // Lodestone Dependency
     compileOnlyApi(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
     runtimeOnly(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
 
-    implementation("curse.maven:prickle-1023259:5836410")
-    implementation("curse.maven:bookshelf-228525:6438571")
-    implementation("curse.maven:enchantment-descriptions-250419:6348560")
+    //Farmer's Delight
+    localRuntime("curse.maven:farmers-delight-398521:6917256")
+    //Dungeon's Delight
+    localRuntime("curse.maven:runiclib-880879:7054118")
+    localRuntime("curse.maven:dungeons-delight-1258923:7083775")
+
+    //Enchantment Descriptions
+    localRuntime("curse.maven:prickle-1023259:5836410")
+    localRuntime("curse.maven:bookshelf-228525:6438571")
+    localRuntime("curse.maven:enchantment-descriptions-250419:6348560")
 }
 
 val generateModMetadata by tasks.registering(ProcessResources::class) {

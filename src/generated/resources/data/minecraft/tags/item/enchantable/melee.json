@@ -3,6 +3,7 @@
     "#minecraft:enchantable/sword",
     "#minecraft:enchantable/axe",
     "#minecraft:enchantable/trident",
-    "#minecraft:enchantable/mace"
+    "#minecraft:enchantable/mace",
+    "#minecraft:enchantable/knife"
   ]
 }

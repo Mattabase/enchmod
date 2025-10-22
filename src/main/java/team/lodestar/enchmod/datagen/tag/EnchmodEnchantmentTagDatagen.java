@@ -3,16 +3,12 @@ package team.lodestar.enchmod.datagen.tag;
 import net.minecraft.core.HolderLookup.*;
 import net.minecraft.data.*;
 import net.minecraft.data.tags.*;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.*;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.common.data.*;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class EnchmodEnchantmentTagDatagen extends EnchantmentTagsProvider {
@@ -24,21 +20,12 @@ public class EnchmodEnchantmentTagDatagen extends EnchantmentTagsProvider {
     @SuppressWarnings("unchecked")
     @Override
     protected void addTags(Provider pProvider) {
-        var boons = new ArrayList<>(List.of(
-                Enchantments.UNBREAKING, Enchantments.EFFICIENCY, Enchantments.SHARPNESS, Enchantments.POWER, Enchantments.LURE
-        ));
-        var notTreasure = new ArrayList<>(List.of(
-                Enchantments.MENDING
-        ));
-        for (ResourceKey<Enchantment> enchantment : ModEnchantmentKeys.ENCHANTMENTS) {
-            tag(EnchantmentTags.NON_TREASURE).add(enchantment);
+        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
+            lang.addEnchantmentTags(this);
         }
-        for (ResourceKey<Enchantment> boon : boons) {
-            tag(EnchantmentTags.IN_ENCHANTING_TABLE).remove(boon);
-        }
-        for (ResourceKey<Enchantment> enchantment : notTreasure) {
-            tag(EnchantmentTags.TREASURE).remove(enchantment);
-            tag(EnchantmentTags.NON_TREASURE).add(enchantment);
-        }
+    }
+
+    public TagAppender<Enchantment> enchantmentTag(TagKey<Enchantment> tag) {
+        return super.tag(tag);
     }
 }

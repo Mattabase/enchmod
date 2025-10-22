@@ -62,14 +62,14 @@ public class EnchantmentModifierDataStack {
             return getBaseValueOrDefault(reader.id(), defaultBase);
         }
 
-        public float getBaseValueOrDefault(DataComponentType<?> componentType) {
-            float componentBase = EnchantmentValueEffectHelper.getItemBaseValue(getEnchantedStack(), componentType);
-            return getBaseValueOrDefault(componentType, componentBase);
+        public float getBaseValueOrDefault(DataComponentType<?> component) {
+            float componentBase = EnchantmentValueEffectHelper.getItemBaseValue(this, getEnchantedStack(), component);
+            return getBaseValueOrDefault(component, componentBase);
         }
 
         public float getBaseValueOrDefault(Holder<Attribute> key) {
             float playerBase = (float) getPlayer().getAttributeBaseValue(key);
-            float itemBase = EnchantmentAttributeHelper.getBaseItemValue(getEnchantedStack().getAttributeModifiers(), playerBase, key);
+            float itemBase = EnchantmentAttributeHelper.getBaseValue(getEnchantedStack().getAttributeModifiers(), playerBase, key);
             return getBaseValueOrDefault(key, itemBase);
         }
 

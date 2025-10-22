@@ -20,7 +20,6 @@ public class ModEnchantmentKeys {
 
     //Armor
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
-    public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
 
     //Helmet
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
@@ -31,6 +30,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
 
     //Leggings
+    public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
 
     //Boots
     public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");
@@ -38,6 +38,7 @@ public class ModEnchantmentKeys {
 
     //Shields
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
+    public static final ResourceKey<Enchantment> TAUNT = keyOf("taunt");
 
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
@@ -51,6 +52,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> CUTTHROAT = keyOf("cutthroat");
     public static final ResourceKey<Enchantment> LONGSWORD = keyOf("longsword");
     public static final ResourceKey<Enchantment> SPIN_ATTACK = keyOf("spin_attack");
+    public static final ResourceKey<Enchantment> COUNTER_ATTACK = keyOf("counter_attack");
 
     //Swords & Tridents
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");

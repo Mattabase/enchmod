@@ -22,6 +22,24 @@
     ],
     "subtitle": "enchmod.subtitle.bubble_pops"
   },
+  "counter_attack_primed": {
+    "sounds": [
+      "enchmod:enchant/counter_attack/counter1",
+      "enchmod:enchant/counter_attack/counter2",
+      "enchmod:enchant/counter_attack/counter3"
+    ],
+    "subtitle": "enchmod.subtitle.counter_attack_primed"
+  },
+  "counter_attack_unleashed": {
+    "sounds": [
+      "enchmod:enchant/counter_attack/attack1",
+      "enchmod:enchant/counter_attack/attack2",
+      "enchmod:enchant/counter_attack/attack3",
+      "enchmod:enchant/counter_attack/attack4",
+      "enchmod:enchant/counter_attack/attack5"
+    ],
+    "subtitle": "enchmod.subtitle.counter_attack_unleashed"
+  },
   "enchantment_table_closed": {
     "sounds": [
       "enchmod:ui/close1",

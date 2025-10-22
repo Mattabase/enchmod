@@ -33,6 +33,7 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE = PARTICLES.register("petrifying_gaze", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit");
+    public static DeferredHolder<ParticleType<?>, SimpleParticleType> COUNTER_CRIT = register("counter_crit");
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> INFINITY_CRIT = register("infinity_crit");
 
     private static DeferredHolder<ParticleType<?>, SimpleParticleType> register(String key) {
@@ -47,6 +48,7 @@ public class ModParticleTypes {
                 }
             }
             event.registerSpriteSet(FRENZY_CRIT.get(), CritParticle.Provider::new);
+            event.registerSpriteSet(COUNTER_CRIT.get(), CritParticle.Provider::new);
             event.registerSpriteSet(INFINITY_CRIT.get(), InfinityCritParticle.Provider::new);
         }
     }

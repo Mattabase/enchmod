@@ -4,13 +4,13 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.enchantment.Enchantments;
 import team.lodestar.enchmod.registry.ModTags;
 
-import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenData.addEnchantmentKeys;
+import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase.addEnchantmentKeys;
 
 public class VanillaEnchantmentDatagenData {
 
     public static void init() {
         addEnchantmentKeys(Enchantments.PROTECTION)
-                .name("Contact Protection")
+                .changedName("Contact Protection")
                 .description("Reduces damage from physical attacks.")
                 .subtext("Endure punches & strikes.")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
@@ -60,10 +60,26 @@ public class VanillaEnchantmentDatagenData {
                 .subtext("Cold feet.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(Enchantments.BINDING_CURSE)
+                .description("Prevents the cursed item from being removed from an armor slot.")
+                .subtext("Binding chains.")
+                .validItems(ItemTags.ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(Enchantments.SOUL_SPEED)
+                .description("Increases movement speed on soul blocks.")
+                .subtext("Dead run.")
+                .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(Enchantments.SWIFT_SNEAK)
+                .description("Increases movement speed while sneaking.")
+                .subtext("Sneaky.")
+                .validItems(ItemTags.LEG_ARMOR_ENCHANTABLE);
+
         addEnchantmentKeys(Enchantments.SHARPNESS)
                 .description("Increases the damage of the item.")
                 .subtext("Deep cut.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
+                .addTreasureStatus();
 
         addEnchantmentKeys(Enchantments.SMITE)
                 .description("Needs a description.")
@@ -71,7 +87,7 @@ public class VanillaEnchantmentDatagenData {
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.BANE_OF_ARTHROPODS)
-                .name("Anthropaws")
+                .changedName("Anthropaws")
                 .description("Kills spawn friendly silverfishes :)")
                 .subtext("Bugs.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
@@ -87,7 +103,7 @@ public class VanillaEnchantmentDatagenData {
                 .validItems(ModTags.ItemTags.AXE_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.LOOTING)
-                .name("Luck")
+                .changedName("Luck")
                 .description("Grants extra loot from various sources.")
                 .subtext("Is on your side.")
                 .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
@@ -100,7 +116,8 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.EFFICIENCY)
                 .description("Increases mining speed of the tool.")
                 .subtext("Swiftier swinging.")
-                .validItems(ItemTags.MINING_ENCHANTABLE);
+                .validItems(ItemTags.MINING_ENCHANTABLE)
+                .addTreasureStatus();
 
         addEnchantmentKeys(Enchantments.SILK_TOUCH)
                 .description("Allows fragile blocks such as glass to be collected.")
@@ -110,10 +127,11 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.UNBREAKING)
                 .description("Causes the tool to lose durability at a slower rate.")
                 .subtext("Maintenance.")
-                .validItems(ItemTags.DURABILITY_ENCHANTABLE);
+                .validItems(ItemTags.DURABILITY_ENCHANTABLE)
+                .addTreasureStatus();
 
         addEnchantmentKeys(Enchantments.FORTUNE)
-                .name("Luck")
+                .changedName("Luck")
                 .description("Grants extra loot from various sources.")
                 .subtext("Is on your side.")
                 .validItems(ItemTags.MINING_ENCHANTABLE);
@@ -121,16 +139,17 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.POWER)
                 .description("Increases the damage of arrows fired from the bow.")
                 .subtext("Sharper arrows.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE)
+                .addTreasureStatus();
 
         addEnchantmentKeys(Enchantments.PUNCH)
-                .name("Knockback")
+                .changedName("Knockback")
                 .description("Increases the knockback strength of the weapon.")
                 .subtext("Blunt amount trauma.")
                 .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.FLAME)
-                .name("Fire Aspect")
+                .changedName("Fire Aspect")
                 .description("Causes additional fire damage when used to attack an enemy.")
                 .subtext("IT BURNS.")
                 .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
@@ -141,7 +160,7 @@ public class VanillaEnchantmentDatagenData {
                 .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.LUCK_OF_THE_SEA)
-                .name("Luck")
+                .changedName("Luck")
                 .description("Grants extra loot from various sources.")
                 .subtext("Is on your side.")
                 .validItems(ItemTags.FISHING_ENCHANTABLE);
@@ -149,7 +168,8 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.LURE)
                 .description("Decreases the amount of time it takes for a fish to bite the hook.")
                 .subtext("Magic bait.")
-                .validItems(ItemTags.FISHING_ENCHANTABLE);
+                .validItems(ItemTags.FISHING_ENCHANTABLE)
+                .addTreasureStatus();
 
         addEnchantmentKeys(Enchantments.LOYALTY)
                 .description("Allows the trident to automatically return after being thrown.")
@@ -204,12 +224,8 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.MENDING)
                 .description("Repairs the durability of armor and tools with XP.")
                 .subtext("Gradual reinforcement.")
-                .validItems(ItemTags.DURABILITY_ENCHANTABLE);
-
-        addEnchantmentKeys(Enchantments.BINDING_CURSE)
-                .description("Prevents the cursed item from being removed from an armor slot.")
-                .subtext("Binding chains.")
-                .validItems(ItemTags.ARMOR_ENCHANTABLE);
+                .validItems(ItemTags.DURABILITY_ENCHANTABLE)
+                .removeExistingTreasureStatus();
 
         addEnchantmentKeys(Enchantments.VANISHING_CURSE)
                 .description("Destroys the cursed item if you die with it in your inventory.")

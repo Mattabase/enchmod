@@ -1,27 +1,25 @@
 {
   "displayed_attributes": [
-    "enchmod:draw_speed",
-    "enchmod:sweeping_damage_radius",
-    "enchmod:eating_speed",
-    "enchmod:detection_radius",
-    "enchmod:petrification_slowdown"
+    { "attribute": "enchmod:draw_speed" },
+    { "attribute": "enchmod:sweeping_damage_radius" },
+    { "attribute": "enchmod:eating_speed" },
+    { "attribute": "enchmod:detection_radius" },
+    { "attribute": "enchmod:petrification_slowdown" }
   ],
   "displayed_value_components": [
-    "enchmod:recoil_force",
-    "enchmod:growth_damage_per_stack",
-    "enchmod:growth_limit",
-    "enchmod:growth_interval",
-    "enchmod:wind_up_cooldown",
-    "enchmod:head_stomper_base_damage",
-    "enchmod:head_stomper_damage_per_fallen_block",
-    "enchmod:head_stomper_knockback_force",
-    "enchmod:marathon_acceleration_rate",
-    "enchmod:marathon_acceleration_limit",
-    "enchmod:marathon_punt_damage",
-    "enchmod:droplet_limit",
-    "enchmod:droplet_interval"
+    { "component": "enchmod:recoil_force" },
+
+    { "component": "enchmod:wind_up_cooldown" },
+
+    { "component": "enchmod:head_stomper_base_damage" },
+    { "component": "enchmod:head_stomper_damage_per_fallen_block" },
+    { "component": "enchmod:head_stomper_knockback_force" },
+
+    { "component": "enchmod:marathon_acceleration_duration" },
+    { "component": "enchmod:marathon_acceleration_limit" },
+    { "component": "enchmod:marathon_punt_damage" }
   ],
-  "displayed_entity_components": [
+  "displayed_entity_effects": [
     {
       "effect_type" : "enchmod:modify_projectile_gravity",
       "value_readers" : [
@@ -128,16 +126,6 @@
       ]
     },
     {
-      "effect_type" : "enchmod:apply_stun",
-      "value_readers" : [
-        {
-          "id" : "enchmod:stun_duration",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
       "effect_type" : "enchmod:apply_rage",
       "value_readers" : [
         {
@@ -157,6 +145,37 @@
       "value_readers" : [
         {
           "id" : "enchmod:rage_damage",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:apply_counter",
+      "value_readers" : [
+        {
+          "id" : "enchmod:counter_timing",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_counter",
+      "value_readers" : [
+        {
+          "id" : "enchmod:counter_damage",
+          "type" : "multiply",
+          "base" : 0,
+          "base_attribute": "generic.attack_damage"
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:apply_stun",
+      "value_readers" : [
+        {
+          "id" : "enchmod:stun_duration",
           "type" : "add",
           "base" : 0
         }

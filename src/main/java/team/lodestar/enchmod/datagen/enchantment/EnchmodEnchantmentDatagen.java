@@ -28,6 +28,8 @@ import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelP
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
+import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.rage.ApplyRageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.rage.TriggerRageDamageEffect;
 import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
@@ -209,6 +211,10 @@ public class EnchmodEnchantmentDatagen {
                             SoundEvents.WIND_CHARGE_BURST
                     ));
         });
+        //Taunt
+        register(context, ModEnchantmentKeys.TAUNT, 3, EquipmentSlotGroup.OFFHAND, b -> {
+
+        });
 
         //Suplex
         register(context, ModEnchantmentKeys.SUPLEX, 2, EquipmentSlotGroup.MAINHAND, b -> {
@@ -343,6 +349,21 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
+        //Forward Strike
+        register(context, ModEnchantmentKeys.COUNTER_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new TriggerCounterDamageEffect(LevelBasedValue.perLevel(1.35f, 0.35f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_SHIELD_BLOCK.get(),
+                    EnchantmentTarget.VICTIM,
+                    EnchantmentTarget.VICTIM,
+                    new ApplyCounterEffect(LevelBasedValue.constant(0.75f))
+            );
+        });
 
         //Frenzy
         register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
@@ -356,7 +377,8 @@ public class EnchmodEnchantmentDatagen {
                                 LevelBasedValue.perLevel(0.75f),
                                 LevelBasedValue.constant(0.0f),
                                 LevelBasedValue.constant(0.0f)
-                        ))
+                        )
+                )
         );
         //Soul Eater
         register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
@@ -390,8 +412,8 @@ public class EnchmodEnchantmentDatagen {
             b.withEffect(
                     ModEnchantmentComponents.ON_KILL.get(),
                     EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new ApplyRageEffect(LevelBasedValue.perLevel(4f, 2f), LevelBasedValue.perLevel(6f, 2f))
+                    EnchantmentTarget.ATTACKER,
+                    new ApplyRageEffect(LevelBasedValue.perLevel(5f, 2.5f), LevelBasedValue.perLevel(4f, 2f))
             );
         });
 
@@ -717,7 +739,7 @@ public class EnchmodEnchantmentDatagen {
                 b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0f)))
         );
 
-        //Max level set to 5, spread reduced, increases charge time slightly
+        //Max level set to 5, spread reduced, reduces draw speed slightly
         register(context, MULTISHOT, 5, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0f)));
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0f)));

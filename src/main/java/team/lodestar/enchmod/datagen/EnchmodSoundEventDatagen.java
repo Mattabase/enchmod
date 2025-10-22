@@ -32,6 +32,9 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
         this.add(ModSoundEvents.SPIN_ATTACK, s -> definition(s).with(sounds("enchant/spin_attack/spin_attack", 1)));
 
+        this.add(ModSoundEvents.COUNTER_BLOCK, s -> definition(s).with(sounds("enchant/counter_attack/counter", 3)));
+        this.add(ModSoundEvents.COUNTER_ATTACK, s -> definition(s).with(sounds("enchant/counter_attack/attack", 5)));
+
         this.add(ModSoundEvents.SOFT_AND_WET_POP, s -> definition(s).with(sounds("enchant/bubble_arrows/pop", 3)));
 //        this.add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> definition(s).with(sounds("enchant/bubble_arrows/explode", 3)));
 

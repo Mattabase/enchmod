@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.common.network.payloads.FrenzyCritParticleDataPayload;
+import team.lodestar.enchmod.common.network.payloads.crit.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
@@ -19,10 +19,9 @@ public class RageHandler {
         if (effect != null) {
             EntityHelper.amplifyEffect(effect, attacker, 1, limit + 1);
             EntityHelper.extendEffect(effect, attacker, duration, duration);
+            return;
         }
-        else {
-            attacker.addEffect(new MobEffectInstance(rage, duration, 0));
-        }
+        attacker.addEffect(new MobEffectInstance(rage, duration, 0));
     }
 
     public static void triggerRage(ServerLevel level, LivingEntity attacker, LivingEntity target, float damageRatio) {

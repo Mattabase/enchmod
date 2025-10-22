@@ -15,11 +15,14 @@ public class ModMobEffectTypes {
 
     public static final DeferredRegister<MobEffect> EFFECT_TYPES = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, EnchMod.MOD_ID);
 
-    public static final DeferredHolder<MobEffect, MobEffect> FRENZY = EFFECT_TYPES.register("frenzy", FrenzyEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECT_TYPES.register("stunned", StunnedEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> DAZED = EFFECT_TYPES.register("dazed", DazedEffect::new);
 
+    public static final DeferredHolder<MobEffect, MobEffect> FRENZY = EFFECT_TYPES.register("frenzy", FrenzyEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> RAGE = EFFECT_TYPES.register("rage", RageEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> COUNTER = EFFECT_TYPES.register("counter", CounterEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> CLOAKED = EFFECT_TYPES.register("cloaked", CloakedEffect::new);
 
     public static final DeferredHolder<MobEffect, MobEffect> TOOL_WIND_UP = EFFECT_TYPES.register("tool_wind_up", ToolWindUpEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> WEAPON_WIND_UP = EFFECT_TYPES.register("weapon_wind_up", MeleeWindUpEffect::new);

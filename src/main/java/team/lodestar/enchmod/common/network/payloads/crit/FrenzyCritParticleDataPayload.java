@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.network.payloads;
+package team.lodestar.enchmod.common.network.payloads.crit;
 
 import net.minecraft.client.*;
 import net.minecraft.network.*;

@@ -1,4 +1,7 @@
 {
+  "remove": [
+    "#minecraft:enchantable/knife"
+  ],
   "values": [
     "#minecraft:enchantable/sword"
   ]

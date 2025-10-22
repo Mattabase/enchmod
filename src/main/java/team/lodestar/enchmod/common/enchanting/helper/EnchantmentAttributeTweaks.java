@@ -19,8 +19,6 @@ import team.lodestar.enchmod.core.handlers.vanilla.SweepAttackHandler;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
 
 public class EnchantmentAttributeTweaks {
 
@@ -60,7 +58,7 @@ public class EnchantmentAttributeTweaks {
     public static AttributeModifier modifyAttribute(ItemAttributeModifiers modifiers, AttributeModifier modifier, Holder<Attribute> baseValue) {
         LocalPlayer player = Minecraft.getInstance().player;
         float playerBase = (float) player.getAttributeBaseValue(baseValue);
-        float itemBase = EnchantmentAttributeHelper.getBaseItemValue(modifiers, playerBase, baseValue);
+        float itemBase = EnchantmentAttributeHelper.getBaseValue(modifiers, playerBase, baseValue);
         return new AttributeModifier(modifier.id(), modifier.amount() * itemBase, AttributeModifier.Operation.ADD_VALUE);
     }
 

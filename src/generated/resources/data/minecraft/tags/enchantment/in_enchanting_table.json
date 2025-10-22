@@ -1,10 +1,12 @@
 {
   "remove": [
-    "minecraft:unbreaking",
-    "minecraft:efficiency",
     "minecraft:sharpness",
+    "minecraft:efficiency",
+    "minecraft:unbreaking",
     "minecraft:power",
     "minecraft:lure"
   ],
-  "values": []
+  "values": [
+    "minecraft:mending"
+  ]
 }

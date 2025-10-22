@@ -48,16 +48,18 @@ public class ModEnchantmentComponents {
             entityEffect("on_block_broken");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT =
             entityEffect("on_shoot");
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_CRITICAL_HIT =
-            targetedEffect("on_critical_hit");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_LONG_SNEAK =
+            entityEffect("on_long_sneak");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_RANGED_HIT =
             targetedEffect("on_ranged_hit");
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_DIRECT_HIT =
-            targetedEffect("on_direct_hit");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL =
             targetedEffect("on_kill");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_BLOCK =
             targetedEffect("on_shield_block");
+    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_CRITICAL_HIT =
+            targetedEffect("on_critical_hit");
+    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_DIRECT_HIT =
+            targetedEffect("on_direct_hit");
 
     private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> valueEffect(
             String name) {

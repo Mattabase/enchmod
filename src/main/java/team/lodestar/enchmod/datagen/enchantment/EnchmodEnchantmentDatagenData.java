@@ -4,7 +4,7 @@ import net.minecraft.tags.ItemTags;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
-import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenData.addEnchantmentKeys;
+import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase.addEnchantmentKeys;
 
 public class EnchmodEnchantmentDatagenData {
 
@@ -24,11 +24,6 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.SHRINK)
                 .description("Shrink in scale.")
                 .subtext("You're tiny!")
-                .validItems(ItemTags.ARMOR_ENCHANTABLE);
-
-        addEnchantmentKeys(ModEnchantmentKeys.STEALTH)
-                .description("Enemy aggression range is hindered.")
-                .subtext("Shadows conceal you.")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
 
         // Helmet
@@ -54,6 +49,10 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         // Leggings
+        addEnchantmentKeys(ModEnchantmentKeys.STEALTH)
+                .description("Enemy aggression range is hindered. Sneaking for an extended duration cloaks you in shadows.")
+                .subtext("Shadows conceal you.")
+                .validItems(ItemTags.LEG_ARMOR_ENCHANTABLE);
 
         // Boots
         addEnchantmentKeys(ModEnchantmentKeys.MARATHON)
@@ -70,6 +69,10 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.TEMPEST)
                 .description("While shielding, being attacked forms a wind blast that knocks away nearby mobs.")
                 .subtext("Retaliate with a powerful wind.")
+                .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.TAUNT)
+                .description("After dealing damage to an enemy, guarding with your shield will pull them towards you.")
+                .subtext("Bring them in.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
 
         // Axes & Maces
@@ -92,29 +95,38 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY)
                 .description("Increases attack speed at the cost of damage.")
                 .subtext("Fudging the numbers.")
-                .validItems(ItemTags.MACE_ENCHANTABLE);
+                .validItems(ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.KNIFE_ENCHANTABLE);
 
         // Swords
         addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT)
                 .description("Increases attack speed at the cost of attack reach and sweep radius.")
                 .subtext("Stab, Shank, Skewer.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.KNIFE_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.LONGSWORD)
                 .description("Increases attack reach and sweep radius at the cost of attack speed.")
                 .subtext("A blade most trusted.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE)
+                .invalidItems(ModTags.ItemTags.KNIFE_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.SPIN_ATTACK)
-                .description("Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage")
+                .description("Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage.")
                 .subtext("Whirlwind.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE)
+                .invalidItems(ModTags.ItemTags.KNIFE_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.COUNTER_ATTACK)
+                .description("Blocking any attack with a shield empowers your held sword. An empowered blade deals extra damage")
+                .subtext("A successful block empowers your next strike.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE)
+                .invalidItems(ModTags.ItemTags.KNIFE_ENCHANTABLE);
 
         //Swords & Tridents
         addEnchantmentKeys(ModEnchantmentKeys.FORWARD_STRIKE)
                 .description("Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.")
                 .subtext("Jab, not sweep.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
+                .invalidItems(ModTags.ItemTags.KNIFE_ENCHANTABLE);
 
         //Tridents
 

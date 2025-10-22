@@ -3,11 +3,10 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.server.level.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.network.*;
-import team.lodestar.enchmod.common.network.payloads.*;
+import team.lodestar.enchmod.common.network.payloads.crit.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.registry.enchant.*;
 
 public class FrenzyHandler {

@@ -6,6 +6,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -14,16 +15,17 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.minecraft.world.item.enchantment.effects.RemoveBinomial;
 import org.apache.commons.lang3.mutable.MutableFloat;
 import team.lodestar.enchmod.client.FakeLootContext;
+import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
+import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 
 import javax.annotation.Nullable;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 public class EnchantmentValueEffectHelper {
     private static final RandomSource FAKE_ASS_RANDOM_SOURCE = RandomSource.create();
 
-    public static float findComponentValue(HolderGetter.Provider lookup, ItemStack item, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, MutableFloat mutable) {
+    public static float findComponentValue(HolderGetter.Provider lookup, ItemStack item, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
+        var mutable = new MutableFloat(baseValue);
         try {
             EnchantmentDataHelper.runIterationOnItem(item, filter, (enchantment, enchantmentLevel) -> {
                 var context = FakeLootContext.cookUpFakeAsFuckLootContext(lookup, item, enchantmentLevel);
@@ -38,6 +40,12 @@ public class EnchantmentValueEffectHelper {
         } catch (Exception ignored) {
         }
         return mutable.getValue();
+    }
+
+    public static float getAccurateAttackDamage(LivingEntity entity, ItemStack stack) {
+        var lookup = entity.level().registryAccess().asGetterLookup();
+        float baseValue = (float) entity.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        return findComponentValue(lookup, stack, null, EnchantmentEffectComponents.DAMAGE, baseValue);
     }
 
     public static List<EnchantmentValueEffect> getValueEffects(FakeLootContext context, DataComponentMap map, DataComponentType<?> type) {
@@ -56,18 +64,20 @@ public class EnchantmentValueEffectHelper {
         mutable.setValue(effect.process(enchantmentLevel, FAKE_ASS_RANDOM_SOURCE, mutable.getValue()));
     }
 
-    public static float getItemBaseValue(ItemStack stack, DataComponentType<?> component) {
-        float baseValue = 0;
-        Set<DataComponentType<?>> baseOne = new HashSet<>(List.of( //TODO: unhardcode this
-                EnchantmentEffectComponents.DAMAGE, EnchantmentEffectComponents.KNOCKBACK, EnchantmentEffectComponents.PROJECTILE_COUNT, EnchantmentEffectComponents.PROJECTILE_SPREAD, EnchantmentEffectComponents.CROSSBOW_CHARGE_TIME
-        ));
-        if (baseOne.contains(component)) {
-            baseValue = 1;
-            if (component.equals(EnchantmentEffectComponents.DAMAGE)) {
-                //TODO: Unhardcode this
-                return EnchantmentAttributeHelper.compute(stack.getAttributeModifiers(), e -> e.attribute().equals(Attributes.ATTACK_DAMAGE), baseValue);
-            }
-        } else if (component.equals(EnchantmentEffectComponents.ITEM_DAMAGE)) {
+    public static float getItemBaseValue(EnchantmentModifierDataStack.Args dataStack, ItemStack stack, DataComponentType<?> component) {
+        var display = EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS.get(component);
+        float baseValue = display.baseValue();
+
+        var baseAttribute = display.baseAttribute();
+        if (baseAttribute.isPresent()) {
+            return dataStack.getBaseValueOrDefault(baseAttribute.get());
+        }
+        var baseComponent = display.baseComponent();
+        if (baseComponent.isPresent()) {
+            return dataStack.getBaseValueOrDefault(baseComponent.get());
+        }
+
+        if (component.equals(EnchantmentEffectComponents.ITEM_DAMAGE)) {
             baseValue = stack.getMaxDamage();
         }
         return baseValue;

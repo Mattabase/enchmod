@@ -3,14 +3,15 @@ package team.lodestar.enchmod.common.enchanting.helper;
 import com.google.common.collect.Multimap;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import org.apache.commons.lang3.mutable.MutableFloat;
-import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 
@@ -25,24 +26,24 @@ import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentDataHelp
 public class EnchantmentAttributeHelper {
 
     public static float getAttributeValue(ItemStack stack, @Nullable Holder<Enchantment> filter, Holder<Attribute> attribute, float baseValue) {
-        var value = new MutableFloat(baseValue);
+        var mutable = new MutableFloat(baseValue);
         boolean isHolder = stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
 
         runIterationOnItem(stack, filter, (enchantment, level) -> enchantment.value().getEffects(EnchantmentEffectComponents.ATTRIBUTES).forEach(effect -> {
             if (effect.attribute().equals(attribute)) {
                 var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
-                value.setValue(compute(modifier, value.getValue()));
+                mutable.setValue(compute(modifier, mutable.getValue()));
             }
         }));
         if (isHolder) {
             runIterationOnItem(stack, filter, (enchantment, level) -> enchantment.value().getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach(effect -> {
                 if (effect.attribute().equals(attribute)) {
                     var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
-                    value.setValue(compute(modifier, value.getValue()));
+                    mutable.setValue(compute(modifier, mutable.getValue()));
                 }
             }));
         }
-        return value.getValue();
+        return mutable.getValue();
     }
 
     /**
@@ -53,22 +54,12 @@ public class EnchantmentAttributeHelper {
      * @param attribute The attribute to check for
      * @return The value representing the attribute without any enchantment influence.
      */
-    public static float getBaseItemValue(ItemAttributeModifiers modifiers, float baseValue, Holder<Attribute> attribute) {
+    public static float getBaseValue(ItemAttributeModifiers modifiers, float baseValue, Holder<Attribute> attribute) {
         return compute(modifiers, e -> e.attribute().equals(attribute) && isBaseAttribute(e), baseValue);
-    }
-    /**
-     * Returns the final value of an attribute on an item as it is by vanilla rules.
-     * Any influence from enchantments is ignored.
-     * @param modifiers The item's modifiers to check
-     * @param baseValue The base value for the attribute
-     * @param attribute The attribute to check for
-     * @return The value representing the attribute without any enchantment influence.
-     */
-    public static float getItemValue(ItemAttributeModifiers modifiers, float baseValue, Holder<Attribute> attribute) {
-        return compute(modifiers, e -> e.attribute().equals(attribute), baseValue);
     }
 
     public static boolean isBaseAttribute(ItemAttributeModifiers.Entry entry) {
+        //Should work well enough
         return !entry.modifier().id().getPath().contains("enchantment");
     }
 

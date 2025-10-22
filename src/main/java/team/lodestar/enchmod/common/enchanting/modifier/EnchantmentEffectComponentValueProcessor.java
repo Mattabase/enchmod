@@ -20,8 +20,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public record EnchantmentEffectComponentValueProcessor(MapCodec<? extends EnchantmentEntityEffect> effectType,
-                                                       List<Optional<TagKey<Item>>> filters, List<LevelBasedValueReader> valueReaders, List<ArbitraryEnchantmentValueCondenser> condensers) {
+public record EnchantmentEffectComponentValueProcessor(MapCodec<? extends EnchantmentEntityEffect> effectType, List<Optional<TagKey<Item>>> filters,
+                                                       List<LevelBasedValueReader> valueReaders, List<ArbitraryEnchantmentValueCondenser> condensers) {
 
     public static final Codec<MapCodec<? extends EnchantmentEntityEffect>> EFFECT_CODEC = BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE.byNameCodec();
 

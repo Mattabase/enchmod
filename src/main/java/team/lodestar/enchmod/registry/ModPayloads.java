@@ -6,6 +6,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.network.payloads.*;
+import team.lodestar.enchmod.common.network.payloads.crit.CounterCritParticleDataPayload;
+import team.lodestar.enchmod.common.network.payloads.crit.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.common.network.payloads.projectile.SyncAspectData;
 import team.lodestar.enchmod.common.network.payloads.projectile.SyncProjectileData;
 import team.lodestar.lodestone.registry.common.LodestoneNetworkPayloads;
@@ -29,5 +31,6 @@ public class ModPayloads {
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_bubble_item_data", SyncBubbleItemDataPayload.class, SyncBubbleItemDataPayload::new);
 
         ENCHMOD_CHANNEL.playToClient(registrar, "frenzy_crit", FrenzyCritParticleDataPayload.class, FrenzyCritParticleDataPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "counter_crit", CounterCritParticleDataPayload.class, CounterCritParticleDataPayload::new);
     }
 }

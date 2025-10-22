@@ -25,6 +25,9 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> SHOCKWAVE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("shockwave")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SPIN_ATTACK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("spin_attack")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_BLOCK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_primed")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_ATTACK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_unleashed")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_POP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_pops")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_EXPLODE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_explodes")));
 

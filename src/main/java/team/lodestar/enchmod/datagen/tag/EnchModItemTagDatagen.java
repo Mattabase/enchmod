@@ -10,16 +10,13 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenData;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.ModTags;
-import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
-import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 
 public class EnchModItemTagDatagen extends ItemTagsProvider {
@@ -34,24 +31,27 @@ public class EnchModItemTagDatagen extends ItemTagsProvider {
         tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
                 .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
-        for (EnchantmentDatagenData.LangDataBuilder lang : EnchantmentDatagenData.DATA) {
+        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
             lang.addItemTags(this);
         }
 
         tag(ModTags.ItemTags.AFFECTED_BY_DRAW_SPEED).addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
-        tag(ModTags.ItemTags.AXE_ENCHANTABLE).addTags(ItemTags.AXES);
-        tag(ModTags.ItemTags.MELEE_ENCHANTABLE).addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
+        tag(ModTags.ItemTags.MELEE_ENCHANTABLE).addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.KNIFE_ENCHANTABLE);
         tag(ModTags.ItemTags.RANGED_ENCHANTABLE).addTags(ItemTags.CROSSBOW_ENCHANTABLE, ItemTags.BOW_ENCHANTABLE);
         tag(ModTags.ItemTags.WEAPON_ENCHANTABLE).addTags(ModTags.ItemTags.MELEE_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
+
         tag(ModTags.ItemTags.SHIELD_ENCHANTABLE).add(Items.SHIELD);
+        tag(ModTags.ItemTags.AXE_ENCHANTABLE).addTags(ItemTags.AXES);
+        tag(ModTags.ItemTags.KNIFE_ENCHANTABLE).addTags(ModTags.ItemTags.FD_KNIVES, ModTags.ItemTags.C_KNIVES);
+
+        tag(ModTags.ItemTags.FD_KNIVES);
+        tag(ModTags.ItemTags.C_KNIVES);
+
     }
 
-    @SuppressWarnings("unchecked")
-    public final void enchantmentTag(ResourceKey<Enchantment> enchantment, Collection<TagKey<Item>> tags) {
+    public final IntrinsicTagAppender<Item> enchantmentTag(ResourceKey<Enchantment> enchantment) {
         TagKey<Item> enchantable = ModTags.ItemTags.ENCHANTABLE_TAGS.get(enchantment);
-        for (TagKey<Item> tag : tags) {
-            tag(enchantable).addTags(tag);
-        }
+        return tag(enchantable);
     }
 }

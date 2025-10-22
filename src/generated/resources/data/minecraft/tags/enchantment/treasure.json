@@ -2,5 +2,11 @@
   "remove": [
     "minecraft:mending"
   ],
-  "values": []
+  "values": [
+    "minecraft:sharpness",
+    "minecraft:efficiency",
+    "minecraft:unbreaking",
+    "minecraft:power",
+    "minecraft:lure"
+  ]
 }

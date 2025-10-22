@@ -20,7 +20,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static net.darkhax.bookshelf.common.api.util.MathsHelper.RANDOM;
 import static team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo.getNearbyInfo;
 
 public class EnchantRollProvider {

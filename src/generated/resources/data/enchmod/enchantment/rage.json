@@ -6,7 +6,7 @@
   "effects": {
     "enchmod:on_kill": [
       {
-        "affected": "victim",
+        "affected": "attacker",
         "effect": {
           "type": "enchmod:apply_rage",
           "duration": {
@@ -28,7 +28,7 @@
         "affected": "victim",
         "effect": {
           "type": "enchmod:trigger_rage",
-          "damageRatio": 1.0
+          "power": 1.0
         },
         "enchanted": "attacker"
       }

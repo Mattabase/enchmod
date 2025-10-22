@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
-import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenData;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 
@@ -44,7 +44,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
             add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
-        for (EnchantmentDatagenData.LangDataBuilder lang : EnchantmentDatagenData.DATA) {
+        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
             lang.addLang(this);
         }
 
@@ -75,7 +75,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey(Attributes.SNEAKING_SPEED, "Sneaking Speed");
         addModifierKey(Attributes.STEP_HEIGHT, "Step Height");
         addModifierKey(Attributes.SUBMERGED_MINING_SPEED, "Submerged Mining Speed");
-        addModifierKey(Attributes.SWEEPING_DAMAGE_RATIO, "Sweeping Damage Ratio");
+        addModifierKey(Attributes.SWEEPING_DAMAGE_RATIO, "Sweeping Damage");
         addModifierKey(Attributes.WATER_MOVEMENT_EFFICIENCY, "Water Movement Efficiency");
 
         //Modded Attribute Effects
@@ -113,6 +113,9 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_acceleration_duration", "Acceleration Duration");
         addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
         addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
+
+        //Compat Value Effects
+        addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
 
 
         //Apply Effect
@@ -152,12 +155,15 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:droplet_limit", "Droplet Limit");
         addModifierKey("enchmod:droplet_interval", "Droplet Interval");
 
-        //Stun
-        addModifierKey("enchmod:stun_duration", "Stun Duration");
         //Rage
         addModifierKey("enchmod:rage_duration", "Rage Duration");
         addModifierKey("enchmod:rage_limit", "Rage Potency Limit");
         addModifierKey("enchmod:rage_damage", "Rage Damage");
+        //Counter Attack
+        addModifierKey("enchmod:counter_timing", "Counter Timing");
+        addModifierKey("enchmod:counter_damage", "Counter Damage");
+        //Stun
+        addModifierKey("enchmod:stun_duration", "Stun Duration");
         //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
         //Wind Up

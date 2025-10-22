@@ -11,10 +11,10 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.RageHandler;
 
-public record TriggerRageDamageEffect(LevelBasedValue damageRatio) implements EnchantmentEntityEffect {
+public record TriggerRageDamageEffect(LevelBasedValue power) implements EnchantmentEntityEffect {
 
     public static final MapCodec<TriggerRageDamageEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("damageRatio").forGetter(TriggerRageDamageEffect::damageRatio)
+            LevelBasedValue.CODEC.fieldOf("power").forGetter(TriggerRageDamageEffect::power)
     ).apply(obj, TriggerRageDamageEffect::new));
 
     @Override
@@ -22,7 +22,7 @@ public record TriggerRageDamageEffect(LevelBasedValue damageRatio) implements En
         if (entity instanceof LivingEntity target) {
             LivingEntity attacker = item.owner();
             if (attacker != null) {
-                float damageRatio = damageRatio().calculate(enchantmentLevel);
+                float damageRatio = power().calculate(enchantmentLevel);
                 RageHandler.triggerRage(level, attacker, target, damageRatio);
             }
         }

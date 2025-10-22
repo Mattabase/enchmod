@@ -1,0 +1,46 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.counter_attack"
+  },
+  "effects": {
+    "enchmod:on_direct_hit": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:trigger_counter",
+          "power": {
+            "type": "minecraft:linear",
+            "base": 1.35,
+            "per_level_above_first": 0.35
+          }
+        },
+        "enchanted": "attacker"
+      }
+    ],
+    "enchmod:on_shield_block": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:apply_counter",
+          "duration": 0.75
+        },
+        "enchanted": "victim"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/counter_attack",
+  "weight": 1
+}
