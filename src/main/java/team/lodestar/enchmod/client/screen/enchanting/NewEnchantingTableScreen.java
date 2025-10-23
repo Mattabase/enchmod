@@ -22,7 +22,7 @@ import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.menu.*;
-import team.lodestar.enchmod.common.network.payloads.*;
+import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModTags;

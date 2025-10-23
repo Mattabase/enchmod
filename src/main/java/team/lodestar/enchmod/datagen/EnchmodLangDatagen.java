@@ -178,6 +178,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Spin Attack
         addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
         addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
+        //Shield Bash
+        addModifierKey("enchmod:bash_damage", "Bash Damage");
+        addModifierKey("enchmod:bash_force", "Bash Force");
+        addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
 
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");

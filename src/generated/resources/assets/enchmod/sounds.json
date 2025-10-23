@@ -78,6 +78,15 @@
     ],
     "subtitle": "enchmod.subtitle.item_enchantments_upgraded"
   },
+  "shield_bash": {
+    "sounds": [
+      "enchmod:enchant/shield_bash/bash1",
+      "enchmod:enchant/shield_bash/bash2",
+      "enchmod:enchant/shield_bash/bash3",
+      "enchmod:enchant/shield_bash/bash4"
+    ],
+    "subtitle": "enchmod.subtitle.shield_bash"
+  },
   "shockwave": {
     "sounds": [
       {

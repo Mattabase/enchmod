@@ -12,7 +12,7 @@ import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.client.renderer.BookRenderer;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
-import team.lodestar.enchmod.common.network.payloads.EnchantmentTableMoveBrickPayload;
+import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 
 import java.util.*;
 

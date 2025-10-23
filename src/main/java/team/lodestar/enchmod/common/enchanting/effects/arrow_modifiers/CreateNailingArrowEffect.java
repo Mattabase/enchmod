@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.effects;
+package team.lodestar.enchmod.common.enchanting.effects.arrow_modifiers;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;

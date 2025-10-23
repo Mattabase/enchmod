@@ -12,6 +12,7 @@ import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.phys.*;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.*;
 import org.apache.commons.lang3.mutable.*;
+import team.lodestar.enchmod.common.network.payloads.serverbound.AttackWhileUsingItemPayload;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.*;
 
@@ -36,16 +38,6 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void handleBreakBlock(BlockEvent.BreakEvent event) {
-        Player breaker = event.getPlayer();
-        if (breaker.level() instanceof ServerLevel level) {
-            ItemStack stack = breaker.getMainHandItem();
-            createEffectActivator(ModEnchantmentComponents.ON_BLOCK_BROKEN.get(), level)
-                    .setEntityContext(level, breaker)
-                    .triggerEntityEffects(stack, breaker);
-        }
-    }
-
     public static void handleMobDrops(LivingDropsEvent event) {
         if (event.getEntity().level() instanceof ServerLevel serverLevel) {
             var source = event.getSource();
@@ -60,6 +52,16 @@ public class EnchantmentComponentHandler {
         }
     }
 
+    public static void handleBreakBlock(BlockEvent.BreakEvent event) {
+        Player breaker = event.getPlayer();
+        if (breaker.level() instanceof ServerLevel level) {
+            ItemStack stack = breaker.getMainHandItem();
+            createEffectActivator(ModEnchantmentComponents.ON_BLOCK_BROKEN.get(), level)
+                    .setEntityContext(level, breaker)
+                    .triggerEntityEffects(stack, breaker);
+        }
+    }
+
     public static void handleArrowLoose(ArrowLooseEvent event) {
         if (event.getLevel() instanceof ServerLevel level) {
             var bow = event.getBow();
@@ -67,6 +69,32 @@ public class EnchantmentComponentHandler {
             createEffectActivator(ModEnchantmentComponents.ON_SHOOT.get(), level)
                     .setEntityContext(level, entity)
                     .triggerEntityEffects(bow, entity);
+        }
+    }
+
+    public static void handleKill(LivingDeathEvent event) {
+        var target = event.getEntity();
+        if (target.level() instanceof ServerLevel level) {
+            DamageSource damageSource = event.getSource();
+            ItemStack weapon = ItemStack.EMPTY;
+            LivingEntity attacker = null;
+            if (damageSource.getDirectEntity() instanceof AbstractArrow arrow) {
+                if (arrow.getOwner() instanceof LivingEntity arrowOwner) {
+                    attacker = arrowOwner;
+                }
+                if (arrow.firedFromWeapon != null) {
+                    weapon = arrow.firedFromWeapon;
+                }
+            } else if (damageSource.getEntity() instanceof LivingEntity directAttacker) {
+                attacker = directAttacker;
+                weapon = attacker.getWeaponItem();
+            }
+            if (weapon.isEmpty() || attacker == null) {
+                return;
+            }
+            createTargetedEffectActivator(ModEnchantmentComponents.ON_KILL.get(), level)
+                    .setDamageContext(level, target, damageSource)
+                    .triggerEntityEffects(weapon, attacker, target);
         }
     }
 
@@ -99,29 +127,17 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void handleKill(LivingDeathEvent event) {
-        var target = event.getEntity();
-        if (target.level() instanceof ServerLevel level) {
-            DamageSource damageSource = event.getSource();
-            ItemStack weapon = ItemStack.EMPTY;
-            LivingEntity attacker = null;
-            if (damageSource.getDirectEntity() instanceof AbstractArrow arrow) {
-                if (arrow.getOwner() instanceof LivingEntity arrowOwner) {
-                    attacker = arrowOwner;
-                }
-                if (arrow.firedFromWeapon != null) {
-                    weapon = arrow.firedFromWeapon;
-                }
-            } else if (damageSource.getEntity() instanceof LivingEntity directAttacker) {
-                attacker = directAttacker;
-                weapon = attacker.getWeaponItem();
-            }
-            if (weapon.isEmpty() || attacker == null) {
-                return;
-            }
-            createTargetedEffectActivator(ModEnchantmentComponents.ON_KILL.get(), level)
+    public static void handleDirectHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
+        if (attacker.level() instanceof ServerLevel level) {
+            createTargetedEffectActivator(ModEnchantmentComponents.ON_DIRECT_HIT.get(), level)
                     .setDamageContext(level, target, damageSource)
                     .triggerEntityEffects(weapon, attacker, target);
+        }
+    }
+
+    public static void handleCriticalHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
+        if (attacker.level() instanceof ServerLevel level) {
+            onCrit(level, attacker, target, damageSource, weapon);
         }
     }
 
@@ -153,24 +169,17 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void handleCriticalHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
-        if (attacker.level() instanceof ServerLevel level) {
-            onCrit(level, attacker, target, damageSource, weapon);
-        }
-    }
-
-    public static void handleDirectHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
-        if (attacker.level() instanceof ServerLevel level) {
-            createTargetedEffectActivator(ModEnchantmentComponents.ON_DIRECT_HIT.get(), level)
-                    .setDamageContext(level, target, damageSource)
-                    .triggerEntityEffects(weapon, attacker, target);
-        }
-    }
-
     public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
         createEffectActivator(ModEnchantmentComponents.ON_DROP_SPAWNED.get(), level)
                 .setEntityContext(level, itemEntity)
                 .triggerEntityEffects(tool, owner, itemEntity);
+    }
+
+    public static void onShieldAttack(ServerLevel level, Player player) {
+        var shield = player.getUseItem();
+        createEffectActivator(ModEnchantmentComponents.ON_SHIELD_ATTACK.get(), level)
+                .setEntityContext(level, player)
+                .triggerEntityEffects(shield, player);
     }
 
     public static void onCrit(ServerLevel level, LivingEntity attacker, Entity target, DamageSource source, ItemStack weapon) {

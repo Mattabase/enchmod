@@ -28,6 +28,7 @@ import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelP
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effects.arrow_modifiers.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.rage.ApplyRageEffect;
@@ -191,6 +192,10 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
+        //Taunt
+        register(context, ModEnchantmentKeys.TAUNT, 3, EquipmentSlotGroup.OFFHAND, b -> {
+
+        });
         //Tempest
         register(context, ModEnchantmentKeys.TEMPEST, 3, EquipmentSlotGroup.OFFHAND, b -> {
             b.withEffect(
@@ -211,9 +216,14 @@ public class EnchmodEnchantmentDatagen {
                             SoundEvents.WIND_CHARGE_BURST
                     ));
         });
-        //Taunt
-        register(context, ModEnchantmentKeys.TAUNT, 3, EquipmentSlotGroup.OFFHAND, b -> {
-
+        //Shield Bash
+        register(context, ModEnchantmentKeys.SHIELD_BASH, 3, EquipmentSlotGroup.OFFHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
+                    new TriggerShieldBashEffect(LevelBasedValue.perLevel(6f, 4f),
+                            LevelBasedValue.perLevel(1f, 0.5f),
+                            LevelBasedValue.perLevel(4f, -0.5f))
+            );
         });
 
         //Suplex

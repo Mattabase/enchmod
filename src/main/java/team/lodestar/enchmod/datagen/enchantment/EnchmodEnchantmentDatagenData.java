@@ -66,13 +66,17 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
         // Shields
+        addEnchantmentKeys(ModEnchantmentKeys.TAUNT)
+                .description("After dealing damage to an enemy, guarding with your shield will pull them towards you.")
+                .subtext("Bring them in.")
+                .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.TEMPEST)
                 .description("While shielding, being attacked forms a wind blast that knocks away nearby mobs.")
                 .subtext("Retaliate with a powerful wind.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
-        addEnchantmentKeys(ModEnchantmentKeys.TAUNT)
-                .description("After dealing damage to an enemy, guarding with your shield will pull them towards you.")
-                .subtext("Bring them in.")
+        addEnchantmentKeys(ModEnchantmentKeys.SHIELD_BASH)
+                .description("Attack while guarding to perform a shield bash, dealing high damage and knockback. Puts the shield on cooldown afterwards.")
+                .subtext("Shed your scales and bash.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
 
         // Axes & Maces
