@@ -72,11 +72,43 @@
     ],
     "subtitle": "enchmod.subtitle.enchantments_rerolled"
   },
+  "heavy_marathon_impact": {
+    "sounds": [
+      "enchmod:enchant/marathon/impact_heavy1",
+      "enchmod:enchant/marathon/impact_heavy2",
+      "enchmod:enchant/marathon/impact_heavy3"
+    ],
+    "subtitle": "enchmod.subtitle.heavy_marathon_impact"
+  },
+  "heavy_marathon_punt": {
+    "sounds": [
+      "enchmod:enchant/marathon/punt_heavy1",
+      "enchmod:enchant/marathon/punt_heavy2",
+      "enchmod:enchant/marathon/punt_heavy3"
+    ],
+    "subtitle": "enchmod.subtitle.heavy_marathon_punt"
+  },
   "item_enchantments_upgraded": {
     "sounds": [
       "enchmod:ui/upgrade"
     ],
     "subtitle": "enchmod.subtitle.item_enchantments_upgraded"
+  },
+  "light_marathon_impact": {
+    "sounds": [
+      "enchmod:enchant/marathon/impact_light1",
+      "enchmod:enchant/marathon/impact_light2",
+      "enchmod:enchant/marathon/impact_light3"
+    ],
+    "subtitle": "enchmod.subtitle.light_marathon_impact"
+  },
+  "light_marathon_punt": {
+    "sounds": [
+      "enchmod:enchant/marathon/punt_light1",
+      "enchmod:enchant/marathon/punt_light2",
+      "enchmod:enchant/marathon/punt_light3"
+    ],
+    "subtitle": "enchmod.subtitle.light_marathon_punt"
   },
   "shield_bash": {
     "sounds": [

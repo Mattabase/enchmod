@@ -31,8 +31,8 @@ public class ShieldBashParticleEffect extends WeaponParticleEffectType<WeaponPar
         var direction = extraData.getDirection();
         var velocity = direction.scale(RandomHelper.randomBetween(random, 0.3f, 0.4f));
         Vec3 pos = positionData.getAsVector();
-        var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.RECOIL, colorData);
         boolean flip = !(direction.y > 0);
+        var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.RECOIL, colorData);
         slash.getBuilder()
                 .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 2.5f, 3f)).build())
                 .setMotion(velocity)

@@ -129,6 +129,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:ignite_duration", "Ignite Duration");
 
         //Gravity
+        addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
+        addModifierKey("enchmod:bubble_speed", "Bubble Speed");
+
+        //Gravity
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
         //Ricochet
         addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
@@ -167,6 +171,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:warm_up_duration", "Warm Up Duration");
         addModifierKey("enchmod:marathon_sprint_speed", "Marathon Sprint Speed");
         addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
+        addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");
         //Wind Up
         addModifierKey("enchmod:wind_up_potency", "Effect Potency");
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");

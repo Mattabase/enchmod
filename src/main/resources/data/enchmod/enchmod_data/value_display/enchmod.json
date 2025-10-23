@@ -17,6 +17,21 @@
   ],
   "displayed_entity_effects": [
     {
+      "effect_type" : "enchmod:put_item_in_bubble",
+      "value_readers" : [
+        {
+          "id" : "enchmod:bubble_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_speed",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:modify_projectile_gravity",
       "value_readers" : [
         {
@@ -223,6 +238,11 @@
         },
         {
           "id" : "enchmod:marathon_punt_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:marathon_punt_force",
           "type" : "add",
           "base" : 0
         }

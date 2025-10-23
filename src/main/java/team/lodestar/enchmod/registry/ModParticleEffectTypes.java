@@ -3,6 +3,8 @@ package team.lodestar.enchmod.registry;
 import team.lodestar.enchmod.common.network.effects.*;
 import team.lodestar.enchmod.common.network.effects.PetrifyingGazeParticleEffect;
 import team.lodestar.enchmod.common.network.effects.RecoilPulseParticleEffect;
+import team.lodestar.enchmod.common.network.effects.marathon.MarathonPrimerParticleEffect;
+import team.lodestar.enchmod.common.network.effects.marathon.MarathonPuntParticleEffect;
 import team.lodestar.enchmod.common.network.effects.shockwave.RadialShockwaveKnockbackParticleEffect;
 import team.lodestar.enchmod.common.network.effects.shockwave.ShockwaveKnockbackParticleEffect;
 
@@ -12,6 +14,9 @@ public class ModParticleEffectTypes {
     public static final RadialShockwaveKnockbackParticleEffect RADIAL_SHOCKWAVE_KNOCKBACK = new RadialShockwaveKnockbackParticleEffect("radial_shockwave_knockback");
 
     public static final ShieldBashParticleEffect SHIELD_BASH = new ShieldBashParticleEffect("shield_bash");
+
+    public static final MarathonPrimerParticleEffect MARATHON_PRIMER = new MarathonPrimerParticleEffect("marathon_primer");
+    public static final MarathonPuntParticleEffect MARATHON_PUNT = new MarathonPuntParticleEffect("marathon_punt");
 
     public static final GrowthParticleEffect GROWTH = new GrowthParticleEffect("growth");
     public static final WhirlwindParticleEffect WHIRLWIND = new WhirlwindParticleEffect("whirlwind");

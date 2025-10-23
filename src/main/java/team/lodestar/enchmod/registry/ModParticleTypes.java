@@ -28,9 +28,10 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RECOIL = PARTICLES.register("recoil", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> GROWTH = PARTICLES.register("growth", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> RICOCHET = PARTICLES.register("ricochet", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE = PARTICLES.register("petrifying_gaze", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MARATHON_PUNT = PARTICLES.register("marathon_punt", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_POP = PARTICLES.register("soft_and_wet_pop", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_TRAIL = PARTICLES.register("soft_and_wet_trail", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE = PARTICLES.register("petrifying_gaze", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit");
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> COUNTER_CRIT = register("counter_crit");

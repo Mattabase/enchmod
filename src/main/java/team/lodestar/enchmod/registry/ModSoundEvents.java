@@ -26,6 +26,12 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> RICOCHET_BOUNCE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("arrow_bounces")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_EATER_CONSUME = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_exhumed")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_LIGHT_PUNT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("light_marathon_punt")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_LIGHT_IMPACT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("light_marathon_impact")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_HEAVY_PUNT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("heavy_marathon_punt")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_HEAVY_IMPACT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("heavy_marathon_impact")));
+
+
     public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_BLOCK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_primed")));
     public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_ATTACK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_unleashed")));
 
@@ -34,8 +40,6 @@ public class ModSoundEvents {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> ACID_RAIN_DRIP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("acid_drips")));
     public static final DeferredHolder<SoundEvent, SoundEvent> ACID_RAIN_SIZZLE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("acid_sizzles")));
-
-
 
     public static DeferredHolder<SoundEvent, SoundEvent> register(SoundEvent soundEvent) {
         return SOUNDS.register(soundEvent.getLocation().getPath(), () -> soundEvent);

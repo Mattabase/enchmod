@@ -45,7 +45,7 @@ public class MarathonData {
         this.marathonPresence = marathonPresence;
     }
 
-    public static void tickMarathon(LivingEntity entity, int limit, float speed) {
+    public static MarathonData tickMarathon(LivingEntity entity, int limit, float speed) {
         MarathonData data = entity.getData(ModAttachmentTypes.MARATHON_DATA);
         if (data.marathonLimit < limit) {
             data.marathonLimit = limit;
@@ -54,6 +54,7 @@ public class MarathonData {
             data.marathonSpeed = speed;
         }
         data.increment(entity, limit);
+        return data;
     }
 
     public static void decrementMarathon(EntityTickEvent event) {
@@ -106,5 +107,12 @@ public class MarathonData {
                 movementSpeed.addTransientModifier(modifier);
             }
         }
+    }
+
+    public float getDelta() {
+        if (marathonLimit > 0) {
+            return marathonStacks / (float) marathonLimit;
+        }
+        return 0;
     }
 }

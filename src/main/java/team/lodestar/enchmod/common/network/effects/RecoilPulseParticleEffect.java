@@ -51,7 +51,7 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
         var scaleData = GenericParticleData.create(Math.min(extraData.scale(), 1.0f)).build();
         var transparencyData = GenericParticleData.create(extraData.alpha(), 0.5f * extraData.alpha()).setEasing(Easing.QUAD_IN).build();
         WorldParticleBuilder.create(ModParticleTypes.RECOIL.get())
-                .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
+                .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setTransparencyData(transparencyData)
                 .setColorData(colorData.getColor())
@@ -65,7 +65,7 @@ public class RecoilPulseParticleEffect extends NetworkedParticleEffectType<Recoi
         if (extraData.scale() >= 2) {
             var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES)
                     .setLengthData(GenericParticleData.create((extraData.scale() - 1.0f) * 0.5f).build())
-                    .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
+                    .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                     .setTransparencyData(transparencyData)
                     .setColorData(colorData.getColor())
                     .setScaleData(scaleData)

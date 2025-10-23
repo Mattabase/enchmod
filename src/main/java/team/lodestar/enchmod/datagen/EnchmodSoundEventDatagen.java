@@ -33,6 +33,11 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
         this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
 
+        this.add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> definition(s).with(sounds("enchant/marathon/punt_light", 3)));
+        this.add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> definition(s).with(sounds("enchant/marathon/impact_light", 3)));
+        this.add(ModSoundEvents.MARATHON_HEAVY_PUNT, s -> definition(s).with(sounds("enchant/marathon/punt_heavy", 3)));
+        this.add(ModSoundEvents.MARATHON_HEAVY_IMPACT, s -> definition(s).with(sounds("enchant/marathon/impact_heavy", 3)));
+
         this.add(ModSoundEvents.COUNTER_BLOCK, s -> definition(s).with(sounds("enchant/counter_attack/counter", 3)));
         this.add(ModSoundEvents.COUNTER_ATTACK, s -> definition(s).with(sounds("enchant/counter_attack/attack", 5)));
 

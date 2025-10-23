@@ -9,13 +9,14 @@ import team.lodestar.enchmod.common.data.attachment.SomersaultData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public class SomersaultHandler {
+
     public static void doSomersaultFlip(Entity entity, float force) {
         Vec3 vel = entity.getDeltaMovement();
         float yaw = (float) Math.toRadians(-entity.getYRot());
         vel = new Vec3(vel.x() - (Mth.sin(yaw) * force * 0.3), force, vel.z() - (Mth.cos(yaw) * force * 0.3));
         entity.setDeltaMovement(vel);
         entity.hurtMarked = true;
-        entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, new SomersaultData(0));
+        entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, new SomersaultData());
     }
 
     public static void handleSomersault(EntityTickEvent.Post event) {
@@ -25,8 +26,6 @@ public class SomersaultHandler {
             entity.removeData(ModAttachmentTypes.SOMERSAULT_DATA);
             return;
         }
-        SomersaultData data = entity.getData(ModAttachmentTypes.SOMERSAULT_DATA);
-        data.incrementAirtime();
-        entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, data);
+        entity.getData(ModAttachmentTypes.SOMERSAULT_DATA).incrementAirtime();
     }
 }

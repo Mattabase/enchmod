@@ -92,8 +92,8 @@ public class EnchmodEnchantmentDatagen {
                 b.withEffect(
                         ModEnchantmentComponents.ON_DROP_SPAWNED.get(),
                         new PutItemInBubbleEffect(
-                                LevelBasedValue.perLevel(20f),
-                                LevelBasedValue.perLevel(0.02f, 0.04f)
+                                LevelBasedValue.perLevel(20f, 10f),
+                                LevelBasedValue.perLevel(0.05f)
                         )
                 )
         );
@@ -168,7 +168,8 @@ public class EnchmodEnchantmentDatagen {
                     new TickMarathonEffect(
                             LevelBasedValue.perLevel(10, 5),
                             LevelBasedValue.perLevel(1.4f, 0.3f),
-                            LevelBasedValue.perLevel(6f, 2f))
+                            LevelBasedValue.perLevel(6f, 2f),
+                            LevelBasedValue.perLevel(2f))
             );
         });
         //Head Stomper
