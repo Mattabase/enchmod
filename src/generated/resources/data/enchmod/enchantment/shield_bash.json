@@ -1,0 +1,44 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.shield_bash"
+  },
+  "effects": {
+    "enchmod:on_shield_attack": [
+      {
+        "effect": {
+          "type": "enchmod:trigger_shield_bash",
+          "cooldown": {
+            "type": "minecraft:linear",
+            "base": 4.0,
+            "per_level_above_first": -0.5
+          },
+          "damage": {
+            "type": "minecraft:linear",
+            "base": 6.0,
+            "per_level_above_first": 4.0
+          },
+          "force": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.5
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "offhand"
+  ],
+  "supported_items": "#enchmod:enchantable/shield_bash",
+  "weight": 1
+}

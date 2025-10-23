@@ -10,6 +10,8 @@ import team.lodestar.enchmod.common.network.payloads.crit.CounterCritParticleDat
 import team.lodestar.enchmod.common.network.payloads.crit.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.common.network.payloads.projectile.SyncAspectData;
 import team.lodestar.enchmod.common.network.payloads.projectile.SyncProjectileData;
+import team.lodestar.enchmod.common.network.payloads.serverbound.AttackWhileUsingItemPayload;
+import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 import team.lodestar.lodestone.registry.common.LodestoneNetworkPayloads;
 
 @EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
@@ -20,6 +22,8 @@ public class ModPayloads {
     @SubscribeEvent
     public static void registerNetworkStuff(RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar("1");
+
+        ENCHMOD_CHANNEL.playToServer(registrar, "shield_attack", AttackWhileUsingItemPayload.class, AttackWhileUsingItemPayload::new);
 
         ENCHMOD_CHANNEL.playToServer(registrar, "move_brick", EnchantmentTableMoveBrickPayload.class, EnchantmentTableMoveBrickPayload::new);
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_bricks", EnchantmentTableUpdateBricksPayload.class, EnchantmentTableUpdateBricksPayload::new);

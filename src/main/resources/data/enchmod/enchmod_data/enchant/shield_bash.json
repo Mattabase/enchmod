@@ -1,0 +1,5 @@
+{
+  "enchantment" : "enchmod:shield_bash",
+  "shape" :  "medium",
+  "texture" : "enchmod:enchant/shield_bash"
+}

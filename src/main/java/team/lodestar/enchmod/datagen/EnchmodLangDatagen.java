@@ -178,6 +178,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Whirlwind
         addModifierKey("enchmod:whirlwind_size", "Whirlwind Radius");
         addModifierKey("enchmod:whirlwind_damage", "Whirlwind Damage");
+        //Shield Bash
+        addModifierKey("enchmod:bash_damage", "Bash Damage");
+        addModifierKey("enchmod:bash_force", "Bash Force");
+        addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
 
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");

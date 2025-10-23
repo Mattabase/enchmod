@@ -27,7 +27,7 @@ public record DropArrowEffect(LevelBasedValue chance) implements EnchantmentEnti
                     drop.setDefaultPickUpDelay();
                     var bow = arrow.firedFromWeapon;
                     if (arrow.getOwner() instanceof LivingEntity owner && bow != null) {
-                        //Uniquely triggers the drop spawned effectType, activating effects such as Bubble Preservation
+                        //Uniquely triggers the drop spawned enchantment component, activating effects such as Bubble Preservation
                         EnchantmentComponentHandler.onDropSpawn(level, drop, owner, bow);
                     }
                     level.addFreshEntity(drop);

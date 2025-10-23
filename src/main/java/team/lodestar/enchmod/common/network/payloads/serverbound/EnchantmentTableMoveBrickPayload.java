@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.network.payloads;
+package team.lodestar.enchmod.common.network.payloads.serverbound;
 
 import io.netty.buffer.*;
 import net.minecraft.core.*;
@@ -14,6 +14,7 @@ import net.neoforged.neoforge.network.handling.*;
 import team.lodestar.enchmod.common.data.component.*;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.menu.*;
+import team.lodestar.enchmod.common.network.payloads.EnchantmentTableConfirmMoveBrickPayload;
 import team.lodestar.enchmod.mixin_extras.*;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.systems.network.*;
@@ -67,6 +68,33 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
         this.oldLocation = STREAM_CODEC.decode(buf);
         this.newSlot = buf.readInt();
         this.newLocation = STREAM_CODEC.decode(buf);
+    }
+
+    @Override
+    public void handle(IPayloadContext iPayloadContext) {
+        Player player = iPayloadContext.player();
+        Level level = player.level();
+        EnchantmentBrick clientBrick = brick; //The Brick the client tried to insert
+        EnchantmentBrick oldBrick = getBrickAtLocation(player, level, oldLocation, oldSlot);
+        if (!clientBrick.equals(oldBrick)) {
+            throw new IllegalStateException("Client tried to move a brick that is not in the expected slot! This is a Desync. Expected: " + oldBrick + ", Actual: " + clientBrick);
+        }
+        setBrickAtLocation(player, level, null, oldLocation, oldSlot); //Remove the brick from the old location
+        setBrickAtLocation(player, level, oldBrick, newLocation, newSlot); //Insert the brick into the new location
+
+        if (player.level() instanceof ServerLevel serverLevel) {
+            PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableConfirmMoveBrickPayload());
+        }
+    }
+
+    @Override
+    public void serialize(FriendlyByteBuf buf) {
+        BlockPos.STREAM_CODEC.encode(buf, pos);
+        EnchantmentBrick.STREAM_CODEC.encode(buf, Optional.of(brick));
+        buf.writeInt(oldSlot);
+        STREAM_CODEC.encode(buf, oldLocation);
+        buf.writeInt(newSlot);
+        STREAM_CODEC.encode(buf, newLocation);
     }
 
     public EnchantmentBrick getBrickAtLocation(Player player, Level level, BrickLocation location, int slot) {
@@ -148,31 +176,5 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                 menu.getEnchantItemSlot().set(stack);
             }
         }
-    }
-    @Override
-    public void handle(IPayloadContext iPayloadContext) {
-        Player player = iPayloadContext.player();
-        Level level = player.level();
-        EnchantmentBrick clientBrick = brick; //The Brick the client tried to insert
-        EnchantmentBrick oldBrick = getBrickAtLocation(player, level, oldLocation, oldSlot);
-        if (!clientBrick.equals(oldBrick)) {
-            throw new IllegalStateException("Client tried to move a brick that is not in the expected slot! This is a Desync. Expected: " + oldBrick + ", Actual: " + clientBrick);
-        }
-        setBrickAtLocation(player, level, null, oldLocation, oldSlot); //Remove the brick from the old location
-        setBrickAtLocation(player, level, oldBrick, newLocation, newSlot); //Insert the brick into the new location
-
-        if (player.level() instanceof ServerLevel serverLevel) {
-            PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableConfirmMoveBrickPayload());
-        }
-    }
-
-    @Override
-    public void serialize(FriendlyByteBuf buf) {
-        BlockPos.STREAM_CODEC.encode(buf, pos);
-        EnchantmentBrick.STREAM_CODEC.encode(buf, Optional.of(brick));
-        buf.writeInt(oldSlot);
-        STREAM_CODEC.encode(buf, oldLocation);
-        buf.writeInt(newSlot);
-        STREAM_CODEC.encode(buf, newLocation);
     }
 }

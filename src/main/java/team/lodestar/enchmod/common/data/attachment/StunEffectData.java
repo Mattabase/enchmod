@@ -83,9 +83,6 @@ public class StunEffectData {
 
     public void removeStun(LivingEntity entity) {
         entity.hasImpulse = true;
-        if (entity instanceof ServerPlayer serverplayer) {
-            serverplayer.connection.send(new ClientboundSetEntityMotionPacket(serverplayer));
-        }
         if (entity instanceof Mob mob) {
             mob.setNoAi(wasNoAi);
         }

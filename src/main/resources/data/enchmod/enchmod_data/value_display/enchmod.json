@@ -126,6 +126,21 @@
       ]
     },
     {
+      "effect_type" : "enchmod:create_acid_rain_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:droplet_limit",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:droplet_interval",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:apply_rage",
       "value_readers" : [
         {
@@ -263,15 +278,20 @@
       ]
     },
     {
-      "effect_type" : "enchmod:create_acid_rain_arrow",
+      "effect_type" : "enchmod:trigger_shield_bash",
       "value_readers" : [
         {
-          "id" : "enchmod:droplet_limit",
+          "id" : "enchmod:bash_damage",
           "type" : "add",
           "base" : 0
         },
         {
-          "id" : "enchmod:droplet_interval",
+          "id" : "enchmod:bash_force",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bash_cooldown",
           "type" : "add",
           "base" : 0
         }
