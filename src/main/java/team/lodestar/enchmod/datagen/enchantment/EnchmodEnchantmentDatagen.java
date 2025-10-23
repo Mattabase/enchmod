@@ -164,16 +164,11 @@ public class EnchmodEnchantmentDatagen {
         //Marathon
         register(context, ModEnchantmentKeys.MARATHON, 3, EquipmentSlotGroup.FEET, b -> {
             b.withEffect(
-                    ModEnchantmentComponents.MARATHON_ACCELERATION_DURATION.get(),
-                    new AddValue(LevelBasedValue.perLevel(20, -4))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.MARATHON_ACCELERATION_LIMIT.get(),
-                    new AddValue(LevelBasedValue.perLevel(0.2f, 0.4f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.MARATHON_PUNT_DAMAGE.get(),
-                    new AddValue(LevelBasedValue.perLevel(6.0f, 3f))
+                    EnchantmentEffectComponents.TICK,
+                    new TickMarathonEffect(
+                            LevelBasedValue.perLevel(10, 5),
+                            LevelBasedValue.perLevel(1.4f, 0.3f),
+                            LevelBasedValue.perLevel(6f, 2f))
             );
         });
         //Head Stomper

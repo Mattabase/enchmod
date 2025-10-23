@@ -110,9 +110,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
         addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");
         addModifierKey("enchmod:head_stomper_knockback_force", "Stomp Knockback Force");
-        addModifierKey("enchmod:marathon_acceleration_duration", "Acceleration Duration");
-        addModifierKey("enchmod:marathon_acceleration_limit", "Acceleration Limit");
-        addModifierKey("enchmod:marathon_punt_damage", "Punt Damage");
 
         //Compat Value Effects
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
@@ -166,6 +163,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:stun_duration", "Stun Duration");
         //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
+        //Marathon
+        addModifierKey("enchmod:warm_up_duration", "Warm Up Duration");
+        addModifierKey("enchmod:marathon_sprint_speed", "Marathon Sprint Speed");
+        addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
         //Wind Up
         addModifierKey("enchmod:wind_up_potency", "Effect Potency");
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");

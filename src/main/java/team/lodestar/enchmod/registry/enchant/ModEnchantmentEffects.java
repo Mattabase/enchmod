@@ -47,8 +47,10 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_COUNTER = registerEntityEffect("apply_counter", ApplyCounterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER = registerEntityEffect("trigger_counter", TriggerCounterDamageEffect.CODEC);
 
+
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MARATHON = registerEntityEffect("tick_marathon", TickMarathonEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SOMERSAULT_FLIP = registerEntityEffect("somersault_flip", SomersaultFlipEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_WHIRLWIND = registerEntityEffect("charge_whirlwind", ChargeWhirlwindEffect.CODEC);

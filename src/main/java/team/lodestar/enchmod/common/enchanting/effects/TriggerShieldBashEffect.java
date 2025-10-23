@@ -33,7 +33,6 @@ public record TriggerShieldBashEffect(LevelBasedValue damage, LevelBasedValue fo
             LevelBasedValue.CODEC.fieldOf("cooldown").forGetter(TriggerShieldBashEffect::cooldown)
     ).apply(obj, TriggerShieldBashEffect::new));
 
-
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         LivingEntity shieldUser = item.owner();

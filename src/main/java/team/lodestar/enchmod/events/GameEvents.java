@@ -14,6 +14,7 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import team.lodestar.enchmod.common.data.attachment.MarathonData;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.enchanting.effects.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
@@ -22,7 +23,7 @@ import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandl
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentLookupHandler;
 import team.lodestar.enchmod.core.listeners.*;
 
-@EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber()
 public class GameEvents {
 
     @SubscribeEvent
@@ -81,33 +82,34 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void arrowLoose(ArrowLooseEvent event) {
-        EnchantmentComponentHandler.handleArrowLoose(event);
         RecoilHandler.handleRecoil(event);
+        EnchantmentComponentHandler.handleArrowLoose(event);
     }
 
     @SubscribeEvent
     public static void entityTick(EntityTickEvent.Post event) {
-        BubbleArrowsHandler.tickBubbleArrows(event);
-        PetrifyingGazeHandler.handleGaze(event);
-        SuplexHandler.handleSuplex(event);
-        GrowthHandler.countGrowth(event);
-        AcidRainHandler.countAcidRain(event);
         StunnedEffect.tickStun(event);
+        GrowthHandler.countGrowth(event);
+        SuplexHandler.handleSuplex(event);
+        AcidRainHandler.countAcidRain(event);
+        MarathonData.decrementMarathon(event);
+        PetrifyingGazeHandler.handleGaze(event);
         SomersaultHandler.handleSomersault(event);
+        BubbleArrowsHandler.tickBubbleArrows(event);
     }
 
     @SubscribeEvent
     public static void livingDamage(LivingDamageEvent.Pre event) {
-        RicochetHandler.handleRicochetDamage(event);
-        InfinityHandler.handleInfinityDamage(event);
         GrowthHandler.handleGrowthDamage(event);
+        InfinityHandler.handleInfinityDamage(event);
+        RicochetHandler.handleRicochetDamage(event);
     }
 
     @SubscribeEvent
     public static void livingDamage(LivingDamageEvent.Post event) {
-        EnchantmentComponentHandler.handleArrowDamage(event);
-        FireAspectHandler.triggerFireAspect(event);
         ThornsHandler.spawnParticle(event);
+        FireAspectHandler.triggerFireAspect(event);
+        EnchantmentComponentHandler.handleArrowDamage(event);
     }
 
     @SubscribeEvent

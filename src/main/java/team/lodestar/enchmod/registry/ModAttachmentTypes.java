@@ -12,26 +12,39 @@ public class ModAttachmentTypes {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, EnchMod.MOD_ID);
 
     public static final Supplier<AttachmentType<ArrowProjectileData>> ARROW_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
-            "arrow_projectile_data", () -> AttachmentType.builder(ArrowProjectileData::new).serialize(ArrowProjectileData.CODEC).build());
+            "arrow_projectile_data", () -> AttachmentType.builder(ArrowProjectileData::new)
+                    .serialize(ArrowProjectileData.CODEC).build());
 
     public static final Supplier<AttachmentType<AspectProjectileData>> ASPECT_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
-            "aspect_projectile_data", () -> AttachmentType.builder(AspectProjectileData::new).serialize(AspectProjectileData.CODEC).build());
+            "aspect_projectile_data", () -> AttachmentType.builder(AspectProjectileData::new)
+                    .serialize(AspectProjectileData.CODEC).build());
 
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
-            "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new).serialize(BubbleItemData.CODEC).build());
+            "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new)
+                    .serialize(BubbleItemData.CODEC).build());
 
     public static final Supplier<AttachmentType<StunEffectData>> STUN_EFFECT_DATA = ATTACHMENT_TYPES.register(
-            "stun_effect_data", () -> AttachmentType.builder(StunEffectData::new).serialize(StunEffectData.CODEC).build());
+            "stun_effect_data", () -> AttachmentType.builder(StunEffectData::new)
+                    .serialize(StunEffectData.CODEC).build());
 
-    public static final Supplier<AttachmentType<WhirlwindData>> WHIRLWIND_DATA = ATTACHMENT_TYPES.register(
-            "whirlwind_data", () -> AttachmentType.builder(() -> new WhirlwindData()).serialize(WhirlwindData.CODEC).build());
+    public static final Supplier<AttachmentType<SpinAttackData>> WHIRLWIND_DATA = ATTACHMENT_TYPES.register(
+            "whirlwind_data", () -> AttachmentType.builder(() -> new SpinAttackData())
+                    .serialize(SpinAttackData.CODEC).build());
 
     public static final Supplier<AttachmentType<SuplexData>> SUPLEX_DATA = ATTACHMENT_TYPES.register(
-            "suplex_data", () -> AttachmentType.builder(SuplexData::new).serialize(SuplexData.CODEC).build());
+            "suplex_data", () -> AttachmentType.builder(SuplexData::new)
+                    .serialize(SuplexData.CODEC).build());
 
     public static final Supplier<AttachmentType<DrawSpeedData>> DRAW_SPEED_DATA = ATTACHMENT_TYPES.register(
-            "draw_speed_data", () -> AttachmentType.builder(() -> new DrawSpeedData()).serialize(DrawSpeedData.CODEC).build());
+            "draw_speed_data", () -> AttachmentType.builder(() -> new DrawSpeedData())
+                    .serialize(DrawSpeedData.CODEC).build());
+
+    public static final Supplier<AttachmentType<MarathonData>> MARATHON_DATA = ATTACHMENT_TYPES.register(
+            "marathon_data", () -> AttachmentType.builder(MarathonData::new)
+                    .serialize(MarathonData.CODEC).build());
 
     public static final Supplier<AttachmentType<SomersaultData>> SOMERSAULT_DATA = ATTACHMENT_TYPES.register(
-            "somersault_data", () -> AttachmentType.builder(() -> new SomersaultData()).serialize(SomersaultData.CODEC).sync(SomersaultData.STREAM_CODEC).build());
+            "somersault_data", () -> AttachmentType.builder(() -> new SomersaultData())
+                    .serialize(SomersaultData.CODEC)
+                    .sync(SomersaultData.STREAM_CODEC).build());
 }

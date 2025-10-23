@@ -54,12 +54,12 @@ public class EnchantmentModifierDataStack {
         }
 
         public float getBaseValueOrDefault(LevelBasedValueReader reader) {
-            float defaultBase = reader.base();
+            float baseValue = reader.base();
             Optional<Holder<Attribute>> optional = reader.baseAttribute();
             if (optional.isPresent()) {
-                defaultBase = getBaseValueOrDefault(optional.get());
+                baseValue = reader.type().apply(baseValue, getBaseValueOrDefault(optional.get()));
             }
-            return getBaseValueOrDefault(reader.id(), defaultBase);
+            return getBaseValueOrDefault(reader.id(), baseValue);
         }
 
         public float getBaseValueOrDefault(DataComponentType<?> component) {

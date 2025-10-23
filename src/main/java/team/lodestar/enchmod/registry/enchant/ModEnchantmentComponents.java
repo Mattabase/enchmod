@@ -35,13 +35,6 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_KNOCKBACK_FORCE =
             valueEffect("head_stomper_knockback_force");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_ACCELERATION_DURATION =
-            valueEffect("marathon_acceleration_duration");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_ACCELERATION_LIMIT =
-            valueEffect("marathon_acceleration_limit");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> MARATHON_PUNT_DAMAGE =
-            valueEffect("marathon_punt_damage");
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_DROP_SPAWNED =
             entityEffect("on_drop_spawned");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_BROKEN =

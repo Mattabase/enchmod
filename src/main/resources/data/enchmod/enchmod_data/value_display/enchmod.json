@@ -13,11 +13,7 @@
 
     { "component": "enchmod:head_stomper_base_damage" },
     { "component": "enchmod:head_stomper_damage_per_fallen_block" },
-    { "component": "enchmod:head_stomper_knockback_force" },
-
-    { "component": "enchmod:marathon_acceleration_duration" },
-    { "component": "enchmod:marathon_acceleration_limit" },
-    { "component": "enchmod:marathon_punt_damage" }
+    { "component": "enchmod:head_stomper_knockback_force" }
   ],
   "displayed_entity_effects": [
     {
@@ -212,15 +208,21 @@
       ]
     },
     {
-      "effect_type" : "enchmod:trigger_shockwave",
+      "effect_type" : "enchmod:tick_marathon",
       "value_readers" : [
         {
-          "id" : "enchmod:shockwave_force",
+          "id" : "enchmod:warm_up_duration",
           "type" : "add",
           "base" : 0
         },
         {
-          "id" : "enchmod:upwards_force",
+          "id" : "enchmod:marathon_sprint_speed",
+          "type" : "multiply",
+          "base" : 10,
+          "base_attribute": "generic.movement_speed"
+        },
+        {
+          "id" : "enchmod:marathon_punt_damage",
           "type" : "add",
           "base" : 0
         }
@@ -247,21 +249,6 @@
       ]
     },
     {
-      "effect_type" : "enchmod:trigger_soul_eater",
-      "value_readers" : [
-        {
-          "id" : "enchmod:restored_health",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:restored_hunger",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
       "effect_type" : "enchmod:charge_whirlwind",
       "value_readers" : [
         {
@@ -274,6 +261,36 @@
           "type" : "multiply",
           "base" : 0,
           "base_attribute": "generic.attack_damage"
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_shockwave",
+      "value_readers" : [
+        {
+          "id" : "enchmod:shockwave_force",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:upwards_force",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_soul_eater",
+      "value_readers" : [
+        {
+          "id" : "enchmod:restored_health",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:restored_hunger",
+          "type" : "add",
+          "base" : 0
         }
       ]
     },
