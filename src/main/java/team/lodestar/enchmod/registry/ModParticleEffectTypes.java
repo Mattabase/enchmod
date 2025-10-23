@@ -14,7 +14,7 @@ public class ModParticleEffectTypes {
     public static final ShieldBashParticleEffect SHIELD_BASH = new ShieldBashParticleEffect("shield_bash");
 
     public static final GrowthParticleEffect GROWTH = new GrowthParticleEffect("growth");
-    public static final SpinAttackParticleEffect SPIN_ATTACK = new SpinAttackParticleEffect("spin_attack");
+    public static final WhirlwindParticleEffect WHIRLWIND = new WhirlwindParticleEffect("whirlwind");
     public static final ThornsRetaliationParticleEffect THORN = new ThornsRetaliationParticleEffect("thorn");
     public static final RecoilPulseParticleEffect RECOIL_PULSE = new RecoilPulseParticleEffect("recoil_pulse");
     public static final SoftAndWetPopParticleEffect SOFT_AND_WET_POP = new SoftAndWetPopParticleEffect("soft_and_wet_pop");

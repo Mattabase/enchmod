@@ -28,8 +28,8 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
 
         this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
+        this.add(ModSoundEvents.WHIRLWIND, s -> definition(s).with(sounds("enchant/whirlwind/whirlwind", 1)));
         this.add(ModSoundEvents.SHIELD_BASH, s -> definition(s).with(sounds("enchant/shield_bash/bash", 4)));
-        this.add(ModSoundEvents.SPIN_ATTACK, s -> definition(s).with(sounds("enchant/spin_attack/spin_attack", 1)));
         this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
         this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
 

@@ -175,9 +175,9 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Soul Eater
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");
-        //Spin Attack
-        addModifierKey("enchmod:spin_attack_size", "Spin Attack Radius");
-        addModifierKey("enchmod:spin_attack_damage", "Spin Attack Damage");
+        //Whirlwind
+        addModifierKey("enchmod:whirlwind_size", "Whirlwind Radius");
+        addModifierKey("enchmod:whirlwind_damage", "Whirlwind Damage");
         //Shield Bash
         addModifierKey("enchmod:bash_damage", "Bash Damage");
         addModifierKey("enchmod:bash_force", "Bash Force");

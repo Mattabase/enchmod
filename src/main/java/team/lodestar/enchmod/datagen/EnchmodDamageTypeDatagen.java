@@ -8,7 +8,7 @@ import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 public class EnchmodDamageTypeDatagen {
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
-        register(context, ModDamageTypeKeys.SPIN_ATTACK);
+        register(context, ModDamageTypeKeys.WHIRLWIND);
         register(context, ModDamageTypeKeys.RAGE);
         register(context, ModDamageTypeKeys.COUNTER_ATTACK);
         register(context, ModDamageTypeKeys.SOFT_AND_WET_POP);

@@ -20,8 +20,8 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> NO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_denies_service")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> SHOCKWAVE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("shockwave")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> WHIRLWIND = register(SoundEvent.createVariableRangeEvent(EnchMod.path("whirlwind")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SHIELD_BASH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("shield_bash")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> SPIN_ATTACK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("spin_attack")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SKULL_BREAKER = register(SoundEvent.createVariableRangeEvent(EnchMod.path("skull_breaker")));
     public static final DeferredHolder<SoundEvent, SoundEvent> RICOCHET_BOUNCE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("arrow_bounces")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_EATER_CONSUME = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_exhumed")));

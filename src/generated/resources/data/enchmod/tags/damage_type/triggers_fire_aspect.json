@@ -1,7 +1,7 @@
 {
   "values": [
     "#minecraft:is_player_attack",
-    "enchmod:spin_attack",
+    "enchmod:whirlwind",
     "minecraft:mob_attack",
     "minecraft:mob_attack_no_aggro"
   ]

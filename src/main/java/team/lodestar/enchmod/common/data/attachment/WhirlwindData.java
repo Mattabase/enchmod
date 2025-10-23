@@ -6,19 +6,19 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-public class SpinAttackData {
-    public static final Codec<SpinAttackData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
+public class WhirlwindData {
+    public static final Codec<WhirlwindData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             Codec.INT.fieldOf("charges").forGetter(c -> c.charges)
-    ).apply(obj, SpinAttackData::new));
+    ).apply(obj, WhirlwindData::new));
 
-    public static final StreamCodec<ByteBuf, SpinAttackData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, WhirlwindData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     private int charges;
 
-    public SpinAttackData() {
+    public WhirlwindData() {
     }
 
-    public SpinAttackData(int charges) {
+    public WhirlwindData(int charges) {
         this.charges = charges;
     }
 

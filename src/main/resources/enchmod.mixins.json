@@ -28,6 +28,7 @@
     "client.ArrowRendererMixin",
     "client.ClientHooksMixin",
     "client.ItemEntityRendererMixin",
-    "client.MinecraftMixin"
+    "client.MinecraftMixin",
+    "client.LivingEntityRendererMixin"
   ]
 }

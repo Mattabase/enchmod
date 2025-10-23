@@ -338,13 +338,22 @@ public class EnchmodEnchantmentDatagen {
             );
 
         });
-        //Spin Attack
-        register(context, ModEnchantmentKeys.SPIN_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b ->
+        //Whirlwind
+        register(context, ModEnchantmentKeys.WHIRLWIND, 2, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.ATTACKER,
-                        new ChargeSpinAttackEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
+                        new ChargeWhirlwindEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
+                )
+        );
+        //Somersault
+        register(context, ModEnchantmentKeys.SOMERSAULT, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new SomersaultFlipEffect(LevelBasedValue.perLevel(1f, 1f))
                 )
         );
         //Forward Strike
