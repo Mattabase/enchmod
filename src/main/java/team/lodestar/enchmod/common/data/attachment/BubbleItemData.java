@@ -60,7 +60,7 @@ public class BubbleItemData {
             var ownerPos = owner.position().add(0, owner.getBbHeight() / 2f, 0);
             var direction = ownerPos.subtract(itemPos).normalize();
             var itemVelocity = entity.getDeltaMovement();
-            float scalar = (float) Mth.clamp(itemVelocity.length(), 0.5f, 3);
+            float scalar = (float) Mth.clamp(itemVelocity.length(), 0.1f, 3);
             float speed = getSpeed() * scalar;
             entity.setDeltaMovement(itemVelocity.add(direction.scale(speed)));
         }

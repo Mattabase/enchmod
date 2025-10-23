@@ -166,7 +166,7 @@ public class EnchmodEnchantmentDatagen {
             b.withEffect(
                     EnchantmentEffectComponents.TICK,
                     new TickMarathonEffect(
-                            LevelBasedValue.perLevel(10, 5),
+                            LevelBasedValue.perLevel(8, 4),
                             LevelBasedValue.perLevel(1.4f, 0.3f),
                             LevelBasedValue.perLevel(6f, 2f),
                             LevelBasedValue.perLevel(2f))
