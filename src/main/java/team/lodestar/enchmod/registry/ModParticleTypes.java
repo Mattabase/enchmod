@@ -17,7 +17,7 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MOTION_LINES = PARTICLES.register("motion_lines", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SHOCKWAVE = PARTICLES.register("shockwave", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SPIN_ATTACK = PARTICLES.register("spin_attack", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> WHIRLWIND = PARTICLES.register("whirlwind", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> FORWARD_STRIKE = PARTICLES.register("forward_strike", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> ACID_DRIP = PARTICLES.register("acid_drip", LodestoneWorldParticleType::new);

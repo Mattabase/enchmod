@@ -247,15 +247,15 @@
       ]
     },
     {
-      "effect_type" : "enchmod:charge_spin_attack",
+      "effect_type" : "enchmod:charge_whirlwind",
       "value_readers" : [
         {
-          "id" : "enchmod:spin_attack_size",
+          "id" : "enchmod:whirlwind_size",
           "type" : "add",
           "base" : 0
         },
         {
-          "id" : "enchmod:spin_attack_damage",
+          "id" : "enchmod:whirlwind_damage",
           "type" : "multiply",
           "base" : 0,
           "base_attribute": "generic.attack_damage"

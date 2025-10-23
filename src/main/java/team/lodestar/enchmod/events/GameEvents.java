@@ -93,6 +93,7 @@ public class GameEvents {
         GrowthHandler.countGrowth(event);
         AcidRainHandler.countAcidRain(event);
         StunnedEffect.tickStun(event);
+        SomersaultHandler.handleSomersault(event);
     }
 
     @SubscribeEvent

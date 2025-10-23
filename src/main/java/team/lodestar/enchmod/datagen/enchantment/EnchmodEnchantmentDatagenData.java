@@ -109,11 +109,15 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.SWORD_ENCHANTABLE)
                 .invalidItems(ModTags.ItemTags.KNIFE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.SPIN_ATTACK)
-                .description("Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage.")
-                .subtext("Whirlwind.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE)
-                .invalidItems(ModTags.ItemTags.KNIFE_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.WHIRLWIND)
+                .description("Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage")
+                .subtext("Consecutive strikes are followed by a spin attack.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SOMERSAULT)
+                .description("Critical hits throw you upwards")
+                .subtext("Ale-hop!")
+                .validItems(ItemTags.SWORD_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.COUNTER_ATTACK)
                 .description("Blocking any attack with a shield empowers your held sword. An empowered blade deals extra damage")

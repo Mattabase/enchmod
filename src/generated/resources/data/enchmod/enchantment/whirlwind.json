@@ -1,14 +1,14 @@
 {
   "anvil_cost": 1,
   "description": {
-    "translate": "enchantment.enchmod.spin_attack"
+    "translate": "enchantment.enchmod.whirlwind"
   },
   "effects": {
     "enchmod:on_direct_hit": [
       {
         "affected": "attacker",
         "effect": {
-          "type": "enchmod:charge_spin_attack",
+          "type": "enchmod:charge_whirlwind",
           "power": {
             "type": "minecraft:linear",
             "base": 0.75,
@@ -36,6 +36,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/spin_attack",
+  "supported_items": "#enchmod:enchantable/whirlwind",
   "weight": 1
 }

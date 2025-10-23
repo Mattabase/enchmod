@@ -122,10 +122,10 @@
     ],
     "subtitle": "enchmod.subtitle.skull_breaker"
   },
-  "spin_attack": {
+  "whirlwind": {
     "sounds": [
-      "enchmod:enchant/spin_attack/spin_attack1"
+      "enchmod:enchant/whirlwind/whirlwind1"
     ],
-    "subtitle": "enchmod.subtitle.spin_attack"
+    "subtitle": "enchmod.subtitle.whirlwind"
   }
 }

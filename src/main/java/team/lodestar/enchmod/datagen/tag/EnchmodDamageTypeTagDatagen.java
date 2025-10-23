@@ -24,15 +24,15 @@ public class EnchmodDamageTypeTagDatagen extends DamageTypeTagsProvider {
     protected void addTags(Provider pProvider) {
         tag(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)
                 .addTag(DamageTypeTags.IS_PLAYER_ATTACK)
-                .add(ModDamageTypeKeys.SPIN_ATTACK)
+                .add(ModDamageTypeKeys.WHIRLWIND)
                 .add(DamageTypes.THORNS, DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
 
         tag(LodestoneDamageTypeTags.CAN_TRIGGER_MAGIC)
-                .add(ModDamageTypeKeys.SPIN_ATTACK);
+                .add(ModDamageTypeKeys.WHIRLWIND);
 
         tag(ModTags.DamageTypeTags.TRIGGERS_FIRE_ASPECT)
                 .addTag(DamageTypeTags.IS_PLAYER_ATTACK)
-                .add(ModDamageTypeKeys.SPIN_ATTACK)
+                .add(ModDamageTypeKeys.WHIRLWIND)
                 .add(DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
 
     }

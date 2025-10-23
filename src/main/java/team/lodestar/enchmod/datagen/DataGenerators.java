@@ -12,7 +12,7 @@ import team.lodestar.enchmod.datagen.tag.*;
 
 import java.util.concurrent.CompletableFuture;
 
-@EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = EnchMod.MOD_ID)
 public class DataGenerators {
 
     @SubscribeEvent

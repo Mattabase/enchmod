@@ -10,14 +10,14 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.core.handlers.SpinAttackHandler;
+import team.lodestar.enchmod.core.handlers.WhirlwindHandler;
 
-public record ChargeSpinAttackEffect(LevelBasedValue radius, LevelBasedValue power) implements EnchantmentEntityEffect {
+public record ChargeWhirlwindEffect(LevelBasedValue radius, LevelBasedValue power) implements EnchantmentEntityEffect {
 
-    public static final MapCodec<ChargeSpinAttackEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("radius").forGetter(ChargeSpinAttackEffect::radius),
-            LevelBasedValue.CODEC.fieldOf("power").forGetter(ChargeSpinAttackEffect::power)
-    ).apply(obj, ChargeSpinAttackEffect::new));
+    public static final MapCodec<ChargeWhirlwindEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("radius").forGetter(ChargeWhirlwindEffect::radius),
+            LevelBasedValue.CODEC.fieldOf("power").forGetter(ChargeWhirlwindEffect::power)
+    ).apply(obj, ChargeWhirlwindEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
@@ -27,12 +27,12 @@ public record ChargeSpinAttackEffect(LevelBasedValue radius, LevelBasedValue pow
                 if (player.getAttackStrengthScale(0.5F) <= 0.9F)
                     return;
             }
-            SpinAttackHandler.handleSpinAttack(level, item.itemStack(), attacker, radius.calculate(enchantmentLevel), power.calculate(enchantmentLevel));
+            WhirlwindHandler.handleWhirlwind(level, item.itemStack(), attacker, radius.calculate(enchantmentLevel), power.calculate(enchantmentLevel));
         }
     }
 
     @Override
-    public MapCodec<ChargeSpinAttackEffect> codec() {
+    public MapCodec<ChargeWhirlwindEffect> codec() {
         return CODEC;
     }
 }
