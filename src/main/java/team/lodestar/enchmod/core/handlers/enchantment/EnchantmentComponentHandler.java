@@ -150,9 +150,6 @@ public class EnchantmentComponentHandler {
             return;
         }
         var source = event.getDamageSource();
-        if (!(source.getDirectEntity() instanceof LivingEntity attacker)) {
-            return;
-        }
         var shield = target.getUseItem();
         var hand = target.getUsedItemHand();
         var otherHand = hand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;

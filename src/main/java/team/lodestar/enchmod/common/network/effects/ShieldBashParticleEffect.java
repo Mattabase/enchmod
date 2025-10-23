@@ -34,7 +34,7 @@ public class ShieldBashParticleEffect extends WeaponParticleEffectType<WeaponPar
         var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.RECOIL, colorData);
         boolean flip = !(direction.y > 0);
         slash.getBuilder()
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.75f, 2.5f)).build())
+                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 2.5f, 3f)).build())
                 .setMotion(velocity)
                 .setSpinData(SpinParticleData.create(0).setSpinOffset(flip ? 3.14f : 0))
                 .setBehavior(DirectionalParticleBehavior.directional(direction));
@@ -62,7 +62,7 @@ public class ShieldBashParticleEffect extends WeaponParticleEffectType<WeaponPar
                     cos * u.z + sin * v.z
             );
             var pointDirection = backOffset.add(sideOffset.scale(0.75f)).normalize();
-            var fullOffset = backOffset.scale(0.75f).add(sideOffset.scale(1.5f));
+            var fullOffset = backOffset.scale(0.75f).add(sideOffset.scale(2.5f));
             var sidePos = pos.add(fullOffset);
             sideBuilder
                     .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointDirection))

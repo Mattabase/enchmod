@@ -72,11 +72,22 @@ public record TriggerShieldBashEffect(LevelBasedValue damage, LevelBasedValue fo
                 target.push(knockbackVelocity);
             }
             else {
-                var selfKnockbackVelocity = KnockbackHandler.getAppliedKnockback(shieldUser, target, damageSource, force, 0.75f, true);
-                shieldUser.push(selfKnockbackVelocity.reverse());
+                var selfVelocity = KnockbackHandler.getAppliedKnockback(shieldUser, target, damageSource, force, 0.75f, true);
+                shieldUser.push(selfVelocity.reverse());
                 needsVelocityUpdate.set(true);
             }
         });
+        if (targets.isEmpty()) {
+
+            var selfVelocity = shieldUser.getLookAngle().scale(-0.25f * force);
+            if (shieldUser.getDeltaMovement().length() < selfVelocity.length()) {
+                shieldUser.setDeltaMovement(selfVelocity);
+            }
+            else {
+                shieldUser.push(selfVelocity);
+            }
+            needsVelocityUpdate.set(true);
+        }
         if (needsVelocityUpdate.get()) {
             if (shieldUser instanceof ServerPlayer serverPlayer) {
                 serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
