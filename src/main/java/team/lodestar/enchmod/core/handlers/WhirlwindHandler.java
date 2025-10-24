@@ -45,7 +45,6 @@ public class WhirlwindHandler {
     }
 
     public static void spawnParticle(ServerLevel level, LivingEntity attacker, float power, boolean hasForwardStrike) {
-        var data = DEFAULT.withPower(power);
         var builder = ModParticleEffectTypes.WHIRLWIND.createEffect()
                 .customData(DEFAULT.withPower(power).withEntity(attacker.getId()))
                 .originatesFrom(attacker)
@@ -53,7 +52,7 @@ public class WhirlwindHandler {
         if (hasForwardStrike) {
             builder.forwardOffset(2.5f);
         }
-        builder.customData(data).spawn(level);
+        builder.spawn(level);
     }
 
     protected static boolean whirlwindCanHitEntity(LivingEntity attacker, Entity pTarget) {

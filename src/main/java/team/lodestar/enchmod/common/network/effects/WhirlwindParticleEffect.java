@@ -46,11 +46,11 @@ public class WhirlwindParticleEffect extends WeaponParticleEffectType<WhirlwindP
         }
 
         public WhirlwindParticleEffectData withPower(float power) {
-            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), power, this.entity);
+            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), power, entity);
         }
 
         public WhirlwindParticleEffectData withEntity(int entity) {
-            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), this.power, entity);
+            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), power, entity);
         }
 
         @Override
