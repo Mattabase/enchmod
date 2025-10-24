@@ -24,7 +24,7 @@ public class FrenzyHandler {
         var entity = event.getEntity();
         var target = event.getTarget();
         //Copied from Player#attack, has all the same checks except for the !isSprinting check
-        final ItemStack weaponItem = entity.getMainHandItem();
+        var weaponItem = entity.getMainHandItem();
         if (ModEnchantmentKeys.hasEnchantment(entity.level(), ModEnchantmentKeys.FRENZY, weaponItem)) {
             boolean canCrit = entity.getAttackStrengthScale(0) > 0.9f
                     && entity.fallDistance > 0.0F

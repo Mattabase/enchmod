@@ -73,6 +73,7 @@ public class GameEvents {
     @SubscribeEvent
     public static void criticalHit(CriticalHitEvent event) {
         FrenzyHandler.enableSprintCrit(event);
+        SomersaultHandler.enableSomersaultCrit(event);
     }
 
     @SubscribeEvent

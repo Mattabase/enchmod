@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
@@ -22,19 +23,19 @@ public class WhirlwindHandler {
         var data = attacker.getData(ModAttachmentTypes.WHIRLWIND_DATA.get());
         if (data.incrementCharges()) {
             boolean hasForwardStrike = ForwardStrikeHandler.hasForwardStrike(level, weapon);
-            doWhirlwind(level, attacker, size, power, hasForwardStrike);
+            doWhirlwind(level, attacker, weapon, size, power, hasForwardStrike);
             spawnParticle(level, attacker, size, hasForwardStrike);
             float pitch = RandomHelper.randomBetween(attacker.getRandom(), 1.5f, 1.75f);
             SoundHelper.playSound(attacker, ModSoundEvents.WHIRLWIND.get(), 1f, pitch);
         }
     }
 
-    public static void doWhirlwind(ServerLevel level, LivingEntity attacker, float size, float power, boolean hasForwardStrike) {
+    public static void doWhirlwind(ServerLevel level, LivingEntity attacker, ItemStack weapon, float size, float power, boolean hasForwardStrike) {
         var area = attacker.getBoundingBox().inflate(size, 0.75f, size);
         if (hasForwardStrike) {
             area = area.move(attacker.getLookAngle().scale(4f));
         }
-        float damage = (float) attacker.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * power;
+        float damage = EnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
         for (Entity otherTarget : level.getEntities(attacker, area, t -> whirlwindCanHitEntity(attacker, t))) {
             //TODO: implement line of sight checks
             var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.WHIRLWIND, attacker);

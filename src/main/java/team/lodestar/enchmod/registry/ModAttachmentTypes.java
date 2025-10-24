@@ -28,9 +28,9 @@ public class ModAttachmentTypes {
                     .serialize(StunEffectData.CODEC)
                     .sync(StunEffectData.STREAM_CODEC).build());
 
-    public static final Supplier<AttachmentType<SpinAttackData>> WHIRLWIND_DATA = ATTACHMENT_TYPES.register(
-            "whirlwind_data", () -> AttachmentType.builder(() -> new SpinAttackData())
-                    .serialize(SpinAttackData.CODEC).build());
+    public static final Supplier<AttachmentType<WhirlwindData>> WHIRLWIND_DATA = ATTACHMENT_TYPES.register(
+            "whirlwind_data", () -> AttachmentType.builder(() -> new WhirlwindData())
+                    .serialize(WhirlwindData.CODEC).build());
 
     public static final Supplier<AttachmentType<SuplexData>> SUPLEX_DATA = ATTACHMENT_TYPES.register(
             "suplex_data", () -> AttachmentType.builder(SuplexData::new)

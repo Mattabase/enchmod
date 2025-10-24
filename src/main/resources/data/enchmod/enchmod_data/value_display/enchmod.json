@@ -192,7 +192,7 @@
         {
           "id" : "enchmod:counter_damage",
           "type" : "multiply",
-          "base" : 0,
+          "base" : 1,
           "base_attribute": "generic.attack_damage"
         }
       ]
@@ -279,7 +279,7 @@
         {
           "id" : "enchmod:whirlwind_damage",
           "type" : "multiply",
-          "base" : 0,
+          "base" : 1,
           "base_attribute": "generic.attack_damage"
         }
       ]
