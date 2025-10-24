@@ -9,6 +9,30 @@ import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDataba
 public class VanillaEnchantmentDatagenData {
 
     public static void init() {
+        //Condensed enchantments first, then everything else
+
+        addEnchantmentKeys(Enchantments.KNOCKBACK)
+                .description("Increases the knockback strength of the weapon.")
+                .subtext("Blunt amount trauma.")
+                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE);
+
+        addEnchantmentKeys(Enchantments.PUNCH)
+                .changedName("Knockback")
+                .description("Increases the knockback strength of the weapon.")
+                .subtext("Blunt amount trauma.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(Enchantments.FIRE_ASPECT)
+                .description("Hits ignite enemies. Ignited enemies take damage over time.")
+                .subtext("IT BURNS.")
+                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE);
+
+        addEnchantmentKeys(Enchantments.FLAME)
+                .changedName("Fire Aspect")
+                .description("Hits ignite enemies. Ignited enemies take damage over time.")
+                .subtext("IT BURNS.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
         addEnchantmentKeys(Enchantments.PROTECTION)
                 .changedName("Contact Protection")
                 .description("Reduces damage from physical attacks.")
@@ -51,7 +75,7 @@ public class VanillaEnchantmentDatagenData {
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.DEPTH_STRIDER)
-                .description("Increases movement speed while underwater.")
+                .description("Increases movement speed while underwater. Reduces hunger drain from swimming")
                 .subtext("Aquatic maneuverability.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
@@ -92,16 +116,6 @@ public class VanillaEnchantmentDatagenData {
                 .subtext("Bugs.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
 
-        addEnchantmentKeys(Enchantments.KNOCKBACK)
-                .description("Increases the knockback strength of the weapon.")
-                .subtext("Blunt amount trauma.")
-                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE);
-
-        addEnchantmentKeys(Enchantments.FIRE_ASPECT)
-                .description("Causes additional fire damage when used to attack an enemy.")
-                .subtext("IT BURNS.")
-                .validItems(ModTags.ItemTags.AXE_ENCHANTABLE);
-
         addEnchantmentKeys(Enchantments.LOOTING)
                 .changedName("Luck")
                 .description("Grants extra loot from various sources.")
@@ -141,18 +155,6 @@ public class VanillaEnchantmentDatagenData {
                 .subtext("Sharper arrows.")
                 .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE)
                 .addTreasureStatus();
-
-        addEnchantmentKeys(Enchantments.PUNCH)
-                .changedName("Knockback")
-                .description("Increases the knockback strength of the weapon.")
-                .subtext("Blunt amount trauma.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
-
-        addEnchantmentKeys(Enchantments.FLAME)
-                .changedName("Fire Aspect")
-                .description("Causes additional fire damage when used to attack an enemy.")
-                .subtext("IT BURNS.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.INFINITY)
                 .description("Allows the bow to fire normal arrows for free. You must have at least one arrow for this to work.")
@@ -222,7 +224,7 @@ public class VanillaEnchantmentDatagenData {
                 .validItems(ItemTags.MACE_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.MENDING)
-                .description("Repairs the durability of armor and tools with XP.")
+                .description("Repairs the durability of armor and tools overtime.")
                 .subtext("Gradual reinforcement.")
                 .validItems(ItemTags.DURABILITY_ENCHANTABLE)
                 .removeExistingTreasureStatus();

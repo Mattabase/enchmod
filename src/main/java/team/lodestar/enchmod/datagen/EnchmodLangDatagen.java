@@ -105,6 +105,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("crossbow_charge_time", "Crossbow Draw Speed");
 
         //Modded Value Effects
+        addModifierKey("enchmod:item_context_mob_experience", "Experience Looting");
         addModifierKey("enchmod:recoil_force", "Recoil Force");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
         addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
@@ -128,7 +129,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Ignite
         addModifierKey("enchmod:ignite_duration", "Ignite Duration");
 
-        //Gravity
+
+        //Mending
+        addModifierKey("enchmod:mending_interval", "Mending Interval");
+        addModifierKey("enchmod:mending_restoration", "Mended Durability");
+        //Bubble Preservation
         addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
         addModifierKey("enchmod:bubble_speed", "Bubble Speed");
 
@@ -177,7 +182,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
         //Shockwave
         addModifierKey("enchmod:shockwave_force", "Shockwave Force");
-        addModifierKey("enchmod:upwards_force", "Upwards Force");
+        addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");
         //Soul Eater
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");
@@ -188,6 +193,9 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:bash_damage", "Bash Damage");
         addModifierKey("enchmod:bash_force", "Bash Force");
         addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
+        //Somersault
+        addModifierKey("enchmod:somersault_launch", "Somersault Launch");
+        addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");
 
 
         add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");

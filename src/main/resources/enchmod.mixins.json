@@ -10,6 +10,7 @@
     "CrossbowItemMixin",
     "EnchantingTableBlockMixin",
     "EnchantmentHelperMixin",
+    "EnchantmentMixin",
     "EnchantmentTableBlockEntityMixin",
     "EntityFlagsPredicateMixin",
     "ItemEnchantmentsMixin",
@@ -28,7 +29,7 @@
     "client.ArrowRendererMixin",
     "client.ClientHooksMixin",
     "client.ItemEntityRendererMixin",
-    "client.MinecraftMixin",
-    "client.LivingEntityRendererMixin"
+    "client.LivingEntityRendererMixin",
+    "client.MinecraftMixin"
   ]
 }

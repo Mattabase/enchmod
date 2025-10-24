@@ -22,8 +22,13 @@ public class ModEnchantmentComponents {
                             .build()
             );
 
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> ITEM_CONTEXT_MOB_EXPERIENCE =
+            valueEffect("item_context_mob_experience");
+
+
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");
+
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");
@@ -45,6 +50,7 @@ public class ModEnchantmentComponents {
             entityEffect("on_long_sneak");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_ATTACK =
             entityEffect("on_shield_attack");
+
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL =
             targetedEffect("on_kill");
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_RANGED_HIT =

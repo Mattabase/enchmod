@@ -85,7 +85,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     }
 
     @Inject(method = "saveAdditional", at = @At("TAIL"))
-    private void enchMod$saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
+    private void enchmod$saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         pTag.put("items", enchmod$items.serializeNBT(pRegistries));
         pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, enchmod$getBricks()).getOrThrow());
         pTag.put("info", EnchantmentTableInfo.CODEC.encodeStart(NbtOps.INSTANCE, enchmod$info).getOrThrow());
@@ -93,7 +93,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
-    private void enchMod$loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
+    private void enchmod$loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         enchmod$items.deserializeNBT(pRegistries, pTag.getCompound("items"));
         enchmod$bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
         enchmod$info = EnchantmentTableInfo.CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("info")).result().orElse(EnchantmentTableInfo.DEFAULT);

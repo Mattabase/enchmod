@@ -28,9 +28,10 @@ import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIteratio
 public class EnchantmentEntityEffectHelper {
 
     @Nonnull
-    public static DisplayedEnchantmentValues findEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack componentHolder, @Nullable Holder<Enchantment> filter, DisplayTypes.DisplayedEntityEffect effect) {
+    public static DisplayedEnchantmentValues findEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack componentHolder, DisplayTypes.DisplayedEntityEffect effect) {
         DisplayedEnchantmentValues interpretation = new DisplayedEnchantmentValues(new ArrayList<>());
         try {
+            var filter = dataStack.getFilter();
             EnchantmentDataHelper.runIterationOnItem(componentHolder, filter, (enchantment, enchantmentLevel) -> {
                 var interpreter = effect.interpreter();
                 var componentMap = enchantment.value().effects();

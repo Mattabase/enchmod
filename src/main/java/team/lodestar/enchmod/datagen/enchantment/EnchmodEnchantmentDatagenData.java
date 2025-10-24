@@ -9,12 +9,26 @@ import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDataba
 public class EnchmodEnchantmentDatagenData {
 
     public static void init() {
+
+        //Aspect
+        addEnchantmentKeys(ModEnchantmentKeys.FROST_ASPECT)
+                .description("Hits chill enemies. Killed mobs are turned into ice cubes that, if hit, will be flung forwards. Ice cubes shatter on impact")
+                .subtext("Freeze your enemies.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.FLUX_ASPECT)
+                .description("Hits charge enemies. Charged enemies chain damage taken to other charged enemies.")
+                .subtext("Weave lightning between your foes.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
+
         // Tool
         addEnchantmentKeys(ModEnchantmentKeys.WIND_UP)
                 .description("An unused item winds up over time. On wind up completion, the item empowers.")
                 .subtext("Unused gear is empowered.")
                 .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ItemTags.CROSSBOW_ENCHANTABLE);
-
+        addEnchantmentKeys(ModEnchantmentKeys.WISDOM)
+                .description("Acquire more XP from all sources.")
+                .subtext("Grow in Spirit.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_PRESERVATION)
                 .description("Block and mob drops are preserved in floating bubbles.")
                 .subtext("Keeps your drops safe.")
@@ -59,7 +73,10 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Sprinting gradually accelerates, jumping or halting undoes the benefit.")
                 .subtext("Accelerate as you sprint.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
-
+        addEnchantmentKeys(ModEnchantmentKeys.HITCHHIKER)
+                .description("Jumping and sprinting drain hunger at a slower pace.")
+                .subtext("Preserve your stamina.")
+                .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.HEAD_STOMPER)
                 .description("Falling on a mob causes you to jump, dealing damage and knockback in the process.")
                 .subtext("Improvised parkour.")

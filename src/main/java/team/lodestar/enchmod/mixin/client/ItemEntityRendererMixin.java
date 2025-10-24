@@ -15,7 +15,7 @@ import team.lodestar.enchmod.client.*;
 public class ItemEntityRendererMixin {
 
     @Inject(method = "render(Lnet/minecraft/world/entity/item/ItemEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getSpin(F)F"))
-    private void enchMod$render(ItemEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, CallbackInfo ci) {
+    private void enchmod$render(ItemEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, CallbackInfo ci) {
         BubblePreservationRenderer.renderBubble(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
     }
 }

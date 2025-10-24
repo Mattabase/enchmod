@@ -13,7 +13,7 @@ import team.lodestar.enchmod.core.handlers.*;
 public class ProjectileWeaponItemMixin {
 
     @Inject(method = "createProjectile", at = @At("HEAD"), cancellable = true)
-    private void enchMod$createProjectile(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit, CallbackInfoReturnable<Projectile> cir) {
+    private void enchmod$createProjectile(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean isCrit, CallbackInfoReturnable<Projectile> cir) {
         InfinityHandler.createInfinityArrow(level, shooter, weapon, ammo, isCrit).ifPresent(cir::setReturnValue);
     }
 }

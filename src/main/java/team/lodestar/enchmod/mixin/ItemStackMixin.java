@@ -52,7 +52,7 @@ public abstract class ItemStackMixin {
      * @reason Instead of the game using the regular enchantments effectType, we redirect it to our own
      */
     @ModifyArg(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 3))
-    public DataComponentType<?> enchMod$replaceEnchantmentsTooltip(DataComponentType<?> component) {
+    public DataComponentType<?> enchmod$replaceEnchantmentsTooltip(DataComponentType<?> component) {
         return ModDataComponents.ENCHANTMENT_BRICKS.get();
     }
 
@@ -61,14 +61,14 @@ public abstract class ItemStackMixin {
      * @reason Stored Enchantments as a concept is no longer relevant, just to prevent edge cases we'll be removing them from tooltip rendering
      */
     @Inject(method = "addToTooltip", at = @At("HEAD"), cancellable = true)
-    private void enchMod$replaceEnchantmentsTooltip(DataComponentType<?> component, Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, CallbackInfo ci)  {
+    private void enchmod$replaceEnchantmentsTooltip(DataComponentType<?> component, Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, CallbackInfo ci)  {
         if (component.equals(DataComponents.STORED_ENCHANTMENTS)) {
             ci.cancel();
         }
     }
 
     @Inject(method = "inventoryTick", at = @At("TAIL"))
-    private void enchMod$inventoryTick(Level level, Entity entity, int inventorySlot, boolean isCurrentItem, CallbackInfo ci) {
+    private void enchmod$inventoryTick(Level level, Entity entity, int inventorySlot, boolean isCurrentItem, CallbackInfo ci) {
         if (level instanceof ServerLevel serverLevel) {
             ItemStack stack = (ItemStack) (Object) this;
             WindUpHandler.handleTick(serverLevel, entity, stack);

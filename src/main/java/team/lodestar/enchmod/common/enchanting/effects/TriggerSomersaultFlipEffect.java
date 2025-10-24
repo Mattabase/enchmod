@@ -4,27 +4,26 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.SomersaultHandler;
 
-public record SomersaultFlipEffect(LevelBasedValue force) implements EnchantmentEntityEffect {
+public record TriggerSomersaultFlipEffect(LevelBasedValue launch, LevelBasedValue recoil) implements EnchantmentEntityEffect {
 
-    public static final MapCodec<SomersaultFlipEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("force").forGetter(SomersaultFlipEffect::force)
-    ).apply(obj, SomersaultFlipEffect::new));
+    public static final MapCodec<TriggerSomersaultFlipEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("launch").forGetter(TriggerSomersaultFlipEffect::launch),
+            LevelBasedValue.CODEC.fieldOf("recoil").forGetter(TriggerSomersaultFlipEffect::recoil)
+    ).apply(obj, TriggerSomersaultFlipEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        SomersaultHandler.doSomersaultFlip(entity, force.calculate(enchantmentLevel));
+        SomersaultHandler.doSomersaultFlip(entity, launch.calculate(enchantmentLevel), recoil.calculate(enchantmentLevel));
     }
 
     @Override
-    public MapCodec<SomersaultFlipEffect> codec() {
+    public MapCodec<TriggerSomersaultFlipEffect> codec() {
         return CODEC;
     }
 }

@@ -1,0 +1,44 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.hitchhiker"
+  },
+  "effects": {
+    "enchmod:slot_bound_attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.08,
+          "per_level_above_first": -0.08
+        },
+        "attribute": "enchmod:jumping_exhaustion",
+        "id": "enchmod:enchantment.hitchhiker",
+        "operation": "add_multiplied_total"
+      },
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.12,
+          "per_level_above_first": -0.12
+        },
+        "attribute": "enchmod:sprinting_exhaustion",
+        "id": "enchmod:enchantment.hitchhiker",
+        "operation": "add_multiplied_total"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 5,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "feet"
+  ],
+  "supported_items": "#enchmod:enchantable/hitchhiker",
+  "weight": 1
+}

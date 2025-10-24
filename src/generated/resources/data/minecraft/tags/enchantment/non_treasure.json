@@ -8,7 +8,10 @@
   ],
   "values": [
     "minecraft:mending",
+    "enchmod:frost_aspect",
+    "enchmod:flux_aspect",
     "enchmod:wind_up",
+    "enchmod:wisdom",
     "enchmod:bubble_preservation",
     "enchmod:shrink",
     "enchmod:quick_eater",
@@ -17,6 +20,7 @@
     "enchmod:iron_stance",
     "enchmod:stealth",
     "enchmod:marathon",
+    "enchmod:hitchhiker",
     "enchmod:head_stomper",
     "enchmod:taunt",
     "enchmod:tempest",

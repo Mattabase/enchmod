@@ -38,8 +38,8 @@
     { "component": "trident_return_acceleration" },
     { "component": "fishing_time_reduction" },
     { "component": "fishing_luck_bonus" },
-    { "component": "block_experience" },
-    { "component": "mob_experience" },
+    { "component": "block_experience", "base_value": 1 },
+    { "component": "mob_experience", "base_value": 1 },
     { "component": "repair_with_xp" },
     { "component": "crossbow_charge_time", "base_value": 1 }
   ],

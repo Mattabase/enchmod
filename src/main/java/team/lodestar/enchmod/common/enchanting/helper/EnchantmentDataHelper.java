@@ -2,6 +2,7 @@ package team.lodestar.enchmod.common.enchanting.helper;
 
 import com.mojang.datafixers.util.Either;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -14,12 +15,16 @@ import net.minecraft.world.item.enchantment.effects.AllOf;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffect;
 import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.*;
 import team.lodestar.enchmod.client.FakeLootContext;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 public class EnchantmentDataHelper {
@@ -72,10 +77,8 @@ public class EnchantmentDataHelper {
                 }
             }
         }
-        //We don't bother with conditions if there's just one effect carried by the enchantment.
-        boolean useContext = effectObjects.size() > 1;
         for (Object object : effectObjects) {
-            var effects = getEffects(useContext ? context : null, object, type);
+            var effects = getEffects(context, object, type);
             for (T effect : effects) {
                 if (condition.right().map(e -> e.test(effect)).orElse(true)) {
                     result.add(effect);
@@ -121,15 +124,53 @@ public class EnchantmentDataHelper {
             conditionalEffects.add(conditionalEffect);
         }
         for (ConditionalEffect<?> conditionalEffect : conditionalEffects) {
-            if (context == null || conditionalEffect.matches(context)) {
+            Optional<LootItemCondition> requirements = conditionalEffect.requirements();
+            if (requirements.isEmpty() || matches(context, requirements.get())) {
                 effects.addAll(getEffects(context, conditionalEffect.effect(), type));
             }
         }
         for (TargetedConditionalEffect<?> conditionalEffect : targetedConditionalEffects) {
-            if (context == null || conditionalEffect.matches(context)) {
+            Optional<LootItemCondition> requirements = conditionalEffect.requirements();
+            if (requirements.isEmpty() || matches(context, requirements.get())) {
                 effects.addAll(getEffects(context, conditionalEffect.effect(), type));
             }
         }
         return effects;
+    }
+
+    /**
+     * Checks if the given {@link LootItemCondition} matches the given context.
+     * Only considers {@link MatchTool} conditions
+     * @param context The context to check against
+     * @param condition The condition of the {@link ConditionalEffect} or {@link TargetedConditionalEffect} to check
+     * @return If the effect's condition was passed
+     */
+    public static boolean matches(@Nullable FakeLootContext context, LootItemCondition condition) {
+        if (context == null) {
+            return true;
+        }
+        if (!context.hasParam(LootContextParams.TOOL)) {
+            return true;
+        }
+        ItemStack tool = context.getParam(LootContextParams.TOOL);
+
+        if (condition instanceof AllOfCondition all) {
+            return all.terms.stream().allMatch(t -> matches(t, tool));
+        }
+        if (condition instanceof AnyOfCondition any) {
+            return any.terms.stream().anyMatch(t -> matches(t, tool));
+        }
+        return matches(condition, tool);
+    }
+
+    public static boolean matches(LootItemCondition condition, ItemStack tool) {
+        if (condition instanceof InvertedLootItemCondition(LootItemCondition term)) {
+            return !matches(term, tool);
+        }
+        if (condition instanceof MatchTool(Optional<ItemPredicate> predicate)) {
+            return predicate.isPresent() && predicate.get().test(tool);
+        }
+        //Non MatchTool conditions should always pass.
+        return true;
     }
 }

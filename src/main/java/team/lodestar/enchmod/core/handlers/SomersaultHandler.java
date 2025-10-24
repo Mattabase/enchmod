@@ -14,11 +14,13 @@ import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
 public class SomersaultHandler {
 
-    public static void doSomersaultFlip(Entity entity, float force) {
-        Vec3 vel = entity.getDeltaMovement();
+    public static void doSomersaultFlip(Entity entity, float launch, float recoil) {
+        Vec3 velocity = entity.getDeltaMovement();
         float yaw = (float) Math.toRadians(-entity.getYRot());
-        vel = new Vec3(vel.x() - (Mth.sin(yaw) * force * 0.3), force, vel.z() - (Mth.cos(yaw) * force * 0.3));
-        entity.setDeltaMovement(vel);
+        double x = velocity.x() - Mth.sin(yaw) * recoil;
+        double z = velocity.z() - Mth.cos(yaw) * recoil;
+        velocity = new Vec3(x, launch, z);
+        entity.setDeltaMovement(velocity);
         entity.hurtMarked = true;
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, new SomersaultData());
     }

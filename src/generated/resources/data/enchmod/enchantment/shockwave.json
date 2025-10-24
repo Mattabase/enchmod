@@ -11,13 +11,13 @@
           "type": "enchmod:trigger_shockwave",
           "force": {
             "type": "minecraft:linear",
-            "base": 0.75,
+            "base": 0.5,
             "per_level_above_first": 0.25
           },
           "launch": {
             "type": "minecraft:linear",
-            "base": 0.5,
-            "per_level_above_first": 0.25
+            "base": 0.6,
+            "per_level_above_first": 0.4
           }
         },
         "enchanted": "attacker"

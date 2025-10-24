@@ -24,11 +24,21 @@ import java.util.List;
 public class EnchantmentValueEffectHelper {
     private static final RandomSource FAKE_ASS_RANDOM_SOURCE = RandomSource.create();
 
+    public static float findComponentValue(EnchantmentModifierDataStack.Args dataStack, HolderGetter.Provider lookup, ItemStack item, DataComponentType<?> componentType) {
+        Holder<Enchantment> filter = dataStack.getFilter();
+        float baseValue = dataStack.getBaseValueOrDefault(componentType);
+        return EnchantmentValueEffectHelper.findComponentValue(lookup, item, dataStack.getEnchantedStack(), filter, componentType, baseValue);
+    }
+
     public static float findComponentValue(HolderGetter.Provider lookup, ItemStack item, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
+        return findComponentValue(lookup, item, item, filter, componentType, baseValue);
+    }
+
+    public static float findComponentValue(HolderGetter.Provider lookup, ItemStack enchantedItem, ItemStack contextBearer, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
         var mutable = new MutableFloat(baseValue);
         try {
-            EnchantmentDataHelper.runIterationOnItem(item, filter, (enchantment, enchantmentLevel) -> {
-                var context = FakeLootContext.cookUpFakeAsFuckLootContext(lookup, item, enchantmentLevel);
+            EnchantmentDataHelper.runIterationOnItem(enchantedItem, filter, (enchantment, enchantmentLevel) -> {
+                var context = FakeLootContext.cookUpFakeAsFuckLootContext(lookup, contextBearer, enchantmentLevel);
                 context.ifPresent(fakeLootContext -> {
                     var componentMap = enchantment.value().effects();
                     List<EnchantmentValueEffect> effects = getValueEffects(fakeLootContext, componentMap, componentType);

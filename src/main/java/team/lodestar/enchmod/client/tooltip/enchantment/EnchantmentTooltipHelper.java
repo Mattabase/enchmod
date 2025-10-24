@@ -160,12 +160,10 @@ public class EnchantmentTooltipHelper {
     public static void addValueModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayTypes.DisplayedValueComponent display) {
         var lookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
         var oldStack = dataStack.getOldStack();
-        var filter = dataStack.getFilter();
         var newStack = dataStack.getNewStack();
         var component = display.valueComponent();
-        float baseValue = dataStack.getBaseValueOrDefault(component);
-        float oldValue = EnchantmentValueEffectHelper.findComponentValue(lookup, oldStack, filter, component, baseValue);
-        float newValue = EnchantmentValueEffectHelper.findComponentValue(lookup, newStack, filter, component, baseValue);
+        float oldValue = EnchantmentValueEffectHelper.findComponentValue(dataStack, lookup, oldStack, component);
+        float newValue = EnchantmentValueEffectHelper.findComponentValue(dataStack, lookup, newStack, component);
         if (oldValue != newValue) {
             String key = createModifierLangKey(component);
             boolean isComparison = oldValue != 0;
@@ -182,9 +180,8 @@ public class EnchantmentTooltipHelper {
     }
 
     public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayTypes.DisplayedEntityEffect effect) {
-        Holder<Enchantment> filter = dataStack.getFilter();
-        DisplayedEnchantmentValues oldValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getOldStack(), filter, effect);
-        DisplayedEnchantmentValues newValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getNewStack(), filter, effect);
+        DisplayedEnchantmentValues oldValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getOldStack(), effect);
+        DisplayedEnchantmentValues newValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getNewStack(), effect);
 
         for (int i = 0; i < newValues.size(); i++) {
             var enchantmentValue = newValues.get(i);

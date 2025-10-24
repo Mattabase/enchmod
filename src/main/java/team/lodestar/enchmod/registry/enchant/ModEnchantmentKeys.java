@@ -14,7 +14,12 @@ public class ModEnchantmentKeys {
 
     public static final ArrayList<ResourceKey<Enchantment>> ENCHANTMENTS = new ArrayList<>();
 
+    //Aspect
+    public static final ResourceKey<Enchantment> FROST_ASPECT = keyOf("frost_aspect");
+    public static final ResourceKey<Enchantment> FLUX_ASPECT = keyOf("flux_aspect");
+
     //Tool
+    public static final ResourceKey<Enchantment> WISDOM = keyOf("wisdom");
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 
@@ -34,6 +39,7 @@ public class ModEnchantmentKeys {
 
     //Boots
     public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");
+    public static final ResourceKey<Enchantment> HITCHHIKER = keyOf("hitchhiker");
     public static final ResourceKey<Enchantment> HEAD_STOMPER = keyOf("head_stomper");
 
     //Shields

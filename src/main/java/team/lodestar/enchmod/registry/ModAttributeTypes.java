@@ -13,9 +13,19 @@ import team.lodestar.lodestone.systems.attribute.*;
 
 import static team.lodestar.lodestone.registry.common.LodestoneAttributes.*;
 
-@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber()
 public class ModAttributeTypes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, EnchMod.MOD_ID);
+
+    public static final DeferredHolder<Attribute, Attribute> JUMPING_EXHAUSTION = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("jumping_exhaustion"), 1.0D, 0.0D, 2048.0D)
+                    .forcePercentageDisplay().setSyncable(true));
+    public static final DeferredHolder<Attribute, Attribute> SWIMMING_EXHAUSTION = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("swimming_exhaustion"), 1.0D, 0.0D, 2048.0D)
+                    .forcePercentageDisplay().setSyncable(true));
+    public static final DeferredHolder<Attribute, Attribute> SPRINTING_EXHAUSTION = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("sprinting_exhaustion"), 1.0D, 0.0D, 2048.0D)
+                    .forcePercentageDisplay().setSyncable(true));
 
     public static final DeferredHolder<Attribute, Attribute> DRAW_SPEED = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("draw_speed"), 0.0D, 0.0D, 2048.0D)

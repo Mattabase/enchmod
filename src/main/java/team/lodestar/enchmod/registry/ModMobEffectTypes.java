@@ -18,8 +18,9 @@ public class ModMobEffectTypes {
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECT_TYPES.register("stunned", StunnedEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> DAZED = EFFECT_TYPES.register("dazed", DazedEffect::new);
 
-    public static final DeferredHolder<MobEffect, MobEffect> FRENZY = EFFECT_TYPES.register("frenzy", FrenzyEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> RAGE = EFFECT_TYPES.register("rage", RageEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> SMITE = EFFECT_TYPES.register("smite", SmiteEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> FRENZY = EFFECT_TYPES.register("frenzy", FrenzyEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> COUNTER = EFFECT_TYPES.register("counter", CounterEffect::new);
 
     public static final DeferredHolder<MobEffect, MobEffect> CLOAKED = EFFECT_TYPES.register("cloaked", CloakedEffect::new);

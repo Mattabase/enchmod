@@ -60,6 +60,28 @@ public class EnchmodEnchantmentDatagen {
         HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
+        //Frost Aspect
+        register(context, ModEnchantmentKeys.FROST_ASPECT, 2, EquipmentSlotGroup.MAINHAND, b -> {
+
+        });
+        //Flux Aspect
+        register(context, ModEnchantmentKeys.FLUX_ASPECT, 2, EquipmentSlotGroup.MAINHAND, b -> {
+
+        });
+
+        //Wisdom
+        register(context, ModEnchantmentKeys.WISDOM, 5, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.BLOCK_EXPERIENCE,
+                    new MultiplyValue(LevelBasedValue.perLevel(1.2f, 0.2f)),
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.MINING_ENCHANTABLE))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_MOB_EXPERIENCE.get(),
+                    new MultiplyValue(LevelBasedValue.perLevel(1.2f, 0.2f)),
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.WEAPON_ENCHANTABLE))
+            );
+        });
         //Wind Up
         register(context, ModEnchantmentKeys.WIND_UP, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
@@ -172,6 +194,25 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(2f))
             );
         });
+        //Hitchhiker
+        register(context, ModEnchantmentKeys.HITCHHIKER, 5, EquipmentSlotGroup.FEET, b -> {
+            addSlotBoundAttributes(b,
+                    new SlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.hitchhiker"),
+                            ModAttributeTypes.JUMPING_EXHAUSTION,
+                            LevelBasedValue.perLevel(-0.08f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+            addSlotBoundAttributes(b,
+                    new SlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.hitchhiker"),
+                            ModAttributeTypes.SPRINTING_EXHAUSTION,
+                            LevelBasedValue.perLevel(-0.12f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+        });
         //Head Stomper
         register(context, ModEnchantmentKeys.HEAD_STOMPER, 3, EquipmentSlotGroup.FEET, b -> {
             b.withEffect(
@@ -237,7 +278,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.75f, 0.25f), LevelBasedValue.perLevel(0.5f, 0.25f))
+                    new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.5f, 0.25f), LevelBasedValue.perLevel(0.6f, 0.4f))
             );
         });
         //Skull Breaker
@@ -349,7 +390,7 @@ public class EnchmodEnchantmentDatagen {
                         ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.ATTACKER,
-                        new SomersaultFlipEffect(LevelBasedValue.perLevel(1f, 1f))
+                        new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.5f), LevelBasedValue.perLevel(0.2f, 0.3f))
                 )
         );
         //Forward Strike
@@ -677,7 +718,7 @@ public class EnchmodEnchantmentDatagen {
         );
         //Max level increased by one, Chance changed from 15% per level to a flat 40%, with an added 10% per level
         //Damage originally 1-5, now 1-2 per level
-        register(context, THORNS, 3, EquipmentSlotGroup.ANY, b ->
+        register(context, THORNS, 3, EquipmentSlotGroup.CHEST, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.VICTIM,
@@ -692,11 +733,48 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
 
-        //Max level reduced by 2, Stat bonus unchanged
-        register(context, Enchantments.SHARPNESS, 3, EquipmentSlotGroup.MAINHAND, b ->
+        //Scaling adjusted from 0.33 per level to 0.4 for the first level and 0.3 for the two after
+        //Now also grants a reduction to swimming hunger drain
+        register(context, DEPTH_STRIDER, 3, EquipmentSlotGroup.FEET, b -> {
+            addSlotBoundAttributes(b,
+                    new SlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.depth_strider"),
+                            Attributes.WATER_MOVEMENT_EFFICIENCY,
+                            LevelBasedValue.perLevel(0.4f, 0.3f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+            addSlotBoundAttributes(b,
+                    new SlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.depth_strider"),
+                            ModAttributeTypes.SWIMMING_EXHAUSTION,
+                            LevelBasedValue.perLevel(-0.25f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+        });
+
+        //Max level set to 3, Stat bonus unchanged
+        register(context, SHARPNESS, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(1.0f, 0.5f))
+                )
+        );
+
+        //Max level set to 2, has an entirely new effect
+        register(context, SMITE, 2, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_KILL.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new ApplyMobEffect(
+                                HolderSet.direct(ModMobEffectTypes.SMITE),
+                                LevelBasedValue.perLevel(3f, 2f),
+                                LevelBasedValue.perLevel(3f, 2f),
+                                LevelBasedValue.constant(0.0f),
+                                LevelBasedValue.constant(0.0f)
+                        )
                 )
         );
 
@@ -734,8 +812,8 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
 
-        //Max level reduced by 2, can also go on crossbows
-        register(context, Enchantments.POWER, 3, EquipmentSlotGroup.HAND, b ->
+        //Max level set to 3, can also go on crossbows
+        register(context, POWER, 3, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(0.5f)),
@@ -754,7 +832,7 @@ public class EnchmodEnchantmentDatagen {
                 b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0f)))
         );
 
-        //Max level set to 5, spread reduced, reduces draw speed slightly
+        //Max level set to 5, spread modifier reduced, now reduces draw speed slightly
         register(context, MULTISHOT, 5, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0f)));
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0f)));
@@ -806,7 +884,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 3 down from 5, originally each level gave 50% extra duration per block, not the first gives 100% while the latter two grant 75%
-        register(context, Enchantments.DENSITY, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, DENSITY, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK,
                         new AddValue(LevelBasedValue.perLevel(1.0f, 0.75f))
@@ -814,7 +892,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 3 down from 4, 20% Armor Piercing per level instead of 15%
-        register(context, Enchantments.BREACH, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, BREACH, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.ARMOR_EFFECTIVENESS,
                         new AddValue(LevelBasedValue.perLevel(-0.2f))
@@ -847,6 +925,12 @@ public class EnchmodEnchantmentDatagen {
                                         .moving(MovementPredicate.fallDistance(MinMaxBounds.Doubles.atLeast(1.5)))
                         )
                 )
+        );
+
+        //Durability gain is now a passive overtime effect
+        register(context, MENDING, 2, EquipmentSlotGroup.ANY, b ->
+                b.withEffect(EnchantmentEffectComponents.TICK,
+                        new RepairItemEffect(LevelBasedValue.perLevel(10f, -2f), LevelBasedValue.constant(2f)))
         );
     }
 

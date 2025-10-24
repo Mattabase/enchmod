@@ -1,5 +1,5 @@
 {
   "enchantment" : "dungeonsdelight:ricochet",
   "shape" :  "medium",
-  "texture" : "enchmod:enchant/compat/ricochet"
+  "texture" : "enchmod:enchant/compat/bouncing_guillotine"
 }
