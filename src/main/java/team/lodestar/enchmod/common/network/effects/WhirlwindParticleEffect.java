@@ -90,8 +90,8 @@ public class WhirlwindParticleEffect extends WeaponParticleEffectType<WhirlwindP
         if (extraData.entity != -1) {
             var anchor = level.getEntity(extraData.entity);
             if (anchor != null) {
-                var offset = anchor.position().subtract(position); //When using forward strike, maintain the offset as it was when the particle spawned
-                slash.getBuilder().addRenderActor(particle -> particle.setParticlePosition(anchor.position().add(offset).add(0, 1.25, 0)));
+                var offset = position.subtract(anchor.position()); //When using forward strike, maintain the offset as it was when the particle spawned
+                slash.getBuilder().addRenderActor(particle -> particle.setParticlePosition(anchor.position().add(offset)));
             }
         }
         slash.spawnParticles();
