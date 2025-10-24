@@ -15,6 +15,7 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Hits chill enemies. Killed mobs are turned into ice cubes that, if hit, will be flung forwards. Ice cubes shatter on impact")
                 .subtext("Freeze your enemies.")
                 .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.FLUX_ASPECT)
                 .description("Hits charge enemies. Charged enemies chain damage taken to other charged enemies.")
                 .subtext("Weave lightning between your foes.")
@@ -25,10 +26,12 @@ public class EnchmodEnchantmentDatagenData {
                 .description("An unused item winds up over time. On wind up completion, the item empowers.")
                 .subtext("Unused gear is empowered.")
                 .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ItemTags.CROSSBOW_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.WISDOM)
                 .description("Acquire more XP from all sources.")
                 .subtext("Grow in Spirit.")
                 .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_PRESERVATION)
                 .description("Block and mob drops are preserved in floating bubbles.")
                 .subtext("Keeps your drops safe.")
@@ -73,10 +76,12 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Sprinting gradually accelerates, jumping or halting undoes the benefit.")
                 .subtext("Accelerate as you sprint.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.HITCHHIKER)
                 .description("Jumping and sprinting drain hunger at a slower pace.")
                 .subtext("Preserve your stamina.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.HEAD_STOMPER)
                 .description("Falling on a mob causes you to jump, dealing damage and knockback in the process.")
                 .subtext("Improvised parkour.")
@@ -87,10 +92,12 @@ public class EnchmodEnchantmentDatagenData {
                 .description("After dealing damage to an enemy, guarding with your shield will pull them towards you.")
                 .subtext("Bring them in.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.TEMPEST)
                 .description("While shielding, being attacked forms a wind blast that knocks away nearby mobs.")
                 .subtext("Retaliate with a powerful wind.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.SHIELD_BASH)
                 .description("Attack while guarding to perform a shield bash, dealing high damage and knockback. Puts the shield on cooldown afterwards.")
                 .subtext("Shed your scales and bash.")
@@ -192,6 +199,11 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Fired arrows from bows and crossbows bounce.")
                 .subtext("Empowering bounces!")
                 .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.BULLSEYE)
+                .description("Fired arrows grant a stacking increase to arrow damage upon successful impact. Missing undoes the effect.")
+                .subtext("Continuing Shot.")
+                .validItems(ItemTags.BOW_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.ACID_RAIN)
                 .description("Fired arrows leave behind a trailing puddle of short-lived acid puddles.")

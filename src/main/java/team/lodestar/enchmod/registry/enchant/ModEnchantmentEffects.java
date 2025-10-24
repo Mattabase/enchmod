@@ -12,8 +12,8 @@ import team.lodestar.enchmod.common.enchanting.effects.*;
 import team.lodestar.enchmod.common.enchanting.effects.arrow_modifiers.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.rage.ApplyRageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.rage.TriggerRageDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
+import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
 
 public class ModEnchantmentEffects {
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MOD_ID);
@@ -26,6 +26,8 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> REPAIR_ITEM = registerEntityEffect("repair_item", RepairItemEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForwardEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> PUT_ITEM_IN_BUBBLE = registerEntityEffect("put_item_in_bubble", PutItemInBubbleEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STACKING_EFFECT = registerEntityEffect("apply_stacking_effect", ApplyStackingEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DEAL_EFFECT_BASED_DAMAGE = registerEntityEffect("trigger_effect_based_damage", DealEffectBasedDamageEffect.CODEC);
 
     //Ranged
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
@@ -42,9 +44,6 @@ public class ModEnchantmentEffects {
 
 
     //Enchantment Specific
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_RAGE = registerEntityEffect("apply_rage", ApplyRageEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_RAGE = registerEntityEffect("trigger_rage", TriggerRageDamageEffect.CODEC);
-
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_COUNTER = registerEntityEffect("apply_counter", ApplyCounterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER = registerEntityEffect("trigger_counter", TriggerCounterDamageEffect.CODEC);
 

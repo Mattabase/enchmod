@@ -24,6 +24,7 @@ import team.lodestar.enchmod.common.network.payloads.serverbound.AttackWhileUsin
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.*;
 
+import javax.annotation.Nullable;
 import java.util.*;
 
 public class EnchantmentComponentHandler {
@@ -55,10 +56,10 @@ public class EnchantmentComponentHandler {
     public static void handleBreakBlock(BlockEvent.BreakEvent event) {
         Player breaker = event.getPlayer();
         if (breaker.level() instanceof ServerLevel level) {
-            ItemStack stack = breaker.getMainHandItem();
+            ItemStack tool = breaker.getMainHandItem();
             createEffectActivator(ModEnchantmentComponents.ON_BLOCK_BROKEN.get(), level)
-                    .setEntityContext(level, breaker)
-                    .triggerEntityEffects(stack, breaker);
+                    .setEntityContext(level, breaker, tool)
+                    .triggerEntityEffects(tool, breaker);
         }
     }
 
@@ -67,7 +68,7 @@ public class EnchantmentComponentHandler {
             var bow = event.getBow();
             var entity = event.getEntity();
             createEffectActivator(ModEnchantmentComponents.ON_SHOOT.get(), level)
-                    .setEntityContext(level, entity)
+                    .setEntityContext(level, entity, bow)
                     .triggerEntityEffects(bow, entity);
         }
     }
@@ -93,7 +94,7 @@ public class EnchantmentComponentHandler {
                 return;
             }
             createTargetedEffectActivator(ModEnchantmentComponents.ON_KILL.get(), level)
-                    .setDamageContext(level, target, damageSource)
+                    .setDamageContext(level, target, damageSource, weapon)
                     .triggerEntityEffects(weapon, attacker, target);
         }
     }
@@ -119,7 +120,7 @@ public class EnchantmentComponentHandler {
                             onCrit(level, attacker, target, source, weapon);
                         }
                         createTargetedEffectActivator(ModEnchantmentComponents.ON_RANGED_HIT.get(), level)
-                                .setDamageContext(level, target, source)
+                                .setDamageContext(level, target, source, weapon)
                                 .triggerEntityEffects(weapon, attacker, target);
                     }
                 }
@@ -130,7 +131,7 @@ public class EnchantmentComponentHandler {
     public static void handleDirectHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
         if (attacker.level() instanceof ServerLevel level) {
             createTargetedEffectActivator(ModEnchantmentComponents.ON_DIRECT_HIT.get(), level)
-                    .setDamageContext(level, target, damageSource)
+                    .setDamageContext(level, target, damageSource, weapon)
                     .triggerEntityEffects(weapon, attacker, target);
         }
     }
@@ -155,12 +156,12 @@ public class EnchantmentComponentHandler {
         var otherHand = hand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         var otherItem = target.getItemInHand(otherHand);
         createTargetedEffectActivator(ModEnchantmentComponents.ON_SHIELD_BLOCK.get(), level)
-                .setDamageContext(level, target, source)
+                .setDamageContext(level, target, source, shield)
                 .triggerEntityEffects(shield, target, target);
 
         if (!otherItem.is(ModTags.ItemTags.SHIELD_ENCHANTABLE)) {
             createTargetedEffectActivator(ModEnchantmentComponents.ON_SHIELD_BLOCK.get(), level)
-                    .setDamageContext(level, target, source)
+                    .setDamageContext(level, target, source, otherItem)
                     .triggerEntityEffects(otherItem, target, target);
 
         }
@@ -168,20 +169,20 @@ public class EnchantmentComponentHandler {
 
     public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
         createEffectActivator(ModEnchantmentComponents.ON_DROP_SPAWNED.get(), level)
-                .setEntityContext(level, itemEntity)
+                .setEntityContext(level, itemEntity, tool)
                 .triggerEntityEffects(tool, owner, itemEntity);
     }
 
     public static void onShieldAttack(ServerLevel level, Player player) {
         var shield = player.getUseItem();
         createEffectActivator(ModEnchantmentComponents.ON_SHIELD_ATTACK.get(), level)
-                .setEntityContext(level, player)
+                .setEntityContext(level, player, shield)
                 .triggerEntityEffects(shield, player);
     }
 
     public static void onCrit(ServerLevel level, LivingEntity attacker, Entity target, DamageSource source, ItemStack weapon) {
         createTargetedEffectActivator(ModEnchantmentComponents.ON_CRITICAL_HIT.get(), level)
-                .setDamageContext(level, target, source)
+                .setDamageContext(level, target, source, weapon)
                 .triggerEntityEffects(weapon, attacker, target);
     }
 
@@ -210,16 +211,16 @@ public class EnchantmentComponentHandler {
             return setContext((enchantmentLevel -> Enchantment.itemContext(level, enchantmentLevel, enchantedItem)));
         }
 
-        public EnchantmentActivator<T> setDamageContext(ServerLevel level, Entity attackedEntity, DamageSource damageSource) {
-            return setContext((enchantmentLevel -> Enchantment.damageContext(level, enchantmentLevel, attackedEntity, damageSource)));
+        public EnchantmentActivator<T> setDamageContext(ServerLevel level, Entity attackedEntity, DamageSource damageSource, @Nullable ItemStack enchantedItem) {
+            return setContext((enchantmentLevel -> damageContext(level, enchantmentLevel, attackedEntity, damageSource, enchantedItem)));
         }
 
-        public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity) {
-            return setEntityContext(level, entity, entity.position());
+        public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity, @Nullable ItemStack enchantedItem) {
+            return setEntityContext(level, entity, entity.position(), enchantedItem);
         }
 
-        public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity, Vec3 origin) {
-            return setContext((enchantmentLevel -> Enchantment.entityContext(level, enchantmentLevel, entity, origin)));
+        public EnchantmentActivator<T> setEntityContext(ServerLevel level, Entity entity, Vec3 origin, @Nullable ItemStack enchantedItem) {
+            return setContext((enchantmentLevel -> entityContext(level, enchantmentLevel, entity, origin, enchantedItem)));
         }
 
         public EnchantmentActivator<T> setContext(ContextSupplier contextSupplier) {
@@ -326,6 +327,29 @@ public class EnchantmentComponentHandler {
                     }
                 });
             }));
+        }
+
+        public static LootContext entityContext(ServerLevel level, int enchantmentLevel, Entity entity, Vec3 origin, @Nullable ItemStack tool) {
+            LootParams lootparams = new LootParams.Builder(level)
+                    .withParameter(LootContextParams.THIS_ENTITY, entity)
+                    .withParameter(LootContextParams.ENCHANTMENT_LEVEL, enchantmentLevel)
+                    .withParameter(LootContextParams.ORIGIN, origin)
+                    .withOptionalParameter(LootContextParams.TOOL, tool)
+                    .create(LootContextParamSets.ENCHANTED_ENTITY);
+            return new LootContext.Builder(lootparams).create(Optional.empty());
+        }
+
+        public static LootContext damageContext(ServerLevel level, int enchantmentLevel, Entity entity, DamageSource damageSource, @Nullable ItemStack tool) {
+            LootParams lootparams = new LootParams.Builder(level)
+                    .withParameter(LootContextParams.THIS_ENTITY, entity)
+                    .withParameter(LootContextParams.ENCHANTMENT_LEVEL, enchantmentLevel)
+                    .withParameter(LootContextParams.ORIGIN, entity.position())
+                    .withParameter(LootContextParams.DAMAGE_SOURCE, damageSource)
+                    .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, damageSource.getEntity())
+                    .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, damageSource.getDirectEntity())
+                    .withOptionalParameter(LootContextParams.TOOL, tool)
+                    .create(LootContextParamSets.ENCHANTED_DAMAGE);
+            return new LootContext.Builder(lootparams).create(Optional.empty());
         }
 
         public interface ContextSupplier {

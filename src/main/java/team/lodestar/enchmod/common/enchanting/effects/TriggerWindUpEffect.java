@@ -14,22 +14,22 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.WindUpHandler;
 
-public record TriggerWindUpEffect(Holder<MobEffect> windUpType, LevelBasedValue amplifier, LevelBasedValue duration) implements EnchantmentEntityEffect {
+public record TriggerWindUpEffect(Holder<MobEffect> windUpType, LevelBasedValue duration, LevelBasedValue amplifier) implements EnchantmentEntityEffect {
 
     public static final MapCodec<TriggerWindUpEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             MobEffect.CODEC.fieldOf("wind_up_type").forGetter(TriggerWindUpEffect::windUpType),
-            LevelBasedValue.CODEC.fieldOf("amplifier").forGetter(TriggerWindUpEffect::amplifier),
-            LevelBasedValue.CODEC.fieldOf("duration").forGetter(TriggerWindUpEffect::duration)
+            LevelBasedValue.CODEC.fieldOf("duration").forGetter(TriggerWindUpEffect::duration),
+            LevelBasedValue.CODEC.fieldOf("amplifier").forGetter(TriggerWindUpEffect::amplifier)
     ).apply(obj, TriggerWindUpEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         LivingEntity attacker = item.owner();
         if (attacker != null) {
-            int amplifier = Mth.ceil(this.amplifier.calculate(enchantmentLevel) - 1);
             int duration = Mth.ceil(this.duration.calculate(enchantmentLevel) * 20);
+            int amplifier = Mth.ceil(this.amplifier.calculate(enchantmentLevel));
             WindUpHandler.tryApplyWindUp(level, entity, item.itemStack(), windUpType,
-                    amplifier, duration);
+                    duration, amplifier);
         }
     }
 

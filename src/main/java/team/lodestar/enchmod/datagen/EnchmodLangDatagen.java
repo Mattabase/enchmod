@@ -136,6 +136,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Bubble Preservation
         addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
         addModifierKey("enchmod:bubble_speed", "Bubble Speed");
+        //Stacking Effect & Stacking Effect Damage
+        addModifierKey("enchmod:stacking_effect_duration", "Effect Duration");
+        addModifierKey("enchmod:stacking_effect_limit", "Effect Stack Limit");
+        addModifierKey("enchmod:damage_per_stack", "Damage Per Stack");
 
         //Gravity
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
@@ -161,10 +165,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:droplet_limit", "Droplet Limit");
         addModifierKey("enchmod:droplet_interval", "Droplet Interval");
 
-        //Rage
-        addModifierKey("enchmod:rage_duration", "Rage Duration");
-        addModifierKey("enchmod:rage_limit", "Rage Potency Limit");
-        addModifierKey("enchmod:rage_damage", "Rage Damage");
         //Counter Attack
         addModifierKey("enchmod:counter_timing", "Counter Timing");
         addModifierKey("enchmod:counter_damage", "Counter Damage");

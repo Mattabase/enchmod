@@ -15,36 +15,16 @@
             "per_level_above_first": 1.5
           },
           "wind_up_type": "enchmod:tool_wind_up"
-        }
-      }
-    ],
-    "enchmod:on_shoot": [
-      {
-        "effect": {
-          "type": "enchmod:trigger_wind_up",
-          "amplifier": 1.0,
-          "duration": {
-            "type": "minecraft:linear",
-            "base": 2.0,
-            "per_level_above_first": 0.5
-          },
-          "wind_up_type": "enchmod:ranged_wind_up"
-        }
-      }
-    ],
-    "enchmod:wind_up_cooldown": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
-            "type": "minecraft:linear",
-            "base": 10.0,
-            "per_level_above_first": -0.5
+        },
+        "requirements": {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "#minecraft:enchantable/mining"
           }
         }
       }
     ],
-    "minecraft:post_attack": [
+    "enchmod:on_direct_hit": [
       {
         "affected": "attacker",
         "effect": {
@@ -59,14 +39,41 @@
         },
         "enchanted": "attacker",
         "requirements": {
-          "condition": "minecraft:damage_source_properties",
+          "condition": "minecraft:match_tool",
           "predicate": {
-            "tags": [
-              {
-                "expected": true,
-                "id": "enchmod:is_contact_damage"
-              }
-            ]
+            "items": "#minecraft:enchantable/weapon"
+          }
+        }
+      }
+    ],
+    "enchmod:on_shoot": [
+      {
+        "effect": {
+          "type": "enchmod:trigger_wind_up",
+          "amplifier": 1.0,
+          "duration": {
+            "type": "minecraft:linear",
+            "base": 2.0,
+            "per_level_above_first": 0.5
+          },
+          "wind_up_type": "enchmod:ranged_wind_up"
+        },
+        "requirements": {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "#minecraft:enchantable/ranged"
+          }
+        }
+      }
+    ],
+    "enchmod:wind_up_cooldown": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 10.0,
+            "per_level_above_first": -0.5
           }
         }
       }

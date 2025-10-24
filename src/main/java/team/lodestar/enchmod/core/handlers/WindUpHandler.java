@@ -41,7 +41,7 @@ public class WindUpHandler {
         }
     }
 
-    public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType, int amplifier, int duration) {
+    public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType, int duration, int amplifier) {
         if (isWindUpReady(level, entity, stack)) {
             if (entity instanceof LivingEntity living) {
                 living.addEffect(new MobEffectInstance(effectType, duration, amplifier, true, true, true));

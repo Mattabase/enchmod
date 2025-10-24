@@ -180,8 +180,9 @@ public class EnchantmentTooltipHelper {
     }
 
     public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayTypes.DisplayedEntityEffect effect) {
-        DisplayedEnchantmentValues oldValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getOldStack(), effect);
-        DisplayedEnchantmentValues newValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, dataStack.getNewStack(), effect);
+        var lookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
+        DisplayedEnchantmentValues oldValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, lookup, dataStack.getOldStack(), effect);
+        DisplayedEnchantmentValues newValues = EnchantmentEntityEffectHelper.findEntityComponentInterpretation(dataStack, lookup, dataStack.getNewStack(), effect);
 
         for (int i = 0; i < newValues.size(); i++) {
             var enchantmentValue = newValues.get(i);

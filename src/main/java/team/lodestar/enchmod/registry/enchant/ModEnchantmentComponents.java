@@ -62,6 +62,24 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_BLOCK =
             targetedEffect("on_shield_block");
 
+    public static final LootContextParamSet ENCHANTED_ENTITY = LootContextParamSets.register(
+            "enchmod_enchanted_entity",
+            builder -> builder.required(LootContextParams.THIS_ENTITY)
+                    .required(LootContextParams.ENCHANTMENT_LEVEL)
+                    .required(LootContextParams.ORIGIN)
+                    .optional(LootContextParams.TOOL)
+    );
+    public static final LootContextParamSet ENCHANTED_DAMAGE = LootContextParamSets.register(
+            "enchmod_enchanted_damage",
+            builder -> builder.required(LootContextParams.THIS_ENTITY)
+                    .required(LootContextParams.ENCHANTMENT_LEVEL)
+                    .required(LootContextParams.ORIGIN)
+                    .required(LootContextParams.DAMAGE_SOURCE)
+                    .optional(LootContextParams.DIRECT_ATTACKING_ENTITY)
+                    .optional(LootContextParams.ATTACKING_ENTITY)
+                    .optional(LootContextParams.TOOL)
+    );
+
     private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> valueEffect(
             String name) {
         return ENCHANTMENT_COMPONENTS.register(name, () ->
@@ -75,7 +93,7 @@ public class ModEnchantmentComponents {
             String name) {
         return ENCHANTMENT_COMPONENTS.register(name, () ->
                 DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
-                        .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_ENTITY).listOf())
+                        .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, ENCHANTED_ENTITY).listOf())
                         .build()
         );
     }
@@ -84,7 +102,7 @@ public class ModEnchantmentComponents {
             String name) {
         return ENCHANTMENT_COMPONENTS.register(name, () ->
                 DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
-                        .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
+                        .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, ENCHANTED_DAMAGE).listOf())
                         .build()
         );
     }

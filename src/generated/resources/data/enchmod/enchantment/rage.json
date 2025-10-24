@@ -8,12 +8,13 @@
       {
         "affected": "attacker",
         "effect": {
-          "type": "enchmod:apply_rage",
+          "type": "enchmod:apply_stacking_effect",
           "duration": {
             "type": "minecraft:linear",
             "base": 5.0,
             "per_level_above_first": 2.5
           },
+          "effect": "enchmod:rage",
           "limit": {
             "type": "minecraft:linear",
             "base": 4.0,
@@ -27,7 +28,9 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:trigger_rage",
+          "type": "enchmod:trigger_effect_based_damage",
+          "damageType": "enchmod:rage",
+          "effect": "enchmod:rage",
           "power": 1.0
         },
         "enchanted": "attacker"

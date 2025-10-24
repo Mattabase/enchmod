@@ -2,7 +2,7 @@ package team.lodestar.enchmod.common.enchanting.helper;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -10,14 +10,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.FakeLootContext;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayedEnchantmentValues;
 import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentEffectComponentValueProcessor;
 import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
-import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.lang.reflect.Field;
 import java.lang.reflect.RecordComponent;
 import java.util.*;
@@ -28,29 +27,32 @@ import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIteratio
 public class EnchantmentEntityEffectHelper {
 
     @Nonnull
-    public static DisplayedEnchantmentValues findEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack componentHolder, DisplayTypes.DisplayedEntityEffect effect) {
+    public static DisplayedEnchantmentValues findEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, HolderGetter.Provider lookup, ItemStack item, DisplayTypes.DisplayedEntityEffect effect) {
         DisplayedEnchantmentValues interpretation = new DisplayedEnchantmentValues(new ArrayList<>());
         try {
             var filter = dataStack.getFilter();
-            EnchantmentDataHelper.runIterationOnItem(componentHolder, filter, (enchantment, enchantmentLevel) -> {
-                var interpreter = effect.interpreter();
-                var componentMap = enchantment.value().effects();
-                var values = getEntityEffectLevelBasedValues(interpreter, componentMap, componentHolder, effect.entityEffect());
-                if (!values.isEmpty()) {
-                    var optional = interpreter.getModifiers(dataStack, enchantment, values, enchantmentLevel);
-                    if (optional.isPresent()) {
-                        DisplayedEnchantmentValues result = optional.get();
-                        interpretation.fuse(result);
+            EnchantmentDataHelper.runIterationOnItem(item, filter, (enchantment, enchantmentLevel) -> {
+                var context = FakeLootContext.cookUpFakeAsFuckLootContext(lookup, item, enchantmentLevel);
+                context.ifPresent(fakeLootContext -> {
+                    var interpreter = effect.interpreter();
+                    var componentMap = enchantment.value().effects();
+                    var values = getEntityEffectLevelBasedValues(interpreter, fakeLootContext, componentMap, item, effect.entityEffect());
+                    if (!values.isEmpty()) {
+                        var optional = interpreter.getModifiers(dataStack, enchantment, values, enchantmentLevel);
+                        if (optional.isPresent()) {
+                            DisplayedEnchantmentValues result = optional.get();
+                            interpretation.fuse(result);
+                        }
                     }
-                }
+                });
             });
         } catch (Exception ignored) {
         }
         return interpretation;
     }
 
-    public static List<LevelBasedValue> getEntityEffectLevelBasedValues(EnchantmentEffectComponentValueProcessor processor, DataComponentMap map, ItemStack stack, MapCodec<? extends EnchantmentEntityEffect> effectType) {
-        List<EnchantmentEntityEffect> effects = getEntityEffects(map, effectType);
+    public static List<LevelBasedValue> getEntityEffectLevelBasedValues(EnchantmentEffectComponentValueProcessor processor, FakeLootContext context, DataComponentMap map, ItemStack stack, MapCodec<? extends EnchantmentEntityEffect> effectType) {
+        List<EnchantmentEntityEffect> effects = getEntityEffects(context, map, effectType);
         if (effects.isEmpty()) {
             return Collections.emptyList();
         }
@@ -70,6 +72,9 @@ public class EnchantmentEntityEffectHelper {
             }
         }
         if (effects.size() > 1) {
+            //TODO: This should cycle through the many effects found and display just one at a given time.
+            // Example use case: Wind Up has a stronger duration when used on a tool. Axes are both a tool and a melee weapon and as such wind-up is multi purpose there
+            // We arrive at a situation where we have 2 separate effects and so we will sort through them
             EnchMod.LOGGER.warn("Cannot isolate an enchantment effect instance.");
             return Collections.emptyList();
         }
@@ -77,8 +82,8 @@ public class EnchantmentEntityEffectHelper {
         return findEntityEffectValues(effect);
     }
 
-    public static List<EnchantmentEntityEffect> getEntityEffects(DataComponentMap map, MapCodec<? extends EnchantmentEntityEffect> codec) {
-        return EnchantmentDataHelper.getMatchingEffects(null, map, EnchantmentEntityEffect.class, Either.right(e -> e.codec().equals(codec)));
+    public static List<EnchantmentEntityEffect> getEntityEffects(FakeLootContext context, DataComponentMap map, MapCodec<? extends EnchantmentEntityEffect> codec) {
+        return EnchantmentDataHelper.getMatchingEffects(context, map, EnchantmentEntityEffect.class, Either.right(e -> e.codec().equals(codec)));
     }
 
     /**

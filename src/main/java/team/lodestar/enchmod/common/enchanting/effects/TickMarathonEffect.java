@@ -63,7 +63,7 @@ public record TickMarathonEffect(LevelBasedValue warmUpDuration, LevelBasedValue
     public boolean puntTargets(ServerLevel level, LivingEntity sprinter, int enchantmentLevel) {
         float puntDamage = puntDamage().calculate(enchantmentLevel);
         float puntForce = puntForce().calculate(enchantmentLevel);
-        var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.COUNTER_ATTACK, sprinter);
+        var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.MARATHON_PUNT, sprinter);
 
         var area = sprinter.getBoundingBox()
                 .inflate(1.25f, 0.5f, 1.25f)

@@ -57,7 +57,7 @@ public record TriggerShieldBashEffect(LevelBasedValue damage, LevelBasedValue fo
 
         float force = force().calculate(enchantmentLevel);
         float damage = damage().calculate(enchantmentLevel);
-        var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.COUNTER_ATTACK, shieldUser);
+        var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.SHIELD_BASH, shieldUser);
 
         var area = shieldUser.getBoundingBox()
                 .inflate(1.5f, 1f, 1.5f)
