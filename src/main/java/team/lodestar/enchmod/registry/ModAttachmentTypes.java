@@ -49,4 +49,9 @@ public class ModAttachmentTypes {
             "somersault_data", () -> AttachmentType.builder(SomersaultData::new)
                     .serialize(SomersaultData.CODEC)
                     .sync(new SomersaultDataSyncHandler()).build());
+
+    public static final Supplier<AttachmentType<VectorBindingData>> VECTOR_BINDING_DATA = ATTACHMENT_TYPES.register(
+            "vector_binding_data", () -> AttachmentType.builder(VectorBindingData::new)
+                    .serialize(VectorBindingData.CODEC)
+                    .sync(VectorBindingData.STREAM_CODEC).build());
 }
