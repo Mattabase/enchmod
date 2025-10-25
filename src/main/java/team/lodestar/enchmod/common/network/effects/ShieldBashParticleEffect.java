@@ -42,6 +42,7 @@ public class ShieldBashParticleEffect extends WeaponParticleEffectType<WeaponPar
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setColorData(colorData.getColor())
                 .enableForcedSpawn()
+                .setMotion(velocity)
                 .setLifetime(5)
                 .enableNoClip()
                 .spawn(level, pos);
