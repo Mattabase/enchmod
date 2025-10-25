@@ -15,7 +15,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.neoforged.neoforge.common.extensions.IAttributeExtension;
-import team.lodestar.enchmod.core.handlers.vanilla.SweepAttackHandler;
+import team.lodestar.enchmod.core.handlers.attribute.SweepAttackHandler;
+import team.lodestar.enchmod.registry.ModAttributeTypes;
+import team.lodestar.enchmod.registry.ModTags;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -25,7 +27,12 @@ public class EnchantmentAttributeTweaks {
     public static final ResourceLocation BASE_MINING_EFFICIENCY = ResourceLocation.withDefaultNamespace("base_mining_efficiency");
 
     public static Multimap<Holder<Attribute>, AttributeModifier> getModifiersForTooltip(Multimap<Holder<Attribute>, AttributeModifier> original, ItemStack stack, EquipmentSlotGroup slot) {
-        if (slot.equals(EquipmentSlotGroup.MAINHAND)) {
+        var group = EquipmentSlotGroup.MAINHAND;
+        if (stack.is(ModTags.ItemTags.RANGED_ENCHANTABLE)) {
+            group = EquipmentSlotGroup.HAND;
+        }
+
+        if (slot.equals(group)) {
             return getAccurateItemModifiers(original, stack);
         }
         return original;
@@ -50,6 +57,15 @@ public class EnchantmentAttributeTweaks {
             map.removeAll(Attributes.SWEEPING_DAMAGE_RATIO);
             for (AttributeModifier attributeModifier : needsRecalculation) {
                 map.put(Attributes.SWEEPING_DAMAGE_RATIO, modifyAttribute(modifiers, attributeModifier, Attributes.ATTACK_DAMAGE));
+            }
+        }
+
+        if (map.containsKey(ModAttributeTypes.ARROW_DAMAGE)) {
+            var modifiers = EnchantmentAttributeHelper.asAttributeModifiers(map);
+            Collection<AttributeModifier> needsRecalculation = new ArrayList<>(map.get(ModAttributeTypes.ARROW_DAMAGE));
+            map.removeAll(ModAttributeTypes.ARROW_DAMAGE);
+            for (AttributeModifier attributeModifier : needsRecalculation) {
+                map.put(ModAttributeTypes.ARROW_DAMAGE, modifyAttribute(modifiers, attributeModifier, ModAttributeTypes.ARROW_VELOCITY));
             }
         }
         return map;

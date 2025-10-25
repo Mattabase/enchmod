@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
-import team.lodestar.enchmod.core.handlers.vanilla.SweepAttackHandler;
+import team.lodestar.enchmod.core.handlers.attribute.SweepAttackHandler;
 
 import java.util.Optional;
 

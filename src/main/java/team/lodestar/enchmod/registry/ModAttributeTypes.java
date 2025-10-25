@@ -7,8 +7,8 @@ import net.neoforged.fml.common.*;
 import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.registries.*;
 import team.lodestar.enchmod.*;
-import team.lodestar.enchmod.core.handlers.vanilla.DrawSpeedHandler;
-import team.lodestar.enchmod.core.handlers.vanilla.SweepAttackHandler;
+import team.lodestar.enchmod.core.handlers.attribute.ArrowStuffHandler;
+import team.lodestar.enchmod.core.handlers.attribute.SweepAttackHandler;
 import team.lodestar.lodestone.systems.attribute.*;
 
 import static team.lodestar.lodestone.registry.common.LodestoneAttributes.*;
@@ -19,17 +19,25 @@ public class ModAttributeTypes {
 
     public static final DeferredHolder<Attribute, Attribute> JUMPING_EXHAUSTION = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("jumping_exhaustion"), 1.0D, 0.0D, 2048.0D)
-                    .forcePercentageDisplay().setSyncable(true));
+                    .forcePercentageDisplay().setSentiment(Attribute.Sentiment.NEGATIVE).setSyncable(true));
     public static final DeferredHolder<Attribute, Attribute> SWIMMING_EXHAUSTION = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("swimming_exhaustion"), 1.0D, 0.0D, 2048.0D)
-                    .forcePercentageDisplay().setSyncable(true));
+                    .forcePercentageDisplay().setSentiment(Attribute.Sentiment.NEGATIVE).setSyncable(true));
     public static final DeferredHolder<Attribute, Attribute> SPRINTING_EXHAUSTION = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("sprinting_exhaustion"), 1.0D, 0.0D, 2048.0D)
-                    .forcePercentageDisplay().setSyncable(true));
+                    .forcePercentageDisplay().setSentiment(Attribute.Sentiment.NEGATIVE).setSyncable(true));
+
+    public static final DeferredHolder<Attribute, Attribute> ARROW_DAMAGE = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("arrow_damage"), 0.0D, 0.0D, 2048.0D)
+                    .setAsBaseAttribute(ArrowStuffHandler.BASE_ARROW_DAMAGE).setSyncable(true));
+
+    public static final DeferredHolder<Attribute, Attribute> ARROW_VELOCITY = registerAttribute(ATTRIBUTES,
+            LodestoneRangedAttribute.create(EnchMod.path("arrow_velocity"), 0.0D, 0.0D, 2048.0D)
+                    .setAsBaseAttribute(ArrowStuffHandler.BASE_ARROW_VELOCITY).setSyncable(true));
 
     public static final DeferredHolder<Attribute, Attribute> DRAW_SPEED = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("draw_speed"), 0.0D, 0.0D, 2048.0D)
-                    .setAsBaseAttribute(DrawSpeedHandler.BASE_DRAW_SPEED).forcePercentageDisplay().setSyncable(true));
+                    .setAsBaseAttribute(ArrowStuffHandler.BASE_DRAW_SPEED).setSyncable(true));
 
     public static final DeferredHolder<Attribute, Attribute> SWEEPING_DAMAGE_RADIUS = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("sweeping_damage_radius"), 0.0D, 0.0D, 2048.0D)

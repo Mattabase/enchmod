@@ -1,13 +1,11 @@
 package team.lodestar.enchmod.mixin;
 
-import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SwordItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import team.lodestar.enchmod.core.handlers.vanilla.DrawSpeedHandler;
-import team.lodestar.enchmod.core.handlers.vanilla.SweepAttackHandler;
+import team.lodestar.enchmod.core.handlers.attribute.SweepAttackHandler;
 
 @Mixin(SwordItem.class)
 public class SwordItemMixin {

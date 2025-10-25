@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.core.handlers.vanilla;
+package team.lodestar.enchmod.core.handlers.attribute;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;

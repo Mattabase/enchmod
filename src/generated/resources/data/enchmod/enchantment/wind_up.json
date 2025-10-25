@@ -39,7 +39,7 @@
         "requirements": {
           "condition": "minecraft:match_tool",
           "predicate": {
-            "items": "#minecraft:enchantable/weapon"
+            "items": "#minecraft:enchantable/melee"
           }
         }
       }

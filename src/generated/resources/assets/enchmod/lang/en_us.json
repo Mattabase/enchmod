@@ -1,4 +1,6 @@
 {
+  "attribute.name.enchmod.arrow_damage": "Arrow Damage",
+  "attribute.name.enchmod.arrow_velocity": "Arrow Velocity",
   "attribute.name.enchmod.detection_radius": "Detection Radius",
   "attribute.name.enchmod.draw_speed": "Draw Speed",
   "attribute.name.enchmod.eating_speed": "Eating Speed",

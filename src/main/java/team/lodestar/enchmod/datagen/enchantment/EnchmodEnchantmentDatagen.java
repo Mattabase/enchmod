@@ -98,7 +98,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
                     new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP, LevelBasedValue.perLevel(2, 0.5f)),
-                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.WEAPON_ENCHANTABLE))
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.MELEE_ENCHANTABLE))
             );
             //Tools
             b.withEffect(

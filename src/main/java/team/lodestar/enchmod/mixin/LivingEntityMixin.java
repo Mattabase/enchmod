@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
-import team.lodestar.enchmod.core.handlers.vanilla.DrawSpeedHandler;
+import team.lodestar.enchmod.core.handlers.attribute.ArrowStuffHandler;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -30,7 +30,7 @@ public abstract class LivingEntityMixin {
             cancellable = true)
     private void enchmod$applyDrawSpeed(CallbackInfo ci, @Local(argsOnly = true) ItemStack stack) {
         LivingEntity entity = (LivingEntity) (Object) this;
-        if (DrawSpeedHandler.modifyDrawSpeed(entity, stack)) {
+        if (ArrowStuffHandler.modifyDrawSpeed(entity, stack)) {
             ci.cancel();
         }
     }
