@@ -412,7 +412,7 @@ public class EnchmodEnchantmentDatagen {
                         ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.ATTACKER,
-                        new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.5f), LevelBasedValue.perLevel(0.2f, 0.3f))
+                        new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.5f), LevelBasedValue.perLevel(0.2f, 0.3f), LevelBasedValue.perLevel(0.1f, 0.05f))
                 )
         );
         //Forward Strike

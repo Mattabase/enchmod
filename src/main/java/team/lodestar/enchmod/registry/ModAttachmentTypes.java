@@ -5,6 +5,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.*;
+import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandler;
 
 import java.util.function.Supplier;
 
@@ -45,7 +46,7 @@ public class ModAttachmentTypes {
                     .serialize(MarathonData.CODEC).build());
 
     public static final Supplier<AttachmentType<SomersaultData>> SOMERSAULT_DATA = ATTACHMENT_TYPES.register(
-            "somersault_data", () -> AttachmentType.builder(() -> new SomersaultData())
+            "somersault_data", () -> AttachmentType.builder(SomersaultData::new)
                     .serialize(SomersaultData.CODEC)
-                    .sync(SomersaultData.STREAM_CODEC).build());
+                    .sync(new SomersaultDataSyncHandler()).build());
 }

@@ -14,7 +14,7 @@ import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
 public class SomersaultHandler {
 
-    public static void doSomersaultFlip(Entity entity, float launch, float recoil) {
+    public static void doSomersaultFlip(Entity entity, float launch, float recoil, float spinSpeed, ItemStack item) {
         Vec3 velocity = entity.getDeltaMovement();
         float yaw = (float) Math.toRadians(-entity.getYRot());
         double x = velocity.x() - Mth.sin(yaw) * recoil;
@@ -22,17 +22,27 @@ public class SomersaultHandler {
         velocity = new Vec3(x, launch, z);
         entity.setDeltaMovement(velocity);
         entity.hurtMarked = true;
-        entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, new SomersaultData());
+        boolean whirlwind = false;
+        if (ModEnchantmentKeys.hasEnchantment(entity.level(), ModEnchantmentKeys.WHIRLWIND, item))
+            whirlwind = true;
+        entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, new SomersaultData(spinSpeed, whirlwind));
     }
 
     public static void handleSomersault(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof LivingEntity entity)) return;
         if (!entity.hasData(ModAttachmentTypes.SOMERSAULT_DATA)) return;
-        if (entity.onGround() || entity.onClimbable() || entity.isInWater() || entity.isPassenger())  {
-            entity.removeData(ModAttachmentTypes.SOMERSAULT_DATA);
-            return;
+        SomersaultData data = entity.getData(ModAttachmentTypes.SOMERSAULT_DATA);
+        if (entity.onGround() || entity.onClimbable() || entity.isInWater() || entity.isPassenger()) {
+            data.incrementGroundTime();
+            if (data.canBeRemoved()) {
+                entity.removeData(ModAttachmentTypes.SOMERSAULT_DATA);
+                return;
+            }
         }
-        entity.getData(ModAttachmentTypes.SOMERSAULT_DATA).incrementAirtime();
+        if (entity.level().isClientSide) {
+            data.updateAngle(entity.onGround());
+        }
+        entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, data);
     }
 
     public static void enableSomersaultCrit(CriticalHitEvent event) {

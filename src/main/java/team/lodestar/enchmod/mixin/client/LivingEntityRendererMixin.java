@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,9 +24,10 @@ public class LivingEntityRendererMixin<T extends LivingEntity> {
             SomersaultData data = entity.getData(ModAttachmentTypes.SOMERSAULT_DATA);
             float yaw = (float) Math.toRadians(entityYaw);
             Vec3 axis = new Vec3(Mth.cos(-yaw), 0, -Mth.sin(-yaw));
-            float angle = Mth.PI * 0.1f * (data.getAirtime() + partialTicks);
+            Vec2 angles = data.getSpinAngles(partialTicks);
             poseStack.translate(0, entity.getBbHeight() * 0.5f, 0);
-            poseStack.mulPose(new Quaternionf().rotateAxis(angle, axis.toVector3f()));
+            poseStack.mulPose(new Quaternionf().rotateAxis(angles.x, axis.toVector3f()));
+            poseStack.mulPose(new Quaternionf().rotateY(angles.y));
             poseStack.translate(0, -entity.getBbHeight() * 0.5f, 0);
         }
     }
