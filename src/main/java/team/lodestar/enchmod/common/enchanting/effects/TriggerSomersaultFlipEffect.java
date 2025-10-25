@@ -10,16 +10,17 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.SomersaultHandler;
 
-public record TriggerSomersaultFlipEffect(LevelBasedValue launch, LevelBasedValue recoil) implements EnchantmentEntityEffect {
+public record TriggerSomersaultFlipEffect(LevelBasedValue launch, LevelBasedValue recoil, LevelBasedValue spinSpeed) implements EnchantmentEntityEffect {
 
     public static final MapCodec<TriggerSomersaultFlipEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             LevelBasedValue.CODEC.fieldOf("launch").forGetter(TriggerSomersaultFlipEffect::launch),
-            LevelBasedValue.CODEC.fieldOf("recoil").forGetter(TriggerSomersaultFlipEffect::recoil)
+            LevelBasedValue.CODEC.fieldOf("launch").forGetter(TriggerSomersaultFlipEffect::launch),
+            LevelBasedValue.CODEC.fieldOf("spinSpeed").forGetter(TriggerSomersaultFlipEffect::spinSpeed)
     ).apply(obj, TriggerSomersaultFlipEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        SomersaultHandler.doSomersaultFlip(entity, launch.calculate(enchantmentLevel), recoil.calculate(enchantmentLevel));
+        SomersaultHandler.doSomersaultFlip(entity, launch.calculate(enchantmentLevel), recoil.calculate(enchantmentLevel), spinSpeed.calculate(enchantmentLevel), item.itemStack());
     }
 
     @Override

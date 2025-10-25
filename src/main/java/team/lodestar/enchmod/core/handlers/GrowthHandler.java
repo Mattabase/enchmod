@@ -11,6 +11,7 @@ import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
 import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 
 import java.awt.*;
 
@@ -39,8 +40,8 @@ public class GrowthHandler {
             double threshold = (counter + 0.75f) * growthInterval;
             if (data.growthDistance > threshold) {
                 float pitch = 1 + counter / (float) growthLimit;
-                level.playSound(null, arrow, SoundEvents.ENDER_EYE_DEATH, arrow.getSoundSource(),
-                        2.0f, pitch);
+                level.playSound(null, arrow, ModSoundEvents.GROWTH.get(), arrow.getSoundSource(),
+                        3.0f, pitch);
                 Color color = InfinityHandler.isInfinityArrow(arrow) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
                 ModParticleEffectTypes.GROWTH.createEffect(arrow.position())
                         .customData(new GrowthParticleEffect.GrowthParticleEffectData(arrow.getDeltaMovement().normalize()))

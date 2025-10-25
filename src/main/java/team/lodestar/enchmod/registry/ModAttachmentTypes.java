@@ -5,6 +5,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.*;
+import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandler;
 
 import java.util.function.Supplier;
 
@@ -29,7 +30,7 @@ public class ModAttachmentTypes {
                     .sync(StunEffectData.STREAM_CODEC).build());
 
     public static final Supplier<AttachmentType<WhirlwindData>> WHIRLWIND_DATA = ATTACHMENT_TYPES.register(
-            "whirlwind_data", () -> AttachmentType.builder(WhirlwindData::new)
+            "whirlwind_data", () -> AttachmentType.builder(() -> new WhirlwindData())
                     .serialize(WhirlwindData.CODEC).build());
 
     public static final Supplier<AttachmentType<SuplexData>> SUPLEX_DATA = ATTACHMENT_TYPES.register(
@@ -45,12 +46,7 @@ public class ModAttachmentTypes {
                     .serialize(MarathonData.CODEC).build());
 
     public static final Supplier<AttachmentType<SomersaultData>> SOMERSAULT_DATA = ATTACHMENT_TYPES.register(
-            "somersault_data", () -> AttachmentType.builder(() -> new SomersaultData())
+            "somersault_data", () -> AttachmentType.builder(SomersaultData::new)
                     .serialize(SomersaultData.CODEC)
-                    .sync(SomersaultData.STREAM_CODEC).build());
-
-    public static final Supplier<AttachmentType<VectorBindingData>> VECTOR_BINDING_DATA = ATTACHMENT_TYPES.register(
-            "vector_binding_data", () -> AttachmentType.builder(() -> new VectorBindingData())
-                    .serialize(VectorBindingData.CODEC)
-                    .sync(VectorBindingData.STREAM_CODEC).build());
+                    .sync(new SomersaultDataSyncHandler()).build());
 }
