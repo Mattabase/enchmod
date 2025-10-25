@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.core.handlers;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -23,8 +24,14 @@ public class SomersaultHandler {
         entity.setDeltaMovement(velocity);
         entity.hurtMarked = true;
         boolean whirlwind = false;
-        if (ModEnchantmentKeys.hasEnchantment(entity.level(), ModEnchantmentKeys.WHIRLWIND, item))
-            whirlwind = true;
+        if (ModEnchantmentKeys.hasEnchantment(entity.level(), ModEnchantmentKeys.WHIRLWIND, item)) {
+            if (entity.hasData(ModAttachmentTypes.WHIRLWIND_DATA)) {
+                var whirlwindData = entity.getData(ModAttachmentTypes.WHIRLWIND_DATA.get());
+                if (whirlwindData.consumeWhirlwindCharges()) {
+                    whirlwind = true;
+                }
+            }
+        }
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, new SomersaultData(spinSpeed, whirlwind));
     }
 
@@ -32,15 +39,19 @@ public class SomersaultHandler {
         if (!(event.getEntity() instanceof LivingEntity entity)) return;
         if (!entity.hasData(ModAttachmentTypes.SOMERSAULT_DATA)) return;
         SomersaultData data = entity.getData(ModAttachmentTypes.SOMERSAULT_DATA);
-        if (entity.onGround() || entity.onClimbable() || entity.isInWater() || entity.isPassenger()) {
-            data.incrementGroundTime();
-            if (data.canBeRemoved()) {
+        if (data.isGrounded() || entity.onGround() || entity.onClimbable() || entity.isInWater() || entity.isPassenger()) {
+            if (data.incrementGroundTime()) {
                 entity.removeData(ModAttachmentTypes.SOMERSAULT_DATA);
                 return;
             }
         }
         if (entity.level().isClientSide) {
             data.updateAngle(entity.onGround());
+        }
+        else if (entity.level() instanceof ServerLevel serverLevel) {
+            if (data.whirlwindActive() && data.incrementWhirlwindTime() && !data.isGrounded()) {
+                WhirlwindHandler.triggerWhirlwind(serverLevel, entity.getMainHandItem(), entity, 2.0f, 1.0f);
+            }
         }
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, data);
     }
