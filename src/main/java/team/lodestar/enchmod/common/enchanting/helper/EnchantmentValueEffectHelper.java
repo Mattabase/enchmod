@@ -24,17 +24,17 @@ import java.util.List;
 public class EnchantmentValueEffectHelper {
     private static final RandomSource FAKE_ASS_RANDOM_SOURCE = RandomSource.create();
 
-    public static float findComponentValue(EnchantmentModifierDataStack.Args dataStack, HolderGetter.Provider lookup, ItemStack item, DataComponentType<?> componentType) {
+    public static float getComponentValue(EnchantmentModifierDataStack.Args dataStack, HolderGetter.Provider lookup, ItemStack item, DataComponentType<?> componentType) {
         Holder<Enchantment> filter = dataStack.getFilter();
         float baseValue = dataStack.getBaseValueOrDefault(componentType);
-        return EnchantmentValueEffectHelper.findComponentValue(lookup, item, dataStack.getEnchantedStack(), filter, componentType, baseValue);
+        return EnchantmentValueEffectHelper.getComponentValue(lookup, item, dataStack.getEnchantedStack(), filter, componentType, baseValue);
     }
 
-    public static float findComponentValue(HolderGetter.Provider lookup, ItemStack item, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
-        return findComponentValue(lookup, item, item, filter, componentType, baseValue);
+    public static float getComponentValue(HolderGetter.Provider lookup, ItemStack item, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
+        return getComponentValue(lookup, item, item, filter, componentType, baseValue);
     }
 
-    public static float findComponentValue(HolderGetter.Provider lookup, ItemStack enchantedItem, ItemStack contextBearer, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
+    public static float getComponentValue(HolderGetter.Provider lookup, ItemStack enchantedItem, ItemStack contextBearer, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
         var mutable = new MutableFloat(baseValue);
         try {
             EnchantmentDataHelper.runIterationOnItem(enchantedItem, filter, (enchantment, enchantmentLevel) -> {
@@ -55,7 +55,7 @@ public class EnchantmentValueEffectHelper {
     public static float getAccurateAttackDamage(LivingEntity entity, ItemStack stack) {
         var lookup = entity.level().registryAccess().asGetterLookup();
         float baseValue = (float) entity.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        return findComponentValue(lookup, stack, null, EnchantmentEffectComponents.DAMAGE, baseValue);
+        return getComponentValue(lookup, stack, null, EnchantmentEffectComponents.DAMAGE, baseValue);
     }
 
     public static List<EnchantmentValueEffect> getValueEffects(FakeLootContext context, DataComponentMap map, DataComponentType<?> type) {

@@ -1,35 +1,34 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemCooldowns;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.common.data.attachment.VectorBindingData;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.common.network.effects.vector_binding.VectorBindingDisplayParticleEffect;
 import team.lodestar.enchmod.common.network.effects.vector_binding.VectorBindingRadialParticleEffect;
-import team.lodestar.enchmod.common.network.payloads.crit.CounterCritParticleDataPayload;
 import team.lodestar.enchmod.registry.*;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
 
 import java.awt.*;
-import java.util.Optional;
+
+import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper.fetchEnchantmentEffectValues;
 
 public class VectorBindingHandler {
 
-    public static final Color EMERALD_COLOR = new Color(92, 255, 10);
+    public static final Color EMERALD_COLOR = new Color(92, 242, 10);
 
     public static void triggerRadialPulse(ServerLevel level, LivingEntity shieldUser, float damage, float range, int duration) {
         ModParticleEffectTypes.VECTOR_BINDING_RADIAL.createEffect(shieldUser)
@@ -41,6 +40,38 @@ public class VectorBindingHandler {
         var targets = level.getEntitiesOfClass(LivingEntity.class, area, EnchantmentEffectCommonsHelper.attackPredicate(shieldUser));
         for (LivingEntity target : targets) {
             applyDragonsDream(level, target, damage, duration);
+        }
+    }
+
+    public static void triggerDirectionalPulse(ServerLevel level, LivingEntity shieldUser, ItemStack shield, float dragonsDreamDamage, int dragonsDreamDuration) {
+        var lookup = level.registryAccess().asGetterLookup();
+        float[] values = fetchEnchantmentEffectValues(lookup, shield, ModEnchantmentEffects.TRIGGER_SHIELD_BASH.value(),
+                new float[]{6f, 1f, 4f});
+        //Bash Damage, Bash Force, Bash Cooldown
+        triggerDirectionalPulse(level, shieldUser, values[0], values[1], dragonsDreamDamage, dragonsDreamDuration);
+
+        if (shieldUser instanceof Player player) {
+            ItemCooldowns cooldowns = player.getCooldowns();
+            Item shieldItem = shield.getItem();
+            if (cooldowns.isOnCooldown(shieldItem)) {
+                int duration = Mth.floor(values[2] * 20);
+                cooldowns.removeCooldown(shieldItem);
+                cooldowns.addCooldown(shieldItem, duration);
+            }
+        }
+    }
+
+    public static void triggerDirectionalPulse(ServerLevel level, LivingEntity shieldUser,
+                                               float bashDamage, float bashForce, float dragonsDreamDamage, int dragonsDreamDuration) {
+        ModParticleEffectTypes.SHIELD_BASH.createEffect()
+                .color(EMERALD_COLOR)
+                .forwardOffset(1.4f)
+                .upwardOffset(-0.2f)
+                .originatesFrom(shieldUser)
+                .spawn(level);
+        var targets = ShieldBashHandler.triggerShieldBash(level, shieldUser, bashDamage, bashForce, false);
+        for (LivingEntity target : targets) {
+            applyDragonsDream(level, target, dragonsDreamDamage, dragonsDreamDuration);
         }
     }
 
@@ -67,7 +98,7 @@ public class VectorBindingHandler {
         if (!(source.getEntity() instanceof LivingEntity attacker)) {
             return;
         }
-        if (!source.is(DamageTypeTags.IS_PLAYER_ATTACK)) {
+        if (!source.is(ModTags.DamageTypeTags.TRIGGERS_VECTOR_READING)) {
             return;
         }
         if (!target.hasData(ModAttachmentTypes.VECTOR_BINDING_DATA)) {

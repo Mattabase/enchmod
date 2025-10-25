@@ -1,7 +1,7 @@
 {
   "values": [
     "#minecraft:enchantable/melee",
-    "#minecraft:enchantable/mining",
-    "#minecraft:enchantable/crossbow"
+    "#minecraft:enchantable/ranged",
+    "#minecraft:enchantable/mining"
   ]
 }

@@ -14,13 +14,16 @@ public record TriggerSomersaultFlipEffect(LevelBasedValue launch, LevelBasedValu
 
     public static final MapCodec<TriggerSomersaultFlipEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             LevelBasedValue.CODEC.fieldOf("launch").forGetter(TriggerSomersaultFlipEffect::launch),
-            LevelBasedValue.CODEC.fieldOf("launch").forGetter(TriggerSomersaultFlipEffect::launch),
+            LevelBasedValue.CODEC.fieldOf("recoil").forGetter(TriggerSomersaultFlipEffect::recoil),
             LevelBasedValue.CODEC.fieldOf("spinSpeed").forGetter(TriggerSomersaultFlipEffect::spinSpeed)
     ).apply(obj, TriggerSomersaultFlipEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        SomersaultHandler.doSomersaultFlip(entity, launch.calculate(enchantmentLevel), recoil.calculate(enchantmentLevel), spinSpeed.calculate(enchantmentLevel), item.itemStack());
+        float launch = launch().calculate(enchantmentLevel);
+        float recoil = recoil().calculate(enchantmentLevel);
+        float spinSpeed = spinSpeed().calculate(enchantmentLevel);
+        SomersaultHandler.doSomersaultFlip(entity, launch, recoil, spinSpeed, item.itemStack());
     }
 
     @Override

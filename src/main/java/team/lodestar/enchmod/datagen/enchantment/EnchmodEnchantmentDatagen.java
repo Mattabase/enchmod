@@ -33,7 +33,7 @@ import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCount
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorBindingEffect;
+import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
@@ -97,22 +97,19 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP,
-                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 0.5f)),
+                    new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP, LevelBasedValue.perLevel(2, 0.5f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.WEAPON_ENCHANTABLE))
             );
             //Tools
             b.withEffect(
                     ModEnchantmentComponents.ON_BLOCK_BROKEN.get(),
-                    new TriggerWindUpEffect(ModMobEffectTypes.TOOL_WIND_UP,
-                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 1.5f)),
+                    new TriggerWindUpEffect(ModMobEffectTypes.TOOL_WIND_UP, LevelBasedValue.perLevel(2, 1.5f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.MINING_ENCHANTABLE))
             );
             //Ranged Weapons
             b.withEffect(
                     ModEnchantmentComponents.ON_SHOOT.get(),
-                    new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP,
-                            LevelBasedValue.constant(1), LevelBasedValue.perLevel(2, 0.5f)),
+                    new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP, LevelBasedValue.perLevel(2, 0.5f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE))
             );
         });
@@ -269,11 +266,11 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(4f, -0.5f))
             );
         });
-        //Vector Binding
-        register(context, ModEnchantmentKeys.VECTOR_BINDING, 2, EquipmentSlotGroup.OFFHAND, b -> {
+        //Vector Reading
+        register(context, ModEnchantmentKeys.VECTOR_READING, 2, EquipmentSlotGroup.OFFHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
-                    new TriggerVectorBindingEffect(LevelBasedValue.perLevel(4f, 2f),
+                    new TriggerVectorReadingEffect(LevelBasedValue.perLevel(4f, 2f),
                             LevelBasedValue.perLevel(3f, 1f),
                             LevelBasedValue.perLevel(12f, 4f),
                             LevelBasedValue.constant(10f))
@@ -413,7 +410,7 @@ public class EnchmodEnchantmentDatagen {
                         ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.ATTACKER,
-                        new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.5f), LevelBasedValue.perLevel(0.2f, 0.3f), LevelBasedValue.perLevel(0.1f, 0.05f))
+                        new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.5f), LevelBasedValue.perLevel(0.2f, 0.1f), LevelBasedValue.perLevel(0.1f, 0.05f))
                 )
         );
         //Forward Strike
@@ -546,7 +543,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_RANGED_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new DealEffectBasedDamageEffect(ModMobEffectTypes.BULLSEYE, ModDamageTypeKeys.BULLSEYE, LevelBasedValue.constant(2f))
+                    new DealEffectBasedDamageEffect(ModMobEffectTypes.BULLSEYE, ModDamageTypeKeys.BULLSEYE, LevelBasedValue.constant(1f))
             );
         });
         //Heavy Shot

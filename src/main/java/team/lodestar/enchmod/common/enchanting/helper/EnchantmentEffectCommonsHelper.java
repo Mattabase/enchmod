@@ -7,6 +7,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Predicate;
 
@@ -23,23 +24,23 @@ public class EnchantmentEffectCommonsHelper {
         return true;
     }
 
-    public static boolean triggerShieldAbility(LivingEntity shieldUser, int duration) {
-        return disableShield(shieldUser, duration, true);
+    public static boolean triggerShieldAbility(LivingEntity shieldUser, ItemStack stack, int duration) {
+        return disableShield(shieldUser, stack, duration, true);
     }
 
-    public static boolean disableShield(LivingEntity shieldUser, int duration, boolean swing) {
-        InteractionHand shieldHand = shieldUser.getUsedItemHand();
+    public static boolean disableShield(LivingEntity shieldUser, ItemStack stack, int duration, boolean swing) {
         if (shieldUser instanceof Player player) {
-            Item shieldItem = player.getItemInHand(shieldHand).getItem();
+            Item shieldItem = stack.getItem();
             boolean wasOnCooldown = player.getCooldowns().isOnCooldown(shieldItem);
             player.stopUsingItem();
-            if (!player.isCreative()) {
+            if (!player.isCreative() && !wasOnCooldown) {
                 player.getCooldowns().addCooldown(shieldItem, duration);
             }
-            return wasOnCooldown;
+            return !wasOnCooldown;
         }
         if (swing) {
-            shieldUser.swing(shieldHand, true);
+            var hand = shieldUser.getMainHandItem().equals(stack) ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+            shieldUser.swing(hand, true);
         }
         return true;
     }

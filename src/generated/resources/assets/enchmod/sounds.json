@@ -163,6 +163,14 @@
     ],
     "subtitle": "enchmod.subtitle.skull_breaker"
   },
+  "tool_winds_up": {
+    "sounds": [
+      "enchmod:enchant/wind_up/charge1",
+      "enchmod:enchant/wind_up/charge2",
+      "enchmod:enchant/wind_up/charge3"
+    ],
+    "subtitle": "enchmod.subtitle.tool_winds_up"
+  },
   "vector_binding_envelops": {
     "sounds": [
       "enchmod:enchant/vector_binding/scan1",

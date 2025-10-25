@@ -25,20 +25,34 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public class EnchantmentDataHelper {
 
     /**
      * A modified version of {@link EnchantmentHelper#runIterationOnItem(ItemStack, EquipmentSlot, LivingEntity, EnchantmentHelper.EnchantmentInSlotVisitor)}
      * @param stack The enchanted stack to run enchantment logic on
-     * @param filter The enchantment to search for
+     * @param filter The enchantment to limit the search to
      * @param visitor The enchantment consumer to run
      */
+    public static void runIterationOnItem(ItemStack stack, @Nullable Holder<Enchantment> filter, EnchantmentHelper.EnchantmentVisitor visitor) {
+        runIterationOnItem(stack, filter, visitor, () -> false);
+    }
+
+    /**
+     * A modified version of {@link EnchantmentHelper#runIterationOnItem(ItemStack, EquipmentSlot, LivingEntity, EnchantmentHelper.EnchantmentInSlotVisitor)}
+     * @param stack The enchanted stack to run enchantment logic on
+     * @param filter The enchantment to limit the search to
+     * @param visitor The enchantment consumer to run
+     * @param breakCondition A condition which determines if we should keep iterating
+     */
     @SuppressWarnings("DataFlowIssue")
-    public static void runIterationOnItem(ItemStack stack, Holder<Enchantment> filter, EnchantmentHelper.EnchantmentVisitor visitor) {
+    public static void runIterationOnItem(ItemStack stack, @Nullable Holder<Enchantment> filter, EnchantmentHelper.EnchantmentVisitor visitor, BooleanSupplier breakCondition) {
         ItemEnchantments itemenchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
 
+        // We aren't NeoForge, but I want to keep this comment here
         // Neo: Respect gameplay-only enchantments when doing iterations
         var lookup = net.neoforged.neoforge.common.CommonHooks.resolveLookup(net.minecraft.core.registries.Registries.ENCHANTMENT);
         if (lookup != null) {
@@ -49,6 +63,9 @@ public class EnchantmentDataHelper {
             Holder<Enchantment> enchantment = entry.getKey();
             if (filter == null || filter.is(enchantment.getKey())) {
                 visitor.accept(enchantment, entry.getIntValue());
+                if (breakCondition.getAsBoolean()) {
+                    return;
+                }
             }
         }
     }
@@ -163,6 +180,13 @@ public class EnchantmentDataHelper {
         return matches(condition, tool);
     }
 
+    /**
+     * Checks if an enchantment's item condition matches the given item.
+     * Only considers conditions that are directly related to the item itself, rather than damage type or target.
+     * @param condition The condition to check.
+     * @param tool The item to check against.
+     * @return If the item passed any MatchTool conditions present
+     */
     public static boolean matches(LootItemCondition condition, ItemStack tool) {
         if (condition instanceof InvertedLootItemCondition(LootItemCondition term)) {
             return !matches(term, tool);

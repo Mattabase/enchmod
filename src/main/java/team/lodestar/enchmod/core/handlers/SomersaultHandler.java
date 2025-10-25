@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.core.handlers;
 
+import net.minecraft.core.HolderGetter;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
@@ -9,10 +10,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import team.lodestar.enchmod.client.FakeLootContext;
 import team.lodestar.enchmod.common.data.attachment.SomersaultData;
+import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+
+import java.util.List;
+
+import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper.fetchEnchantmentEffectValues;
 
 public class SomersaultHandler {
 
@@ -51,7 +60,12 @@ public class SomersaultHandler {
         }
         else if (entity.level() instanceof ServerLevel serverLevel) {
             if (data.whirlwindActive() && data.incrementWhirlwindTime() && !data.isGrounded()) {
-                WhirlwindHandler.triggerWhirlwind(serverLevel, entity.getMainHandItem(), entity, 2.0f, 1.0f);
+                var weapon = entity.getMainHandItem();
+                var lookup = serverLevel.registryAccess().asGetterLookup();
+                float[] values = fetchEnchantmentEffectValues(lookup, weapon, ModEnchantmentEffects.TRIGGER_WHIRLWIND.value(),
+                        new float[]{2f, 1f});
+                //Radius, Power
+                WhirlwindHandler.triggerWhirlwind(serverLevel, weapon, entity, values[0], values[1] * 0.5f, true);
             }
         }
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, data);

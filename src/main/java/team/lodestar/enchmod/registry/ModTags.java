@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.registry;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -10,10 +9,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
@@ -87,6 +84,7 @@ public class ModTags {
 
         public static final TagKey<DamageType> IS_CONTACT_DAMAGE = tag("is_contact_damage");
         public static final TagKey<DamageType> TRIGGERS_FIRE_ASPECT = tag("triggers_fire_aspect");
+        public static final TagKey<DamageType> TRIGGERS_VECTOR_READING = tag("triggers_vector_reading");
 
         public static TagKey<DamageType> tag(String path) {
             return ModTags.tag(Registries.DAMAGE_TYPE, path);

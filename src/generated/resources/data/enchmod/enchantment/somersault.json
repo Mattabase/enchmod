@@ -14,6 +14,11 @@
             "base": 0.7,
             "per_level_above_first": 0.5
           },
+          "recoil": {
+            "type": "minecraft:linear",
+            "base": 0.2,
+            "per_level_above_first": 0.1
+          },
           "spinSpeed": {
             "type": "minecraft:linear",
             "base": 0.1,

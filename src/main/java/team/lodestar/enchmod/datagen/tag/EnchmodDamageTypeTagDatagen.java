@@ -35,5 +35,11 @@ public class EnchmodDamageTypeTagDatagen extends DamageTypeTagsProvider {
                 .add(ModDamageTypeKeys.WHIRLWIND)
                 .add(DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
 
+        tag(ModTags.DamageTypeTags.TRIGGERS_VECTOR_READING)
+                .addTag(DamageTypeTags.IS_PLAYER_ATTACK)
+                .addTag(DamageTypeTags.IS_PROJECTILE)
+                .add(ModDamageTypeKeys.WHIRLWIND, ModDamageTypeKeys.SHIELD_BASH, ModDamageTypeKeys.MARATHON_PUNT)
+                .add(DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
+
     }
 }

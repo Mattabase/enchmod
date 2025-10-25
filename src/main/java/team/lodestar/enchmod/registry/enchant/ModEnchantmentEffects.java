@@ -14,7 +14,7 @@ import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCount
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorBindingEffect;
+import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 
@@ -60,7 +60,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHOCKWAVE = registerEntityEffect("trigger_shockwave", TriggerShockwaveEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_EATER = registerEntityEffect("trigger_soul_eater", TriggerSoulEaterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHIELD_BASH = registerEntityEffect("trigger_shield_bash", TriggerShieldBashEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_VECTOR_BINDING = registerEntityEffect("trigger_vector_binding", TriggerVectorBindingEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_VECTOR_READING = registerEntityEffect("trigger_vector_reading", TriggerVectorReadingEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOMERSAULT_FLIP = registerEntityEffect("trigger_somersault_flip", TriggerSomersaultFlipEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {

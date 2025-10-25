@@ -28,7 +28,7 @@ public class WhirlwindParticleEffect extends WeaponParticleEffectType<WhirlwindP
                 Vec3.CODEC.fieldOf("direction").forGetter(WeaponParticleEffectData::getDirection),
                 Codec.BOOL.fieldOf("mirror").forGetter(WeaponParticleEffectData::isMirrored),
                 Codec.FLOAT.fieldOf("slashRotation").forGetter(WeaponParticleEffectData::getSlashRotation),
-                Codec.FLOAT.fieldOf("radius").forGetter(data -> data.power),
+                Codec.FLOAT.fieldOf("radius").forGetter(data -> data.radius),
                 Codec.INT.fieldOf("entity").forGetter(data -> data.entity)
         ).apply(instance, WhirlwindParticleEffectData::new));
 
@@ -36,26 +36,26 @@ public class WhirlwindParticleEffect extends WeaponParticleEffectType<WhirlwindP
 
         public static final WhirlwindParticleEffectData DEFAULT = new WhirlwindParticleEffectData(Vec3.ZERO, false, 0, 0, -1);
 
-        public final float power;
+        public final float radius;
         public final int entity;
 
-        public WhirlwindParticleEffectData(Vec3 direction, boolean isMirrored, float slashRotation, float power, int entity) {
+        public WhirlwindParticleEffectData(Vec3 direction, boolean isMirrored, float slashRotation, float radius, int entity) {
             super(direction, isMirrored, slashRotation);
-            this.power = power;
+            this.radius = radius;
             this.entity = entity;
         }
 
-        public WhirlwindParticleEffectData withPower(float power) {
-            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), power, entity);
+        public WhirlwindParticleEffectData withRadius(float radius) {
+            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), radius, entity);
         }
 
         public WhirlwindParticleEffectData withEntity(int entity) {
-            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), power, entity);
+            return new WhirlwindParticleEffectData(getDirection(), isMirrored(), getSlashRotation(), radius, entity);
         }
 
         @Override
         public WeaponParticleEffectData modify(Vec3 direction, boolean isMirrored, float slashRotation) {
-            return new WhirlwindParticleEffectData(direction, isMirrored, slashRotation, power, entity);
+            return new WhirlwindParticleEffectData(direction, isMirrored, slashRotation, radius, entity);
         }
     }
 
@@ -83,7 +83,7 @@ public class WhirlwindParticleEffect extends WeaponParticleEffectType<WhirlwindP
         var position = positionData.getAsVector();
         var slash = WeaponParticleEffects.spawnSlashParticle(level, position, ModParticleTypes.WHIRLWIND, colorData);
         slash.getBuilder()
-                .setScaleData(GenericParticleData.create(1.5f + ((extraData.power - 1f) * 0.35f)).build())
+                .setScaleData(GenericParticleData.create(1.2f * extraData.radius))
                 .setSpinData(SpinParticleData.create(0).setSpinOffset(flip ? 3.14f : 0))
                 .setBehavior(DirectionalParticleBehavior.directional(particleDirection))
                 .setLifetime(8);

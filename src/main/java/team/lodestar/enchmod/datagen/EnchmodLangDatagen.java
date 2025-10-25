@@ -196,11 +196,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:bash_damage", "Bash Damage");
         addModifierKey("enchmod:bash_force", "Bash Force");
         addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
-        //Vector Binding
-        addModifierKey("enchmod:vector_binding_damage", "Binding Damage");
-        addModifierKey("enchmod:vector_binding_range", "Binding Range");
-        addModifierKey("enchmod:vector_binding_duration", "Binding Duration");
-        addModifierKey("enchmod:vector_binding_cooldown", "Binding Cooldown");
+        //Feng Shui
+        addModifierKey("enchmod:vector_reading_damage", "Effect Damage");
+        addModifierKey("enchmod:vector_reading_range", "Effect Range");
+        addModifierKey("enchmod:vector_reading_duration", "Effect Duration");
+        addModifierKey("enchmod:vector_reading_cooldown", "Effect Cooldown");
         //Somersault
         addModifierKey("enchmod:somersault_launch", "Somersault Launch");
         addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");

@@ -1,13 +1,13 @@
 {
   "anvil_cost": 1,
   "description": {
-    "translate": "enchantment.enchmod.vector_binding"
+    "translate": "enchantment.enchmod.vector_reading"
   },
   "effects": {
     "enchmod:on_shield_attack": [
       {
         "effect": {
-          "type": "enchmod:trigger_vector_binding",
+          "type": "enchmod:trigger_vector_reading",
           "cooldown": 10.0,
           "damage": {
             "type": "minecraft:linear",
@@ -40,6 +40,6 @@
   "slots": [
     "offhand"
   ],
-  "supported_items": "#enchmod:enchantable/vector_binding",
+  "supported_items": "#enchmod:enchantable/vector_reading",
   "weight": 1
 }

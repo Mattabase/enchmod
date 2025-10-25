@@ -23,6 +23,7 @@ public class SomersaultData {
     private boolean whirlwind;
     private int groundTime;
     private int whirlwindTime;
+
     public float spinAngle;
     public float oldSpinAngle;
 
@@ -38,6 +39,7 @@ public class SomersaultData {
         this.whirlwind = whirlwind;
         this.groundTime = groundTime;
         this.whirlwindTime = whirlwindTime;
+
         this.spinAngle = 0;
         this.oldSpinAngle = 0;
     }

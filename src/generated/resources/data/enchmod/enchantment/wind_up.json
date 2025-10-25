@@ -8,12 +8,11 @@
       {
         "effect": {
           "type": "enchmod:trigger_wind_up",
-          "amplifier": {
+          "duration": {
             "type": "minecraft:linear",
             "base": 2.0,
             "per_level_above_first": 1.5
           },
-          "duration": 1.0,
           "wind_up_type": "enchmod:tool_wind_up"
         },
         "requirements": {
@@ -29,12 +28,11 @@
         "affected": "attacker",
         "effect": {
           "type": "enchmod:trigger_wind_up",
-          "amplifier": {
+          "duration": {
             "type": "minecraft:linear",
             "base": 2.0,
             "per_level_above_first": 0.5
           },
-          "duration": 1.0,
           "wind_up_type": "enchmod:weapon_wind_up"
         },
         "enchanted": "attacker",
@@ -50,12 +48,11 @@
       {
         "effect": {
           "type": "enchmod:trigger_wind_up",
-          "amplifier": {
+          "duration": {
             "type": "minecraft:linear",
             "base": 2.0,
             "per_level_above_first": 0.5
           },
-          "duration": 1.0,
           "wind_up_type": "enchmod:ranged_wind_up"
         },
         "requirements": {

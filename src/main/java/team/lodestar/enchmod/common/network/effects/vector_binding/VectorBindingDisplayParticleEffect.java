@@ -99,10 +99,12 @@ public class VectorBindingDisplayParticleEffect extends NetworkedParticleEffectT
                     var renderType = j == 0 ? LodestoneWorldParticleRenderType.ADDITIVE : LodestoneWorldParticleRenderType.TRANSPARENT;
                     float alpha = j == 0 ? 0.2f : 0.8f;
                     int lifetime = j == 0 ? 8 : 14;
+                    Consumer<LodestoneWorldParticle> positionActor = particle -> particle.setParticlePosition(anchor.position().add(pointerOffset));
                     WorldParticleBuilder.create(ModParticleTypes.DRAGONS_DREAM_POINTER)
                             .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.6f, 0.9f)))
                             .addTickActor(particle -> particle.setParticleSpeed(particle.getParticleSpeed().scale(0.95f)))
-                            .addRenderActor(particle -> particle.setParticlePosition(anchor.position().add(pointerOffset)))
+                            .addSpawnActor(positionActor)
+                            .addRenderActor(positionActor)
                             .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointerMotion.normalize()))
                             .setTransparencyData(GenericParticleData.create(alpha, 0f).setEasing(Easing.SINE_IN_OUT).build())
                             .setColorData(colorData.getColor())

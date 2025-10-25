@@ -35,16 +35,17 @@ public class WindUpHandler {
                 return;
             }
             if (isWindUpReady(level, entity, stack)) {
-                SoundHelper.playSound(entity, SoundEvents.BLAZE_SHOOT, 1.0F, 1.0F);
+                float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+                SoundHelper.playSound(entity, ModSoundEvents.WIND_UP_READY.get(), 1.0F, pitch);
                 stack.set(component, data.setCharged());
             }
         }
     }
 
-    public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType, int duration, int amplifier) {
+    public static void tryApplyWindUp(ServerLevel level, Entity entity, ItemStack stack, Holder<MobEffect> effectType, int duration) {
         if (isWindUpReady(level, entity, stack)) {
             if (entity instanceof LivingEntity living) {
-                living.addEffect(new MobEffectInstance(effectType, duration, amplifier, true, true, true));
+                living.addEffect(new MobEffectInstance(effectType, duration, 0, true, true, true));
                 SoundHelper.playSound(entity, SoundEvents.BLAZE_SHOOT, 1.0F, 1.5F);
             }
         }

@@ -11,19 +11,21 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
 import team.lodestar.enchmod.core.handlers.VectorBindingHandler;
 import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
 
-public record TriggerVectorBindingEffect(LevelBasedValue damage, LevelBasedValue range, LevelBasedValue duration, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
+public record TriggerVectorReadingEffect(LevelBasedValue damage, LevelBasedValue range, LevelBasedValue duration, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
 
-    public static final MapCodec<TriggerVectorBindingEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("damage").forGetter(TriggerVectorBindingEffect::damage),
-            LevelBasedValue.CODEC.fieldOf("range").forGetter(TriggerVectorBindingEffect::range),
-            LevelBasedValue.CODEC.fieldOf("duration").forGetter(TriggerVectorBindingEffect::duration),
-            LevelBasedValue.CODEC.fieldOf("cooldown").forGetter(TriggerVectorBindingEffect::cooldown)
-    ).apply(obj, TriggerVectorBindingEffect::new));
+    public static final MapCodec<TriggerVectorReadingEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("damage").forGetter(TriggerVectorReadingEffect::damage),
+            LevelBasedValue.CODEC.fieldOf("range").forGetter(TriggerVectorReadingEffect::range),
+            LevelBasedValue.CODEC.fieldOf("duration").forGetter(TriggerVectorReadingEffect::duration),
+            LevelBasedValue.CODEC.fieldOf("cooldown").forGetter(TriggerVectorReadingEffect::cooldown)
+    ).apply(obj, TriggerVectorReadingEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
@@ -31,19 +33,26 @@ public record TriggerVectorBindingEffect(LevelBasedValue damage, LevelBasedValue
         if (shieldUser == null) {
             return;
         }
+        var shield = item.itemStack();
         int cooldown = Mth.floor(cooldown().calculate(enchantmentLevel) * 20);
-        if (EnchantmentEffectCommonsHelper.triggerShieldAbility(shieldUser, cooldown)) {
+        if (EnchantmentEffectCommonsHelper.triggerShieldAbility(shieldUser, shield, cooldown)) {
             float damage = damage().calculate(enchantmentLevel);
             float range = range().calculate(enchantmentLevel);
             int duration = Mth.floor(duration().calculate(enchantmentLevel) * 20);
-            VectorBindingHandler.triggerRadialPulse(level, shieldUser, damage, range, duration);
+
+            if (EnchantmentEntityEffectHelper.hasEnchantmentEffect(level.registryAccess().asGetterLookup(), shield, ModEnchantmentEffects.TRIGGER_SHIELD_BASH.value())) {
+                VectorBindingHandler.triggerDirectionalPulse(level, shieldUser, shield, damage, duration);
+            }
+            else {
+                VectorBindingHandler.triggerRadialPulse(level, shieldUser, damage, range, duration);
+            }
             float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
             SoundHelper.playSound(shieldUser, ModSoundEvents.DRAGONS_DREAM_SCAN.get(), shieldUser.getSoundSource(), 1.0f, pitch);
         }
     }
 
     @Override
-    public MapCodec<TriggerVectorBindingEffect> codec() {
+    public MapCodec<TriggerVectorReadingEffect> codec() {
         return CODEC;
     }
 }

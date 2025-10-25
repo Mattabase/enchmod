@@ -319,6 +319,31 @@
       ]
     },
     {
+      "effect_type" : "enchmod:trigger_vector_reading",
+      "value_readers" : [
+        {
+          "id" : "enchmod:vector_reading_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_reading_range",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_reading_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_reading_cooldown",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:trigger_soul_eater",
       "value_readers" : [
         {
@@ -348,31 +373,6 @@
         },
         {
           "id" : "enchmod:bash_cooldown",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
-      "effect_type" : "enchmod:trigger_vector_binding",
-      "value_readers" : [
-        {
-          "id" : "enchmod:vector_binding_damage",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:vector_binding_range",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:vector_binding_duration",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:vector_binding_cooldown",
           "type" : "add",
           "base" : 0
         }

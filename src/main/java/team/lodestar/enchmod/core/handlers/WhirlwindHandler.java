@@ -28,22 +28,25 @@ public class WhirlwindHandler {
         }
         var data = attacker.getData(ModAttachmentTypes.WHIRLWIND_DATA.get());
         if (data.consumeWhirlwindCharges()) {
-            triggerWhirlwind(level, weapon, attacker, size, power);
+            triggerWhirlwind(level, weapon, attacker, size, power, false);
         }
     }
 
-    public static void triggerWhirlwind(ServerLevel level, ItemStack weapon, LivingEntity attacker, float size, float power) {
+    public static void triggerWhirlwind(ServerLevel level, ItemStack weapon, LivingEntity attacker, float radius, float power, boolean isSomersault) {
         boolean hasForwardStrike = ForwardStrikeHandler.hasForwardStrike(level, weapon);
-        dealWhirlwindDamage(level, attacker, weapon, size, power, hasForwardStrike);
-        spawnWhirlwindParticle(level, attacker, size, hasForwardStrike);
+        dealWhirlwindDamage(level, attacker, weapon, radius, power, hasForwardStrike, isSomersault);
+        spawnWhirlwindParticle(level, attacker, radius, hasForwardStrike);
         float pitch = RandomHelper.randomBetween(attacker.getRandom(), 1.5f, 1.75f);
         SoundHelper.playSound(attacker, ModSoundEvents.WHIRLWIND.get(), 1f, pitch);
     }
 
-    public static void dealWhirlwindDamage(ServerLevel level, LivingEntity attacker, ItemStack weapon, float size, float power, boolean hasForwardStrike) {
-        var area = attacker.getBoundingBox().inflate(size, 0.75f, size);
+    public static void dealWhirlwindDamage(ServerLevel level, LivingEntity attacker, ItemStack weapon, float radius, float power, boolean hasForwardStrike, boolean isSomersault) {
+        var area = attacker.getBoundingBox().inflate(radius, 0.75f, radius);
         if (hasForwardStrike) {
             area = area.move(attacker.getLookAngle().scale(4f));
+        }
+        if (isSomersault) {
+            area = area.inflate(0, 2f, 0);
         }
         float damage = EnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
         for (Entity otherTarget : level.getEntities(attacker, area, t -> whirlwindCanHitEntity(attacker, t))) {
@@ -56,7 +59,7 @@ public class WhirlwindHandler {
 
     public static void spawnWhirlwindParticle(ServerLevel level, LivingEntity attacker, float power, boolean hasForwardStrike) {
         var builder = ModParticleEffectTypes.WHIRLWIND.createEffect()
-                .customData(DEFAULT.withPower(power).withEntity(attacker.getId()))
+                .customData(DEFAULT.withRadius(power).withEntity(attacker.getId()))
                 .originatesFrom(attacker)
                 .aimedAt(attacker.getLookAngle());
         if (hasForwardStrike) {

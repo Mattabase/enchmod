@@ -28,7 +28,7 @@ public class WhirlwindData {
         if (isReady) {
             return;
         }
-        if (charges++ >= hitThreshold) {
+        if (charges++ >= hitThreshold-1) {
             charges = 0;
             isReady = true;
         }

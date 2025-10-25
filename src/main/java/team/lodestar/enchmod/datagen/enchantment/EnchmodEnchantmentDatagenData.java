@@ -25,7 +25,7 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.WIND_UP)
                 .description("An unused item winds up over time. On wind up completion, the item empowers.")
                 .subtext("Unused gear is empowered.")
-                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ItemTags.CROSSBOW_ENCHANTABLE);
+                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.WISDOM)
                 .description("Acquire more XP from all sources.")
@@ -103,8 +103,8 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Shed your scales and bash.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.VECTOR_BINDING)
-                .description("Attack while guarding to release a binding pulse. Creatures caught in this pulse are assigned an unfavorable direction, taking extra damage when any attack vector aligns with it.")
+        addEnchantmentKeys(ModEnchantmentKeys.VECTOR_READING)
+                .description("Attack while guarding to release a binding pulse. Creatures caught within are assigned an unfavorable direction. Any attack vector that aligns with it enables a damage bonus.")
                 .subtext("Dragon's Dream.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
 

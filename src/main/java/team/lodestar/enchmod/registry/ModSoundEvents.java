@@ -39,6 +39,9 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_DAMAGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_resonates")));
     public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_INDICATE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_indicates_direction")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_READY = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_winds_up")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_ACTIVATES = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_discharges")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_POP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_pops")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_EXPLODE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_explodes")));
 
