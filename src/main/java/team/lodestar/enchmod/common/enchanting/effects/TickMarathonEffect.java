@@ -70,8 +70,8 @@ public record TickMarathonEffect(LevelBasedValue warmUpDuration, LevelBasedValue
                 .move(sprinter.getDeltaMovement().multiply(1.5f, 0f, 1.5f));
         var targets = level.getEntitiesOfClass(LivingEntity.class, area, KnockbackHandler.knockbackPredicate(sprinter));
 
-        AtomicBoolean triggeredPunt = new AtomicBoolean();
-        targets.forEach(target -> {
+        boolean triggeredPunt = false;
+        for (LivingEntity target : targets) {
             target.hurt(damageSource, puntDamage);
             var knockbackVelocity = KnockbackHandler.getAppliedKnockback(sprinter, target, damageSource, puntForce, 0.5f);
             if (knockbackVelocity.length() > 0.0) {
@@ -80,13 +80,13 @@ public record TickMarathonEffect(LevelBasedValue warmUpDuration, LevelBasedValue
                     knockbackVelocity = knockbackVelocity.add(0, 1f, 0);
                 }
 
-                StunEffectData data = StunnedEffect.applyStun(target, 2);
+                var data = StunnedEffect.applyStun(target, 2);
                 data.storeVelocity(target, knockbackVelocity);
                 triggerPuntVisuals(level, data, sprinter, target, knockbackVelocity);
-                triggeredPunt.set(true);
+                triggeredPunt = true;
             }
-        });
-        return triggeredPunt.get();
+        }
+        return triggeredPunt;
     }
 
     public void triggerPuntVisuals(ServerLevel level, StunEffectData data, LivingEntity sprinter, LivingEntity target, Vec3 knockbackVelocity) {

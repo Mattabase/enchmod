@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
@@ -16,11 +17,14 @@ import java.util.Optional;
 public class ForwardStrikeHandler {
 
     public static void enableSweeping(SweepAttackEvent event) {
+        if (event.isSweeping()) {
+            return;
+        }
         Player entity = event.getEntity();
         Level level = entity.level();
         ItemStack weaponItem = entity.getWeaponItem();
         if (hasForwardStrike(level, weaponItem)) {
-            if (entity.getAttackStrengthScale(0) > 0.9f) {
+            if (EnchantmentEffectCommonsHelper.isChargedAttack(entity)) {
                 event.setSweeping(true);
             }
         }

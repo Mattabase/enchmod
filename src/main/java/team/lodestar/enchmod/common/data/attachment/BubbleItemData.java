@@ -40,8 +40,7 @@ public class BubbleItemData {
         this.bubbleOwner = bubbleOwner.orElse(null);
     }
 
-    public void placeInBubble(int lifetime, float speed) {
-        this.age = 0;
+    public BubbleItemData(int lifetime, float speed) {
         this.lifetime = lifetime;
         this.speed = speed;
     }

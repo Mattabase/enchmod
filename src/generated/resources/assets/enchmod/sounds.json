@@ -163,6 +163,32 @@
     ],
     "subtitle": "enchmod.subtitle.skull_breaker"
   },
+  "vector_binding_envelops": {
+    "sounds": [
+      "enchmod:enchant/vector_binding/scan1",
+      "enchmod:enchant/vector_binding/scan2",
+      "enchmod:enchant/vector_binding/scan3"
+    ],
+    "subtitle": "enchmod.subtitle.vector_binding_envelops"
+  },
+  "vector_binding_indicates_direction": {
+    "sounds": [
+      "enchmod:enchant/vector_binding/indicate1",
+      "enchmod:enchant/vector_binding/indicate2"
+    ],
+    "subtitle": "enchmod.subtitle.vector_binding_indicates_direction"
+  },
+  "vector_binding_resonates": {
+    "sounds": [
+      "enchmod:enchant/vector_binding/hit1",
+      "enchmod:enchant/vector_binding/hit2",
+      "enchmod:enchant/vector_binding/hit3",
+      "enchmod:enchant/vector_binding/hit4",
+      "enchmod:enchant/vector_binding/hit5",
+      "enchmod:enchant/vector_binding/hit6"
+    ],
+    "subtitle": "enchmod.subtitle.vector_binding_resonates"
+  },
   "whirlwind": {
     "sounds": [
       "enchmod:enchant/whirlwind/whirlwind1"

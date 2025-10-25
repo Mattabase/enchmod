@@ -33,7 +33,7 @@ public class CounterAttackHandler {
     public static void triggerCounterAttack(ServerLevel level, LivingEntity attacker, ItemStack weapon, LivingEntity target, float power) {
         MobEffectInstance effect = attacker.getEffect(ModMobEffectTypes.COUNTER);
         if (effect != null) {
-            float damage = EnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * (power - 1);
+            float damage = EnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
             target.hurt(DamageTypeHelper.create(level, ModDamageTypeKeys.COUNTER_ATTACK, attacker), damage);
             PacketDistributor.sendToPlayersTrackingEntity(target, new CounterCritParticleDataPayload(target));
             attacker.removeEffect(effect.getEffect());

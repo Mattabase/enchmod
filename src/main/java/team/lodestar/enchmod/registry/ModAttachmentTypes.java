@@ -29,7 +29,7 @@ public class ModAttachmentTypes {
                     .sync(StunEffectData.STREAM_CODEC).build());
 
     public static final Supplier<AttachmentType<WhirlwindData>> WHIRLWIND_DATA = ATTACHMENT_TYPES.register(
-            "whirlwind_data", () -> AttachmentType.builder(() -> new WhirlwindData())
+            "whirlwind_data", () -> AttachmentType.builder(WhirlwindData::new)
                     .serialize(WhirlwindData.CODEC).build());
 
     public static final Supplier<AttachmentType<SuplexData>> SUPLEX_DATA = ATTACHMENT_TYPES.register(
@@ -48,4 +48,9 @@ public class ModAttachmentTypes {
             "somersault_data", () -> AttachmentType.builder(() -> new SomersaultData())
                     .serialize(SomersaultData.CODEC)
                     .sync(SomersaultData.STREAM_CODEC).build());
+
+    public static final Supplier<AttachmentType<VectorBindingData>> VECTOR_BINDING_DATA = ATTACHMENT_TYPES.register(
+            "vector_binding_data", () -> AttachmentType.builder(() -> new VectorBindingData())
+                    .serialize(VectorBindingData.CODEC)
+                    .sync(VectorBindingData.STREAM_CODEC).build());
 }

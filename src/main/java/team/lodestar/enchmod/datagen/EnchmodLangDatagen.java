@@ -167,7 +167,13 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         //Counter Attack
         addModifierKey("enchmod:counter_timing", "Counter Timing");
-        addModifierKey("enchmod:counter_damage", "Counter Damage");
+        addModifierKey("enchmod:counter_damage", "Added Damage");
+
+        //Whirlwind
+        addModifierKey("enchmod:whirlwind_threshold", "Whirlwind Hit Threshold");
+        addModifierKey("enchmod:whirlwind_size", "Whirlwind Radius");
+        addModifierKey("enchmod:whirlwind_damage", "Whirlwind Damage");
+
         //Stun
         addModifierKey("enchmod:stun_duration", "Stun Duration");
         //Suplex
@@ -186,13 +192,15 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Soul Eater
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");
-        //Whirlwind
-        addModifierKey("enchmod:whirlwind_size", "Whirlwind Radius");
-        addModifierKey("enchmod:whirlwind_damage", "Whirlwind Damage");
         //Shield Bash
         addModifierKey("enchmod:bash_damage", "Bash Damage");
         addModifierKey("enchmod:bash_force", "Bash Force");
         addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
+        //Vector Binding
+        addModifierKey("enchmod:vector_binding_damage", "Binding Damage");
+        addModifierKey("enchmod:vector_binding_range", "Binding Range");
+        addModifierKey("enchmod:vector_binding_duration", "Binding Duration");
+        addModifierKey("enchmod:vector_binding_cooldown", "Binding Cooldown");
         //Somersault
         addModifierKey("enchmod:somersault_launch", "Somersault Launch");
         addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");

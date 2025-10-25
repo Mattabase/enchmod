@@ -31,9 +31,12 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_HEAVY_PUNT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("heavy_marathon_punt")));
     public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_HEAVY_IMPACT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("heavy_marathon_impact")));
 
-
     public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_BLOCK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_primed")));
     public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_ATTACK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_unleashed")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_SCAN = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_envelops")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_DAMAGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_resonates")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_INDICATE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_indicates_direction")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_POP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_pops")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_EXPLODE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_explodes")));

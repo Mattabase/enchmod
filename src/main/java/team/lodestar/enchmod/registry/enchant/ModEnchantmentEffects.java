@@ -14,6 +14,7 @@ import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCount
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorBindingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 

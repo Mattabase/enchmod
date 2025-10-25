@@ -10,6 +10,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.core.handlers.WhirlwindHandler;
 
 public record TriggerWhirlwindEffect(LevelBasedValue radius, LevelBasedValue power) implements EnchantmentEntityEffect {
@@ -23,11 +24,9 @@ public record TriggerWhirlwindEffect(LevelBasedValue radius, LevelBasedValue pow
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         LivingEntity attacker = item.owner();
         if (attacker != null) {
-            if (attacker instanceof Player player) {
-                if (player.getAttackStrengthScale(0.5F) <= 0.9F)
-                    return;
+            if (EnchantmentEffectCommonsHelper.isChargedAttack(attacker)) {
+                WhirlwindHandler.tryTriggerWhirlwind(level, item.itemStack(), attacker, radius.calculate(enchantmentLevel), power.calculate(enchantmentLevel));
             }
-            WhirlwindHandler.tryTriggerWhirlwind(level, item.itemStack(), attacker, radius.calculate(enchantmentLevel), power.calculate(enchantmentLevel));
         }
     }
 

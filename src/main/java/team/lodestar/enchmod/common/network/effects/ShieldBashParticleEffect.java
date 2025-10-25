@@ -12,9 +12,11 @@ import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponParticleEffectData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
+import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
+import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 
@@ -30,17 +32,22 @@ public class ShieldBashParticleEffect extends WeaponParticleEffectType<WeaponPar
         var direction = extraData.getDirection();
         var velocity = direction.scale(RandomHelper.randomBetween(random, 0.3f, 0.4f));
         Vec3 pos = positionData.getAsVector();
-        boolean flip = !(direction.y > 0);
-        var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.MEDIUM_PULSE, colorData);
-        slash.getBuilder()
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 2.5f, 3f)).build())
-                .setMotion(velocity)
-                .setSpinData(SpinParticleData.create(0).setSpinOffset(flip ? 3.14f : 0))
-                .setBehavior(DirectionalParticleBehavior.directional(direction));
-        slash.spawnParticles();
 
-        var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES)
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.8f, 1.2f)).build())
+
+        WorldParticleBuilder.create(ModParticleTypes.MEDIUM_PULSE)
+                .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
+                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 2.5f, 3f)))
+                .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
+                .setTransparencyData(GenericParticleData.create(1f, 0.9f).build())
+                .setBehavior(DirectionalParticleBehavior.directional(direction))
+                .setColorData(colorData.getColor())
+                .enableForcedSpawn()
+                .setLifetime(5)
+                .enableNoClip()
+                .spawn(level, pos);
+
+        var linesBuilder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES)
+                .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                 .setSpinData(SpinParticleData.create(0).setSpinOffset(3.14f))
                 .setColorData(colorData.getColor())
                 .enableForcedSpawn()
@@ -63,7 +70,8 @@ public class ShieldBashParticleEffect extends WeaponParticleEffectType<WeaponPar
             var pointDirection = backOffset.add(sideOffset.scale(0.75f)).normalize();
             var fullOffset = backOffset.scale(0.75f).add(sideOffset.scale(2.5f));
             var sidePos = pos.add(fullOffset);
-            sideBuilder
+            linesBuilder
+                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.8f, 1.2f)))
                     .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointDirection))
                     .spawn(level, sidePos.x(), sidePos.y(), sidePos.z());
         }

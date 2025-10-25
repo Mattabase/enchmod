@@ -17,8 +17,7 @@ import java.util.*;
 public class BubblePreservationHandler {
 
     public static void addToBubble(ItemEntity entity, int lifetime, float velocity) {
-        var data = entity.getData(ModAttachmentTypes.BUBBLE_ITEM_DATA);
-        data.placeInBubble(lifetime, velocity);
+        entity.setData(ModAttachmentTypes.BUBBLE_ITEM_DATA, new BubbleItemData(lifetime, velocity));
         entity.setNoGravity(true);
         entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.3f, 0.4f, 0.3f));
     }

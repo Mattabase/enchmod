@@ -9,6 +9,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.SomersaultData;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
@@ -36,15 +37,15 @@ public class SomersaultHandler {
     }
 
     public static void enableSomersaultCrit(CriticalHitEvent event) {
-        var entity = event.getEntity();
+        var attacker = event.getEntity();
         var target = event.getTarget();
-        var weaponItem = entity.getMainHandItem();
+        var weaponItem = attacker.getMainHandItem();
         //Slightly less strict attack strength scale requirement,
         // !onGround !onClimbable !inWater !isPassenger !isSprinting checks replaced with a check for somersault data
-        if (ModEnchantmentKeys.hasEnchantment(entity.level(), ModEnchantmentKeys.SOMERSAULT, weaponItem)) {
-            boolean canCrit = entity.getAttackStrengthScale(0) > 0.8f
-                    && entity.hasData(ModAttachmentTypes.SOMERSAULT_DATA)
-                    && !entity.hasEffect(MobEffects.BLINDNESS)
+        if (ModEnchantmentKeys.hasEnchantment(attacker.level(), ModEnchantmentKeys.SOMERSAULT, weaponItem)) {
+            boolean canCrit = EnchantmentEffectCommonsHelper.isChargedAttack(attacker, 0.75f)
+                    && attacker.hasData(ModAttachmentTypes.SOMERSAULT_DATA)
+                    && !attacker.hasEffect(MobEffects.BLINDNESS)
                     && target instanceof LivingEntity;
             if (!event.isCriticalHit()) {
                 event.setCriticalHit(canCrit);

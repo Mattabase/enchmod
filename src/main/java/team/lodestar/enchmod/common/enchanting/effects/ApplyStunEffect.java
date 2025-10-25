@@ -15,6 +15,7 @@ import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
 
+import java.util.List;
 import java.util.function.*;
 
 public record ApplyStunEffect(LevelBasedValue stunDuration) implements EnchantmentEntityEffect {
@@ -36,8 +37,10 @@ public record ApplyStunEffect(LevelBasedValue stunDuration) implements Enchantme
         int duration = Mth.floor(stunDuration.calculate(enchantmentLevel)*20);
         if (canSmash) {
             var area = entity.getBoundingBox().inflate(3.5f);
-            level.getEntitiesOfClass(LivingEntity.class, area, stunPredicate(attacker, entity))
-                    .forEach(target -> StunnedEffect.applyStun(target, duration * 3));
+            List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area, stunPredicate(attacker, entity));
+            for (LivingEntity target : targets) {
+                StunnedEffect.applyStun(target, duration * 3);
+            }
         }
         if (entity instanceof LivingEntity target) {
             StunnedEffect.applyStun(target, duration);

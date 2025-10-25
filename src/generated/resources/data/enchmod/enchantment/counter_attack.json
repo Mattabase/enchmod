@@ -11,8 +11,8 @@
           "type": "enchmod:trigger_counter",
           "power": {
             "type": "minecraft:linear",
-            "base": 1.35,
-            "per_level_above_first": 0.35
+            "base": 0.4,
+            "per_level_above_first": 0.3
           }
         },
         "enchanted": "attacker"

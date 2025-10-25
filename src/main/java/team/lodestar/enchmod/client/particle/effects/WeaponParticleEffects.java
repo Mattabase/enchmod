@@ -15,6 +15,7 @@ import java.util.function.Supplier;
 
 import static team.lodestar.lodestone.systems.particle.data.color.ColorParticleData.createGrayParticleColor;
 
+
 public class WeaponParticleEffects {
 
     public static ParticleEffectSpawner spawnSlashParticle(Level level, Vec3 pos, Supplier<LodestoneWorldParticleType> particleType, NetworkedParticleEffectColorData colorData) {

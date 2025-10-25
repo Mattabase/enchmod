@@ -12,6 +12,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.core.handlers.KnockbackHandler;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
@@ -33,10 +34,10 @@ public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue laun
         if (attacker == null) {
             return;
         }
-        if (attacker instanceof Player player) {
-            if (player.getAttackStrengthScale(0.5F) <= 0.9F)
-                return;
+        if (!EnchantmentEffectCommonsHelper.isChargedAttack(attacker)) {
+            return;
         }
+
         boolean canSmash = item.itemStack().is(ItemTags.MACE_ENCHANTABLE) && MaceItem.canSmashAttack(attacker);
         var area = attacker.getBoundingBox().inflate(1.25f, 0.5, 1.25f);
         WeaponParticleEffectType.WeaponParticleEffectBuilder<WeaponParticleEffectType.WeaponParticleEffectData> effect;
@@ -61,7 +62,7 @@ public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue laun
         float force = force().calculate(enchantmentLevel);
         float launch = launch().calculate(enchantmentLevel);
         var damageSource = attacker.damageSources().mobAttack(attacker);
-        var targets = level.getEntitiesOfClass(LivingEntity.class, area, KnockbackHandler.knockbackPredicate(attacker));
+        var targets = level.getEntitiesOfClass(LivingEntity.class, area, KnockbackHandler.knockbackPredicate(attacker, 5f));
         if (entity instanceof LivingEntity livingTarget) {
             targets.add(livingTarget);
         }

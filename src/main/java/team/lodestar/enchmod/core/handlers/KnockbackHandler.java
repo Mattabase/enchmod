@@ -7,6 +7,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.phys.Vec3;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 
 import java.util.function.Predicate;
 
@@ -48,23 +49,10 @@ public class KnockbackHandler {
     }
 
     public static Predicate<LivingEntity> knockbackPredicate(LivingEntity attacker) {
-        return entity -> {
-            if (entity.isSpectator()) {
-                return false;
-            }
-            if (entity == attacker) {
-                return false;
-            }
-            if (attacker.isAlliedTo(entity)) {
-                return false;
-            }
-            if (entity instanceof TamableAnimal tamableanimal && tamableanimal.isTame() && attacker.getUUID().equals(tamableanimal.getOwnerUUID())) {
-                return false;
-            }
-            if (entity instanceof ArmorStand armorstand && armorstand.isMarker()) {
-                return false;
-            }
-            return attacker.distanceTo(entity) <= 3.5;
-        };
+        return knockbackPredicate(attacker, 3.5f);
+    }
+
+    public static Predicate<LivingEntity> knockbackPredicate(LivingEntity attacker, float range) {
+        return EnchantmentEffectCommonsHelper.attackPredicate(attacker).and(e -> attacker.distanceTo(e) <= range);
     }
 }

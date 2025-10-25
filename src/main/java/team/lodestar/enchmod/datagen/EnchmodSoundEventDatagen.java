@@ -41,6 +41,10 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.COUNTER_BLOCK, s -> definition(s).with(sounds("enchant/counter_attack/counter", 3)));
         this.add(ModSoundEvents.COUNTER_ATTACK, s -> definition(s).with(sounds("enchant/counter_attack/attack", 5)));
 
+        this.add(ModSoundEvents.DRAGONS_DREAM_SCAN, s -> definition(s).with(sounds("enchant/vector_binding/scan", 3)));
+        this.add(ModSoundEvents.DRAGONS_DREAM_DAMAGE, s -> definition(s).with(sounds("enchant/vector_binding/hit", 6)));
+        this.add(ModSoundEvents.DRAGONS_DREAM_INDICATE, s -> definition(s).with(sounds("enchant/vector_binding/indicate", 2)));
+
         this.add(ModSoundEvents.SOFT_AND_WET_POP, s -> definition(s).with(sounds("enchant/bubble_arrows/pop", 3)));
 //        this.add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> definition(s).with(sounds("enchant/bubble_arrows/explode", 3)));
 

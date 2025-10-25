@@ -33,6 +33,7 @@ import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCount
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorBindingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
@@ -272,9 +273,9 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.VECTOR_BINDING, 2, EquipmentSlotGroup.OFFHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
-                    new TriggerVectorBindingEffect(LevelBasedValue.perLevel(1.4f, 0.3f),
+                    new TriggerVectorBindingEffect(LevelBasedValue.perLevel(4f, 2f),
                             LevelBasedValue.perLevel(3f, 1f),
-                            LevelBasedValue.perLevel(8f, 4f),
+                            LevelBasedValue.perLevel(12f, 4f),
                             LevelBasedValue.constant(10f))
             );
         });
@@ -433,7 +434,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new TriggerCounterDamageEffect(LevelBasedValue.perLevel(1.35f, 0.35f))
+                    new TriggerCounterDamageEffect(LevelBasedValue.perLevel(0.4f, 0.3f))
             );
             b.withEffect(
                     ModEnchantmentComponents.ON_SHIELD_BLOCK.get(),

@@ -2,33 +2,24 @@ package team.lodestar.enchmod.common.enchanting.effects;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.core.handlers.KnockbackHandler;
-import team.lodestar.enchmod.registry.ModDamageTypeKeys;
-import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
+import team.lodestar.enchmod.core.handlers.VectorBindingHandler;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
-public record TriggerVectorBindingEffect(LevelBasedValue damageBonus, LevelBasedValue range, LevelBasedValue duration, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
+public record TriggerVectorBindingEffect(LevelBasedValue damage, LevelBasedValue range, LevelBasedValue duration, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
 
     public static final MapCodec<TriggerVectorBindingEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("damageBonus").forGetter(TriggerVectorBindingEffect::damageBonus),
+            LevelBasedValue.CODEC.fieldOf("damage").forGetter(TriggerVectorBindingEffect::damage),
             LevelBasedValue.CODEC.fieldOf("range").forGetter(TriggerVectorBindingEffect::range),
             LevelBasedValue.CODEC.fieldOf("duration").forGetter(TriggerVectorBindingEffect::duration),
             LevelBasedValue.CODEC.fieldOf("cooldown").forGetter(TriggerVectorBindingEffect::cooldown)
@@ -40,14 +31,15 @@ public record TriggerVectorBindingEffect(LevelBasedValue damageBonus, LevelBased
         if (shieldUser == null) {
             return;
         }
-        InteractionHand shieldHand = shieldUser.getUsedItemHand();
-        if (shieldUser instanceof Player player) {
-            Item shieldItem = player.getItemInHand(shieldHand).getItem();
-            int cooldown = Mth.floor(cooldown().calculate(enchantmentLevel) * 20);
-            player.stopUsingItem();
-            player.getCooldowns().addCooldown(shieldItem, cooldown);
+        int cooldown = Mth.floor(cooldown().calculate(enchantmentLevel) * 20);
+        if (EnchantmentEffectCommonsHelper.triggerShieldAbility(shieldUser, cooldown)) {
+            float damage = damage().calculate(enchantmentLevel);
+            float range = range().calculate(enchantmentLevel);
+            int duration = Mth.floor(duration().calculate(enchantmentLevel) * 20);
+            VectorBindingHandler.triggerRadialPulse(level, shieldUser, damage, range, duration);
+            float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+            SoundHelper.playSound(shieldUser, ModSoundEvents.DRAGONS_DREAM_SCAN.get(), shieldUser.getSoundSource(), 1.0f, pitch);
         }
-        shieldUser.swing(shieldHand, true);
     }
 
     @Override

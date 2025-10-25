@@ -217,6 +217,32 @@
       ]
     },
     {
+      "effect_type" : "enchmod:charge_whirlwind",
+      "value_readers" : [
+        {
+          "id" : "enchmod:whirlwind_threshold",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_whirlwind",
+      "value_readers" : [
+        {
+          "id" : "enchmod:whirlwind_size",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:whirlwind_damage",
+          "type" : "multiply",
+          "base" : 1,
+          "base_attribute": "generic.attack_damage"
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:apply_stun",
       "value_readers" : [
         {
@@ -278,22 +304,6 @@
       ]
     },
     {
-      "effect_type" : "enchmod:charge_whirlwind",
-      "value_readers" : [
-        {
-          "id" : "enchmod:whirlwind_size",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:whirlwind_damage",
-          "type" : "multiply",
-          "base" : 1,
-          "base_attribute": "generic.attack_damage"
-        }
-      ]
-    },
-    {
       "effect_type" : "enchmod:trigger_shockwave",
       "value_readers" : [
         {
@@ -338,6 +348,31 @@
         },
         {
           "id" : "enchmod:bash_cooldown",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_vector_binding",
+      "value_readers" : [
+        {
+          "id" : "enchmod:vector_binding_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_binding_range",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_binding_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_binding_cooldown",
           "type" : "add",
           "base" : 0
         }
