@@ -41,7 +41,7 @@ public class ArrowStuffHandler {
         float base = 3f;
         if (stack.getItem() instanceof CrossbowItem) {
             if (projectileItems.stream().anyMatch(s -> s.is(Items.FIREWORK_ROCKET))) {
-                base = 1.6f;
+                base = 6.4f;
             }
             else {
                 base = 3.15f;
