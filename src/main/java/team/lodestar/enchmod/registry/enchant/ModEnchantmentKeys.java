@@ -46,6 +46,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> TAUNT = keyOf("taunt");
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
     public static final ResourceKey<Enchantment> SHIELD_BASH = keyOf("shield_bash");
+    public static final ResourceKey<Enchantment> VECTOR_BINDING = keyOf("vector_binding");
 
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");

@@ -9,6 +9,16 @@
         "affected": "attacker",
         "effect": {
           "type": "enchmod:charge_whirlwind",
+          "hitThreshold": 3.0
+        },
+        "enchanted": "attacker"
+      }
+    ],
+    "minecraft:post_attack": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "enchmod:trigger_whirlwind",
           "power": {
             "type": "minecraft:linear",
             "base": 0.75,

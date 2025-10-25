@@ -12,6 +12,16 @@ import java.util.function.Predicate;
 
 public class KnockbackHandler {
 
+    /**
+     * Applies knockback to a given target.
+     * Knockback strength is proportional to knockback enchantments and knockback resistance of the target
+     * @param attacker The knockback inflicter
+     * @param target The target affected
+     * @param source The damage source responsible for the knockback
+     * @param force How much knockback force should we apply
+     * @param lookAngleDelta How strongly should the knockback direction bend towards the player's look angle
+     * @return Three-Dimensional knockback vector
+     */
     public static Vec3 getAppliedKnockback(LivingEntity attacker, LivingEntity target, DamageSource source, float force, float lookAngleDelta) {
         return getAppliedKnockback(attacker, target, source, force, lookAngleDelta, false);
     }

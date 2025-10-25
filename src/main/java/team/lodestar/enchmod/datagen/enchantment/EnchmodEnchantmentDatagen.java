@@ -33,6 +33,8 @@ import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCount
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
+import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
@@ -266,6 +268,16 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(4f, -0.5f))
             );
         });
+        //Vector Binding
+        register(context, ModEnchantmentKeys.VECTOR_BINDING, 2, EquipmentSlotGroup.OFFHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
+                    new TriggerVectorBindingEffect(LevelBasedValue.perLevel(1.4f, 0.3f),
+                            LevelBasedValue.perLevel(3f, 1f),
+                            LevelBasedValue.perLevel(8f, 4f),
+                            LevelBasedValue.constant(10f))
+            );
+        });
 
         //Suplex
         register(context, ModEnchantmentKeys.SUPLEX, 2, EquipmentSlotGroup.MAINHAND, b -> {
@@ -380,14 +392,20 @@ public class EnchmodEnchantmentDatagen {
 
         });
         //Whirlwind
-        register(context, ModEnchantmentKeys.WHIRLWIND, 2, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.ATTACKER,
-                        new ChargeWhirlwindEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
-                )
-        );
+        register(context, ModEnchantmentKeys.WHIRLWIND, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new ChargeWhirlwindEffect(LevelBasedValue.constant(3f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
+            );
+        });
         //Somersault
         register(context, ModEnchantmentKeys.SOMERSAULT, 2, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(

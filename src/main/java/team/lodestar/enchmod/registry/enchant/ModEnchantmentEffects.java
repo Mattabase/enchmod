@@ -14,6 +14,8 @@ import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCount
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
+import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 
 public class ModEnchantmentEffects {
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MOD_ID);
@@ -47,15 +49,17 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_COUNTER = registerEntityEffect("apply_counter", ApplyCounterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER = registerEntityEffect("trigger_counter", TriggerCounterDamageEffect.CODEC);
 
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_WHIRLWIND = registerEntityEffect("charge_whirlwind", ChargeWhirlwindEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WHIRLWIND = registerEntityEffect("trigger_whirlwind", TriggerWhirlwindEffect.CODEC);
 
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MARATHON = registerEntityEffect("tick_marathon", TickMarathonEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_WHIRLWIND = registerEntityEffect("charge_whirlwind", ChargeWhirlwindEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHOCKWAVE = registerEntityEffect("trigger_shockwave", TriggerShockwaveEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_EATER = registerEntityEffect("trigger_soul_eater", TriggerSoulEaterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHIELD_BASH = registerEntityEffect("trigger_shield_bash", TriggerShieldBashEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_VECTOR_BINDING = registerEntityEffect("trigger_vector_binding", TriggerVectorBindingEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOMERSAULT_FLIP = registerEntityEffect("trigger_somersault_flip", TriggerSomersaultFlipEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {

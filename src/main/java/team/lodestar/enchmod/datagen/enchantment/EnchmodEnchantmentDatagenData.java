@@ -103,6 +103,11 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Shed your scales and bash.")
                 .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.VECTOR_BINDING)
+                .description("Attack while guarding to release a binding pulse. Creatures caught in this pulse are assigned an unfavorable direction, taking extra damage when any attack vector aligns with it.")
+                .subtext("Dragon's Dream.")
+                .validItems(ModTags.ItemTags.SHIELD_ENCHANTABLE);
+
         // Axes & Maces
         addEnchantmentKeys(ModEnchantmentKeys.SUPLEX)
                 .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")

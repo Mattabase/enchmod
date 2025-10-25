@@ -31,7 +31,7 @@ public class MarathonPrimerParticleEffect extends WeaponParticleEffectType<Weapo
         var velocity = direction.scale(RandomHelper.randomBetween(random, 0.15f, 0.2f));
         Vec3 pos = positionData.getAsVector();
         boolean flip = !(direction.y > 0);
-        var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.RECOIL, colorData);
+        var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.MEDIUM_PULSE, colorData);
         slash.getBuilder()
                 .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.5f)).build())
                 .setMotion(velocity)

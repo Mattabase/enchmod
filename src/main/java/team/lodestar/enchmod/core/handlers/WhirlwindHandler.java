@@ -4,7 +4,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
@@ -19,18 +18,29 @@ import static team.lodestar.enchmod.common.network.effects.WhirlwindParticleEffe
 
 public class WhirlwindHandler {
 
-    public static void handleWhirlwind(ServerLevel level, ItemStack weapon, LivingEntity attacker, float size, float power) {
+    public static void chargeWhirlwind(LivingEntity attacker, int hitThreshold) {
+        attacker.getData(ModAttachmentTypes.WHIRLWIND_DATA.get()).incrementCharges(hitThreshold);
+    }
+
+    public static void tryTriggerWhirlwind(ServerLevel level, ItemStack weapon, LivingEntity attacker, float size, float power) {
+        if (!attacker.hasData(ModAttachmentTypes.WHIRLWIND_DATA)) {
+            return;
+        }
         var data = attacker.getData(ModAttachmentTypes.WHIRLWIND_DATA.get());
-        if (data.incrementCharges()) {
-            boolean hasForwardStrike = ForwardStrikeHandler.hasForwardStrike(level, weapon);
-            doWhirlwind(level, attacker, weapon, size, power, hasForwardStrike);
-            spawnParticle(level, attacker, size, hasForwardStrike);
-            float pitch = RandomHelper.randomBetween(attacker.getRandom(), 1.5f, 1.75f);
-            SoundHelper.playSound(attacker, ModSoundEvents.WHIRLWIND.get(), 1f, pitch);
+        if (data.consumeWhirlwindCharges()) {
+            triggerWhirlwind(level, weapon, attacker, size, power);
         }
     }
 
-    public static void doWhirlwind(ServerLevel level, LivingEntity attacker, ItemStack weapon, float size, float power, boolean hasForwardStrike) {
+    public static void triggerWhirlwind(ServerLevel level, ItemStack weapon, LivingEntity attacker, float size, float power) {
+        boolean hasForwardStrike = ForwardStrikeHandler.hasForwardStrike(level, weapon);
+        dealWhirlwindDamage(level, attacker, weapon, size, power, hasForwardStrike);
+        spawnWhirlwindParticle(level, attacker, size, hasForwardStrike);
+        float pitch = RandomHelper.randomBetween(attacker.getRandom(), 1.5f, 1.75f);
+        SoundHelper.playSound(attacker, ModSoundEvents.WHIRLWIND.get(), 1f, pitch);
+    }
+
+    public static void dealWhirlwindDamage(ServerLevel level, LivingEntity attacker, ItemStack weapon, float size, float power, boolean hasForwardStrike) {
         var area = attacker.getBoundingBox().inflate(size, 0.75f, size);
         if (hasForwardStrike) {
             area = area.move(attacker.getLookAngle().scale(4f));
@@ -44,7 +54,7 @@ public class WhirlwindHandler {
         }
     }
 
-    public static void spawnParticle(ServerLevel level, LivingEntity attacker, float power, boolean hasForwardStrike) {
+    public static void spawnWhirlwindParticle(ServerLevel level, LivingEntity attacker, float power, boolean hasForwardStrike) {
         var builder = ModParticleEffectTypes.WHIRLWIND.createEffect()
                 .customData(DEFAULT.withPower(power).withEntity(attacker.getId()))
                 .originatesFrom(attacker)

@@ -15,7 +15,6 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectP
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
-import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 
@@ -32,7 +31,7 @@ public class ShieldBashParticleEffect extends WeaponParticleEffectType<WeaponPar
         var velocity = direction.scale(RandomHelper.randomBetween(random, 0.3f, 0.4f));
         Vec3 pos = positionData.getAsVector();
         boolean flip = !(direction.y > 0);
-        var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.RECOIL, colorData);
+        var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.MEDIUM_PULSE, colorData);
         slash.getBuilder()
                 .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 2.5f, 3f)).build())
                 .setMotion(velocity)
