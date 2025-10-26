@@ -10,7 +10,10 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
@@ -71,6 +74,22 @@ public class EnchantmentTooltipHelper {
         var id = enchantment.getKey().location();
         var key = "enchantment." + id.getNamespace() + "." + id.getPath();
         return Component.translatable(key + ".subtext").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
+    }
+
+    public static List<Component> createTooltip(List<Component> original, ItemStack stack) {
+        var mutable = new ArrayList<>(original);
+        if (stack.has(ModDataComponents.ENCHANTMENT_BRICKS)) {
+            var component = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
+            ItemEnchantmentBricksTooltipComponent tooltip = new ItemEnchantmentBricksTooltipComponent(component, EnchantmentTooltipConfig.createSearchAliases());
+            var tooltipEntries = tooltip.getTooltipEntries();
+            var entries = tooltipEntries.getTooltipEntries();
+            for (EnchantmentTooltipEntry entry : entries) {
+                if (entry.getLevel() > 0) {
+                    entry.addToSearchTree(mutable);
+                }
+            }
+        }
+        return mutable;
     }
 
     public static List<Either<Component, ClientTooltipComponent>> createTooltip(ItemEnchantmentBricksTooltipComponent component, EnchantmentTooltipConfig config, ItemStack stack) {

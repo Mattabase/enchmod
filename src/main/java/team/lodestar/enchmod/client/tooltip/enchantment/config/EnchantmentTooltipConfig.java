@@ -61,6 +61,11 @@ public final class EnchantmentTooltipConfig {
     private Component fallback = null;
     private ItemStack referencedStack = ItemStack.EMPTY;
 
+
+    public static EnchantmentTooltipConfig createSearchAliases() {
+        return new EnchantmentTooltipConfig(Value.NEVER, Value.ALWAYS, Value.NEVER, Value.ALWAYS, Value.ALWAYS, Value.NEVER, Notches.ALWAYS, ModifierComparison.STANDARD);
+    }
+
     public static EnchantmentTooltipConfig createEnchantedItem() {
         return new EnchantmentTooltipConfig(Value.NEVER, Value.NEVER, Value.NEVER, Value.SHIFT, Value.NEVER, Value.NEVER, Notches.ALWAYS, ModifierComparison.STANDARD);
     }

@@ -4,6 +4,7 @@ import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
@@ -17,6 +18,10 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
 
     public static final ResourceLocation LEFT_BRACKET = EnchMod.path("category/bracket_left");
     public static final ResourceLocation RIGHT_BRACKET = EnchMod.path("category/bracket_right");
+
+    public static String createCategoryLangKey(String name) {
+        return "enchmod.container.enchant.category." + name;
+    }
 
     public static final Codec<EnchantmentCategory> CODEC = ResourceLocation.CODEC.xmap(
             EnchantmentCategoryDataReloadListener.CATEGORY_DATA::get,
@@ -41,6 +46,10 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
             }
         }
         return list;
+    }
+
+    public Component getCategoryName() {
+        return Component.translatable(createCategoryLangKey(id.getPath()));
     }
 
     public boolean belongs(ItemStack stack) {

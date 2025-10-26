@@ -30,6 +30,7 @@
     "client.ClientHooksMixin",
     "client.ItemEntityRendererMixin",
     "client.LivingEntityRendererMixin",
-    "client.MinecraftMixin"
+    "client.MinecraftMixin",
+    "client.SessionSearchTreesMixin"
   ]
 }
