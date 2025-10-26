@@ -10,6 +10,6 @@ public record BedrockImpalingPredicate(boolean isWet) {
             .apply(obj, BedrockImpalingPredicate::new));
 
     public boolean matches(Entity entity) {
-        return entity.isInWaterOrRain();
+        return entity.isInWaterOrRain() == isWet;
     }
 }

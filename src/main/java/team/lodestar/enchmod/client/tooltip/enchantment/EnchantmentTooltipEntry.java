@@ -80,6 +80,23 @@ public final class EnchantmentTooltipEntry {
         return categories;
     }
 
+    public void addToSearchTree(List<Component> tooltip) {
+        if (config.hasDescription()) {
+            tooltip.add(getEnchantmentName());
+        }
+        if (config.hasDescription()) {
+            tooltip.add(getEnchantmentDescription());
+        }
+        if (config.hasSubtext()) {
+            tooltip.add(getEnchantmentSubtext());
+        }
+        if (config.hasCategories()) {
+            for (EnchantmentCategory category : getCategories()) {
+                tooltip.add(category.getCategoryName());
+            }
+        }
+    }
+
     public void addToTooltip(EnchantmentModifierDataStack dataStack, List<Either<Component, ClientTooltipComponent>> tooltip, ItemStack stack) {
         tooltip.add(Either.right(new EnchantmentTooltipComponent(this)));
         if (config.hasDescription()) {
