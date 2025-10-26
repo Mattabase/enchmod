@@ -599,10 +599,12 @@ public class EnchmodEnchantmentDatagen {
                     new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2, 1), LevelBasedValue.constant(2.0f), LevelBasedValue.perLevel(10f))
             );
             b.withEffect(
-                    EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(-0.6f, -0.4f)),
-                    LootItemEntityPropertyCondition.hasProperties(
-                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.bubble_arrows"),
+                            ModAttributeTypes.ARROW_VELOCITY,
+                            LevelBasedValue.perLevel(-0.5f),
+                            AttributeModifier.Operation.ADD_VALUE
                     )
             );
         });
