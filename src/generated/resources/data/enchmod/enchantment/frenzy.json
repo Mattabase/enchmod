@@ -12,13 +12,13 @@
           "max_amplifier": 0.0,
           "max_duration": {
             "type": "minecraft:linear",
-            "base": 0.75,
+            "base": 1.0,
             "per_level_above_first": 0.75
           },
           "min_amplifier": 0.0,
           "min_duration": {
             "type": "minecraft:linear",
-            "base": 0.75,
+            "base": 1.0,
             "per_level_above_first": 0.75
           },
           "to_apply": "enchmod:frenzy"

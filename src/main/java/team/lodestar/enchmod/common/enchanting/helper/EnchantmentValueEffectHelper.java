@@ -5,10 +5,13 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
@@ -24,14 +27,28 @@ import java.util.List;
 public class EnchantmentValueEffectHelper {
     private static final RandomSource FAKE_ASS_RANDOM_SOURCE = RandomSource.create();
 
-    public static float getComponentValue(EnchantmentModifierDataStack.Args dataStack, HolderGetter.Provider lookup, ItemStack item, DataComponentType<?> componentType) {
-        Holder<Enchantment> filter = dataStack.getFilter();
-        float baseValue = dataStack.getBaseValueOrDefault(componentType);
-        return EnchantmentValueEffectHelper.getComponentValue(lookup, item, dataStack.getEnchantedStack(), filter, componentType, baseValue);
+    public static float getAccurateAttackDamage(LivingEntity entity, ItemStack stack) {
+        return getAccurateValue(entity, stack, DataComponents.DAMAGE, Attributes.ATTACK_DAMAGE);
+    }
+
+    public static float getAccurateValue(LivingEntity entity, ItemStack stack, DataComponentType<?> component, Holder<Attribute> base) {
+        var lookup = entity.level().registryAccess().asGetterLookup();
+        float baseValue = (float) entity.getAttributeValue(base);
+        return getAccurateValue(lookup, stack, component, baseValue);
+    }
+
+    public static float getAccurateValue(HolderGetter.Provider lookup, ItemStack stack, DataComponentType<?> component, float baseValue) {
+        return getComponentValue(lookup, stack, null, component, baseValue);
     }
 
     public static float getComponentValue(HolderGetter.Provider lookup, ItemStack item, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
         return getComponentValue(lookup, item, item, filter, componentType, baseValue);
+    }
+
+    public static float getComponentValue(EnchantmentModifierDataStack.Args dataStack, HolderGetter.Provider lookup, ItemStack item, DataComponentType<?> componentType) {
+        Holder<Enchantment> filter = dataStack.getFilter();
+        float baseValue = dataStack.getBaseValueOrDefault(componentType);
+        return EnchantmentValueEffectHelper.getComponentValue(lookup, item, dataStack.getEnchantedStack(), filter, componentType, baseValue);
     }
 
     public static float getComponentValue(HolderGetter.Provider lookup, ItemStack enchantedItem, ItemStack contextBearer, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {
@@ -50,12 +67,6 @@ public class EnchantmentValueEffectHelper {
         } catch (Exception ignored) {
         }
         return mutable.getValue();
-    }
-
-    public static float getAccurateAttackDamage(LivingEntity entity, ItemStack stack) {
-        var lookup = entity.level().registryAccess().asGetterLookup();
-        float baseValue = (float) entity.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        return getComponentValue(lookup, stack, null, EnchantmentEffectComponents.DAMAGE, baseValue);
     }
 
     public static List<EnchantmentValueEffect> getValueEffects(FakeLootContext context, DataComponentMap map, DataComponentType<?> type) {

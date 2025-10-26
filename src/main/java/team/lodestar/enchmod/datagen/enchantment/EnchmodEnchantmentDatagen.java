@@ -277,7 +277,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
                     new TriggerVectorReadingEffect(LevelBasedValue.perLevel(4f, 2f),
                             LevelBasedValue.perLevel(3f, 1f),
-                            LevelBasedValue.perLevel(12f, 4f),
+                            LevelBasedValue.constant(12f),
                             LevelBasedValue.constant(10f))
             );
         });
@@ -454,8 +454,8 @@ public class EnchmodEnchantmentDatagen {
                         EnchantmentTarget.ATTACKER,
                         new ApplyMobEffect(
                                 HolderSet.direct(ModMobEffectTypes.FRENZY),
-                                LevelBasedValue.perLevel(0.75f),
-                                LevelBasedValue.perLevel(0.75f),
+                                LevelBasedValue.perLevel(1f, 0.75f),
+                                LevelBasedValue.perLevel(1f, 0.75f),
                                 LevelBasedValue.constant(0.0f),
                                 LevelBasedValue.constant(0.0f)
                         )

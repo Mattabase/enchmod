@@ -75,7 +75,7 @@ public class CustomArrowRenderer {
         poseStack.translate(-4.0F, 0.0F, 0.0F);
         PoseStack.Pose pose = poseStack.last();
 
-        int textureSize = 64;
+        int textureSize = 32;
         float arrowLeft = 0.0F;
         float arrowRight = arrowLength / textureSize;
         float arrowTop = 0.0F;
