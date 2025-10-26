@@ -12,7 +12,7 @@ public class CrossbowItemMixin {
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ProjectileWeaponItem;<init>(Lnet/minecraft/world/item/Item$Properties;)V"))
     private static Item.Properties enchmod$addCrossbowAttributes(Item.Properties properties) {
-        return ArrowStuffHandler.addCrossbowDrawSpeed(properties);
+        return ArrowStuffHandler.addCrossbowProperties(properties);
     }
 
     @ModifyArg(method = "getChargeDuration", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;modifyCrossbowChargingTime(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;F)F"), index = 2)

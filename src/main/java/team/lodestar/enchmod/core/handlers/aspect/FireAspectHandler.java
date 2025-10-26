@@ -1,11 +1,9 @@
 package team.lodestar.enchmod.core.handlers.aspect;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
-import team.lodestar.enchmod.common.data.attachment.AspectProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public class FireAspectHandler {

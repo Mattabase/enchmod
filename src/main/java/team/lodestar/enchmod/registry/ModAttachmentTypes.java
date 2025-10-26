@@ -5,6 +5,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.*;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.CommonProjectileData;
+import team.lodestar.enchmod.common.data.attachment.sync.ProjectileDataSyncHandler;
 import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandler;
 
 import java.util.function.Supplier;
@@ -12,13 +16,20 @@ import java.util.function.Supplier;
 public class ModAttachmentTypes {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, EnchMod.MOD_ID);
 
+    public static final Supplier<AttachmentType<CommonProjectileData>> COMMON_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
+            "common_projectile_data", () -> AttachmentType.builder(CommonProjectileData::new)
+                    .serialize(CommonProjectileData.CODEC)
+                    .sync(new ProjectileDataSyncHandler<>(CommonProjectileData.STREAM_CODEC)).build());
+
     public static final Supplier<AttachmentType<ArrowProjectileData>> ARROW_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
             "arrow_projectile_data", () -> AttachmentType.builder(ArrowProjectileData::new)
-                    .serialize(ArrowProjectileData.CODEC).build());
+                    .serialize(ArrowProjectileData.CODEC)
+                    .sync(new ProjectileDataSyncHandler<>(ArrowProjectileData.STREAM_CODEC)).build());
 
     public static final Supplier<AttachmentType<AspectProjectileData>> ASPECT_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
             "aspect_projectile_data", () -> AttachmentType.builder(AspectProjectileData::new)
-                    .serialize(AspectProjectileData.CODEC).build());
+                    .serialize(AspectProjectileData.CODEC)
+                    .sync(new ProjectileDataSyncHandler<>(AspectProjectileData.STREAM_CODEC)).build());
 
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
             "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new)
@@ -30,7 +41,7 @@ public class ModAttachmentTypes {
                     .sync(StunEffectData.STREAM_CODEC).build());
 
     public static final Supplier<AttachmentType<WhirlwindData>> WHIRLWIND_DATA = ATTACHMENT_TYPES.register(
-            "whirlwind_data", () -> AttachmentType.builder(() -> new WhirlwindData())
+            "whirlwind_data", () -> AttachmentType.builder(WhirlwindData::new)
                     .serialize(WhirlwindData.CODEC).build());
 
     public static final Supplier<AttachmentType<SuplexData>> SUPLEX_DATA = ATTACHMENT_TYPES.register(

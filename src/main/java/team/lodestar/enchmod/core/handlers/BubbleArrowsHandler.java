@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.common.data.attachment.AspectProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.common.entity.InfinityArrow;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;

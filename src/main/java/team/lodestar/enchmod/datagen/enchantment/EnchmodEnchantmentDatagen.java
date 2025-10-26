@@ -28,12 +28,17 @@ import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelP
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
-import team.lodestar.enchmod.common.enchanting.effects.arrow_modifiers.*;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
+import team.lodestar.enchmod.common.enchanting.effects.generic.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.ModifyProjectileGravityEffect;
+import team.lodestar.enchmod.common.enchanting.effects.generic.RepairItemEffect;
+import team.lodestar.enchmod.common.enchanting.effects.generic.SlotBasedEnchantmentAttributeEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.AddRicochetToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
@@ -410,7 +415,7 @@ public class EnchmodEnchantmentDatagen {
                         ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.ATTACKER,
-                        new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.3f), LevelBasedValue.perLevel(0.2f, 0.1f), LevelBasedValue.perLevel(0.1f, 0.05f))
+                        new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.3f), LevelBasedValue.perLevel(0.1f), LevelBasedValue.perLevel(0.1f, 0.05f))
                 )
         );
         //Forward Strike
@@ -506,7 +511,7 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateGrowthArrowEffect(
+                    new AddGrowthToProjectileEffect(
                             LevelBasedValue.perLevel(2f, 1f),
                             LevelBasedValue.perLevel(5f),
                             LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
@@ -527,7 +532,7 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new AddRicochetsToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
+                        new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
                 )
         );
         //Ricochet
@@ -554,7 +559,7 @@ public class EnchmodEnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new ModifyArrowGravityEffect(LevelBasedValue.perLevel(4f, 2f))
+                    new ModifyProjectileGravityEffect(LevelBasedValue.perLevel(4f, 2f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.KNOCKBACK,
@@ -584,7 +589,7 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new ModifyArrowGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
+                        new ModifyProjectileGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                 )
         );
         //Bubble Arrows

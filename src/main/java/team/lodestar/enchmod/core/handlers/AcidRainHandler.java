@@ -1,19 +1,14 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
 import team.lodestar.enchmod.common.entity.AcidDroplet;
-import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.SoundHelper;
 

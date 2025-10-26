@@ -8,7 +8,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.neoforged.neoforge.common.Tags;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModTags;
@@ -57,15 +56,15 @@ public class ArrowStuffHandler {
         }
     }
 
-    public static Item.Properties addCrossbowDrawSpeed(Item.Properties properties) {
-        return addBowProperties(properties, 2f, 4f, 0.75f);
+    public static Item.Properties addCrossbowProperties(Item.Properties properties) {
+        return addRangedItemProperties(properties, 2f, 4f, 0.75f);
     }
 
-    public static Item.Properties addBowDrawSpeed(Item.Properties properties) {
-        return addBowProperties(properties, 2f, 3f, 1.0f);
+    public static Item.Properties addBowProperties(Item.Properties properties) {
+        return addRangedItemProperties(properties, 2f, 3f, 1.0f);
     }
 
-    public static Item.Properties addBowProperties(Item.Properties properties, float arrowDamage, float arrowVelocity, float drawSpeed) {
+    public static Item.Properties addRangedItemProperties(Item.Properties properties, float arrowDamage, float arrowVelocity, float drawSpeed) {
         return LodestoneItemProperties.mergeAttributes(properties,
                 ItemAttributeModifiers.builder()
                         .add(ModAttributeTypes.ARROW_DAMAGE, new AttributeModifier(BASE_ARROW_DAMAGE, arrowDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HAND)

@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.effects;
+package team.lodestar.enchmod.common.enchanting.effects.generic;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

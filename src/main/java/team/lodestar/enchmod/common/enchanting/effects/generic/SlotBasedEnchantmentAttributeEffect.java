@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.effects;
+package team.lodestar.enchmod.common.enchanting.effects.generic;
 
 import com.google.common.collect.HashMultimap;
 import com.mojang.serialization.MapCodec;
@@ -19,8 +19,6 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffe
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-
-import java.util.Optional;
 
 /**
  * @author SammySemicolon

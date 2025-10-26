@@ -7,7 +7,7 @@ import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.neoforged.neoforge.registries.*;
 import team.lodestar.enchmod.*;
-import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effects.generic.SlotBasedEnchantmentAttributeEffect;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -50,6 +50,8 @@ public class ModEnchantmentComponents {
             entityEffect("on_long_sneak");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_ATTACK =
             entityEffect("on_shield_attack");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_IMPACT =
+            entityEffect("on_block_impact");
 
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL =
             targetedEffect("on_kill");

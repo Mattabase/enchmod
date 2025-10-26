@@ -7,7 +7,7 @@
     "minecraft:projectile_spawned": [
       {
         "effect": {
-          "type": "enchmod:add_ricochets_to_projectile",
+          "type": "enchmod:add_ricochet_to_projectile",
           "amount": {
             "type": "minecraft:linear",
             "base": 1.0,

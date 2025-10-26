@@ -10,8 +10,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.common.network.effects.RicochetBounceParticleEffect;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
@@ -24,13 +25,16 @@ public class RicochetHandler {
     public static final Color RICOCHET_COLOR = new Color(0, 219, 208);
 
     public static void handleRicochet(Projectile projectile) {
-
         var level = projectile.level();
-        if (projectile.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) {
-            ArrowProjectileData arrowData = projectile.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
+        if (projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) {
+            var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
 
             HitResult hitResult = getHitResult(projectile);
-            while (arrowData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
+            while (data.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
+                if (projectile instanceof AbstractArrow arrow) {
+                    EnchantmentComponentHandler.handleBlockImpact(arrow, arrow.firedFromWeapon);
+                }
+
                 Direction dir = blockHitResult.getDirection();
                 Vec3 vel = projectile.getDeltaMovement();
 
@@ -43,7 +47,7 @@ public class RicochetHandler {
                     vel = new Vec3(vel.x, vel.y, -vel.z);
                 }
 
-                arrowData.incrementRicochetCounter();
+                data.incrementRicochetCounter();
 
 
                 Vec3 loc = blockHitResult.getLocation();
@@ -61,7 +65,7 @@ public class RicochetHandler {
                         BubbleArrowsHandler.trySpawnBubble(serverLevel, arrow, true);
                     }
                     serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(),
-                            1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + arrowData.getRicochetFactor());
+                            1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + data.getRicochetFactor());
                     var color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(newPos)
                             .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
@@ -85,12 +89,16 @@ public class RicochetHandler {
         return projectile.level().clip(new ClipContext(projectile.position(), projectile.position().add(projectile.getDeltaMovement()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
     }
 
+
+    //TODO: Convert this into an enchantment effect
     public static void handleRicochetDamage(LivingDamageEvent.Pre event) {
         if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
-            ArrowProjectileData data = projectile.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-            int ricochets = data.ricochetCounter;
-            if (ricochets > 0) {
-                event.setNewDamage(event.getNewDamage() + ricochets * data.ricochetDamageGain.getValue());
+            if (projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) {
+                var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
+                int ricochets = data.ricochetCounter;
+                if (ricochets > 0) {
+                    event.setNewDamage(event.getNewDamage() + ricochets * data.ricochetDamageGain.getValue());
+                }
             }
         }
     }

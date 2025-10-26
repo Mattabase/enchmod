@@ -66,7 +66,7 @@
       ]
     },
     {
-      "effect_type" : "enchmod:trigger_effect_based_damage",
+      "effect_type" : "enchmod:deal_effect_based_damage",
       "value_readers" : [
         {
           "id" : "enchmod:damage_per_stack",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "effect_type" : "enchmod:add_ricochets_to_projectile",
+      "effect_type" : "enchmod:add_ricochet_to_projectile",
       "value_readers" : [
         {
           "id" : "enchmod:ricochet_count",
@@ -95,6 +95,26 @@
         },
         {
           "id" : "enchmod:ricochet_damage_bonus",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:add_growth_to_projectile",
+      "value_readers" : [
+        {
+          "id" : "enchmod:growth_damage_gain",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:growth_limit",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:growth_interval",
           "type" : "add",
           "base" : 0
         }
@@ -110,26 +130,6 @@
         },
         {
           "id" : "enchmod:detonation_damage",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
-      "effect_type" : "enchmod:create_growth_arrow",
-      "value_readers" : [
-        {
-          "id" : "enchmod:growth_damage_gain",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:growth_limit",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:growth_interval",
           "type" : "add",
           "base" : 0
         }

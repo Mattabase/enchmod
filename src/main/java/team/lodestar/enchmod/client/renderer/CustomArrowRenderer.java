@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 import java.util.function.Function;

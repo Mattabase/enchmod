@@ -9,12 +9,17 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
-import team.lodestar.enchmod.common.enchanting.effects.arrow_modifiers.*;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.ApplyStackingEffect;
+import team.lodestar.enchmod.common.enchanting.effects.generic.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.ModifyProjectileGravityEffect;
+import team.lodestar.enchmod.common.enchanting.effects.generic.RepairItemEffect;
+import team.lodestar.enchmod.common.enchanting.effects.generic.SlotBasedEnchantmentAttributeEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.AddRicochetToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 
@@ -30,16 +35,16 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForwardEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> PUT_ITEM_IN_BUBBLE = registerEntityEffect("put_item_in_bubble", PutItemInBubbleEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STACKING_EFFECT = registerEntityEffect("apply_stacking_effect", ApplyStackingEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DEAL_EFFECT_BASED_DAMAGE = registerEntityEffect("trigger_effect_based_damage", DealEffectBasedDamageEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DEAL_EFFECT_BASED_DAMAGE = registerEntityEffect("deal_effect_based_damage", DealEffectBasedDamageEffect.CODEC);
 
     //Ranged
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyArrowGravityEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_RICOCHETS_TO_PROJECTILE = registerEntityEffect("add_ricochets_to_projectile", AddRicochetsToProjectileEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyProjectileGravityEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_RICOCHET = registerEntityEffect("add_ricochet_to_projectile", AddRicochetToProjectileEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GROWTH = registerEntityEffect("add_growth_to_projectile", AddGrowthToProjectileEffect.CODEC);
 
     //Arrow Types
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BOMB_ARROW = registerEntityEffect("create_bomb_arrow", CreateBombArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_HEAVY_ARROW = registerEntityEffect("create_heavy_arrow", CreateHeavyArrowEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_GROWTH_ARROW = registerEntityEffect("create_growth_arrow", CreateGrowthArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BUBBLE_ARROW = registerEntityEffect("create_bubble_arrow", CreateBubbleArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_NAILING_ARROW = registerEntityEffect("create_nailing_arrow", CreateNailingArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BURNING_ARROW = registerEntityEffect("create_burning_arrow", CreateBurningArrowEffect.CODEC);

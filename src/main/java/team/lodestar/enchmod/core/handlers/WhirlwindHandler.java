@@ -46,7 +46,7 @@ public class WhirlwindHandler {
             area = area.move(attacker.getLookAngle().scale(4f));
         }
         if (isSomersault) {
-            area = area.inflate(0, 2f, 0);
+            area = area.inflate(0, radius, 0);
         }
         float damage = EnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
         for (Entity otherTarget : level.getEntities(attacker, area, t -> whirlwindCanHitEntity(attacker, t))) {

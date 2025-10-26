@@ -28,7 +28,7 @@
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:trigger_effect_based_damage",
+          "type": "enchmod:deal_effect_based_damage",
           "damageType": "enchmod:rage",
           "effect": "enchmod:rage",
           "power": 1.0

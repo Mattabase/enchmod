@@ -1,16 +1,14 @@
-package team.lodestar.enchmod.common.data.attachment;
+package team.lodestar.enchmod.common.data.attachment.projectile;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
-import team.lodestar.enchmod.common.network.payloads.projectile.SyncAspectData;
-import team.lodestar.enchmod.common.network.payloads.projectile.SyncProjectileData;
+import team.lodestar.enchmod.common.data.attachment.AbstractProjectileData;
+import team.lodestar.enchmod.common.data.attachment.ProjectileDataType;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 import javax.annotation.Nullable;
@@ -19,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-public class AspectProjectileData extends AbstractProjectileData{
+public class AspectProjectileData extends AbstractProjectileData {
 
     public static final Color FIRE_ASPECT = new Color(255, 163, 44);
     public static final Color FROST_ASPECT = new Color(98, 180, 255);
@@ -60,6 +58,7 @@ public class AspectProjectileData extends AbstractProjectileData{
     public static Optional<Color> getAspectColor(Entity entity) {
         return Optional.ofNullable(getAspectColor(entity, null));
     }
+
     public static Color getAspectColor(Entity entity, @Nullable Color fallback) {
         var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
         boolean hasAspect = aspectData.hasAnyAspect();
@@ -86,17 +85,14 @@ public class AspectProjectileData extends AbstractProjectileData{
     public void addFireAspect(float duration) {
         this.hasFireAspect = true;
         igniteDuration.setValue(duration);
-        markDirty();
     }
 
     public void addFrostAspect() {
         this.hasFrostAspect = true;
-        markDirty();
     }
 
     public void addFluxAspect() {
         this.hasFluxAspect = true;
-        markDirty();
     }
 
     public boolean hasAnyAspect() {
@@ -127,17 +123,5 @@ public class AspectProjectileData extends AbstractProjectileData{
 
     public boolean hasFluxAspect() {
         return hasFluxAspect;
-    }
-
-
-
-    public static void sync(Entity entity, PacketAndPayloadAcceptor<ClientGamePacketListener> acceptor) {
-        if (!entity.hasData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA)) return;
-
-        var data = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
-        if (data.dataTypes.stream().noneMatch(ProjectileDataType::isDirty) && !data.isDirty) return;
-
-        acceptor.accept(new SyncAspectData(entity.getId(), data));
-        data.isDirty = false;
     }
 }
