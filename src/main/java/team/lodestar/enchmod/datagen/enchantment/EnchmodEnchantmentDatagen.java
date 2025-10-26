@@ -600,7 +600,7 @@ public class EnchmodEnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(-2f, -1f)),
+                    new AddValue(LevelBasedValue.perLevel(-0.6f, -0.4f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
@@ -858,7 +858,7 @@ public class EnchmodEnchantmentDatagen {
         register(context, POWER, 3, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
-                        new AddValue(LevelBasedValue.perLevel(0.5f)),
+                        new AddValue(LevelBasedValue.perLevel(0.2f, 0.15f)),
                         LootItemEntityPropertyCondition.hasProperties(
                                 LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                         )

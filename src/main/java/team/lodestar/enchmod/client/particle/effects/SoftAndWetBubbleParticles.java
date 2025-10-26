@@ -2,6 +2,7 @@ package team.lodestar.enchmod.client.particle.effects;
 
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModParticleTypes;
+import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
@@ -23,22 +24,15 @@ public class SoftAndWetBubbleParticles {
                 var bubbleY = bubblePos.y + RandomHelper.randomBetween(random, -offset, offset);
                 var bubbleZ = bubblePos.z + RandomHelper.randomBetween(random, -offset, offset);
 
-                for (int i = 0; i < 2; i++) {
-                    var renderType = i == 0 ? LodestoneWorldParticleRenderType.ADDITIVE : LodestoneWorldParticleRenderType.TRANSPARENT;
-                    int lifetime = 24 * (i+1);
-                    float alpha = i == 0 ? 0.8f : 0.5f;
-                    float scale = i == 0 ? 0.15f : 0.125f;
-                    WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
-                            .setTransparencyData(GenericParticleData.create(alpha, 0f).setEasing(Easing.SINE_IN_OUT).build())
-                            .setColorData(ColorParticleData.create(entity.getBubbleColor().brighter()))
-                            .setScaleData(GenericParticleData.create(scale).build())
-                            .setRenderType(renderType)
-                            .setLifetime(lifetime)
-                            .enableForcedSpawn()
-                            .enableNoClip()
-                            .spawn(level, bubbleX, bubbleY, bubbleZ);
-
-                }
+                WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
+                        .setTransparencyData(GenericParticleData.create(0.9f, 0f).setEasing(Easing.SINE_IN_OUT).build())
+                        .setColorData(ColorParticleData.create(ColorHelper.brighter(entity.getBubbleColor(), 3)))
+                        .setScaleData(GenericParticleData.create(0.3f).build())
+                        .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
+                        .setLifetime(32)
+                        .enableForcedSpawn()
+                        .enableNoClip()
+                        .spawn(level, bubbleX, bubbleY, bubbleZ);
             }
         }
     }

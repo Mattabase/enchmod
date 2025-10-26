@@ -35,7 +35,7 @@ public class UpgradeButton extends ImageButton {
             var oldStack = menu.getEnchantItemSlot().getItem();
             var component = oldStack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
             var newStack = oldStack.copy();
-            newStack.set(ModDataComponents.ENCHANTMENT_BRICKS, component.increaseCapacity(false, 1).applyBoons(oldStack));
+            newStack.set(ModDataComponents.ENCHANTMENT_BRICKS, component.increaseCapacity(oldStack, false, 1));
             int capacity = component.getEnchantmentCapacity();
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(HEADER);
