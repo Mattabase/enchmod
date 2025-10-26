@@ -23,9 +23,9 @@ public record CreateBubbleArrowEffect(LevelBasedValue bubbleCount, LevelBasedVal
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
-            if (!arrow.isCritArrow()) {
-                return;
-            }
+//            if (!arrow.isCritArrow()) {
+//                return;
+//            }
             var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
             data.bubbleCount.setValue(bubbleCount.calculate(enchantmentLevel));
             data.bubbleDamage.setValue(bubbleDamage.calculate(enchantmentLevel));

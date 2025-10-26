@@ -25,7 +25,7 @@ public class SoftAndWetBubbleParticles {
                 var bubbleZ = bubblePos.z + RandomHelper.randomBetween(random, -offset, offset);
 
                 WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
-                        .setTransparencyData(GenericParticleData.create(0.9f, 0f).setEasing(Easing.SINE_IN_OUT).build())
+                        .setTransparencyData(GenericParticleData.create(0.9f, 0.6f).setEasing(Easing.SINE_IN_OUT).build())
                         .setColorData(ColorParticleData.create(ColorHelper.brighter(entity.getBubbleColor(), 3)))
                         .setScaleData(GenericParticleData.create(0.3f).build())
                         .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
