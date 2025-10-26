@@ -18,11 +18,13 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.minecraft.world.item.enchantment.effects.RemoveBinomial;
 import org.apache.commons.lang3.mutable.MutableFloat;
 import team.lodestar.enchmod.client.FakeLootContext;
+import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Optional;
 
 public class EnchantmentValueEffectHelper {
     private static final RandomSource FAKE_ASS_RANDOM_SOURCE = RandomSource.create();
@@ -86,7 +88,8 @@ public class EnchantmentValueEffectHelper {
     }
 
     public static float getItemBaseValue(EnchantmentModifierDataStack.Args dataStack, ItemStack stack, DataComponentType<?> component) {
-        var display = EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS.get(component);
+        var displayed = EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS.get(component);
+        var display = displayed.findMatching(stack);
         float baseValue = display.baseValue();
 
         var baseAttribute = display.baseAttribute();

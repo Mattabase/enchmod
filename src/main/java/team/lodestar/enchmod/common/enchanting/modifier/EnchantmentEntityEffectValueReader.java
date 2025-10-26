@@ -7,9 +7,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -20,17 +18,17 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public record EnchantmentEffectComponentValueProcessor(MapCodec<? extends EnchantmentEntityEffect> effectType, List<Optional<TagKey<Item>>> filters,
-                                                       List<LevelBasedValueReader> valueReaders, List<ArbitraryEnchantmentValueCondenser> condensers) {
+public record EnchantmentEntityEffectValueReader(MapCodec<? extends EnchantmentEntityEffect> effectType, List<Optional<TagKey<Item>>> filters,
+                                                 List<LevelBasedValueReader> valueReaders, List<ArbitraryEnchantmentValueCondenser> condensers) {
 
     public static final Codec<MapCodec<? extends EnchantmentEntityEffect>> EFFECT_CODEC = BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE.byNameCodec();
 
-    public static final Codec<EnchantmentEffectComponentValueProcessor> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            EFFECT_CODEC.fieldOf("effect_type").forGetter(EnchantmentEffectComponentValueProcessor::effectType),
-            ModUtils.optionalCodec(TagKey.codec(Registries.ITEM)).listOf().optionalFieldOf("effect_filter", Collections.emptyList()).forGetter(EnchantmentEffectComponentValueProcessor::filters),
-            LevelBasedValueReader.CODEC.listOf().fieldOf("value_readers").forGetter(EnchantmentEffectComponentValueProcessor::valueReaders),
-            ArbitraryEnchantmentValueCondenser.CODEC.listOf().optionalFieldOf("value_condensers", Collections.emptyList()).forGetter(EnchantmentEffectComponentValueProcessor::condensers)
-    ).apply(instance, EnchantmentEffectComponentValueProcessor::new));
+    public static final Codec<EnchantmentEntityEffectValueReader> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            EFFECT_CODEC.fieldOf("effect_type").forGetter(EnchantmentEntityEffectValueReader::effectType),
+            ModUtils.optionalCodec(TagKey.codec(Registries.ITEM)).listOf().optionalFieldOf("effect_filter", Collections.emptyList()).forGetter(EnchantmentEntityEffectValueReader::filters),
+            LevelBasedValueReader.CODEC.listOf().fieldOf("value_readers").forGetter(EnchantmentEntityEffectValueReader::valueReaders),
+            ArbitraryEnchantmentValueCondenser.CODEC.listOf().optionalFieldOf("value_condensers", Collections.emptyList()).forGetter(EnchantmentEntityEffectValueReader::condensers)
+    ).apply(instance, EnchantmentEntityEffectValueReader::new));
 
     public Optional<DisplayedEnchantmentValues> getModifiers(EnchantmentModifierDataStack.Args dataStack, Holder<Enchantment> enchantment, List<LevelBasedValue> values, int enchantmentLevel) {
         ArrayList<DisplayedEnchantmentValue> displayedValues = new ArrayList<>();

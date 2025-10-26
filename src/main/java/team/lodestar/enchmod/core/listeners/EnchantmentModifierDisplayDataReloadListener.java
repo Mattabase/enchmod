@@ -10,12 +10,10 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
-import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentEffectComponentValueProcessor;
 
 import java.util.*;
 
@@ -41,7 +39,7 @@ public class EnchantmentModifierDisplayDataReloadListener extends SimpleJsonReso
 
     public static String createModifierLangKey(DataComponentType<?> component) {
         var displayedComponent = DISPLAYED_VALUE_COMPONENTS.values().stream().filter(c -> c.valueComponent().equals(component)).findAny().orElseThrow();
-        return createModifierLangKey(displayedComponent.name());
+        return createModifierLangKey(displayedComponent.componentName());
     }
 
     public static String createModifierLangKey(String name) {

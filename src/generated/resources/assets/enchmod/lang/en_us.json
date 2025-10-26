@@ -521,6 +521,8 @@
   "enchmod.container.enchant.modifier.projectile_piercing.comparison": "Pierce: %1$s >> %2$s",
   "enchmod.container.enchant.modifier.projectile_spread": "Spread: %2$s",
   "enchmod.container.enchant.modifier.projectile_spread.comparison": "Spread: %1$s >> %2$s",
+  "enchmod.container.enchant.modifier.ranged_damage": "Arrow Damage: %2$s",
+  "enchmod.container.enchant.modifier.ranged_damage.comparison": "Arrow Damage: %1$s >> %2$s",
   "enchmod.container.enchant.modifier.repair_with_xp": "Mending: %2$s",
   "enchmod.container.enchant.modifier.repair_with_xp.comparison": "Mending: %1$s >> %2$s",
   "enchmod.container.enchant.modifier.smash_damage_per_fallen_block": "Density Damage Gain: %2$s",

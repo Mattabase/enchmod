@@ -27,7 +27,6 @@ public class EnchantmentAttributeHelper {
 
     public static float getAttributeValue(ItemStack stack, @Nullable Holder<Enchantment> filter, Holder<Attribute> attribute, float baseValue) {
         var mutable = new MutableFloat(baseValue);
-        boolean isHolder = stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
 
         runIterationOnItem(stack, filter, (enchantment, level) -> enchantment.value().getEffects(EnchantmentEffectComponents.ATTRIBUTES).forEach(effect -> {
             if (effect.attribute().equals(attribute)) {
@@ -35,14 +34,13 @@ public class EnchantmentAttributeHelper {
                 mutable.setValue(compute(modifier, mutable.getValue()));
             }
         }));
-        if (isHolder) {
-            runIterationOnItem(stack, filter, (enchantment, level) -> enchantment.value().getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach(effect -> {
-                if (effect.attribute().equals(attribute)) {
-                    var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
-                    mutable.setValue(compute(modifier, mutable.getValue()));
-                }
-            }));
-        }
+        runIterationOnItem(stack, filter, (enchantment, level) -> enchantment.value().getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach(effect -> {
+            if (effect.attribute().equals(attribute)) {
+                var modifier = effect.getModifier(level, EquipmentSlotGroup.ANY);
+                mutable.setValue(compute(modifier, mutable.getValue()));
+            }
+        }));
+
         return mutable.getValue();
     }
 
@@ -69,14 +67,6 @@ public class EnchantmentAttributeHelper {
             builder.add(entry.getKey(), entry.getValue(), EquipmentSlotGroup.ANY);
         }
         return builder.build();
-    }
-
-    public static Multimap<Holder<Attribute>, AttributeModifier> asAttributeMap(ItemAttributeModifiers modifiers) {
-        Multimap<Holder<Attribute>, AttributeModifier> map = sortedMap();
-        for (ItemAttributeModifiers.Entry entry : modifiers.modifiers()) {
-            map.put(entry.attribute(), entry.modifier());
-        }
-        return map;
     }
 
     public static float compute(ItemAttributeModifiers modifiers, Predicate<ItemAttributeModifiers.Entry> filter, double baseValue) {
