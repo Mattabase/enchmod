@@ -167,9 +167,11 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void handleBlockImpact(Projectile projectile, ItemStack rangedWeapon) {
-        if (projectile.level() instanceof ServerLevel level) {
-            onBlockImpact(level, projectile, rangedWeapon);
+    public static void handleBlockImpact(Projectile projectile, @Nullable ItemStack rangedWeapon) {
+        if (rangedWeapon != null && !rangedWeapon.isEmpty()) {
+            if (projectile.level() instanceof ServerLevel level) {
+                onBlockImpact(level, projectile, rangedWeapon);
+            }
         }
     }
 
@@ -199,6 +201,14 @@ public class EnchantmentComponentHandler {
                     .triggerEntityEffects(rangedWeapon, owner, projectile);
         }
     }
+
+    public static void onProjectileSpawned(ServerLevel level, EnchantedItemInUse item, Entity entity) {
+        var rangedWeapon = entity instanceof ThrownTrident trident ? trident.getWeaponItem() : item.itemStack();
+        createEffectActivator(ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(), level)
+                .setEntityContext(level, entity, rangedWeapon)
+                .triggerEntityEffects(rangedWeapon, item.owner(), entity);
+    }
+
 
     public static <T> EnchantmentActivator<T> createEffectActivator(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level) {
         return new EnchantmentActivator<>(Either.left(componentType), level);

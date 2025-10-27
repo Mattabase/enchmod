@@ -96,7 +96,7 @@
           "base" : 0
         },
         {
-          "id" : "enchmod:ricochet_damage_bonus",
+          "id" : "enchmod:ricochet_damage_gain",
           "type" : "add",
           "base" : 0
         }

@@ -12,26 +12,26 @@ import net.minecraft.world.level.Level;
 
 import java.util.*;
 
-public class VectorBindingData {
+public class VectorReadingData {
 
     public static final int UNIQUE_ANGLES = 16;
     public static final float ANGLE_THRESHOLD = 2f / UNIQUE_ANGLES * 6.28f;
 
-    public static final Codec<VectorBindingData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
+    public static final Codec<VectorReadingData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             UnfavorableAngle.CODEC.listOf().fieldOf("unfavorableAngles").forGetter(c -> c.unfavorableAngles),
             Codec.INT.fieldOf("bindingTime").forGetter(c -> c.bindingTime)
-    ).apply(obj, VectorBindingData::new));
+    ).apply(obj, VectorReadingData::new));
 
-    public static final StreamCodec<ByteBuf, VectorBindingData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, VectorReadingData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     private List<UnfavorableAngle> unfavorableAngles = Collections.emptyList();
 
     private int bindingTime;
 
-    public VectorBindingData() {
+    public VectorReadingData() {
     }
 
-    public VectorBindingData(List<UnfavorableAngle> unfavorableAngles, int bindingTime) {
+    public VectorReadingData(List<UnfavorableAngle> unfavorableAngles, int bindingTime) {
         this.unfavorableAngles = unfavorableAngles;
     }
 
@@ -46,14 +46,14 @@ public class VectorBindingData {
         return false;
     }
 
-    public VectorBindingData addAngle(Level level, float damage) {
+    public VectorReadingData addAngle(Level level, float damage) {
         if (getActiveAngles() == UNIQUE_ANGLES) {
             return this;
         }
         int angleIndex;
         //TODO: replace this with something that's not a while loop
         while (true) {
-            angleIndex = level.getRandom().nextInt(VectorBindingData.UNIQUE_ANGLES);
+            angleIndex = level.getRandom().nextInt(VectorReadingData.UNIQUE_ANGLES);
             if (unfavorableAngles.isEmpty()) {
                 break;
             }
@@ -70,7 +70,7 @@ public class VectorBindingData {
         }
         var newAngles = new ArrayList<>(unfavorableAngles);
         newAngles.add(new UnfavorableAngle(angleIndex, damage));
-        return new VectorBindingData(List.copyOf(newAngles), 0);
+        return new VectorReadingData(List.copyOf(newAngles), 0);
     }
 
     public List<UnfavorableAngle> getUnfavorableAngles() {
@@ -115,7 +115,7 @@ public class VectorBindingData {
         }
 
         public float getAngle() {
-            return angleIndex / (float)VectorBindingData.UNIQUE_ANGLES * 6.28f;
+            return angleIndex / (float) VectorReadingData.UNIQUE_ANGLES * 6.28f;
         }
     }
 }

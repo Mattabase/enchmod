@@ -30,14 +30,18 @@ public class SoftAndWetPopParticleEffect extends NetworkedParticleEffectType<Net
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, NetworkedParticleEffectExtraData extraData) {
         Vec3 pos = positionData.getAsVector();
-        WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_POP)
-                .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                .setTransparencyData(GenericParticleData.create(0.9f).build())
-                .setScaleData(GenericParticleData.create(0.4f).build())
-                .setColorData(colorData.getColor())
-                .setNaturalLighting()
-                .setLifetime(5)
-                .enableNoClip()
-                .spawn(level, pos.x(), pos.y(), pos.z());
+        for (int i = 0; i < 2; i++) {
+            var renderType = i == 0 ? LodestoneWorldParticleRenderType.ADDITIVE : LodestoneWorldParticleRenderType.LUMITRANSPARENT;
+            float alpha = i == 0 ? 0.4f : 0.9f;
+            WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_POP)
+                    .setRenderType(renderType)
+                    .setTransparencyData(GenericParticleData.create(alpha).build())
+                    .setScaleData(GenericParticleData.create(0.4f).build())
+                    .setColorData(colorData.getColor())
+                    .setNaturalLighting()
+                    .setLifetime(5)
+                    .enableNoClip()
+                    .spawn(level, pos.x(), pos.y(), pos.z());
+        }
     }
 }

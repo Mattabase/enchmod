@@ -188,8 +188,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Gravity
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
         //Ricochet
-        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
-        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
+        addModifierKey("enchmod:ricochet_count", "Ricochets");
+        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gained");
 
         //Bomb Arrows
         addModifierKey("enchmod:detonation_countdown", "Detonation Countdown");

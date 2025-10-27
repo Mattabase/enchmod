@@ -12,10 +12,10 @@ import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.common.data.attachment.VectorBindingData;
+import team.lodestar.enchmod.common.data.attachment.VectorReadingData;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
-import team.lodestar.enchmod.common.network.effects.vector_binding.VectorBindingDisplayParticleEffect;
-import team.lodestar.enchmod.common.network.effects.vector_binding.VectorBindingRadialParticleEffect;
+import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingDisplayParticleEffect;
+import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingRadialParticleEffect;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
@@ -26,13 +26,13 @@ import java.awt.*;
 
 import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper.fetchEnchantmentEffectValues;
 
-public class VectorBindingHandler {
+public class VectorReadingHandler {
 
-    public static final Color EMERALD_COLOR = new Color(92, 242, 10);
+    public static final Color EMERALD_COLOR = new Color(176, 239, 21);
 
     public static void triggerRadialPulse(ServerLevel level, LivingEntity shieldUser, float damage, float range, int duration) {
-        ModParticleEffectTypes.VECTOR_BINDING_RADIAL.createEffect(shieldUser)
-                .customData(new VectorBindingRadialParticleEffect.VectorBindingParticleEffectData(range))
+        ModParticleEffectTypes.VECTOR_READING_RADIAL.createEffect(shieldUser)
+                .customData(new VectorReadingRadialParticleEffect.VectorReadingRadialParticleEffectData(range))
                 .color(EMERALD_COLOR)
                 .spawn(level);
         var area = shieldUser.getBoundingBox()
@@ -77,13 +77,13 @@ public class VectorBindingHandler {
 
     public static void handleDragonsDreamIndicator(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof LivingEntity entity)) return;
-        if (!entity.hasData(ModAttachmentTypes.VECTOR_BINDING_DATA)) return;
+        if (!entity.hasData(ModAttachmentTypes.VECTOR_READING_DATA)) return;
 
         if (!entity.hasEffect(ModMobEffectTypes.DRAGONS_DREAM)) {
-            entity.removeData(ModAttachmentTypes.VECTOR_BINDING_DATA);
+            entity.removeData(ModAttachmentTypes.VECTOR_READING_DATA);
             return;
         }
-        var data = entity.getData(ModAttachmentTypes.VECTOR_BINDING_DATA);
+        var data = entity.getData(ModAttachmentTypes.VECTOR_READING_DATA);
         if (data.shouldPlayIndicatorSound()) {
             SoundHelper.playSound(entity, ModSoundEvents.DRAGONS_DREAM_INDICATE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
         }
@@ -101,20 +101,20 @@ public class VectorBindingHandler {
         if (!source.is(ModTags.DamageTypeTags.TRIGGERS_VECTOR_READING)) {
             return;
         }
-        if (!target.hasData(ModAttachmentTypes.VECTOR_BINDING_DATA)) {
+        if (!target.hasData(ModAttachmentTypes.VECTOR_READING_DATA)) {
             return;
         }
         Entity directAttacker = source.getDirectEntity();
         if (directAttacker == null) {
             return;
         }
-        var data = target.getData(ModAttachmentTypes.VECTOR_BINDING_DATA);
+        var data = target.getData(ModAttachmentTypes.VECTOR_READING_DATA);
         var optional = data.findUnfavorableAngle(target, directAttacker);
         if (optional.isPresent()) {
             var angle = optional.get();
             target.hurt(DamageTypeHelper.create(level, ModDamageTypeKeys.DRAGONS_DREAM, attacker), angle.damage());
 
-            ModParticleEffectTypes.VECTOR_BINDING_DAMAGE.createEffect()
+            ModParticleEffectTypes.VECTOR_READING_DAMAGE.createEffect()
                     .color(EMERALD_COLOR)
                     .originatesFrom(directAttacker)
                     .forwardOffset(-target.getBbWidth())
@@ -128,19 +128,19 @@ public class VectorBindingHandler {
 
     public static void applyDragonsDream(ServerLevel level, LivingEntity target, float damage, int duration) {
         int amplifier = 0;
-        VectorBindingData data;
-        if (target.hasEffect(ModMobEffectTypes.DRAGONS_DREAM) && target.hasData(ModAttachmentTypes.VECTOR_BINDING_DATA)) {
-            data = target.getData(ModAttachmentTypes.VECTOR_BINDING_DATA);
+        VectorReadingData data;
+        if (target.hasEffect(ModMobEffectTypes.DRAGONS_DREAM) && target.hasData(ModAttachmentTypes.VECTOR_READING_DATA)) {
+            data = target.getData(ModAttachmentTypes.VECTOR_READING_DATA);
             amplifier = data.getActiveAngles() - 1;
         } else {
-            data = new VectorBindingData();
+            data = new VectorReadingData();
         }
         data = data.addAngle(level, damage);
-        target.setData(ModAttachmentTypes.VECTOR_BINDING_DATA, data);
+        target.setData(ModAttachmentTypes.VECTOR_READING_DATA, data);
         target.addEffect(new MobEffectInstance(ModMobEffectTypes.DRAGONS_DREAM, duration, amplifier));
 
-        var particleData = new VectorBindingDisplayParticleEffect.VectorBindingParticleEffectData(target.getId(), data.getUnfavorableAngles());
-        ModParticleEffectTypes.VECTOR_BINDING_DISPLAY.createEffect(target)
+        var particleData = new VectorReadingDisplayParticleEffect.VectorReadingDisplayParticleEffectData(target.getId(), data.getUnfavorableAngles());
+        ModParticleEffectTypes.VECTOR_READING_DISPLAY.createEffect(target)
                 .customData(particleData)
                 .color(EMERALD_COLOR)
                 .spawn(level);

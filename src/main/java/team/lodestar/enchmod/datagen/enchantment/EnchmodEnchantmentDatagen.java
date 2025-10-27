@@ -475,12 +475,26 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Ricochet
-        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
-                )
-        );
+        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(),
+                    new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1f, 2f), LevelBasedValue.perLevel(2f, 0.5f)),
+
+                    AllOfCondition.allOf(
+                            MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE)),
+                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE)))
+                    )
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(),
+                    new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1f, 2f), LevelBasedValue.perLevel(4f, 2f)),
+                    AllOfCondition.allOf(
+                            MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE)),
+                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE)))
+                    )
+            );
+
+        });
 
         //Bullseye
         register(context, ModEnchantmentKeys.BULLSEYE, 3, EquipmentSlotGroup.HAND, b -> {
