@@ -17,23 +17,24 @@ public class EnchMod
     public static final String MOD_ID = "enchmod";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public EnchMod(IEventBus modEventBus)
-    {
+    public EnchMod(IEventBus modEventBus) {
         NeoForgeMod.enableMergedAttributeTooltips();
 
 
-        ModAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
-        ModAttributeTypes.ATTRIBUTES.register(modEventBus);
-        ModDataComponents.DATA_COMPONENTS.register(modEventBus);
-        ModEntityTypes.ENTITY_TYPES.register(modEventBus);
-        ModMenuTypes.MENU_TYPES.register(modEventBus);
-        ModMobEffectTypes.EFFECT_TYPES.register(modEventBus);
-        ModParticleTypes.PARTICLES.register(modEventBus);
+        ModBlocks.BLOCKS.register(modEventBus);
         ModSoundEvents.SOUNDS.register(modEventBus);
-        ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);
-        ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
+        ModMenuTypes.MENU_TYPES.register(modEventBus);
+        ModParticleTypes.PARTICLES.register(modEventBus);
+        ModEntityTypes.ENTITY_TYPES.register(modEventBus);
+        ModAttributeTypes.ATTRIBUTES.register(modEventBus);
+        ModMobEffectTypes.EFFECT_TYPES.register(modEventBus);
+        ModDataComponents.DATA_COMPONENTS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITY_TYPES.register(modEventBus);
+        ModAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         ModEnchantmentEffects.ENTITY_EFFECTS.register(modEventBus);
         ModEnchantmentEffects.LOCATION_EFFECTS.register(modEventBus);
+        ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);
+        ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 

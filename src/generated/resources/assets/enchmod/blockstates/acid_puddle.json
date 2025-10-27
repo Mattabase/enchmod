@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "enchmod:block/acid_puddle"
+    },
+    "waterlogged=true": {
+      "model": "enchmod:block/acid_puddle"
+    }
+  }
+}

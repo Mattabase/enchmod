@@ -619,8 +619,7 @@ public class EnchmodEnchantmentDatagen {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateAcidRainArrowEffect(
-                            LevelBasedValue.perLevel(8f, 4f),
-                            LevelBasedValue.constant(2f))
+                            LevelBasedValue.perLevel(12f, 8f), LevelBasedValue.constant(4f))
             );
         });
 

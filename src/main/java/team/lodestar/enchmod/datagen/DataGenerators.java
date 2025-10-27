@@ -28,9 +28,11 @@ public class DataGenerators {
         var registryDataDatagen = new EnchmodRegistryDataGenerator(output, provider);
         var registryProvider = registryDataDatagen.getRegistryProvider();
         generator.addProvider(includeServer, registryDataDatagen);
-        generator.addProvider(includeServer, new EnchmodLangDatagen(output));
 
+        var langDatagen = new EnchmodLangDatagen(output);
         var soundDatagen = new EnchmodSoundEventDatagen(output, helper);
+        var itemModelsDatagen = new EnchmodItemModelDatagen(output, helper);
+        var blockStateDatagen = new EnchmodBlockStateDatagen(output, helper, itemModelsDatagen);
 
         var blockTagDatagen = new EnchmodBlockTagDatagen(output, registryProvider, helper);
         var itemTagDatagen = new EnchModItemTagDatagen(output, registryProvider, blockTagDatagen.contentsGetter(), helper);
@@ -38,7 +40,10 @@ public class DataGenerators {
         var damageTypeTagDatagen = new EnchmodDamageTypeTagDatagen(output, registryProvider, helper);
         var entityTypeTagDatagen = new EnchmodEntityTypeTagDatagen(output, registryProvider, helper);
 
+        generator.addProvider(includeServer, langDatagen);
         generator.addProvider(includeClient, soundDatagen);
+        generator.addProvider(includeClient, itemModelsDatagen);
+        generator.addProvider(includeClient, blockStateDatagen);
 
         generator.addProvider(includeServer, blockTagDatagen);
         generator.addProvider(includeServer, itemTagDatagen);

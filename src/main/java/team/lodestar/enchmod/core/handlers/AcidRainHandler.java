@@ -25,28 +25,46 @@ public class AcidRainHandler {
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        float dropletInterval = data.acidDropletInterval.getValue();
-        int dropletLimit = Mth.floor(data.acidDropletLimit.getValue());
-        if (dropletInterval <= 0 || dropletLimit <= 0) return;
+        int acidLimit = Mth.floor(data.acidLimit.getValue());
+        int acidDuration = Mth.floor(data.acidDuration.getValue());
+        if (acidDuration <= 0 || acidLimit <= 0) return;
 
         int counter = data.acidRainCounter;
-        if (counter < dropletLimit) {
+        if (counter < acidLimit) {
             var lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
             var currentPos = arrow.position();
             double movedDistance = currentPos.distanceTo(lastPos);
             data.acidRainDistance += movedDistance;
-            double threshold = (counter + 2f) * dropletInterval;
-            if (data.acidRainDistance > threshold) {
-                spawnAcidDroplet(arrow);
-                data.increaseAcidRainCounter();
+
+            if (data.acidRainDistance > 2f) {
+                if (data.acidRainDistance > counter + 2f) {
+                    data.increaseAcidRainCounter();
+                }
+                var start = lastPos.subtract(arrow.getDeltaMovement());
+                var end = currentPos.add(arrow.getDeltaMovement());
+                boolean invisible = false;
+                for (int i = 0; i < 10; i++) {
+                    var lerp = start.lerp(end, i / 10f);
+                    int x = Mth.floor(lerp.x);
+                    int z = Mth.floor(lerp.z);
+                    if (data.checkAcid(x, z)) {
+                        var acid = spawnAcidDroplet(arrow, acidDuration, x, z, invisible);
+                        if (invisible) {
+                            continue;
+                        }
+                        SoundHelper.playSound(acid, ModSoundEvents.ACID_RAIN_DRIP.get(), 4f, 1f);
+                        invisible = true;
+                    }
+                }
             }
         }
     }
 
-    public static void spawnAcidDroplet(Entity entity) {
+    public static AcidDroplet spawnAcidDroplet(Entity entity, int acidLifetime, int acidX, int acidZ, boolean invisible) {
         Level level = entity.level();
-        SoundHelper.playSound(entity, ModSoundEvents.ACID_RAIN_DRIP.get(), 4f, 1f);
-        AcidDroplet droplet = new AcidDroplet(level, entity.position());
+        AcidDroplet droplet = new AcidDroplet(level, entity.position(), acidLifetime, acidX, acidZ);
+        droplet.setInvisible(invisible);
         level.addFreshEntity(droplet);
+        return droplet;
     }
 }
