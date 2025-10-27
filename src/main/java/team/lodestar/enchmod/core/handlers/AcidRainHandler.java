@@ -42,13 +42,15 @@ public class AcidRainHandler {
                 }
                 var start = lastPos.subtract(arrow.getDeltaMovement());
                 var end = currentPos.add(arrow.getDeltaMovement());
+                float upwardsOffset = 0;
                 boolean invisible = false;
                 for (int i = 0; i < 10; i++) {
                     var lerp = start.lerp(end, i / 10f);
                     int x = Mth.floor(lerp.x);
                     int z = Mth.floor(lerp.z);
                     if (data.checkAcid(x, z)) {
-                        var acid = spawnAcidDroplet(arrow, acidDuration, x, z, invisible);
+                        var acid = spawnAcidDroplet(arrow, acidDuration, upwardsOffset, x, z, invisible);
+                        upwardsOffset -= 0.05f;
                         if (invisible) {
                             continue;
                         }
@@ -60,9 +62,10 @@ public class AcidRainHandler {
         }
     }
 
-    public static AcidDroplet spawnAcidDroplet(Entity entity, int acidLifetime, int acidX, int acidZ, boolean invisible) {
-        Level level = entity.level();
-        AcidDroplet droplet = new AcidDroplet(level, entity.position(), acidLifetime, acidX, acidZ);
+    public static AcidDroplet spawnAcidDroplet(Entity entity, int acidLifetime, float upwardsOffset, int acidX, int acidZ, boolean invisible) {
+        var level = entity.level();
+        var position = entity.position().add(0, upwardsOffset, 0);
+        var droplet = new AcidDroplet(level, position, acidLifetime, acidX, acidZ);
         droplet.setInvisible(invisible);
         level.addFreshEntity(droplet);
         return droplet;

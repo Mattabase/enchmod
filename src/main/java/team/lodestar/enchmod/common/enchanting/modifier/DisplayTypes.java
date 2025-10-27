@@ -65,10 +65,10 @@ public class DisplayTypes {
 
     }
 
-    public record DisplayedEntityEffect(MapCodec<? extends EnchantmentEntityEffect> entityEffect, EnchantmentEntityEffectValueReader reader) {
+    public record DisplayedEntityEffect(MapCodec<? extends EnchantmentEntityEffect> entityEffect, EnchantmentEntityEffectReader reader) {
 
         public static DisplayedEntityEffect create(RegistryOps<JsonElement> context, JsonObject json) {
-            var interpreter = EnchantmentEntityEffectValueReader.CODEC.parse(context, json).result().orElseThrow();
+            var interpreter = EnchantmentEntityEffectReader.CODEC.parse(context, json).result().orElseThrow();
             var effectType = interpreter.effectType();
             return new DisplayTypes.DisplayedEntityEffect(effectType, interpreter);
         }

@@ -544,14 +544,14 @@ public class EnchmodEnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.KNOCKBACK,
-                    new AddValue(LevelBasedValue.perLevel(1.5f)),
+                    new AddValue(LevelBasedValue.perLevel(1f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(1f)),
+                    new AddValue(LevelBasedValue.perLevel(0.5f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
@@ -577,17 +577,15 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2, 1),
-                            LevelBasedValue.constant(2.0f),
-                            LevelBasedValue.perLevel(5f))
+                    new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2f),
+                            LevelBasedValue.constant(2f),
+                            LevelBasedValue.perLevel(8f, 4f))
             );
             b.withEffect(
-                    EnchantmentEffectComponents.ATTRIBUTES,
-                    new EnchantmentAttributeEffect(
-                            EnchMod.path("enchantment.bubble_arrows"),
-                            ModAttributeTypes.ARROW_VELOCITY,
-                            LevelBasedValue.perLevel(-0.5f),
-                            AttributeModifier.Operation.ADD_VALUE
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(-0.5f)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
             );
         });
@@ -876,10 +874,10 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 3, can also go on crossbows
-        register(context, POWER, 3, EquipmentSlotGroup.HAND, b ->
+        register(context, POWER, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
-                        new AddValue(LevelBasedValue.perLevel(0.2f, 0.15f)),
+                        new AddValue(LevelBasedValue.perLevel(0.1f)),
                         LootItemEntityPropertyCondition.hasProperties(
                                 LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                         )

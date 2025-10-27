@@ -18,17 +18,16 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public record EnchantmentEntityEffectValueReader(MapCodec<? extends EnchantmentEntityEffect> effectType, List<Optional<TagKey<Item>>> filters,
-                                                 List<LevelBasedValueReader> valueReaders, List<ArbitraryEnchantmentValueCondenser> condensers) {
+public record EnchantmentEntityEffectReader(MapCodec<? extends EnchantmentEntityEffect> effectType,
+                                            List<LevelBasedValueReader> valueReaders, List<ArbitraryEnchantmentValueCondenser> condensers) {
 
     public static final Codec<MapCodec<? extends EnchantmentEntityEffect>> EFFECT_CODEC = BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE.byNameCodec();
 
-    public static final Codec<EnchantmentEntityEffectValueReader> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            EFFECT_CODEC.fieldOf("effect_type").forGetter(EnchantmentEntityEffectValueReader::effectType),
-            ModUtils.optionalCodec(TagKey.codec(Registries.ITEM)).listOf().optionalFieldOf("effect_filter", Collections.emptyList()).forGetter(EnchantmentEntityEffectValueReader::filters),
-            LevelBasedValueReader.CODEC.listOf().fieldOf("value_readers").forGetter(EnchantmentEntityEffectValueReader::valueReaders),
-            ArbitraryEnchantmentValueCondenser.CODEC.listOf().optionalFieldOf("value_condensers", Collections.emptyList()).forGetter(EnchantmentEntityEffectValueReader::condensers)
-    ).apply(instance, EnchantmentEntityEffectValueReader::new));
+    public static final Codec<EnchantmentEntityEffectReader> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            EFFECT_CODEC.fieldOf("effect_type").forGetter(EnchantmentEntityEffectReader::effectType),
+            LevelBasedValueReader.CODEC.listOf().fieldOf("value_readers").forGetter(EnchantmentEntityEffectReader::valueReaders),
+            ArbitraryEnchantmentValueCondenser.CODEC.listOf().optionalFieldOf("value_condensers", Collections.emptyList()).forGetter(EnchantmentEntityEffectReader::condensers)
+    ).apply(instance, EnchantmentEntityEffectReader::new));
 
     public Optional<DisplayedEnchantmentValues> getModifiers(EnchantmentModifierDataStack.Args dataStack, Holder<Enchantment> enchantment, List<LevelBasedValue> values, int enchantmentLevel) {
         ArrayList<DisplayedEnchantmentValue> displayedValues = new ArrayList<>();
