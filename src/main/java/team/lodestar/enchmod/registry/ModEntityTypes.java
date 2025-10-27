@@ -40,7 +40,7 @@ public class ModEntityTypes {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
     }
 
-    @EventBusSubscriber(modid = EnchMod.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = EnchMod.MOD_ID, value = Dist.CLIENT)
     public static class ClientOnly {
         @SubscribeEvent
         public static void bindEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {

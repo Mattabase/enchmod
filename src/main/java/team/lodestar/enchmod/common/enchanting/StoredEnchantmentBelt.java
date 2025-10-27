@@ -103,6 +103,10 @@ public class StoredEnchantmentBelt {
         return new StoredEnchantmentBelt(Collections.unmodifiableList(newBricks), capacity);
     }
 
+    public StoredEnchantmentBelt removeAllBricks() {
+        return new StoredEnchantmentBelt(Collections.emptyList(), capacity);
+    }
+
     private void addBrick(ArrayList<Optional<EnchantmentBrickStorage>> newBricks, @Nullable EnchantmentBrickStorage enchantment, int slot) {
         if (enchantment == null || enchantment.isInvalid()) {
             return;
