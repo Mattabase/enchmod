@@ -69,10 +69,12 @@ public class AcidDroplet extends Projectile {
                     var existingState = level.getBlockState(puddlePos);
                     if (existingState.isEmpty() || existingState.canBeReplaced()) {
                         var state = ModBlocks.ACID_PUDDLE.get().defaultBlockState();
-                        level().setBlockAndUpdate(puddlePos, state);
-                        level.levelEvent(2001, puddlePos, Block.getId(state));
-                        if (level.getBlockEntity(puddlePos) instanceof AcidPuddleBlockEntity blockEntity) {
-                            blockEntity.setLifetime(acidLifetime);
+                        if (state.canSurvive(level, puddlePos)) {
+                            level().setBlockAndUpdate(puddlePos, state);
+                            level.levelEvent(2001, puddlePos, Block.getId(state));
+                            if (level.getBlockEntity(puddlePos) instanceof AcidPuddleBlockEntity blockEntity) {
+                                blockEntity.setLifetime(acidLifetime);
+                            }
                         }
                         discard();
                         return;
