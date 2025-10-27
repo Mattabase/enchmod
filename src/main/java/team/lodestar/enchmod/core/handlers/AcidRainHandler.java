@@ -45,12 +45,13 @@ public class AcidRainHandler {
                 float upwardsOffset = 0;
                 boolean invisible = false;
                 for (int i = 0; i < 10; i++) {
-                    var lerp = start.lerp(end, i / 10f);
+                    float delta = i / 10f;
+                    var lerp = start.lerp(end, delta);
                     int x = Mth.floor(lerp.x);
                     int z = Mth.floor(lerp.z);
                     if (data.checkAcid(x, z)) {
-                        var acid = spawnAcidDroplet(arrow, acidDuration, upwardsOffset, x, z, invisible);
-                        upwardsOffset -= 0.05f;
+                        double y = lerp.y;
+                        var acid = spawnAcidDroplet(arrow, acidDuration, x, y, z, invisible);
                         if (invisible) {
                             continue;
                         }
@@ -62,9 +63,9 @@ public class AcidRainHandler {
         }
     }
 
-    public static AcidDroplet spawnAcidDroplet(Entity entity, int acidLifetime, float upwardsOffset, int acidX, int acidZ, boolean invisible) {
+    public static AcidDroplet spawnAcidDroplet(Entity entity, int acidLifetime, int acidX, float acidY, int acidZ, boolean invisible) {
         var level = entity.level();
-        var position = entity.position().add(0, upwardsOffset, 0);
+        var position = new Vec3(entity.getX(), acidY, entity.getZ());
         var droplet = new AcidDroplet(level, position, acidLifetime, acidX, acidZ);
         droplet.setInvisible(invisible);
         level.addFreshEntity(droplet);
