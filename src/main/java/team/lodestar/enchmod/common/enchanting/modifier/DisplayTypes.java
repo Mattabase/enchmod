@@ -7,9 +7,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class DisplayTypes {
@@ -23,28 +26,49 @@ public class DisplayTypes {
         }
     }
 
-    public record DisplayedValueComponent(DataComponentType<?> valueComponent, String name, float baseValue,
-                                          Optional<Holder<Attribute>> baseAttribute, boolean effectivelyAnAttribute,
-                                          Optional<DataComponentType<?>> baseComponent) {
+    public record DisplayedValueComponent(DataComponentType<?> valueComponent, String componentName, List<EnchantmentValueEffectReader> interpreters) {
+
+        public EnchantmentValueEffectReader findMatching(ItemStack stack) {
+            if (interpreters.size() == 1) {
+                return interpreters.getFirst();
+            }
+            for (EnchantmentValueEffectReader interpreter : interpreters) {
+                if (interpreter.filter().isPresent()) {
+                    if (stack.is(interpreter.filter().get())) {
+                        return interpreter;
+                    }
+                }
+                else {
+                    return interpreter;
+                }
+            }
+            throw new UnsupportedOperationException("Value display does not have any fitting value interpreters");
+        }
 
         public static DisplayedValueComponent create(RegistryOps<JsonElement> context, JsonObject json) {
             var component = json.get("component");
             var value = EnchantmentEffectComponents.COMPONENT_CODEC.parse(context, component).result().orElseThrow();
             var name = component.getAsString();
-            var baseAttribute = Attribute.CODEC.parse(context, json.get("base_attribute")).result();
-            var effectivelyAnAttribute = baseAttribute.isPresent() && json.has("effectively_an_attribute") && json.get("effectively_an_attribute").getAsBoolean();
-            var baseComponent = EnchantmentEffectComponents.COMPONENT_CODEC.parse(context, json.get("base_component")).result();
-            var baseValue = json.has("base_value") ? json.get("base_value").getAsFloat() : 0;
-            return new DisplayTypes.DisplayedValueComponent(value, name, baseValue, baseAttribute, effectivelyAnAttribute, baseComponent);
+            List<EnchantmentValueEffectReader> interpreters = new ArrayList<>();
+            if (json.has("display")) {
+                var array = json.get("display").getAsJsonArray();
+                for (JsonElement jsonElement : array) {
+                    var object = jsonElement.getAsJsonObject();
+                    interpreters.add(EnchantmentValueEffectReader.create(context, object));
+                }
+            }
+            else {
+                interpreters.add(EnchantmentValueEffectReader.create(context, json));
+            }
+            return new DisplayTypes.DisplayedValueComponent(value, name, interpreters);
         }
 
     }
 
-    public record DisplayedEntityEffect(MapCodec<? extends EnchantmentEntityEffect> entityEffect,
-                                        EnchantmentEffectComponentValueProcessor interpreter) {
+    public record DisplayedEntityEffect(MapCodec<? extends EnchantmentEntityEffect> entityEffect, EnchantmentEntityEffectValueReader reader) {
 
         public static DisplayedEntityEffect create(RegistryOps<JsonElement> context, JsonObject json) {
-            var interpreter = EnchantmentEffectComponentValueProcessor.CODEC.parse(context, json).result().orElseThrow();
+            var interpreter = EnchantmentEntityEffectValueReader.CODEC.parse(context, json).result().orElseThrow();
             var effectType = interpreter.effectType();
             return new DisplayTypes.DisplayedEntityEffect(effectType, interpreter);
         }

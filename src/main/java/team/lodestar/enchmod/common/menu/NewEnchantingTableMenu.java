@@ -167,8 +167,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         int playerXp = ModUtils.getTotalExperience(player);
 
         if (player.isCreative() || playerXp >= neededXp) {
-            component = component.increaseCapacity(false, 1);
-            component = component.applyBoons(heldItem);
+            component = component.increaseCapacity(heldItem, false, 1);
             heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
             playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
             player.giveExperiencePoints(-neededXp);

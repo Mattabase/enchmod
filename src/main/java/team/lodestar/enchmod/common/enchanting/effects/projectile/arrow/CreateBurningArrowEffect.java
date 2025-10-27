@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.effects.arrow_modifiers;
+package team.lodestar.enchmod.common.enchanting.effects.projectile.arrow;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.AspectProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record CreateBurningArrowEffect(LevelBasedValue igniteDuration) implements EnchantmentEntityEffect {

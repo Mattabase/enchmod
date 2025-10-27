@@ -1,25 +1,28 @@
 package team.lodestar.enchmod.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import net.minecraft.advancements.critereon.EntityFlagsPredicate;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.fml.*;
-import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.data.loading.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.mixin_extras.ExtendedEntityFlagsPredicate;
 import team.lodestar.enchmod.mixin_extras.BedrockImpalingPredicate;
 
+import java.util.Optional;
+
+@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 @Mixin(EntityFlagsPredicate.class)
 public class EntityFlagsPredicateMixin implements ExtendedEntityFlagsPredicate {
+
     @Unique
-    private BedrockImpalingPredicate enchmod$bedrockImpaling;
+    private Optional<BedrockImpalingPredicate> enchmod$bedrockImpaling;
 
     @Mutable
     @Shadow
@@ -32,11 +35,10 @@ public class EntityFlagsPredicateMixin implements ExtendedEntityFlagsPredicate {
             return; //Changing the codec causes issues with data generation
         }
         var codec = CODEC;
-        CODEC = Codec.pair(codec, BedrockImpalingPredicate.CODEC).xmap(
+        CODEC = Codec.pair(codec, ModUtils.optionalCodec(BedrockImpalingPredicate.CODEC)).xmap(
                 p -> ((ExtendedEntityFlagsPredicate)(Object)p.getFirst()).enchmod$with(p.getSecond()),
                 p -> Pair.of(p, ((ExtendedEntityFlagsPredicate)(Object)p).enchmod$bedrockImpailingPredicate()));
     }
-
 
     @ModifyReturnValue(method = "equals", at = @At("RETURN"))
     boolean enchmod$equals(boolean original, Object object) {
@@ -46,23 +48,23 @@ public class EntityFlagsPredicateMixin implements ExtendedEntityFlagsPredicate {
         return enchmod$bedrockImpailingPredicate().equals(((ExtendedEntityFlagsPredicate)object).enchmod$bedrockImpailingPredicate());
     }
 
-    @ModifyReturnValue(method = "matches", at = @At("RETURN"))
-    boolean enchmod$test(boolean original, Entity entity) {
-        if (!original) {
-            return false;
-        }
-        return enchmod$bedrockImpailingPredicate().matches(entity);
+    @Inject(method = "matches", at = @At("HEAD"), cancellable = true)
+    void enchmod$test(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+        enchmod$bedrockImpaling.ifPresent(c -> {
+            if (!c.matches(entity)) {
+                cir.setReturnValue(false);
+            }
+        });
     }
 
-
     @Override
-    public EntityFlagsPredicate enchmod$with(BedrockImpalingPredicate bedrockImpaling) {
+    public EntityFlagsPredicate enchmod$with(Optional<BedrockImpalingPredicate> bedrockImpaling) {
         enchmod$bedrockImpaling = bedrockImpaling;
         return (EntityFlagsPredicate) ((Object)this);
     }
 
     @Override
-    public BedrockImpalingPredicate enchmod$bedrockImpailingPredicate() {
+    public Optional<BedrockImpalingPredicate> enchmod$bedrockImpailingPredicate() {
         return enchmod$bedrockImpaling;
     }
 }

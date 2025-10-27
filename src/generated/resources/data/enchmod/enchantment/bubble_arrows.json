@@ -4,23 +4,16 @@
     "translate": "enchantment.enchmod.bubble_arrows"
   },
   "effects": {
-    "minecraft:damage": [
+    "minecraft:attributes": [
       {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
-            "type": "minecraft:linear",
-            "base": -2.0,
-            "per_level_above_first": -1.0
-          }
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.5,
+          "per_level_above_first": -0.5
         },
-        "requirements": {
-          "condition": "minecraft:entity_properties",
-          "entity": "direct_attacker",
-          "predicate": {
-            "type": "#minecraft:arrows"
-          }
-        }
+        "attribute": "enchmod:arrow_velocity",
+        "id": "enchmod:enchantment.bubble_arrows",
+        "operation": "add_value"
       }
     ],
     "minecraft:projectile_spawned": [

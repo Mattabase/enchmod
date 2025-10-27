@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.effects;
+package team.lodestar.enchmod.common.enchanting.effects.generic;
 
 import com.google.common.collect.HashMultimap;
 import com.mojang.serialization.MapCodec;
@@ -18,9 +18,8 @@ import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffect;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-
-import java.util.Optional;
 
 /**
  * @author SammySemicolon
@@ -41,6 +40,9 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
 
     public static void modifyAttributes(ItemAttributeModifierEvent event) {
         var stack = event.getItemStack();
+        if (stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER)) {
+            return;
+        }
         EnchantmentHelper.runIterationOnItem(stack, (holder, level) -> {
             var enchantment = holder.value();
             enchantment.getEffects(ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get()).forEach((effect) -> {
@@ -62,7 +64,6 @@ public record SlotBasedEnchantmentAttributeEffect(ResourceLocation id, Holder<At
                 }
                 AttributeModifier modifier = effect.getModifier(level, group);
                 event.addModifier(effect.attribute(), modifier, group);
-                var item = event.getItemStack();
             });
         });
     }

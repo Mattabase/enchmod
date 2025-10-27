@@ -6,24 +6,11 @@ import java.util.List;
 public abstract class AbstractProjectileData {
     protected List<ProjectileDataType> dataTypes = new ArrayList<>();
 
-    public boolean isDirty;
-
     public AbstractProjectileData() {
     }
 
     public AbstractProjectileData(List<ProjectileDataType> dataTypes) {
-        this.dataTypes = dataTypes;
-        syncDataTypes(dataTypes);
-    }
-
-    protected void syncDataTypes(List<ProjectileDataType> inbound) {
-        for (ProjectileDataType type : dataTypes) {
-            for (ProjectileDataType inboundType : inbound) {
-                if (type.getType().equals(inboundType.getType())) {
-                    type.setValue(inboundType.getValue());
-                }
-            }
-        }
+        this.dataTypes = new ArrayList<>(dataTypes);
     }
 
     protected ProjectileDataType addDataType(String name, float defaultValue) {
@@ -37,7 +24,25 @@ public abstract class AbstractProjectileData {
         return data;
     }
 
-    protected void markDirty() {
-        isDirty = true;
+    public void syncData(List<ProjectileDataType> inbound) {
+        for (ProjectileDataType type : dataTypes) {
+            for (ProjectileDataType inboundType : inbound) {
+                if (type.getType().equals(inboundType.getType())) {
+                    type.setValue(inboundType.getValue());
+                }
+            }
+        }
+    }
+
+    public void setData(List<ProjectileDataType> dataTypes) {
+        this.dataTypes = dataTypes;
+    }
+
+    public List<ProjectileDataType> getData() {
+        return dataTypes;
+    }
+
+    public List<ProjectileDataType> getDirtyData() {
+        return dataTypes.stream().filter(ProjectileDataType::isDirty).toList();
     }
 }

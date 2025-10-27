@@ -27,7 +27,25 @@
   ],
   "displayed_value_components": [
     { "component": "damage_protection" },
-    { "component": "damage", "base_attribute": "generic.attack_damage", "effectively_an_attribute" : true },
+    { "component": "damage",
+      "display" : [
+        {
+          "name" : "ranged_damage",
+          "filter" : "enchantable/ranged",
+          "base_attribute": "enchmod:arrow_damage",
+          "post_processor" : {
+            "attribute" : "enchmod:arrow_velocity",
+            "type" : "multiply"
+          },
+          "effectively_an_attribute" : true
+        },
+        {
+          "name" : "damage",
+          "base_attribute": "generic.attack_damage",
+          "effectively_an_attribute" : true
+        }
+      ]
+    },
     { "component": "smash_damage_per_fallen_block" },
     { "component": "knockback", "base_value": 1 },
     { "component": "item_damage" },

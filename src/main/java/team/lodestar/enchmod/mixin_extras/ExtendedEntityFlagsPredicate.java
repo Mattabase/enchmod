@@ -2,8 +2,11 @@ package team.lodestar.enchmod.mixin_extras;
 
 import net.minecraft.advancements.critereon.EntityFlagsPredicate;
 
-public interface ExtendedEntityFlagsPredicate {
-    EntityFlagsPredicate enchmod$with(BedrockImpalingPredicate var1);
+import java.util.Optional;
 
-    BedrockImpalingPredicate enchmod$bedrockImpailingPredicate();
+public interface ExtendedEntityFlagsPredicate {
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    EntityFlagsPredicate enchmod$with(Optional<BedrockImpalingPredicate> impaling);
+
+    Optional<BedrockImpalingPredicate> enchmod$bedrockImpailingPredicate();
 }

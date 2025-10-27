@@ -30,10 +30,10 @@ public class SweepAttackHandler {
     }
 
     public static Item.Properties addSwordSweeping(Item.Properties properties) {
-        return addDrawSpeed(properties, 0.25f, 0.75f);
+        return addSwordProperties(properties, 0.25f, 0.75f);
     }
 
-    public static Item.Properties addDrawSpeed(Item.Properties properties, float damage, float radius) {
+    public static Item.Properties addSwordProperties(Item.Properties properties, float damage, float radius) {
         return LodestoneItemProperties.mergeAttributes(properties,
                 ItemAttributeModifiers.builder()
                         .add(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(BASE_SWEEP_DAMAGE, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)

@@ -30,7 +30,7 @@ public class EnchantmentEntityEffectHelper {
         var filter = dataStack.getFilter();
         Optional<FoundEnchantmentEffect> optional = findEnchantmentEffect(lookup, item, filter, display.entityEffect());
         if (optional.isPresent()) {
-            var interpreter = display.interpreter();
+            var interpreter = display.reader();
             var instance = optional.get();
             var effect = instance.effect;
             var enchantment = instance.enchantment;

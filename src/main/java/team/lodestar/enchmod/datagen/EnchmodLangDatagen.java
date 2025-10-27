@@ -9,6 +9,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
+import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
@@ -52,6 +53,45 @@ public class EnchmodLangDatagen extends LanguageProvider {
         add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %2$s");
         add(comparison(EnchantmentTooltipHelper.MAGIC_CAPACITY), "Magic Capacity: %1$s >> %2$s");
 
+        addCategoryNames();
+        addAttributeModifierKeys();
+        addValueComponentModifierKeys();
+        addEntityEffectModifierKeys();
+
+        add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
+        add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
+
+        add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
+
+        add("attribute.name.player.sweeping_damage_ratio", "Sweeping Damage");
+    }
+
+    public void addCategoryNames() {
+        addCategoryName("axe", "Axes");
+        addCategoryName("boots", "Boots");
+        addCategoryName("bow", "Bows");
+        addCategoryName("brush", "Brushes");
+        addCategoryName("category_order", "Category Order");
+        addCategoryName("chestplate", "Chestplates");
+        addCategoryName("compass", "Compasses");
+        addCategoryName("crossbow", "Crossbows");
+        addCategoryName("elytra", "Elytras");
+        addCategoryName("fishing_rod", "Fishing Rods");
+        addCategoryName("helmet", "Helmets");
+        addCategoryName("hoe", "Hoes");
+        addCategoryName("igniter", "Igniters");
+        addCategoryName("leggings", "Leggings");
+        addCategoryName("mace", "Maces");
+        addCategoryName("pickaxe", "Pickaxes");
+        addCategoryName("scythe", "Scythes");
+        addCategoryName("shears", "Shears");
+        addCategoryName("shield", "Shields");
+        addCategoryName("shovel", "Shovels");
+        addCategoryName("sword", "Swords");
+        addCategoryName("trident", "Tridents");
+    }
+
+    public void addAttributeModifierKeys() {
         //Attribute Effects
         addModifierKey(Attributes.ARMOR, "Armor");
         addModifierKey(Attributes.ARMOR_TOUGHNESS, "Armor Toughness");
@@ -85,10 +125,13 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey(ModAttributeTypes.EATING_SPEED, "Eating Speed");
         addModifierKey(ModAttributeTypes.DETECTION_RADIUS, "Detection Radius");
         addModifierKey(ModAttributeTypes.PETRIFICATION_SLOWDOWN, "Petrification Slowdown");
+    }
 
+    public void addValueComponentModifierKeys() {
         //Value Effects
         addModifierKey("damage_protection", "Protection");
         addModifierKey("damage", "Attack Damage");
+        addModifierKey("ranged_damage", "Arrow Damage");
         addModifierKey("smash_damage_per_fallen_block", "Density Damage Gain");
         addModifierKey("knockback", "Knockback Strength");
         addModifierKey("item_damage", "Durability");
@@ -114,8 +157,9 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         //Compat Value Effects
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
+    }
 
-
+    public void addEntityEffectModifierKeys() {
         //Apply Effect
         addModifierKey("enchmod:min_effect_duration", "Minimum Duration");
         addModifierKey("enchmod:max_effect_duration", "Maximum Duration");
@@ -155,9 +199,9 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:growth_limit", "Gain Limit");
         addModifierKey("enchmod:growth_interval", "Gain Interval");
         //Bubble Arrows
-        addModifierKey("enchmod:bubble_count", "Bubble Count");
+        addModifierKey("enchmod:bubble_count", "Bubbles");
         addModifierKey("enchmod:bubble_damage", "Bubble Damage");
-        addModifierKey("enchmod:bubble_lifespan", "Bubble Lifespan");
+        addModifierKey("enchmod:bubble_lifetime", "Bubble Lifespan");
         //Nailing
         addModifierKey("enchmod:carry_duration", "Carry Duration");
         addModifierKey("enchmod:pin_duration", "Pin Duration");
@@ -197,21 +241,17 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:bash_force", "Bash Force");
         addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
         //Feng Shui
-        addModifierKey("enchmod:vector_reading_damage", "Effect Damage");
-        addModifierKey("enchmod:vector_reading_range", "Effect Range");
-        addModifierKey("enchmod:vector_reading_duration", "Effect Duration");
-        addModifierKey("enchmod:vector_reading_cooldown", "Effect Cooldown");
+        addModifierKey("enchmod:vector_reading_damage", "Added Damage");
+        addModifierKey("enchmod:vector_reading_range", "Pulse Range");
+        addModifierKey("enchmod:vector_reading_duration", "Reading Duration");
+        addModifierKey("enchmod:vector_reading_cooldown", "Reading Cooldown");
         //Somersault
         addModifierKey("enchmod:somersault_launch", "Somersault Launch");
         addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");
+    }
 
-
-        add("enchmod.container.enchant.reroll", "Stocks new Enchantments to pick from");
-        add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
-
-        add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
-
-        add("attribute.name.player.sweeping_damage_ratio", "Sweeping Damage");
+    private void addCategoryName(String key, String name) {
+        add(EnchantmentCategory.createCategoryLangKey(key), name);
     }
 
     private void addModifierKey(Holder<Attribute> attribute, String name) {

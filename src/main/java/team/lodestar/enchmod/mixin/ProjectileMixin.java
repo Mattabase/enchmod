@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import team.lodestar.enchmod.core.handlers.RicochetHandler;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 
 import java.awt.*;
 

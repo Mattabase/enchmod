@@ -16,6 +16,7 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectP
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectType;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 
 import java.util.Optional;
@@ -30,11 +31,12 @@ public class SoftAndWetPopParticleEffect extends NetworkedParticleEffectType<Net
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, NetworkedParticleEffectExtraData extraData) {
         Vec3 pos = positionData.getAsVector();
         WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_POP)
-                .setTransparencyData(GenericParticleData.create(1.0f, 0.5f).setEasing(Easing.SINE_IN).build())
-                .setScaleData(GenericParticleData.create(0.35f).build())
+                .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
+                .setTransparencyData(GenericParticleData.create(0.9f).build())
+                .setScaleData(GenericParticleData.create(0.4f).build())
                 .setColorData(colorData.getColor())
-                .enableForcedSpawn()
-                .setLifetime(8)
+                .setNaturalLighting()
+                .setLifetime(5)
                 .enableNoClip()
                 .spawn(level, pos.x(), pos.y(), pos.z());
     }

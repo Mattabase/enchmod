@@ -167,6 +167,12 @@ public class EnchantmentComponentHandler {
         }
     }
 
+    public static void handleBlockImpact(Projectile projectile, ItemStack rangedWeapon) {
+        if (projectile.level() instanceof ServerLevel level) {
+            onBlockImpact(level, projectile, rangedWeapon);
+        }
+    }
+
     public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
         createEffectActivator(ModEnchantmentComponents.ON_DROP_SPAWNED.get(), level)
                 .setEntityContext(level, itemEntity, tool)
@@ -184,6 +190,14 @@ public class EnchantmentComponentHandler {
         createTargetedEffectActivator(ModEnchantmentComponents.ON_CRITICAL_HIT.get(), level)
                 .setDamageContext(level, target, source, weapon)
                 .triggerEntityEffects(weapon, attacker, target);
+    }
+
+    public static void onBlockImpact(ServerLevel level, Projectile projectile, ItemStack rangedWeapon) {
+        if (projectile.getOwner() instanceof LivingEntity owner) {
+            createEffectActivator(ModEnchantmentComponents.ON_BLOCK_IMPACT.get(), level)
+                    .setEntityContext(level, projectile, rangedWeapon)
+                    .triggerEntityEffects(rangedWeapon, owner, projectile);
+        }
     }
 
     public static <T> EnchantmentActivator<T> createEffectActivator(DataComponentType<List<ConditionalEffect<T>>> componentType, ServerLevel level) {

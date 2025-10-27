@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.effects.arrow_modifiers;
+package team.lodestar.enchmod.common.enchanting.effects.projectile.arrow;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public record CreateBombArrowEffect(LevelBasedValue bombCountdown, LevelBasedValue bombDamage) implements EnchantmentEntityEffect {
@@ -22,10 +22,11 @@ public record CreateBombArrowEffect(LevelBasedValue bombCountdown, LevelBasedVal
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
-            ArrowProjectileData arrowData = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-            arrowData.bombCountdown.setValue(bombCountdown.calculate(enchantmentLevel));
-            arrowData.bombDamage.setValue(bombDamage.calculate(enchantmentLevel));
-            arrowData.setBomb();
+            var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
+            data.bombCountdown.setValue(bombCountdown.calculate(enchantmentLevel));
+            data.bombDamage.setValue(bombDamage.calculate(enchantmentLevel));
+            data.setBomb();
+            arrow.syncData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         }
     }
 

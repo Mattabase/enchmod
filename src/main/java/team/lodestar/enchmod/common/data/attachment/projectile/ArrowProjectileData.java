@@ -1,0 +1,108 @@
+package team.lodestar.enchmod.common.data.attachment.projectile;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import team.lodestar.enchmod.common.data.attachment.AbstractProjectileData;
+import team.lodestar.enchmod.common.data.attachment.ProjectileDataType;
+
+import java.util.List;
+
+public class ArrowProjectileData extends AbstractProjectileData {
+    public static final Codec<ArrowProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
+            ProjectileDataType.CODEC.listOf().fieldOf("data").forGetter(c -> c.dataTypes),
+            Codec.INT.fieldOf("bubbleCounter").forGetter(c -> c.bubbleCounter),
+            Codec.INT.fieldOf("bubbleTimer").forGetter(c -> c.bubbleTimer),
+            Codec.INT.fieldOf("bombTimer").forGetter(c -> c.bombTimer),
+            Codec.INT.fieldOf("bombTimer").forGetter(c -> c.bombTimer),
+            Codec.INT.fieldOf("bombTimer").forGetter(c -> c.bombTimer),
+            Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
+            Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
+            Codec.BOOL.fieldOf("isBubble").forGetter(c -> c.isBubble),
+            Codec.BOOL.fieldOf("isAcid").forGetter(c -> c.isAcid),
+            Codec.BOOL.fieldOf("isBomb").forGetter(c -> c.isBomb)
+    ).apply(obj, ArrowProjectileData::new));
+
+    public static final StreamCodec<ByteBuf, ArrowProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+
+    public ProjectileDataType bombCountdown = addDataType("bombCountdown", 0.0f);
+    public ProjectileDataType bombDamage = addDataType("bombDamage", 0.0f);
+
+    public ProjectileDataType bubbleCount = addDataType("bubbleCount", 0.0f);
+    public ProjectileDataType bubbleDamage = addDataType("bubbleDamage", 0.0f);
+    public ProjectileDataType bubbleLifetime = addDataType("bubbleLifetime", 0.0f);
+
+    public ProjectileDataType acidDropletInterval = addDataType("acidDropletInterval", 0.0f);
+    public ProjectileDataType acidDropletLimit = addDataType("acidDropletLimit", 0.0f);
+
+    public ProjectileDataType nailingCarryDuration = addDataType("nailingCarryDuration", 0.0f);
+    public ProjectileDataType nailingPinDuration = addDataType("nailingPinDuration", 0.0f);
+
+    public int bombTimer;
+
+    public int bubbleCounter;
+    public int bubbleTimer;
+
+    public double acidRainDistance;
+    public int acidRainCounter;
+
+    public boolean isHeavy;
+    public boolean isNailing;
+
+    public boolean isBubble;
+    public boolean isAcid;
+    public boolean isBomb;
+
+    public ArrowProjectileData() {
+    }
+
+    public ArrowProjectileData(List<ProjectileDataType> dataTypes,
+                               int bombTimer,
+                               int bubbleCounter, int bubbleTimer,
+                               double acidRainDistance, int acidRainCounter,
+                               boolean isHeavy, boolean isNailing,
+                               boolean isBubble, boolean isAcid, boolean isBomb) {
+        super(dataTypes);
+        this.bombTimer = bombTimer;
+        this.bubbleCounter = bubbleCounter;
+        this.bubbleTimer = bubbleTimer;
+        this.acidRainDistance = acidRainDistance;
+        this.acidRainCounter = acidRainCounter;
+
+        this.isHeavy = isHeavy;
+        this.isNailing = isNailing;
+        this.isBubble = isBubble;
+        this.isAcid = isAcid;
+        this.isBomb = isBomb;
+    }
+
+    public void incrementBubbleCounter() {
+        bubbleCounter++;
+    }
+
+    public void increaseAcidRainCounter() {
+        acidRainCounter++;
+    }
+
+    public void setHeavy() {
+        isHeavy = true;
+    }
+
+    public void setNailing() {
+        isNailing = true;
+    }
+
+    public void setBubble() {
+        isBubble = true;
+    }
+
+    public void setAcid() {
+        isAcid = true;
+    }
+
+    public void setBomb() {
+        isBomb = true;
+    }
+}

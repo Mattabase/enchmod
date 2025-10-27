@@ -2,15 +2,18 @@ package team.lodestar.enchmod.mixin;
 
 import net.minecraft.core.particles.*;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 
 @Mixin(AbstractArrow.class)
 public class AbstractArrowMixin {
+
     @Inject(method = "getDefaultGravity", at = @At("RETURN"), cancellable = true)
     private void getDefaultGravity(CallbackInfoReturnable<Double> cir) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
@@ -36,5 +39,11 @@ public class AbstractArrowMixin {
     private float enchmod$replaceBurnDuration(float seconds) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
         return FireAspectHandler.getBurnDuration(arrow);
+    }
+
+    @Inject(method = "onHitBlock", at = @At("HEAD"))
+    private void enchmod$onHitBlock(CallbackInfo ci) {
+        AbstractArrow arrow = (AbstractArrow) (Object) this;
+        EnchantmentComponentHandler.handleBlockImpact(arrow, arrow.firedFromWeapon);
     }
 }

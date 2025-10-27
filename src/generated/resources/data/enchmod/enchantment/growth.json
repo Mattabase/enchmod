@@ -7,7 +7,7 @@
     "minecraft:projectile_spawned": [
       {
         "effect": {
-          "type": "enchmod:create_growth_arrow",
+          "type": "enchmod:add_growth_to_projectile",
           "damageGain": {
             "type": "minecraft:linear",
             "base": 2.0,

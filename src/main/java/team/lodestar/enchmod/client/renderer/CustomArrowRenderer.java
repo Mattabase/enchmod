@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 import java.util.function.Function;
@@ -29,7 +29,7 @@ public class CustomArrowRenderer {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         ArrowProjectileData data = entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        if (!data.isNailing && !data.isHeavy) {
+        if (!data.isNailing && !data.isHeavy && !data.isBubble) {
             return false;
         }
 
@@ -55,6 +55,9 @@ public class CustomArrowRenderer {
         }
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
         renderArrow(entity, poseStack, vertexConsumer, packedLight, partialTicks, arrowLength, arrowWidth, fletchingSize);
+        if (data.isBubble) {
+            SoftAndWetBubbleRenderer.renderBubble(original.entityRenderDispatcher, poseStack, entity, 0.35f);
+        }
         return true;
     }
 
@@ -75,7 +78,7 @@ public class CustomArrowRenderer {
         poseStack.translate(-4.0F, 0.0F, 0.0F);
         PoseStack.Pose pose = poseStack.last();
 
-        int textureSize = 64;
+        int textureSize = 32;
         float arrowLeft = 0.0F;
         float arrowRight = arrowLength / textureSize;
         float arrowTop = 0.0F;

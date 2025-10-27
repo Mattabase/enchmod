@@ -36,7 +36,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         Optional<Holder<Enchantment>> conversion = EnchantmentConversion.tryFindAppropriateEnchantment(stack, enchantment);
         var appliedEnchantment = conversion.orElse(enchantment);
         var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
-        component = component.forceAddBrick(EnchantmentBrick.getEnchantmentBrick(appliedEnchantment), enchantmentLevel);
+        component = component.forceAddBrick(stack, EnchantmentBrick.getEnchantmentBrick(appliedEnchantment), enchantmentLevel);
         stack.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
     }
 
@@ -134,7 +134,10 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     }
 
     public EnchantmentBrickDataComponent applyBoons(ItemStack stack) {
-        var boons = EnchantmentBoon.findValidBoons(stack, getEnchantmentCapacity());
+        return applyBoons(stack, getEnchantmentCapacity());
+    }
+    public EnchantmentBrickDataComponent applyBoons(ItemStack stack, int magicLevel) {
+        var boons = EnchantmentBoon.findValidBoons(stack, magicLevel);
         return applyBoons(boons);
     }
 
@@ -149,7 +152,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt, Collections.unmodifiableList(boons));
     }
 
-    public EnchantmentBrickDataComponent increaseCapacity(boolean isCurse, int amount) {
+    public EnchantmentBrickDataComponent increaseCapacity(ItemStack stack, boolean isCurse, int amount) {
         var enchantmentBelt = enchantmentBelt();
         var cursedBelt = cursedBelt();
         var boons = boons();
@@ -158,7 +161,12 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         } else {
             enchantmentBelt = enchantmentBelt.increaseCapacity(amount);
         }
-        return new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt, boons);
+        int capacity = getEnchantmentCapacity();
+        var result = new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt, boons);
+        for (int i = 0; i < amount; i++) {
+            result = result.applyBoons(stack, capacity + i + 1);
+        }
+        return result;
     }
 
     /**
@@ -187,7 +195,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
      * This should only ever be called by exterior means, such as the enchant command or other mods.
      * @param brick The brick to add
      */
-    public EnchantmentBrickDataComponent forceAddBrick(EnchantmentBrick brick, int level) {
+    public EnchantmentBrickDataComponent forceAddBrick(ItemStack stack, EnchantmentBrick brick, int level) {
         EnchantmentBrickDataComponent component = this;
         boolean isCurse = brick.isCurse();
         int capacity = isCurse ? cursedBelt().getCapacity() : enchantmentBelt().getCapacity();
@@ -195,7 +203,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         int neededCapacity = occupied + brick.shape().getWidthInSlots() * level;
         if (capacity < neededCapacity) {
             int amount = neededCapacity - capacity;
-            component = component.increaseCapacity(isCurse, amount);
+            component = component.increaseCapacity(stack, isCurse, amount);
         }
         for (int i = 0; i < level; i++) {
             component = component.addBrick(brick);
