@@ -223,7 +223,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
         //Marathon
-        addModifierKey("enchmod:warm_up_duration", "Warm Up Duration");
+        addModifierKey("enchmod:warm_up_duration", "Warm Up Time");
         addModifierKey("enchmod:marathon_sprint_speed", "Marathon Sprint Speed");
         addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
         addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");

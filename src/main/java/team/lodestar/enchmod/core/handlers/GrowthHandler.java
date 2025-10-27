@@ -55,7 +55,7 @@ public class GrowthHandler {
     }
 
     public static void handleGrowthDamage(LivingDamageEvent.Pre event) {
-        if (!(event.getSource().getDirectEntity() instanceof AbstractArrow arrow)) return;
+        if (!(event.getSource().getDirectEntity() instanceof Projectile arrow)) return;
         if (!arrow.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
