@@ -58,22 +58,22 @@ public class AcidDropletParticles {
     }
 
     public static void spawnAcidOoze(AcidPuddleBlockEntity puddle) {
-        Level level = puddle.getLevel();
-        if (level.getGameTime() % 6L == 0) {
-            RandomSource random = level.getRandom();
-            Vec3 pos = puddle.getBlockPos().getBottomCenter();
-            int delay = random.nextInt(2, 6);
-            WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
-                    .setColorData(ColorParticleData.create(AcidRainHandler.ACID_COLOR))
-                    .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
-                    .setTransparencyData(GenericParticleData.create(1f))
-                    .setScaleData(GenericParticleData.create(2f).build())
-                    .setRandomMotion(0.04f, 0)
-                    .setFriction(0.98f)
-                    .setLifeDelay(delay)
-                    .setBehavior(DirectionalParticleBehavior.directional(new Vec3(0, 1, 0)))
-                    .setLifetime(60)
-                    .spawn(level, pos.x, pos.y+0.01f, pos.z);
-        }
+//        Level level = puddle.getLevel();
+//        if (level.getGameTime() % 6L == 0) {
+//            RandomSource random = level.getRandom();
+//            Vec3 pos = puddle.getBlockPos().getBottomCenter();
+//            int delay = random.nextInt(2, 6);
+//            WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
+//                    .setColorData(ColorParticleData.create(AcidRainHandler.ACID_COLOR))
+//                    .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
+//                    .setTransparencyData(GenericParticleData.create(1f))
+//                    .setScaleData(GenericParticleData.create(2f).build())
+//                    .setRandomMotion(0.04f, 0)
+//                    .setFriction(0.98f)
+//                    .setLifeDelay(delay)
+//                    .setBehavior(DirectionalParticleBehavior.directional(new Vec3(0, 1, 0)))
+//                    .setLifetime(60)
+//                    .spawn(level, pos.x, pos.y+0.01f, pos.z);
+//        }
     }
 }

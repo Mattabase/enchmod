@@ -2,6 +2,7 @@ package team.lodestar.enchmod.registry;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -17,6 +18,8 @@ public class ModBlocks {
     public static LodestoneBlockProperties ACID_PUDDLE() {
         return new LodestoneBlockProperties()
                 .strength(1f, 0f)
+                .emissiveRendering(Blocks::always)
+                .hasPostProcess(Blocks::always)
                 .sound(SoundType.SLIME_BLOCK)
                 .mapColor(MapColor.GRASS)
                 .lightLevel(s -> 4)
