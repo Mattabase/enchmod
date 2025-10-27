@@ -418,19 +418,7 @@ public class EnchmodEnchantmentDatagen {
                         new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.3f), LevelBasedValue.perLevel(0.1f), LevelBasedValue.perLevel(0.1f, 0.05f))
                 )
         );
-        //Forward Strike
-        register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.ATTRIBUTES,
-                        new EnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.forward_strike"),
-                                Attributes.SWEEPING_DAMAGE_RATIO,
-                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f, 1.0f)),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                )
-        );
-        //Forward Strike
+        //Counter Attack
         register(context, ModEnchantmentKeys.COUNTER_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
@@ -446,38 +434,15 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
-        //Frenzy
-        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
+        //Forward Strike
+        register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
-                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.ATTACKER,
-                        new ApplyMobEffect(
-                                HolderSet.direct(ModMobEffectTypes.FRENZY),
-                                LevelBasedValue.perLevel(1f, 0.75f),
-                                LevelBasedValue.perLevel(1f, 0.75f),
-                                LevelBasedValue.constant(0.0f),
-                                LevelBasedValue.constant(0.0f)
-                        )
-                )
-        );
-        //Soul Eater
-        register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.ON_KILL.get(),
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.VICTIM,
-                        new TriggerSoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
-                        AllOfCondition.allOf(
-                                LootItemRandomChanceCondition.randomChance(
-                                        EnchantmentLevelProvider.forEnchantmentLevel(
-                                                LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
-                                        )
-                                ),
-                                LootItemEntityPropertyCondition.hasProperties(
-                                        LootContext.EntityTarget.THIS,
-                                        EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
-                                )
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.forward_strike"),
+                                Attributes.SWEEPING_DAMAGE_RATIO,
+                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f, 1.0f)),
+                                AttributeModifier.Operation.ADD_VALUE
                         )
                 )
         );
@@ -499,14 +464,6 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
-
-        //Recoil
-        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.HAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.RECOIL_FORCE.get(),
-                        new AddValue(LevelBasedValue.perLevel(1f))
-                )
-        );
         //Growth
         register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
@@ -517,17 +474,6 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
             );
         });
-        //Nailing
-        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.8f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_PIERCING,
-                    new AddValue(LevelBasedValue.constant(1.0f))
-            );
-        });
         //Ricochet
         register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
@@ -535,7 +481,8 @@ public class EnchmodEnchantmentDatagen {
                         new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
                 )
         );
-        //Ricochet
+
+        //Bullseye
         register(context, ModEnchantmentKeys.BULLSEYE, 3, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_RANGED_HIT.get(),
@@ -551,6 +498,26 @@ public class EnchmodEnchantmentDatagen {
                     new DealEffectBasedDamageEffect(ModMobEffectTypes.BULLSEYE, ModDamageTypeKeys.BULLSEYE, LevelBasedValue.constant(1f))
             );
         });
+
+        //Nailing
+        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.8f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_PIERCING,
+                    new AddValue(LevelBasedValue.constant(1.0f))
+            );
+        });
+
+        //Recoil
+        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.HAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.RECOIL_FORCE.get(),
+                        new AddValue(LevelBasedValue.perLevel(1f))
+                )
+        );
         //Heavy Shot
         register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
@@ -642,6 +609,43 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.constant(2f))
             );
         });
+
+
+        //Frenzy
+        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.ATTACKER,
+                        new ApplyMobEffect(
+                                HolderSet.direct(ModMobEffectTypes.FRENZY),
+                                LevelBasedValue.perLevel(1f, 0.75f),
+                                LevelBasedValue.perLevel(1f, 0.75f),
+                                LevelBasedValue.constant(0.0f),
+                                LevelBasedValue.constant(0.0f)
+                        )
+                )
+        );
+        //Soul Eater
+        register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_KILL.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.VICTIM,
+                        new TriggerSoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
+                        AllOfCondition.allOf(
+                                LootItemRandomChanceCondition.randomChance(
+                                        EnchantmentLevelProvider.forEnchantmentLevel(
+                                                LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
+                                        )
+                                ),
+                                LootItemEntityPropertyCondition.hasProperties(
+                                        LootContext.EntityTarget.THIS,
+                                        EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
+                                )
+                        )
+                )
+        );
     }
 
     public static void vanillaTweaks(BootstrapContext<Enchantment> context) {
