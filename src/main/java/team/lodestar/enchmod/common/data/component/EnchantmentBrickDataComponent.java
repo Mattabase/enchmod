@@ -117,6 +117,10 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return enchantmentBelt.getEnchantmentBricks();
     }
 
+    public boolean hasEnchantmentBricks() {
+        return !getEnchantmentBricks().isEmpty();
+    }
+
     public Object2IntOpenHashMap<Holder<Enchantment>> getAllEnchantments() {
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
         List<EnchantmentBrick> bricks = enchantmentBelt.getEnchantmentBricks();
@@ -242,6 +246,10 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
             return new EnchantmentBrickDataComponent(enchantmentBelt(), cursedBelt().removeBrick(slot), boons());
         }
         return new EnchantmentBrickDataComponent(enchantmentBelt().removeBrick(slot), cursedBelt(), boons());
+    }
+
+    public EnchantmentBrickDataComponent removeAllBricks() {
+        return new EnchantmentBrickDataComponent(enchantmentBelt().removeAllBricks(), cursedBelt().removeAllBricks(), boons());
     }
 
     @Override
