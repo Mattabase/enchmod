@@ -3,7 +3,7 @@
     { "attribute": "enchmod:jumping_exhaustion" },
     { "attribute": "enchmod:swimming_exhaustion" },
     { "attribute": "enchmod:sprinting_exhaustion" },
-    { "attribute": "enchmod:arrow_damage" },
+    { "attribute": "enchmod:arrow_damage", "base_attribute": "enchmod:arrow_velocity" },
     { "attribute": "enchmod:arrow_velocity" },
     { "attribute": "enchmod:draw_speed" },
     { "attribute": "enchmod:sweeping_damage_radius" },

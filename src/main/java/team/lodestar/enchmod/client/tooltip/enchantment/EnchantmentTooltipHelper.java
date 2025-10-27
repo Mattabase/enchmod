@@ -156,19 +156,20 @@ public class EnchantmentTooltipHelper {
         float baseValue = dataStack.getBaseValueOrDefault(attribute);
         float oldValue = EnchantmentAttributeHelper.getAttributeValue(oldStack, filter, attribute, baseValue);
         float newValue = EnchantmentAttributeHelper.getAttributeValue(newStack, filter, attribute, baseValue);
-        if (oldValue != newValue) {
+        float actualOldValue = oldValue;
+        float actualNewValue = newValue;
+        var optional = data.baseAttribute();
+        if (optional.isPresent()) {
+            var reference = optional.get();
+            float baseReferenceValue = dataStack.getBaseValueOrDefault(reference);
+            actualOldValue *= EnchantmentAttributeHelper.getAttributeValue(oldStack, filter, reference, baseReferenceValue);
+            actualNewValue *= EnchantmentAttributeHelper.getAttributeValue(newStack, filter, reference, baseReferenceValue);
+        }
+        if (actualOldValue != actualNewValue) {
             dataStack.setNewBaseValue(attribute, newValue);
             String key = createModifierLangKey(data.attribute());
             boolean isComparison = oldValue != 0;
-            var optional = data.baseAttribute();
-            if (optional.isPresent()) {
-                var reference = optional.get();
-                float baseReferenceValue = dataStack.getBaseValueOrDefault(reference);
-                oldValue *= EnchantmentAttributeHelper.getAttributeValue(oldStack, filter, reference, baseReferenceValue);
-                newValue *= EnchantmentAttributeHelper.getAttributeValue(newStack, filter, reference, baseReferenceValue);
-            }
-
-            addModifierComponent(tooltip, key, oldValue, newValue, isComparison);
+            addModifierComponent(tooltip, key, actualOldValue, actualNewValue, isComparison);
         }
     }
 
@@ -179,13 +180,13 @@ public class EnchantmentTooltipHelper {
         var component = data.valueComponent();
         float oldValue = EnchantmentValueEffectHelper.getComponentValue(dataStack, lookup, oldStack, component);
         float newValue = EnchantmentValueEffectHelper.getComponentValue(dataStack, lookup, newStack, component);
-        if (oldValue != newValue) {
-            var display = data.findMatching(dataStack.getEnchantedStack());
+        var display = data.findMatching(dataStack.getEnchantedStack());
+        var actualOldValue = display.applyPostProcessor(dataStack, oldValue);
+        var actualNewValue = display.applyPostProcessor(dataStack, newValue);
+        if (actualOldValue != actualNewValue) {
             var key = display.name().map(EnchantmentModifierDisplayDataReloadListener::createModifierLangKey).orElse(createModifierLangKey(component));
             boolean isComparison = oldValue != 0;
-            var finalOldValue = display.applyPostProcessor(dataStack, oldValue);
-            var finalNewValue = display.applyPostProcessor(dataStack, newValue);
-            addModifierComponent(tooltip, key, finalOldValue, finalNewValue, isComparison);
+            addModifierComponent(tooltip, key, actualOldValue, actualNewValue, isComparison);
             dataStack.setNewBaseValue(component, newValue);
             if (display.effectivelyAnAttribute()) {
                 var optional = display.baseAttribute();

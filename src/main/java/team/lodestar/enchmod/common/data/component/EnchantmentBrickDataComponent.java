@@ -160,7 +160,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         int capacity = getEnchantmentCapacity();
         var result = new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt, boons);
         for (int i = 0; i < amount; i++) {
-            result = result.applyBoons(stack, capacity + i);
+            result = result.applyBoons(stack, capacity + i + 1);
         }
         return result;
     }

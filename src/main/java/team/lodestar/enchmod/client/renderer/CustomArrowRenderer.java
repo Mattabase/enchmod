@@ -29,7 +29,7 @@ public class CustomArrowRenderer {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         ArrowProjectileData data = entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        if (!data.isNailing && !data.isHeavy) {
+        if (!data.isNailing && !data.isHeavy && !data.isBubble) {
             return false;
         }
 
@@ -55,6 +55,9 @@ public class CustomArrowRenderer {
         }
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
         renderArrow(entity, poseStack, vertexConsumer, packedLight, partialTicks, arrowLength, arrowWidth, fletchingSize);
+        if (data.isBubble) {
+            SoftAndWetBubbleRenderer.renderBubble(original.entityRenderDispatcher, poseStack, entity, 0.35f);
+        }
         return true;
     }
 
