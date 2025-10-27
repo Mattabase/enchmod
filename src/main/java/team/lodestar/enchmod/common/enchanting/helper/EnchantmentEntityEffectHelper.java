@@ -83,6 +83,7 @@ public class EnchantmentEntityEffectHelper {
                 }
             }, () -> result.get() != null);
         } catch (Exception ignored) {
+            return Optional.empty();
         }
         return Optional.ofNullable(result.get());
     }

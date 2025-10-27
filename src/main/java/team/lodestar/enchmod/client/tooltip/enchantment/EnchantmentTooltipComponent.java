@@ -9,8 +9,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Matrix4f;
 
-import static team.lodestar.enchmod.common.enchanting.EnchantmentCategory.LEFT_BRACKET;
-import static team.lodestar.enchmod.common.enchanting.EnchantmentCategory.RIGHT_BRACKET;
+import static team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory.LEFT_BRACKET;
+import static team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory.RIGHT_BRACKET;
 
 @OnlyIn(Dist.CLIENT)
 public class EnchantmentTooltipComponent implements ClientTooltipComponent {
@@ -68,7 +68,7 @@ public class EnchantmentTooltipComponent implements ClientTooltipComponent {
             for (int j = 0; j < categories.size(); j++) {
                 var category = categories.get(j);
                 int categoryX = xStart + j * unit;
-                var texture = category.getTexture();
+                var texture = category.texture();
                 guiGraphics.blitSprite(texture, categoryX, y, CATEGORY_SIZE, CATEGORY_SIZE);
             }
         }

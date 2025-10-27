@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
-import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
+import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;

@@ -28,8 +28,8 @@
           "bubbleDamage": 2.0,
           "bubbleLifetime": {
             "type": "minecraft:linear",
-            "base": 10.0,
-            "per_level_above_first": 10.0
+            "base": 5.0,
+            "per_level_above_first": 5.0
           }
         }
       }

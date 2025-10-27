@@ -1,0 +1,102 @@
+[
+  {
+    "id": "enchmod:helmet",
+    "texture": "enchmod:category/helmet",
+    "tags": ["head_armor"]
+  },
+  {
+    "id": "enchmod:chestplate",
+    "texture": "enchmod:category/chestplate",
+    "tags": ["chest_armor"]
+  },
+  {
+    "id": "enchmod:elytra",
+    "texture": "enchmod:category/elytra",
+    "tags": ["aileron:elytra", "elytra", "elytras", "c:elytra"]
+  },
+  {
+    "id": "enchmod:leggings",
+    "texture": "enchmod:category/leggings",
+    "tags": ["leg_armor"]
+  },
+  {
+    "id": "enchmod:boots",
+    "texture": "enchmod:category/boots",
+    "tags": ["foot_armor"]
+  },
+  {
+    "id": "enchmod:sword",
+    "texture": "enchmod:category/sword",
+    "tags": ["c:tools/sword", "swords"]
+  },
+  {
+    "id": "enchmod:axe",
+    "texture": "enchmod:category/axe",
+    "tags": ["c:tools/axe", "axes"]
+  },
+  {
+    "id": "enchmod:pickaxe",
+    "texture": "enchmod:category/pickaxe",
+    "tags": ["c:tools/pickaxe", "pickaxes"]
+  },
+  {
+    "id": "enchmod:shovel",
+    "texture": "enchmod:category/shovel",
+    "tags": ["c:tools/shovel", "shovels"]
+  },
+  {
+    "id": "enchmod:hoe",
+    "texture": "enchmod:category/hoe",
+    "tags": ["c:tools/hoe", "hoes"]
+  },
+  {
+    "id": "enchmod:trident",
+    "texture": "enchmod:category/trident",
+    "tags": ["enchantable/trident", "c:tools/trident"]
+  },
+  {
+    "id": "enchmod:mace",
+    "texture": "enchmod:category/mace",
+    "tags": ["c:tools/mace"]
+  },
+  {
+    "id": "enchmod:bow",
+    "texture": "enchmod:category/bow",
+    "tags": ["c:tools/bow"]
+  },
+  {
+    "id": "enchmod:crossbow",
+    "texture": "enchmod:category/crossbow",
+    "tags": ["c:tools/crossbow"]
+  },
+  {
+    "id": "enchmod:shield",
+    "texture": "enchmod:category/shield",
+    "tags": ["c:tools/shield"]
+  },
+  {
+    "id": "enchmod:fishing_rod",
+    "texture": "enchmod:category/fishing_rod",
+    "tags": ["c:tools/fishing_rod"]
+  },
+  {
+    "id": "enchmod:shears",
+    "texture": "enchmod:category/shears",
+    "tags": ["c:tools/shear"]
+  },
+  {
+    "id": "enchmod:igniter",
+    "texture": "enchmod:category/igniter",
+    "tags": ["c:tools/igniter"]
+  },
+  {
+    "id": "enchmod:compass",
+    "texture": "enchmod:category/compass",
+    "tags": ["c:tools/compass", "compasses"]
+  },
+  {
+    "id": "enchmod:brush",
+    "texture": "enchmod:category/brush",
+    "tags": ["c:tools/brush"]
+  }
+]

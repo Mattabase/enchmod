@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting;
+package team.lodestar.enchmod.common.enchanting.category;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
@@ -14,7 +14,7 @@ import team.lodestar.enchmod.core.listeners.*;
 
 import java.util.*;
 
-public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) {
+public record EnchantmentCategory(ResourceLocation id, ResourceLocation texture, List<TagKey<Item>> tags, List<TagKey<Item>> blacklist) {
 
     public static final ResourceLocation LEFT_BRACKET = EnchMod.path("category/bracket_left");
     public static final ResourceLocation RIGHT_BRACKET = EnchMod.path("category/bracket_right");
@@ -30,22 +30,25 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
 
     public static final Codec<EnchantmentCategory> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceLocation.CODEC.fieldOf("id").forGetter(EnchantmentCategory::id),
-            TagKey.codec(Registries.ITEM).listOf().fieldOf("tags").forGetter(EnchantmentCategory::tags)
+            ResourceLocation.CODEC.fieldOf("texture").forGetter(EnchantmentCategory::texture),
+            TagKey.codec(Registries.ITEM).listOf().fieldOf("tags").forGetter(EnchantmentCategory::tags),
+            TagKey.codec(Registries.ITEM).listOf().optionalFieldOf("blacklist", Collections.emptyList()).forGetter(EnchantmentCategory::blacklist)
     ).apply(instance, EnchantmentCategory::new));
 
 
     public static ArrayList<EnchantmentCategory> getCategories(Enchantment enchantment) {
-        ArrayList<EnchantmentCategory> list = new ArrayList<>();
-        for (ResourceLocation order : EnchantmentCategoryDataReloadListener.CATEGORY_ORDER) {
-            EnchantmentCategory category = EnchantmentCategoryDataReloadListener.CATEGORY_DATA.get(order);
+        var categories = new ArrayList<EnchantmentCategory>();
+        for (Map.Entry<ResourceLocation, EnchantmentCategory> entry : EnchantmentCategoryDataReloadListener.CATEGORY_DATA.entrySet()) {
+            EnchantmentCategory category = entry.getValue();
             if (category == null) {
                 continue;
             }
             if (category.belongs(enchantment)) {
-                list.add(category);
+                categories.add(category);
             }
+
         }
-        return list;
+        return categories;
     }
 
     public Component getCategoryName() {
@@ -57,16 +60,15 @@ public record EnchantmentCategory(ResourceLocation id, List<TagKey<Item>> tags) 
     }
 
     public boolean belongs(Enchantment enchantment) {
-        final HolderSet<Item> supportedItems = enchantment.definition().supportedItems();
+        var supportedItems = enchantment.definition().supportedItems();
         for (Holder<Item> supportedItem : supportedItems) {
+            if (blacklist.stream().anyMatch(supportedItem::is)) {
+                return false;
+            }
             if (tags.stream().anyMatch(supportedItem::is)) {
                 return true;
             }
         }
         return false;
-    }
-
-    public ResourceLocation getTexture() {
-        return id.withPrefix("category/");
     }
 }
