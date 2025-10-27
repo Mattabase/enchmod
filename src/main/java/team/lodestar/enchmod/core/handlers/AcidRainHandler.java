@@ -42,7 +42,6 @@ public class AcidRainHandler {
                 }
                 var start = lastPos.subtract(arrow.getDeltaMovement());
                 var end = currentPos.add(arrow.getDeltaMovement());
-                float upwardsOffset = 0;
                 boolean invisible = false;
                 for (int i = 0; i < 10; i++) {
                     float delta = i / 10f;
@@ -50,7 +49,7 @@ public class AcidRainHandler {
                     int x = Mth.floor(lerp.x);
                     int z = Mth.floor(lerp.z);
                     if (data.checkAcid(x, z)) {
-                        double y = lerp.y;
+                        float y = (float) lerp.y;
                         var acid = spawnAcidDroplet(arrow, acidDuration, x, y, z, invisible);
                         if (invisible) {
                             continue;
