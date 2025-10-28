@@ -21,7 +21,7 @@ public class ModMenuTypes {
             () -> IMenuTypeExtension.create(NewEnchantingTableMenu::create)
     );
 
-    @EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @EventBusSubscriber(value = Dist.CLIENT)
     public static class ClientScreenSetup {
 
         @SubscribeEvent

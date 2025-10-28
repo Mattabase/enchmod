@@ -58,6 +58,10 @@ public class StoredEnchantmentBelt {
                 .sum();
     }
 
+    public int getFreeSlots() {
+        return getCapacity() - getOccupiedSlots();
+    }
+
     public boolean isEmpty() {
         return getOccupiedSlots() == 0;
     }
@@ -68,6 +72,13 @@ public class StoredEnchantmentBelt {
 
     public StoredEnchantmentBelt addBrick(EnchantmentBrick brick) {
         return wedgeBrick(brick, getOccupiedSlots());
+    }
+    public StoredEnchantmentBelt addBricks(Collection<EnchantmentBrick> bricks) {
+        var belt = this;
+        for (var brick : bricks) {
+            belt = belt.addBrick(brick);
+        }
+        return belt;
     }
 
     public StoredEnchantmentBelt wedgeBrick(EnchantmentBrick brick, int slot) {

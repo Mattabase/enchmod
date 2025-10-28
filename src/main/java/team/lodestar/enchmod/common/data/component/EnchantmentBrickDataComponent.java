@@ -218,6 +218,13 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return new EnchantmentBrickDataComponent(enchantmentBelt().addBrick(brick), cursedBelt(), boons());
     }
 
+    public EnchantmentBrickDataComponent addBricks(Collection<EnchantmentBrick> brick, boolean curse) {
+        if (curse) {
+            return new EnchantmentBrickDataComponent(enchantmentBelt(), cursedBelt().addBricks(brick), boons());
+        }
+        return new EnchantmentBrickDataComponent(enchantmentBelt().addBricks(brick), cursedBelt(), boons());
+    }
+
     public EnchantmentBrickDataComponent wedgeBrick(EnchantmentBrick brick, int slot) {
         if (brick.isCurse()) {
             return new EnchantmentBrickDataComponent(enchantmentBelt(), cursedBelt().wedgeBrick(brick, slot), boons());
