@@ -39,8 +39,8 @@ public class EnchantmentValueEffectHelper {
         return getAccurateValue(lookup, stack, component, baseValue);
     }
 
-    public static float getAccurateValue(HolderGetter.Provider lookup, ItemStack stack, DataComponentType<?> component, float baseValue) {
-        return getComponentValue(lookup, stack, null, component, baseValue);
+    public static float getAccurateValue(HolderGetter.Provider lookup, ItemStack item, DataComponentType<?> component, float baseValue) {
+        return getComponentValue(lookup, item, null, component, baseValue);
     }
 
     public static float getComponentValue(HolderGetter.Provider lookup, ItemStack item, @Nullable Holder<Enchantment> filter, DataComponentType<?> componentType, float baseValue) {

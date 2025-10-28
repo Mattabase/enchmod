@@ -11,11 +11,14 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 
-public record CreateAcidRainArrowEffect(LevelBasedValue dropletLimit, LevelBasedValue acidDuration) implements EnchantmentEntityEffect {
+import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper.fetchEnchantmentEffectValues;
+
+public record CreateAcidRainArrowEffect(LevelBasedValue acidLimit, LevelBasedValue acidDuration) implements EnchantmentEntityEffect {
 
     public static final MapCodec<CreateAcidRainArrowEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("dropletLimit").forGetter(CreateAcidRainArrowEffect::dropletLimit),
+            LevelBasedValue.CODEC.fieldOf("acidLimit").forGetter(CreateAcidRainArrowEffect::acidLimit),
             LevelBasedValue.CODEC.fieldOf("acidDuration").forGetter(CreateAcidRainArrowEffect::acidDuration)
     ).apply(obj, CreateAcidRainArrowEffect::new));
 
@@ -23,8 +26,10 @@ public record CreateAcidRainArrowEffect(LevelBasedValue dropletLimit, LevelBased
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
             var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-            data.acidLimit.setValue(dropletLimit.calculate(enchantmentLevel));
-            data.acidDuration.setValue(Mth.floor(dropletLimit.calculate(enchantmentLevel)*20));
+            float acidLimit = acidLimit().calculate(enchantmentLevel);
+            float acidDuration = Mth.floor(acidDuration().calculate(enchantmentLevel)*20);
+            data.acidLimit.setValue(acidLimit);
+            data.acidDuration.setValue(acidDuration);
             data.setAcid();
             arrow.syncData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         }
