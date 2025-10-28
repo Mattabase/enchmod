@@ -4,7 +4,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.entity.AcidDroplet;
@@ -25,8 +24,8 @@ public class AcidRainHandler {
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        int acidLimit = Mth.floor(data.acidLimit.getValue());
-        int acidDuration = Mth.floor(data.acidDuration.getValue());
+        int acidLimit = data.acidLimit.asInteger();
+        int acidDuration = data.acidDuration.asDuration();
         if (acidDuration <= 0 || acidLimit <= 0) return;
 
         int counter = data.acidRainCounter;

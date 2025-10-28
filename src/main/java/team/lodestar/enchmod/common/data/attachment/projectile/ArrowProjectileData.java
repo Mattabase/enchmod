@@ -35,7 +35,7 @@ public class ArrowProjectileData extends AbstractProjectileData {
 
     public ProjectileDataType bubbleCount = addDataType("bubbleCount", 0.0f);
     public ProjectileDataType bubbleDamage = addDataType("bubbleDamage", 0.0f);
-    public ProjectileDataType bubbleLifetime = addDataType("bubbleLifetime", 0.0f);
+    public ProjectileDataType bubbleDuration = addDataType("bubbleDuration", 0.0f);
 
     public ProjectileDataType acidLimit = addDataType("acidLimit", 0.0f);
     public ProjectileDataType acidDuration = addDataType("acidDuration", 0.0f);
@@ -110,15 +110,22 @@ public class ArrowProjectileData extends AbstractProjectileData {
         isNailing = true;
     }
 
-    public void setBubble() {
+    public void setBubble(float bubbleCount, float bubbleDamage, float bubbleLifetime) {
+        this.bubbleCount.setValue(bubbleCount);
+        this.bubbleDamage.setValue(bubbleDamage);
+        this.bubbleDuration.setDuration(bubbleLifetime);
         isBubble = true;
     }
 
-    public void setAcid() {
+    public void setAcid(float acidLimit, float acidDuration) {
+        this.acidLimit.setValue(acidLimit);
+        this.acidDuration.setDuration(acidDuration);
         isAcid = true;
     }
 
-    public void setBomb() {
+    public void setBomb(float bombCountdown, float bombDamage) {
+        this.bombCountdown.setDuration(bombCountdown);
+        this.bombDamage.setValue(bombDamage);
         isBomb = true;
     }
 }

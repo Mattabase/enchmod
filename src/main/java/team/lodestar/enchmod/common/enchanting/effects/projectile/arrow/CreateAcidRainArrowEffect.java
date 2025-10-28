@@ -27,10 +27,8 @@ public record CreateAcidRainArrowEffect(LevelBasedValue acidLimit, LevelBasedVal
         if (entity instanceof AbstractArrow arrow) {
             var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
             float acidLimit = acidLimit().calculate(enchantmentLevel);
-            float acidDuration = Mth.floor(acidDuration().calculate(enchantmentLevel)*20);
-            data.acidLimit.setValue(acidLimit);
-            data.acidDuration.setValue(acidDuration);
-            data.setAcid();
+            float acidDuration = acidDuration().calculate(enchantmentLevel);
+            data.setAcid(acidLimit, acidDuration);
             arrow.syncData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         }
     }

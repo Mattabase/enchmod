@@ -21,7 +21,7 @@ public record CreateBurningArrowEffect(LevelBasedValue igniteDuration) implement
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
-            AspectProjectileData aspectData = arrow.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
+            var aspectData = arrow.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
             aspectData.addFireAspect(igniteDuration.calculate(enchantmentLevel));
             arrow.igniteForSeconds(100); //Matches vanilla Flame behavior
         }

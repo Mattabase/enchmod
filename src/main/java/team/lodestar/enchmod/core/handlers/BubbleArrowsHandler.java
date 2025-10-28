@@ -24,8 +24,8 @@ public class BubbleArrowsHandler {
     public static void trySpawnBubble(ServerLevel level, AbstractArrow arrow, boolean forceSpawn) {
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         float bubbleDamage = data.bubbleDamage.getValue();
-        float bubbleCount = data.bubbleCount.getValue();
-        float bubbleLifetime = data.bubbleLifetime.getValue();
+        int bubbleCount = data.bubbleCount.asInteger();
+        float bubbleLifetime = data.bubbleDuration.asDuration();
         if (bubbleDamage <= 0 || bubbleCount <= 0 || bubbleLifetime <= 0) return;
 
         int counter = data.bubbleCounter;

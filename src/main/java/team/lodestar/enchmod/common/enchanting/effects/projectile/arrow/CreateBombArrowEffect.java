@@ -23,9 +23,9 @@ public record CreateBombArrowEffect(LevelBasedValue bombCountdown, LevelBasedVal
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
             var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-            data.bombCountdown.setValue(bombCountdown.calculate(enchantmentLevel));
-            data.bombDamage.setValue(bombDamage.calculate(enchantmentLevel));
-            data.setBomb();
+            float bombCountdown = bombCountdown().calculate(enchantmentLevel);
+            float bombDamage = bombDamage().calculate(enchantmentLevel);
+            data.setBomb(bombCountdown, bombDamage);
             arrow.syncData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         }
     }
