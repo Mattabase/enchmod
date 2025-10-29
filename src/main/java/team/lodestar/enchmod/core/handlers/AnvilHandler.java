@@ -1,0 +1,149 @@
+package team.lodestar.enchmod.core.handlers;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.StringUtil;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.registry.ModDataComponents;
+
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
+public class AnvilHandler {
+
+    public static boolean combineItems(ItemPair pair, String itemName) {
+        pair.a = pair.a.copy();
+        pair.b = pair.b.copy();
+
+        boolean changed = false;
+        changed = changed || renameItem(pair, itemName);
+        changed = changed || transferEnchantments(pair);
+        changed = changed || transferDurability(pair);
+        changed = changed || repairItem(pair);
+
+        return changed;
+    }
+
+    private static boolean renameItem(ItemPair pair, String itemName) {
+        if (pair.a.isEmpty()) return false;
+
+        if (itemName != null && !StringUtil.isBlank(itemName)) {
+            if (!itemName.equals(pair.a.getHoverName().getString())) {
+                pair.a.set(DataComponents.CUSTOM_NAME, Component.literal(itemName));
+                return true;
+            }
+        } else if (pair.a.has(DataComponents.CUSTOM_NAME)) {
+            pair.a.remove(DataComponents.CUSTOM_NAME);
+            return true;
+        }
+
+        return false;
+    }
+
+    private static boolean transferDurability(ItemPair pair) {
+        if (pair.a.isEmpty() || pair.b.isEmpty()) return  false;
+        if (!pair.a.isDamageableItem() || !pair.a.isDamaged()) return false;
+        if (!pair.a.is(pair.b.getItem())) return false;
+
+        int maxB = pair.b.getMaxDamage();
+        int damageA = pair.a.getDamageValue();
+        int damageB = pair.b.getDamageValue();
+
+        int neededRepair = damageA;
+        if (neededRepair <= 0) return false;
+
+        int remainingDurabilityB = maxB - damageB;
+
+        if (remainingDurabilityB > neededRepair) {
+            pair.a.setDamageValue(0);
+            pair.b.setDamageValue(damageB + neededRepair);
+        } else {
+            pair.a.setDamageValue(Math.max(0, damageA - remainingDurabilityB));
+
+            int bonusRepair = (int) Math.ceil(maxB * 0.12);
+            pair.a.setDamageValue(Math.max(0, pair.a.getDamageValue() - bonusRepair));
+
+            pair.b = ItemStack.EMPTY;
+        }
+
+        return true;
+    }
+
+    private static boolean repairItem(ItemPair pair) {
+        if (pair.a.isEmpty() || pair.b.isEmpty()) return  false;
+        if (!pair.a.isDamageableItem() || !pair.a.isDamaged()) return false;
+        if (!pair.a.getItem().isValidRepairItem(pair.a, pair.b)) return false;
+        int l2 = Math.min(pair.a.getDamageValue(), pair.a.getMaxDamage() / 4);
+        if (l2 <= 0) return false;
+
+        int j3;
+        for(j3 = 0; l2 > 0 && j3 < pair.b.getCount(); ++j3) {
+            int k3 = pair.a.getDamageValue() - l2;
+            pair.a.setDamageValue(k3);
+            l2 = Math.min(pair.a.getDamageValue(), pair.a.getMaxDamage() / 4);
+        }
+        if (pair.b.getCount() > j3) {
+            pair.b.shrink(j3);
+        } else {
+            pair.b = ItemStack.EMPTY;
+        }
+
+        return true;
+    }
+
+    private static boolean transferEnchantments(ItemPair pair) {
+        if (pair.a.isEmpty() || pair.b.isEmpty()) return  false;
+        if (!pair.a.is(pair.b.getItem()) && !pair.b.is(Items.ENCHANTED_BOOK)) return false;
+        if (!pair.b.has(ModDataComponents.ENCHANTMENT_BRICKS)) return false;
+
+        var bricksA = pair.a.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        var bricksB = pair.b.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+
+        Queue<EnchantmentBrick> bricksToFill = new LinkedList<>(bricksA.getEnchantmentBricks());
+        int transfersRequired = bricksToFill.size() + 1;
+        bricksToFill.addAll(bricksB.getEnchantmentBricks());
+        bricksA = bricksA.removeAllBricks();
+        bricksB = bricksB.removeAllBricks();
+        List<EnchantmentBrick> leftoverBricks = new LinkedList<>();
+        int freeSlots = bricksA.enchantmentBelt().getCapacity();
+        while (!bricksToFill.isEmpty()) {
+            pair.a.set(ModDataComponents.ENCHANTMENT_BRICKS, bricksA);
+            EnchantmentBrick brick = bricksToFill.remove();
+            var enchantment = brick.enchantment();
+            if (!pair.a.supportsEnchantment(enchantment) || (pair.a.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel())) {
+                leftoverBricks.add(brick);
+                continue;
+            }
+            freeSlots -= brick.shape().getWidthInSlots();
+            if (freeSlots >= 0) {
+                bricksA = bricksA.addBrick(brick);
+                transfersRequired--;
+            }
+            else {
+                leftoverBricks.add(brick);
+                break;
+            }
+        }
+
+        leftoverBricks.addAll(bricksToFill);
+        bricksB = bricksB.addBricks(leftoverBricks, false);
+        pair.a.set(ModDataComponents.ENCHANTMENT_BRICKS, bricksA);
+        pair.b.set(ModDataComponents.ENCHANTMENT_BRICKS, bricksB);
+
+        return (transfersRequired <= 0);
+    }
+
+    public static class ItemPair {
+        public ItemStack a;
+        public ItemStack b;
+
+        public ItemPair(ItemStack a, ItemStack b) {
+            this.a = a;
+            this.b = b;
+        }
+    }
+}
