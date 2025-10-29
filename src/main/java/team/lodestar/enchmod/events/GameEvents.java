@@ -97,7 +97,7 @@ public class GameEvents {
         PetrifyingGazeHandler.handleGaze(event);
         SomersaultHandler.handleSomersault(event);
         BubbleArrowsHandler.tickBubbleArrows(event);
-        VectorBindingHandler.handleDragonsDreamIndicator(event);
+        VectorReadingHandler.handleDragonsDreamIndicator(event);
     }
 
     @SubscribeEvent
@@ -112,7 +112,7 @@ public class GameEvents {
         ThornsHandler.spawnParticle(event);
         FireAspectHandler.triggerFireAspect(event);
         EnchantmentComponentHandler.handleArrowDamage(event);
-        VectorBindingHandler.handleDragonsDreamDamage(event);
+        VectorReadingHandler.handleDragonsDreamDamage(event);
     }
 
     @SubscribeEvent

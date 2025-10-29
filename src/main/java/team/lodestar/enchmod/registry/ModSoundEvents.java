@@ -35,9 +35,9 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_BLOCK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_primed")));
     public static final DeferredHolder<SoundEvent, SoundEvent> COUNTER_ATTACK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("counter_attack_unleashed")));
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_SCAN = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_envelops")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_DAMAGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_resonates")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_INDICATE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_binding_indicates_direction")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_SCAN = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_reading_envelops")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_DAMAGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_reading_resonates")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_INDICATE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_reading_indicates_direction")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_READY = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_winds_up")));
     public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_ACTIVATES = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_discharges")));

@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
-import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
+import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
@@ -188,8 +188,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Gravity
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
         //Ricochet
-        addModifierKey("enchmod:ricochet_count", "Ricochet Limit");
-        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gain");
+        addModifierKey("enchmod:ricochet_count", "Ricochets");
+        addModifierKey("enchmod:ricochet_damage_gain", "Damage Gained");
 
         //Bomb Arrows
         addModifierKey("enchmod:detonation_countdown", "Detonation Countdown");
@@ -223,7 +223,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
         //Marathon
-        addModifierKey("enchmod:warm_up_duration", "Warm Up Duration");
+        addModifierKey("enchmod:warm_up_duration", "Warm Up Time");
         addModifierKey("enchmod:marathon_sprint_speed", "Marathon Sprint Speed");
         addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
         addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");

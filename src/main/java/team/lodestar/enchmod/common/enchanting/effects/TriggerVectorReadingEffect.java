@@ -12,7 +12,7 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
-import team.lodestar.enchmod.core.handlers.VectorBindingHandler;
+import team.lodestar.enchmod.core.handlers.VectorReadingHandler;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.RandomHelper;
@@ -41,10 +41,10 @@ public record TriggerVectorReadingEffect(LevelBasedValue damage, LevelBasedValue
             int duration = Mth.floor(duration().calculate(enchantmentLevel) * 20);
 
             if (EnchantmentEntityEffectHelper.hasEnchantmentEffect(level.registryAccess().asGetterLookup(), shield, ModEnchantmentEffects.TRIGGER_SHIELD_BASH.value())) {
-                VectorBindingHandler.triggerDirectionalPulse(level, shieldUser, shield, damage, duration);
+                VectorReadingHandler.triggerDirectionalPulse(level, shieldUser, shield, damage, duration);
             }
             else {
-                VectorBindingHandler.triggerRadialPulse(level, shieldUser, damage, range, duration);
+                VectorReadingHandler.triggerRadialPulse(level, shieldUser, damage, range, duration);
             }
             float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
             SoundHelper.playSound(shieldUser, ModSoundEvents.DRAGONS_DREAM_SCAN.get(), shieldUser.getSoundSource(), 1.0f, pitch);

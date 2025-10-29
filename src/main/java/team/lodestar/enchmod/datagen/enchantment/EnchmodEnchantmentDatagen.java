@@ -418,19 +418,7 @@ public class EnchmodEnchantmentDatagen {
                         new TriggerSomersaultFlipEffect(LevelBasedValue.perLevel(0.7f, 0.3f), LevelBasedValue.perLevel(0.1f), LevelBasedValue.perLevel(0.1f, 0.05f))
                 )
         );
-        //Forward Strike
-        register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.ATTRIBUTES,
-                        new EnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.forward_strike"),
-                                Attributes.SWEEPING_DAMAGE_RATIO,
-                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f, 1.0f)),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                )
-        );
-        //Forward Strike
+        //Counter Attack
         register(context, ModEnchantmentKeys.COUNTER_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
@@ -445,6 +433,194 @@ public class EnchmodEnchantmentDatagen {
                     new ApplyCounterEffect(LevelBasedValue.constant(0.75f))
             );
         });
+
+        //Forward Strike
+        register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.forward_strike"),
+                                Attributes.SWEEPING_DAMAGE_RATIO,
+                                new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f, 1.0f)),
+                                AttributeModifier.Operation.ADD_VALUE
+                        )
+                )
+        );
+
+        //Rage
+        register(context, ModEnchantmentKeys.RAGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new DealEffectBasedDamageEffect(ModMobEffectTypes.RAGE, ModDamageTypeKeys.RAGE, LevelBasedValue.constant(1f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_KILL.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new ApplyStackingEffect(ModMobEffectTypes.RAGE,
+                            LevelBasedValue.perLevel(5f, 2.5f), LevelBasedValue.perLevel(4f, 2f))
+            );
+        });
+
+        //Growth
+        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new AddGrowthToProjectileEffect(
+                            LevelBasedValue.perLevel(2f, 1f),
+                            LevelBasedValue.perLevel(5f),
+                            LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
+            );
+        });
+        //Ricochet
+        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(),
+                    new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1f, 2f), LevelBasedValue.perLevel(2f, 0.5f)),
+
+                    AllOfCondition.allOf(
+                            MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE)),
+                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE)))
+                    )
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(),
+                    new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1f, 2f), LevelBasedValue.perLevel(4f, 2f)),
+                    AllOfCondition.allOf(
+                            MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE)),
+                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE)))
+                    )
+            );
+
+        });
+
+        //Bullseye
+        register(context, ModEnchantmentKeys.BULLSEYE, 3, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new ApplyStackingEffect(ModMobEffectTypes.BULLSEYE,
+                            LevelBasedValue.constant(8f), LevelBasedValue.perLevel(4f, 2f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new DealEffectBasedDamageEffect(ModMobEffectTypes.BULLSEYE, ModDamageTypeKeys.BULLSEYE, LevelBasedValue.constant(1f))
+            );
+        });
+
+        //Nailing
+        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.8f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_PIERCING,
+                    new AddValue(LevelBasedValue.constant(1.0f))
+            );
+        });
+
+        //Recoil
+        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.HAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.RECOIL_FORCE.get(),
+                        new AddValue(LevelBasedValue.perLevel(1f))
+                )
+        );
+        //Heavy Shot
+        register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateHeavyArrowEffect()
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new ModifyProjectileGravityEffect(LevelBasedValue.perLevel(4f, 2f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.KNOCKBACK,
+                    new AddValue(LevelBasedValue.perLevel(1f)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(0.5f)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.heavy_shot"),
+                            ModAttributeTypes.DRAW_SPEED,
+                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(4.0f, 1.0f)),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+        });
+        //Eagle’s Eye
+        register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.HAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                        new ModifyProjectileGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
+                )
+        );
+        //Bubble Arrows
+        register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2f),
+                            LevelBasedValue.constant(2f),
+                            LevelBasedValue.perLevel(8f, 4f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(-0.5f)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
+            );
+        });
+        //Bomb Arrows
+        register(context, ModEnchantmentKeys.BOMB_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateBombArrowEffect(LevelBasedValue.perLevel(3, 2), LevelBasedValue.perLevel(6.0f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(-4f, -2f)),
+                    LootItemEntityPropertyCondition.hasProperties(
+                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
+                    )
+            );
+        });
+        //Arrow Preservation
+        register(context, ModEnchantmentKeys.ARROW_PRESERVATION, 1, EquipmentSlotGroup.HAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.POST_ATTACK,
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.DAMAGING_ENTITY,
+                        new DropArrowEffect(LevelBasedValue.constant(1f))
+                )
+        );
+        //Acid Rain
+        register(context, ModEnchantmentKeys.ACID_RAIN, 3, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateAcidRainArrowEffect(
+                            LevelBasedValue.perLevel(12f, 8f), LevelBasedValue.constant(4f))
+            );
+        });
+
 
         //Frenzy
         register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
@@ -481,167 +657,6 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
-
-        //Rage
-        register(context, ModEnchantmentKeys.RAGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.POST_ATTACK,
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new DealEffectBasedDamageEffect(ModMobEffectTypes.RAGE, ModDamageTypeKeys.RAGE, LevelBasedValue.constant(1f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.ON_KILL.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.ATTACKER,
-                    new ApplyStackingEffect(ModMobEffectTypes.RAGE,
-                            LevelBasedValue.perLevel(5f, 2.5f), LevelBasedValue.perLevel(4f, 2f))
-            );
-        });
-
-
-        //Recoil
-        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.HAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.RECOIL_FORCE.get(),
-                        new AddValue(LevelBasedValue.perLevel(1f))
-                )
-        );
-        //Growth
-        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new AddGrowthToProjectileEffect(
-                            LevelBasedValue.perLevel(2f, 1f),
-                            LevelBasedValue.perLevel(5f),
-                            LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
-            );
-        });
-        //Nailing
-        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.8f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_PIERCING,
-                    new AddValue(LevelBasedValue.constant(1.0f))
-            );
-        });
-        //Ricochet
-        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1.0f, 2.0f), LevelBasedValue.perLevel(2f, 0.5f))
-                )
-        );
-        //Ricochet
-        register(context, ModEnchantmentKeys.BULLSEYE, 3, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.ATTACKER,
-                    new ApplyStackingEffect(ModMobEffectTypes.BULLSEYE,
-                            LevelBasedValue.constant(8f), LevelBasedValue.perLevel(4f, 2f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new DealEffectBasedDamageEffect(ModMobEffectTypes.BULLSEYE, ModDamageTypeKeys.BULLSEYE, LevelBasedValue.constant(1f))
-            );
-        });
-        //Heavy Shot
-        register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateHeavyArrowEffect()
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new ModifyProjectileGravityEffect(LevelBasedValue.perLevel(4f, 2f))
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.KNOCKBACK,
-                    new AddValue(LevelBasedValue.perLevel(1.5f)),
-                    LootItemEntityPropertyCondition.hasProperties(
-                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
-                    )
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(1f)),
-                    LootItemEntityPropertyCondition.hasProperties(
-                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
-                    )
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.ATTRIBUTES,
-                    new EnchantmentAttributeEffect(
-                            EnchMod.path("enchantment.heavy_shot"),
-                            ModAttributeTypes.DRAW_SPEED,
-                            new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(4.0f, 1.0f)),
-                            AttributeModifier.Operation.ADD_VALUE
-                    )
-            );
-        });
-        //Eagle’s Eye
-        register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.HAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new ModifyProjectileGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
-                )
-        );
-        //Bubble Arrows
-        register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2, 1),
-                            LevelBasedValue.constant(2.0f),
-                            LevelBasedValue.perLevel(5f))
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.ATTRIBUTES,
-                    new EnchantmentAttributeEffect(
-                            EnchMod.path("enchantment.bubble_arrows"),
-                            ModAttributeTypes.ARROW_VELOCITY,
-                            LevelBasedValue.perLevel(-0.5f),
-                            AttributeModifier.Operation.ADD_VALUE
-                    )
-            );
-        });
-        //Bomb Arrows
-        register(context, ModEnchantmentKeys.BOMB_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateBombArrowEffect(LevelBasedValue.perLevel(3, 2), LevelBasedValue.perLevel(6.0f))
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(-4f, -2f)),
-                    LootItemEntityPropertyCondition.hasProperties(
-                            LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
-                    )
-            );
-        });
-        //Arrow Preservation
-        register(context, ModEnchantmentKeys.ARROW_PRESERVATION, 1, EquipmentSlotGroup.HAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.POST_ATTACK,
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.DAMAGING_ENTITY,
-                        new DropArrowEffect(LevelBasedValue.constant(1f))
-                )
-        );
-        //Acid Rain
-        register(context, ModEnchantmentKeys.ACID_RAIN, 3, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateAcidRainArrowEffect(
-                            LevelBasedValue.perLevel(8f, 4f),
-                            LevelBasedValue.constant(2f))
-            );
-        });
     }
 
     public static void vanillaTweaks(BootstrapContext<Enchantment> context) {
@@ -859,10 +874,10 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 3, can also go on crossbows
-        register(context, POWER, 3, EquipmentSlotGroup.HAND, b ->
+        register(context, POWER, 5, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
-                        new AddValue(LevelBasedValue.perLevel(0.2f, 0.15f)),
+                        new AddValue(LevelBasedValue.perLevel(0.1f)),
                         LootItemEntityPropertyCondition.hasProperties(
                                 LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                         )

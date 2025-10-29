@@ -1,0 +1,28 @@
+[
+  {
+    "id": "enchmod:spear",
+    "texture": "enchmod:category/compat/spear",
+    "tags": ["c:tools/spear"]
+  },
+  {
+    "id": "enchmod:scythe",
+    "texture": "enchmod:category/compat/scythe",
+    "tags": ["malum:scythe", "c:tools/scythe"]
+  },
+  {
+    "id": "enchmod:staff",
+    "texture": "enchmod:category/compat/staff",
+    "tags": ["c:tools/staff"]
+  },
+  {
+    "id": "enchmod:cleaver",
+    "texture": "enchmod:category/compat/cleaver",
+    "tags": ["dungeonsdelight:cleavers", "c:tools/cleaver"]
+  },
+  {
+    "id": "enchmod:knife",
+    "texture": "enchmod:category/compat/knife",
+    "tags": ["farmersdelight:tools/knives", "c:tools/knife"],
+    "blacklist": ["dungeonsdelight:cleavers", "c:tools/cleaver"]
+  }
+]

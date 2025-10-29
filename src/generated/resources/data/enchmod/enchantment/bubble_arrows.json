@@ -4,16 +4,23 @@
     "translate": "enchantment.enchmod.bubble_arrows"
   },
   "effects": {
-    "minecraft:attributes": [
+    "minecraft:damage": [
       {
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.5,
-          "per_level_above_first": -0.5
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": -0.5,
+            "per_level_above_first": -0.5
+          }
         },
-        "attribute": "enchmod:arrow_velocity",
-        "id": "enchmod:enchantment.bubble_arrows",
-        "operation": "add_value"
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "direct_attacker",
+          "predicate": {
+            "type": "#minecraft:arrows"
+          }
+        }
       }
     ],
     "minecraft:projectile_spawned": [
@@ -23,13 +30,13 @@
           "bubbleCount": {
             "type": "minecraft:linear",
             "base": 2.0,
-            "per_level_above_first": 1.0
+            "per_level_above_first": 2.0
           },
           "bubbleDamage": 2.0,
           "bubbleLifetime": {
             "type": "minecraft:linear",
-            "base": 10.0,
-            "per_level_above_first": 10.0
+            "base": 8.0,
+            "per_level_above_first": 4.0
           }
         }
       }

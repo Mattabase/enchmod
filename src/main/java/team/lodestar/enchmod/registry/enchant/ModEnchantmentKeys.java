@@ -68,26 +68,32 @@ public class ModEnchantmentKeys {
 
     //Tridents
 
-
-    //All Weapons
-    public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
-    public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
-
     //Melee Weapons
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
 
-    //Ranged Weapons
-    public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
+    //Tridents & Bows & Crossbows
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
-    public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
+
+    //Bows
     public static final ResourceKey<Enchantment> BULLSEYE = keyOf("bullseye");
+
+    //Crossbows
+    public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
+
+    //Bows & Crossbows
+    public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> ACID_RAIN = keyOf("acid_rain");
     public static final ResourceKey<Enchantment> HEAVY_SHOT = keyOf("heavy_shot");
     public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
     public static final ResourceKey<Enchantment> BOMB_ARROWS = keyOf("bomb_arrows");
     public static final ResourceKey<Enchantment> BUBBLE_ARROWS = keyOf("bubble_arrows");
     public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
+
+    //All Weapons
+    public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
+    public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
+
 
     static ResourceKey<Enchantment> keyOf(String id) {
         ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, EnchMod.path(id));

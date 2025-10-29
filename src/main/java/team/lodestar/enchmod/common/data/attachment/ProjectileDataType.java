@@ -3,8 +3,8 @@ package team.lodestar.enchmod.common.data.attachment;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
 import io.netty.buffer.*;
-import net.minecraft.network.*;
 import net.minecraft.network.codec.*;
+import net.minecraft.util.Mth;
 
 import java.util.*;
 
@@ -43,20 +43,24 @@ public class ProjectileDataType {
         return type;
     }
 
+    public int asDuration() {
+        return Mth.floor(value * 20);
+    }
+
+    public int asInteger() {
+        return Mth.floor(value);
+    }
+
     public float getValue() {
         return value;
     }
 
-    public void increaseValue(float increase) {
-        setValue(this.value + increase);
-    }
-
-    public void decreaseValue(float decrease) {
-        setValue(this.value - decrease);
-    }
-
     public void multiplyValue(float factor) {
         setValue(this.value * factor);
+    }
+
+    public void setDuration(float value) {
+        setValue(value * 20);
     }
 
     public void setValue(float value) {

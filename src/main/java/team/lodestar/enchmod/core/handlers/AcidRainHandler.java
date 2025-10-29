@@ -4,7 +4,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.entity.AcidDroplet;
@@ -25,28 +24,49 @@ public class AcidRainHandler {
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        float dropletInterval = data.acidDropletInterval.getValue();
-        int dropletLimit = Mth.floor(data.acidDropletLimit.getValue());
-        if (dropletInterval <= 0 || dropletLimit <= 0) return;
+        int acidLimit = data.acidLimit.asInteger();
+        int acidDuration = data.acidDuration.asDuration();
+        if (acidDuration <= 0 || acidLimit <= 0) return;
 
         int counter = data.acidRainCounter;
-        if (counter < dropletLimit) {
+        if (counter < acidLimit) {
             var lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
             var currentPos = arrow.position();
             double movedDistance = currentPos.distanceTo(lastPos);
             data.acidRainDistance += movedDistance;
-            double threshold = (counter + 2f) * dropletInterval;
-            if (data.acidRainDistance > threshold) {
-                spawnAcidDroplet(arrow);
-                data.increaseAcidRainCounter();
+
+            if (data.acidRainDistance > 2f) {
+                if (data.acidRainDistance > counter + 2f) {
+                    data.increaseAcidRainCounter();
+                }
+                var start = lastPos.subtract(arrow.getDeltaMovement());
+                var end = currentPos.add(arrow.getDeltaMovement());
+                boolean invisible = false;
+                for (int i = 0; i < 10; i++) {
+                    float delta = i / 10f;
+                    var lerp = start.lerp(end, delta);
+                    int x = Mth.floor(lerp.x);
+                    int z = Mth.floor(lerp.z);
+                    if (data.checkAcid(x, z)) {
+                        float y = (float) lerp.y;
+                        var acid = spawnAcidDroplet(arrow, acidDuration, x, y, z, invisible);
+                        if (invisible) {
+                            continue;
+                        }
+                        SoundHelper.playSound(acid, ModSoundEvents.ACID_RAIN_DRIP.get(), 4f, 1f);
+                        invisible = true;
+                    }
+                }
             }
         }
     }
 
-    public static void spawnAcidDroplet(Entity entity) {
-        Level level = entity.level();
-        SoundHelper.playSound(entity, ModSoundEvents.ACID_RAIN_DRIP.get(), 4f, 1f);
-        AcidDroplet droplet = new AcidDroplet(level, entity.position());
+    public static AcidDroplet spawnAcidDroplet(Entity entity, int acidLifetime, int acidX, float acidY, int acidZ, boolean invisible) {
+        var level = entity.level();
+        var position = new Vec3(entity.getX(), acidY, entity.getZ());
+        var droplet = new AcidDroplet(level, position, acidLifetime, acidX, acidZ);
+        droplet.setInvisible(invisible);
         level.addFreshEntity(droplet);
+        return droplet;
     }
 }

@@ -3,5 +3,5 @@
   "suitableItems": {
     "tag": "minecraft:enchantable/power"
   },
-  "levelRequirements" : [2, 5, 8]
+  "levelRequirements" : [1, 3, 5, 7, 9]
 }

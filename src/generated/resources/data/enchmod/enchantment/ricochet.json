@@ -4,7 +4,7 @@
     "translate": "enchantment.enchmod.ricochet"
   },
   "effects": {
-    "minecraft:projectile_spawned": [
+    "enchmod:item_context_projectile_spawned": [
       {
         "effect": {
           "type": "enchmod:add_ricochet_to_projectile",
@@ -18,6 +18,61 @@
             "base": 2.0,
             "per_level_above_first": 0.5
           }
+        },
+        "requirements": {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": "#minecraft:enchantable/ranged"
+              }
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "#minecraft:enchantable/trident"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "effect": {
+          "type": "enchmod:add_ricochet_to_projectile",
+          "amount": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 2.0
+          },
+          "duration": {
+            "type": "minecraft:linear",
+            "base": 4.0,
+            "per_level_above_first": 2.0
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": "#minecraft:enchantable/trident"
+              }
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "#minecraft:enchantable/ranged"
+                }
+              }
+            }
+          ]
         }
       }
     ]

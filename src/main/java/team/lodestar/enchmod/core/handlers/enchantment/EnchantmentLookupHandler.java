@@ -20,15 +20,18 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 
 public class EnchantmentLookupHandler {
 
+    @SuppressWarnings("DataFlowIssue")
     public static void enchantmentInfoRequested(GetEnchantmentLevelEvent event) {
-        ItemStack stack = event.getStack();
-        EnchantmentBrickDataComponent bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
-        bricks.fillIntoItemEnchantments(event.getEnchantments());
+        var stack = event.getStack();
+        if (stack.has(ModDataComponents.ENCHANTMENT_BRICKS)) {
+            var bricks = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
+            bricks.fillIntoItemEnchantments(event.getEnchantments());
+        }
     }
 
     public static void redirectEnchantmentInfo(PlayerEnchantItemEvent event) {
-        ItemStack stack = event.getEnchantedItem();
-        EnchantmentBrickDataComponent bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
+        var stack = event.getEnchantedItem();
+        var bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
         for (EnchantmentInstance enchantment : event.getEnchantments()) {
             for (int i = 0; i < enchantment.level; i++) {
                 bricks.addBrick(EnchantmentBrick.getEnchantmentBrick(enchantment));

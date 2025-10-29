@@ -167,48 +167,41 @@ public class EnchmodEnchantmentDatagenData {
 
         //Tridents
 
-        //All Weapons
-        addEnchantmentKeys(ModEnchantmentKeys.FRENZY)
-                .description("Attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting")
-                .subtext("Feel the flow of combat.")
-                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
-
-        addEnchantmentKeys(ModEnchantmentKeys.SOUL_EATER)
-                .description("Slaying undead enemies recovers health and hunger.")
-                .subtext("Consume and incorporate.")
-                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
-
         //Melee Weapons
         addEnchantmentKeys(ModEnchantmentKeys.RAGE)
                 .description("Kills increase damage dealt.")
                 .subtext("Berserk.")
                 .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE);
 
-        //Ranged Weapons
-        addEnchantmentKeys(ModEnchantmentKeys.RECOIL)
-                .description("Flings the holder in the opposite direction of the shot.")
-                .subtext("Throw your weight around.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
 
+        //Tridents & Bows & Crossbows
         addEnchantmentKeys(ModEnchantmentKeys.GROWTH)
-                .description("Damage scales with distance.")
-                .subtext("Your arrows strike like meteors.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+                .description("Projectile damage scales with distance.")
+                .subtext("Strike like a meteorite.")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.RICOCHET)
+                .description("Fired projectiles bounce.")
+                .subtext("Empowering bounces!")
+                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+
+        //Bows
+        addEnchantmentKeys(ModEnchantmentKeys.BULLSEYE)
+                .description("Fired arrows grant a stacking increase to arrow damage upon successful impact. Missing undoes the effect.")
+                .subtext("Continuing Shot.")
+                .validItems(ItemTags.BOW_ENCHANTABLE);
+
+        //Crossbows
         addEnchantmentKeys(ModEnchantmentKeys.NAILING)
                 .description("Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.")
                 .subtext("Arrows pin mobs.")
                 .validItems(ItemTags.CROSSBOW_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.RICOCHET)
-                .description("Fired arrows from bows and crossbows bounce.")
-                .subtext("Empowering bounces!")
+        //Bows & Crossbows
+        addEnchantmentKeys(ModEnchantmentKeys.RECOIL)
+                .description("Flings the holder in the opposite direction of the shot.")
+                .subtext("Throw your weight around.")
                 .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
-
-        addEnchantmentKeys(ModEnchantmentKeys.BULLSEYE)
-                .description("Fired arrows grant a stacking increase to arrow damage upon successful impact. Missing undoes the effect.")
-                .subtext("Continuing Shot.")
-                .validItems(ItemTags.BOW_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.ACID_RAIN)
                 .description("Fired arrows leave behind a trailing puddle of short-lived acid puddles.")
@@ -239,5 +232,16 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Arrows that hit a mob are returned to you.")
                 .subtext("Keep the quiver full.")
                 .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+
+        //All Weapons
+        addEnchantmentKeys(ModEnchantmentKeys.FRENZY)
+                .description("Attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting")
+                .subtext("Feel the flow of combat.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SOUL_EATER)
+                .description("Slaying undead enemies recovers health and hunger.")
+                .subtext("Consume and incorporate.")
+                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
     }
 }

@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
-import team.lodestar.enchmod.common.enchanting.EnchantmentCategory;
+import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
 
 import java.util.ArrayList;

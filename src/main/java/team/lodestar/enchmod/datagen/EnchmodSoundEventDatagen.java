@@ -27,6 +27,7 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> definition(s).with(sounds("ui/close", 2)));
         this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
 
+        this.add(ModSoundEvents.GROWTH, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
         this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
         this.add(ModSoundEvents.WHIRLWIND, s -> definition(s).with(sounds("enchant/whirlwind/whirlwind", 1)));
         this.add(ModSoundEvents.SHIELD_BASH, s -> definition(s).with(sounds("enchant/shield_bash/bash", 4)));
@@ -41,9 +42,9 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.COUNTER_BLOCK, s -> definition(s).with(sounds("enchant/counter_attack/counter", 3)));
         this.add(ModSoundEvents.COUNTER_ATTACK, s -> definition(s).with(sounds("enchant/counter_attack/attack", 5)));
 
-        this.add(ModSoundEvents.DRAGONS_DREAM_SCAN, s -> definition(s).with(sounds("enchant/vector_binding/scan", 3)));
-        this.add(ModSoundEvents.DRAGONS_DREAM_DAMAGE, s -> definition(s).with(sounds("enchant/vector_binding/hit", 6)));
-        this.add(ModSoundEvents.DRAGONS_DREAM_INDICATE, s -> definition(s).with(sounds("enchant/vector_binding/indicate", 2)));
+        this.add(ModSoundEvents.DRAGONS_DREAM_SCAN, s -> definition(s).with(sounds("enchant/vector_reading/scan", 3)));
+        this.add(ModSoundEvents.DRAGONS_DREAM_DAMAGE, s -> definition(s).with(sounds("enchant/vector_reading/hit", 6)));
+        this.add(ModSoundEvents.DRAGONS_DREAM_INDICATE, s -> definition(s).with(sounds("enchant/vector_reading/indicate", 2)));
 
         this.add(ModSoundEvents.WIND_UP_READY, s -> definition(s).with(sounds("enchant/wind_up/charge", 3)));
 //        this.add(ModSoundEvents.WIND_UP_ACTIVATES, s -> definition(s).with(sounds("enchant/wind_up/discharge", 3)));

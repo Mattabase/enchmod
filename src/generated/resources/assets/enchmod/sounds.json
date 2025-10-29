@@ -72,6 +72,39 @@
     ],
     "subtitle": "enchmod.subtitle.enchantments_rerolled"
   },
+  "growth": {
+    "sounds": [
+      {
+        "name": "entity/player/attack/sweep1",
+        "pitch": 1.75
+      },
+      {
+        "name": "entity/player/attack/sweep2",
+        "pitch": 1.75
+      },
+      {
+        "name": "entity/player/attack/sweep3",
+        "pitch": 1.75
+      },
+      {
+        "name": "entity/player/attack/sweep4",
+        "pitch": 1.75
+      },
+      {
+        "name": "entity/player/attack/sweep5",
+        "pitch": 1.75
+      },
+      {
+        "name": "entity/player/attack/sweep6",
+        "pitch": 1.75
+      },
+      {
+        "name": "entity/player/attack/sweep7",
+        "pitch": 1.75
+      }
+    ],
+    "subtitle": "enchmod.subtitle.growth"
+  },
   "heavy_marathon_impact": {
     "sounds": [
       "enchmod:enchant/marathon/impact_heavy1",
@@ -171,31 +204,31 @@
     ],
     "subtitle": "enchmod.subtitle.tool_winds_up"
   },
-  "vector_binding_envelops": {
+  "vector_reading_envelops": {
     "sounds": [
-      "enchmod:enchant/vector_binding/scan1",
-      "enchmod:enchant/vector_binding/scan2",
-      "enchmod:enchant/vector_binding/scan3"
+      "enchmod:enchant/vector_reading/scan1",
+      "enchmod:enchant/vector_reading/scan2",
+      "enchmod:enchant/vector_reading/scan3"
     ],
-    "subtitle": "enchmod.subtitle.vector_binding_envelops"
+    "subtitle": "enchmod.subtitle.vector_reading_envelops"
   },
-  "vector_binding_indicates_direction": {
+  "vector_reading_indicates_direction": {
     "sounds": [
-      "enchmod:enchant/vector_binding/indicate1",
-      "enchmod:enchant/vector_binding/indicate2"
+      "enchmod:enchant/vector_reading/indicate1",
+      "enchmod:enchant/vector_reading/indicate2"
     ],
-    "subtitle": "enchmod.subtitle.vector_binding_indicates_direction"
+    "subtitle": "enchmod.subtitle.vector_reading_indicates_direction"
   },
-  "vector_binding_resonates": {
+  "vector_reading_resonates": {
     "sounds": [
-      "enchmod:enchant/vector_binding/hit1",
-      "enchmod:enchant/vector_binding/hit2",
-      "enchmod:enchant/vector_binding/hit3",
-      "enchmod:enchant/vector_binding/hit4",
-      "enchmod:enchant/vector_binding/hit5",
-      "enchmod:enchant/vector_binding/hit6"
+      "enchmod:enchant/vector_reading/hit1",
+      "enchmod:enchant/vector_reading/hit2",
+      "enchmod:enchant/vector_reading/hit3",
+      "enchmod:enchant/vector_reading/hit4",
+      "enchmod:enchant/vector_reading/hit5",
+      "enchmod:enchant/vector_reading/hit6"
     ],
-    "subtitle": "enchmod.subtitle.vector_binding_resonates"
+    "subtitle": "enchmod.subtitle.vector_reading_resonates"
   },
   "whirlwind": {
     "sounds": [

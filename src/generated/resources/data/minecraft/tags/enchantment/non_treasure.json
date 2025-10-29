@@ -36,19 +36,19 @@
     "enchmod:somersault",
     "enchmod:counter_attack",
     "enchmod:forward_strike",
-    "enchmod:frenzy",
-    "enchmod:soul_eater",
     "enchmod:rage",
-    "enchmod:recoil",
     "enchmod:growth",
-    "enchmod:nailing",
     "enchmod:ricochet",
     "enchmod:bullseye",
+    "enchmod:nailing",
+    "enchmod:recoil",
     "enchmod:acid_rain",
     "enchmod:heavy_shot",
     "enchmod:eagles_eye",
     "enchmod:bomb_arrows",
     "enchmod:bubble_arrows",
-    "enchmod:arrow_preservation"
+    "enchmod:arrow_preservation",
+    "enchmod:frenzy",
+    "enchmod:soul_eater"
   ]
 }

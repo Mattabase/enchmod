@@ -103,6 +103,10 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         getEntityData().set(DATA_IS_EXPLOSIVE, explosive);
     }
 
+    public int getAge() {
+        return age;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_SPAWN_DELAY, 0);
@@ -173,7 +177,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
                 var direction = targetPos.subtract(bubblePos).normalize();
                 var velocity = getDeltaMovement();
                 double rate = Mth.clamp(velocity.length(), 0.25f, 3f) * speed;
-                setDeltaMovement(velocity.add(direction.scale(rate * 0.04f)));
+                setDeltaMovement(velocity.add(direction.scale(rate * 0.05f)));
 
                 if (target.getBoundingBox().inflate(0.5f, 0.3f, 0.5f).contains(position())) {
                     pop(level);

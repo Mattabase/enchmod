@@ -23,10 +23,10 @@ public record AddGrowthToProjectileEffect(LevelBasedValue damageGain, LevelBased
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof Projectile projectile) {
-            var arrowData = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
-            arrowData.growthDamageGain.setValue(damageGain.calculate(enchantmentLevel));
-            arrowData.growthGainLimit.setValue(gainLimit.calculate(enchantmentLevel));
-            arrowData.growthGainInterval.setValue(gainInterval.calculate(enchantmentLevel));
+            var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
+            data.growthDamageGain.setValue(damageGain.calculate(enchantmentLevel));
+            data.growthGainLimit.setValue(gainLimit.calculate(enchantmentLevel));
+            data.growthGainInterval.setValue(gainInterval.calculate(enchantmentLevel));
             projectile.syncData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
         }
     }

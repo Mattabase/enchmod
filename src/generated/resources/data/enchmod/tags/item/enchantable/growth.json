@@ -1,5 +1,6 @@
 {
   "values": [
-    "#minecraft:enchantable/ranged"
+    "#minecraft:enchantable/ranged",
+    "#minecraft:enchantable/trident"
   ]
 }

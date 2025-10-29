@@ -8,11 +8,11 @@
       {
         "effect": {
           "type": "enchmod:create_acid_rain_arrow",
-          "dropletInterval": 2.0,
-          "dropletLimit": {
+          "acidDuration": 4.0,
+          "acidLimit": {
             "type": "minecraft:linear",
-            "base": 8.0,
-            "per_level_above_first": 4.0
+            "base": 12.0,
+            "per_level_above_first": 8.0
           }
         }
       }

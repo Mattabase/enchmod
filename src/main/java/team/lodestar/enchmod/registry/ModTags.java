@@ -5,12 +5,14 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.neoforged.neoforge.common.Tags;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
@@ -92,20 +94,10 @@ public class ModTags {
     }
 
     public static class EntityTypeTags {
-
         public static final TagKey<EntityType<?>> TRIGGERS_SOUL_EATER = tag("triggers_soul_eater");
 
         public static TagKey<EntityType<?>> tag(String path) {
             return ModTags.tag(Registries.ENTITY_TYPE, path);
-        }
-    }
-
-    public static class EnchantmentValueComponentTypeTags {
-
-        public static final TagKey<DataComponentType<?>> HAS_TOOLTIP_DISPLAY = tag("has_tooltip_display");
-
-        public static TagKey<DataComponentType<?>> tag(String path) {
-            return ModTags.tag(Registries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, path);
         }
     }
 
