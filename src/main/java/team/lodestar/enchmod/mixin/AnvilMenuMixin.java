@@ -58,20 +58,19 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
 
     @Inject(method = "createResult", at = @At("HEAD"), cancellable = true)
     private void createResult(CallbackInfo ci) {
-        AnvilMenu menu = (AnvilMenu) (Object) this;
-        enchmod$createResultInner(menu);
+        enchmod$createResultInner();
         ci.cancel();
     }
 
     @Unique
-    private void enchmod$createResultInner(AnvilMenu menu) {
+    private void enchmod$createResultInner() {
         ItemStack itemA = this.inputSlots.getItem(0);
         ItemStack itemB = this.inputSlots.getItem(1);
         AnvilHandler.ItemPair pair = new AnvilHandler.ItemPair(itemA, itemB);
-        boolean changed = AnvilHandler.combineItems(pair, itemName);
+        int cost = AnvilHandler.combineItems(pair, itemName);
+        this.cost.set(cost);
         ItemStack itemC = pair.a;
-        this.cost.set(0);
-        if (itemC == null || !changed) {
+        if (itemC == null || (cost == -1)) {
             this.resultSlots.setItem(0, ItemStack.EMPTY);
         }
         else {

@@ -12,39 +12,48 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class AnvilHandler {
 
-    public static boolean combineItems(ItemPair pair, String itemName) {
+    public static int combineItems(ItemPair pair, String itemName) {
         pair.a = pair.a.copy();
         pair.b = pair.b.copy();
 
-        boolean changed = false;
-        changed = changed || renameItem(pair, itemName);
-        changed = changed || transferEnchantments(pair);
-        changed = changed || transferDurability(pair);
-        changed = changed || repairItem(pair);
+        AtomicInteger cost = new AtomicInteger(0);
 
-        return changed;
+        boolean changed = false;
+        changed = changed || renameItem(pair, itemName, cost);
+        changed = changed || transferEnchantments(pair, cost);
+        changed = changed || transferDurability(pair, cost);
+        changed = changed || repairItem(pair, cost);
+
+        return changed ? cost.get() : -1;
     }
 
-    private static boolean renameItem(ItemPair pair, String itemName) {
+    private static boolean renameItem(ItemPair pair, String itemName, AtomicInteger cost) {
         if (pair.a.isEmpty()) return false;
 
         if (itemName != null && !StringUtil.isBlank(itemName)) {
             if (!itemName.equals(pair.a.getHoverName().getString())) {
                 pair.a.set(DataComponents.CUSTOM_NAME, Component.literal(itemName));
-                return true;
+            }
+            else {
+                return false;
             }
         } else if (pair.a.has(DataComponents.CUSTOM_NAME)) {
             pair.a.remove(DataComponents.CUSTOM_NAME);
-            return true;
+        }
+        else {
+            return false;
         }
 
-        return false;
+        cost.addAndGet(1);
+
+        return true;
     }
 
-    private static boolean transferDurability(ItemPair pair) {
+    private static boolean transferDurability(ItemPair pair, AtomicInteger cost) {
         if (pair.a.isEmpty() || pair.b.isEmpty()) return  false;
         if (!pair.a.isDamageableItem() || !pair.a.isDamaged()) return false;
         if (!pair.a.is(pair.b.getItem())) return false;
@@ -70,10 +79,12 @@ public class AnvilHandler {
             pair.b = ItemStack.EMPTY;
         }
 
+        cost.addAndGet(1);
+
         return true;
     }
 
-    private static boolean repairItem(ItemPair pair) {
+    private static boolean repairItem(ItemPair pair, AtomicInteger cost) {
         if (pair.a.isEmpty() || pair.b.isEmpty()) return  false;
         if (!pair.a.isDamageableItem() || !pair.a.isDamaged()) return false;
         if (!pair.a.getItem().isValidRepairItem(pair.a, pair.b)) return false;
@@ -91,11 +102,12 @@ public class AnvilHandler {
         } else {
             pair.b = ItemStack.EMPTY;
         }
+        cost.addAndGet(j3);
 
         return true;
     }
 
-    private static boolean transferEnchantments(ItemPair pair) {
+    private static boolean transferEnchantments(ItemPair pair, AtomicInteger cost) {
         if (pair.a.isEmpty() || pair.b.isEmpty()) return  false;
         if (!pair.a.is(pair.b.getItem()) && !pair.b.is(Items.ENCHANTED_BOOK)) return false;
         if (!pair.b.has(ModDataComponents.ENCHANTMENT_BRICKS)) return false;
