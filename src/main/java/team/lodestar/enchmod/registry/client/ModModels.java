@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.model.BookModel;
 
-@EventBusSubscriber(modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = EnchMod.MOD_ID, value = Dist.CLIENT)
 public class ModModels implements ResourceManagerReloadListener {
     public static BookModel bookModel;
 
