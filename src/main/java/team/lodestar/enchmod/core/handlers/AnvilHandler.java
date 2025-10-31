@@ -22,11 +22,10 @@ public class AnvilHandler {
 
         AtomicInteger cost = new AtomicInteger(0);
 
-        boolean changed = false;
-        changed = changed || renameItem(pair, itemName, cost);
-        changed = changed || transferEnchantments(pair, cost);
-        changed = changed || transferDurability(pair, cost);
-        changed = changed || repairItem(pair, cost);
+        boolean changed = renameItem(pair, itemName, cost)
+                || transferEnchantments(pair, cost)
+                || transferDurability(pair, cost)
+                || repairItem(pair, cost);
 
         return changed ? cost.get() : -1;
     }
@@ -149,6 +148,7 @@ public class AnvilHandler {
         return (transfersRequired <= 0);
     }
 
+    //TODO: Could just use Pair<ItemStack, ItemStack>
     public static class ItemPair {
         public ItemStack a;
         public ItemStack b;
