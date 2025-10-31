@@ -13,18 +13,19 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.VectorReadingData;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
+import team.lodestar.enchmod.common.enchanting.effects.*;
 import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingDisplayParticleEffect;
 import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingRadialParticleEffect;
 import team.lodestar.enchmod.registry.*;
-import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
 
 import java.awt.*;
 
-import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper.fetchEnchantmentEffectValues;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.attackPredicate;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
 
 public class VectorReadingHandler {
 
@@ -37,24 +38,25 @@ public class VectorReadingHandler {
                 .spawn(level);
         var area = shieldUser.getBoundingBox()
                 .inflate(range*2, 2f, range*2);
-        var targets = level.getEntitiesOfClass(LivingEntity.class, area, EnchantmentEffectCommonsHelper.attackPredicate(shieldUser));
+        var targets = level.getEntitiesOfClass(LivingEntity.class, area, attackPredicate(shieldUser));
         for (LivingEntity target : targets) {
             applyDragonsDream(level, target, damage, duration);
         }
     }
 
-    public static void triggerDirectionalPulse(ServerLevel level, LivingEntity shieldUser, ItemStack shield, float dragonsDreamDamage, int dragonsDreamDuration) {
-        var lookup = level.registryAccess().asGetterLookup();
-        float[] values = fetchEnchantmentEffectValues(lookup, shield, ModEnchantmentEffects.TRIGGER_SHIELD_BASH.value(),
-                new float[]{6f, 1f, 4f});
-        //Bash Damage, Bash Force, Bash Cooldown
-        triggerDirectionalPulse(level, shieldUser, values[0], values[1], dragonsDreamDamage, dragonsDreamDuration);
+    public static void triggerDirectionalPulse(ServerLevel level, LivingEntity shieldUser, ItemStack shield, float vectorReadingDamage, int vectorReadingDuration) {
+        var effect = findEnchantmentEffect(shield, byType(TriggerShieldBashEffect.class));
+        float damage = effect.getValue(TriggerShieldBashEffect::damage, 6f);
+        float force = effect.getValue(TriggerShieldBashEffect::force, 1f);
+        float cooldown = effect.getValue(TriggerShieldBashEffect::cooldown, 4f);
+
+        triggerDirectionalPulse(level, shieldUser, damage, force, vectorReadingDamage, vectorReadingDuration);
 
         if (shieldUser instanceof Player player) {
             ItemCooldowns cooldowns = player.getCooldowns();
             Item shieldItem = shield.getItem();
             if (cooldowns.isOnCooldown(shieldItem)) {
-                int duration = Mth.floor(values[2] * 20);
+                int duration = Mth.floor(cooldown * 20);
                 cooldowns.removeCooldown(shieldItem);
                 cooldowns.addCooldown(shieldItem, duration);
             }
@@ -62,7 +64,7 @@ public class VectorReadingHandler {
     }
 
     public static void triggerDirectionalPulse(ServerLevel level, LivingEntity shieldUser,
-                                               float bashDamage, float bashForce, float dragonsDreamDamage, int dragonsDreamDuration) {
+                                               float bashDamage, float bashForce, float vectorReadingDamage, int vectorReadingDuration) {
         ModParticleEffectTypes.SHIELD_BASH.createEffect()
                 .color(EMERALD_COLOR)
                 .forwardOffset(1.4f)
@@ -71,7 +73,7 @@ public class VectorReadingHandler {
                 .spawn(level);
         var targets = ShieldBashHandler.triggerShieldBash(level, shieldUser, bashDamage, bashForce, false);
         for (LivingEntity target : targets) {
-            applyDragonsDream(level, target, dragonsDreamDamage, dragonsDreamDuration);
+            applyDragonsDream(level, target, vectorReadingDamage, vectorReadingDuration);
         }
     }
 

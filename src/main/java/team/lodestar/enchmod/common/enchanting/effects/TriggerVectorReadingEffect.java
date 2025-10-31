@@ -10,13 +10,15 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
 import team.lodestar.enchmod.core.handlers.VectorReadingHandler;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.systems.enchanting.*;
+
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.disableShield;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.hasEnchantmentEffect;
 
 public record TriggerVectorReadingEffect(LevelBasedValue damage, LevelBasedValue range, LevelBasedValue duration, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
 
@@ -35,12 +37,12 @@ public record TriggerVectorReadingEffect(LevelBasedValue damage, LevelBasedValue
         }
         var shield = item.itemStack();
         int cooldown = Mth.floor(cooldown().calculate(enchantmentLevel) * 20);
-        if (EnchantmentEffectCommonsHelper.triggerShieldAbility(shieldUser, shield, cooldown)) {
+        if (disableShield(shieldUser, shield, cooldown)) {
             float damage = damage().calculate(enchantmentLevel);
             float range = range().calculate(enchantmentLevel);
             int duration = Mth.floor(duration().calculate(enchantmentLevel) * 20);
 
-            if (EnchantmentEntityEffectHelper.hasEnchantmentEffect(level.registryAccess().asGetterLookup(), shield, ModEnchantmentEffects.TRIGGER_SHIELD_BASH.value())) {
+            if (hasEnchantmentEffect(shield, LodestoneEntityEnchantmentEffectFilter.byRegistry(ModEnchantmentEffects.TRIGGER_SHIELD_BASH))) {
                 VectorReadingHandler.triggerDirectionalPulse(level, shieldUser, shield, damage, duration);
             }
             else {

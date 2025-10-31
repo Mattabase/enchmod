@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.modifier;
+package team.lodestar.enchmod.common.enchanting.modifier.data;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
@@ -7,8 +7,9 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentAttributeHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
+import team.lodestar.enchmod.common.enchanting.modifier.helper.*;
+import team.lodestar.enchmod.common.enchanting.modifier.reader.*;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -63,13 +64,13 @@ public class EnchantmentModifierDataStack {
         }
 
         public float getBaseValueOrDefault(DataComponentType<?> component) {
-            float componentBase = EnchantmentValueEffectHelper.getItemBaseValue(this, getEnchantedStack(), component);
+            float componentBase = EnchantmentValueDisplayHelper.getItemBaseValue(this, getEnchantedStack(), component);
             return getBaseValueOrDefault(component, componentBase);
         }
 
         public float getBaseValueOrDefault(Holder<Attribute> key) {
             float playerBase = (float) getPlayer().getAttributeBaseValue(key);
-            float itemBase = EnchantmentAttributeHelper.getBaseValue(getEnchantedStack().getAttributeModifiers(), playerBase, key);
+            float itemBase = LodestoneEnchantmentAttributeHelper.getBaseValue(getEnchantedStack().getAttributeModifiers(), playerBase, key);
             return getBaseValueOrDefault(key, itemBase);
         }
 

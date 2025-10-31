@@ -2,15 +2,14 @@ package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import java.util.Optional;
 
@@ -24,7 +23,7 @@ public class ForwardStrikeHandler {
         Level level = entity.level();
         ItemStack weaponItem = entity.getWeaponItem();
         if (hasForwardStrike(level, weaponItem)) {
-            if (EnchantmentEffectCommonsHelper.isChargedAttack(entity)) {
+            if (LodestoneEnchantmentEffectCommonsHelper.isChargedAttack(entity)) {
                 event.setSweeping(true);
             }
         }

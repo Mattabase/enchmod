@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.modifier;
+package team.lodestar.enchmod.common.enchanting.modifier.data;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.enchantment.Enchantment;

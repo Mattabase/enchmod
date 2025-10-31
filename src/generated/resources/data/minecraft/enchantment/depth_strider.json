@@ -4,7 +4,7 @@
     "translate": "enchantment.minecraft.depth_strider"
   },
   "effects": {
-    "enchmod:slot_bound_attributes": [
+    "lodestone:slot_bound_attributes": [
       {
         "amount": {
           "type": "minecraft:linear",

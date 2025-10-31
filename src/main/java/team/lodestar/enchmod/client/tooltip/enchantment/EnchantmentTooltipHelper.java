@@ -10,26 +10,23 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
-import team.lodestar.enchmod.common.enchanting.modifier.DisplayedEnchantmentValues;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentAttributeHelper;
-import team.lodestar.enchmod.common.enchanting.modifier.EnchantmentModifierDataStack;
+import team.lodestar.enchmod.common.enchanting.modifier.data.DisplayedEnchantmentValues;
+import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
+import team.lodestar.enchmod.common.enchanting.modifier.helper.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import java.text.DecimalFormat;
 import java.util.*;
 
+import static team.lodestar.enchmod.common.enchanting.modifier.helper.EnchantmentValueDisplayHelper.*;
 import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.createModifierLangKey;
 
 public class EnchantmentTooltipHelper {
@@ -154,16 +151,16 @@ public class EnchantmentTooltipHelper {
         var newStack = dataStack.getNewStack();
         var attribute = data.attribute();
         float baseValue = dataStack.getBaseValueOrDefault(attribute);
-        float oldValue = EnchantmentAttributeHelper.getAttributeValue(oldStack, filter, attribute, baseValue);
-        float newValue = EnchantmentAttributeHelper.getAttributeValue(newStack, filter, attribute, baseValue);
+        float oldValue = LodestoneEnchantmentAttributeHelper.getAttributeValue(oldStack, filter, attribute, baseValue);
+        float newValue = LodestoneEnchantmentAttributeHelper.getAttributeValue(newStack, filter, attribute, baseValue);
         float actualOldValue = oldValue;
         float actualNewValue = newValue;
         var optional = data.baseAttribute();
         if (optional.isPresent()) {
             var reference = optional.get();
             float baseReferenceValue = dataStack.getBaseValueOrDefault(reference);
-            actualOldValue *= EnchantmentAttributeHelper.getAttributeValue(oldStack, filter, reference, baseReferenceValue);
-            actualNewValue *= EnchantmentAttributeHelper.getAttributeValue(newStack, filter, reference, baseReferenceValue);
+            actualOldValue *= LodestoneEnchantmentAttributeHelper.getAttributeValue(oldStack, filter, reference, baseReferenceValue);
+            actualNewValue *= LodestoneEnchantmentAttributeHelper.getAttributeValue(newStack, filter, reference, baseReferenceValue);
         }
         if (actualOldValue != actualNewValue) {
             dataStack.setNewBaseValue(attribute, newValue);
@@ -174,12 +171,11 @@ public class EnchantmentTooltipHelper {
     }
 
     public static void addValueModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayTypes.DisplayedValueComponent data) {
-        var lookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
         var oldStack = dataStack.getOldStack();
         var newStack = dataStack.getNewStack();
         var component = data.valueComponent();
-        float oldValue = EnchantmentValueEffectHelper.getComponentValue(dataStack, lookup, oldStack, component);
-        float newValue = EnchantmentValueEffectHelper.getComponentValue(dataStack, lookup, newStack, component);
+        float oldValue = getValueComponentValue(dataStack, oldStack, component);
+        float newValue = getValueComponentValue(dataStack, newStack, component);
         var display = data.findMatching(dataStack.getEnchantedStack());
         var actualOldValue = display.applyPostProcessor(dataStack, oldValue);
         var actualNewValue = display.applyPostProcessor(dataStack, newValue);
@@ -199,9 +195,8 @@ public class EnchantmentTooltipHelper {
     }
 
     public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayTypes.DisplayedEntityEffect data) {
-        var lookup = Minecraft.getInstance().level.registryAccess().asGetterLookup();
-        DisplayedEnchantmentValues oldValues = EnchantmentEntityEffectHelper.getEntityComponentInterpretation(dataStack, lookup, dataStack.getOldStack(), data);
-        DisplayedEnchantmentValues newValues = EnchantmentEntityEffectHelper.getEntityComponentInterpretation(dataStack, lookup, dataStack.getNewStack(), data);
+        DisplayedEnchantmentValues oldValues = getEntityComponentInterpretation(dataStack, dataStack.getOldStack(), data);
+        DisplayedEnchantmentValues newValues = getEntityComponentInterpretation(dataStack, dataStack.getNewStack(), data);
 
         for (int i = 0; i < newValues.size(); i++) {
             var enchantmentValue = newValues.get(i);

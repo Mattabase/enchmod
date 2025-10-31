@@ -1,13 +1,10 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import java.util.function.Predicate;
 
@@ -53,6 +50,6 @@ public class KnockbackHandler {
     }
 
     public static Predicate<LivingEntity> knockbackPredicate(LivingEntity attacker, float range) {
-        return EnchantmentEffectCommonsHelper.attackPredicate(attacker).and(e -> attacker.distanceTo(e) <= range);
+        return LodestoneEnchantmentEffectCommonsHelper.attackPredicate(attacker).and(e -> attacker.distanceTo(e) <= range);
     }
 }

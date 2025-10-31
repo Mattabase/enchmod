@@ -1,17 +1,15 @@
-package team.lodestar.enchmod.common.enchanting.modifier;
+package team.lodestar.enchmod.common.enchanting.modifier.reader;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
-import team.lodestar.enchmod.common.ModUtils;
+import team.lodestar.enchmod.common.enchanting.modifier.data.*;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -29,7 +27,14 @@ public record EnchantmentEntityEffectReader(MapCodec<? extends EnchantmentEntity
             ArbitraryEnchantmentValueCondenser.CODEC.listOf().optionalFieldOf("value_condensers", Collections.emptyList()).forGetter(EnchantmentEntityEffectReader::condensers)
     ).apply(instance, EnchantmentEntityEffectReader::new));
 
-    public Optional<DisplayedEnchantmentValues> getModifiers(EnchantmentModifierDataStack.Args dataStack, Holder<Enchantment> enchantment, List<LevelBasedValue> values, int enchantmentLevel) {
+    public Optional<DisplayedEnchantmentValues> getModifiers(EnchantmentModifierDataStack.Args dataStack, LocatedEnchantmentEffect<?> effect) {
+        if (!effect.isPresent()) {
+            return Optional.empty();
+        }
+        Holder<Enchantment> enchantment = effect.getEnchantment();
+        int enchantmentLevel = effect.getLevel();
+        var values = LodestoneEnchantmentEntityEffectHelper.findEntityEffectValues(effect.getEffect());
+
         ArrayList<DisplayedEnchantmentValue> displayedValues = new ArrayList<>();
         int size = Math.min(values.size(), valueReaders.size());
         for (int i = 0; i < size; i++) {

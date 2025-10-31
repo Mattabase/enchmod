@@ -5,7 +5,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.ItemStack;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
@@ -13,6 +12,7 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import static team.lodestar.enchmod.common.network.effects.WhirlwindParticleEffect.WhirlwindParticleEffectData.DEFAULT;
 
@@ -48,7 +48,7 @@ public class WhirlwindHandler {
         if (isSomersault) {
             area = area.inflate(0, radius, 0);
         }
-        float damage = EnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
+        float damage = LodestoneEnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
         for (Entity otherTarget : level.getEntities(attacker, area, t -> whirlwindCanHitEntity(attacker, t))) {
             //TODO: implement line of sight checks
             var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.WHIRLWIND, attacker);

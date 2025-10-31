@@ -37,7 +37,6 @@ import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffe
 import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.ModifyProjectileGravityEffect;
 import team.lodestar.enchmod.common.enchanting.effects.generic.RepairItemEffect;
-import team.lodestar.enchmod.common.enchanting.effects.generic.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.AddRicochetToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
@@ -48,6 +47,8 @@ import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.lodestone.registry.common.*;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -132,7 +133,7 @@ public class EnchmodEnchantmentDatagen {
         //Shrink
         register(context, ModEnchantmentKeys.SHRINK, 2, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.shrink.scale"),
                                 Attributes.SCALE,
                                 LevelBasedValue.perLevel(-0.05f),
@@ -142,7 +143,7 @@ public class EnchmodEnchantmentDatagen {
         //Stealth
         register(context, ModEnchantmentKeys.STEALTH, 2, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.stealth"),
                                 ModAttributeTypes.DETECTION_RADIUS,
                                 LevelBasedValue.perLevel(-0.2f),
@@ -153,7 +154,7 @@ public class EnchmodEnchantmentDatagen {
         //Quick Eater
         register(context, ModEnchantmentKeys.QUICK_EATER, 2, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.quick_eater"),
                                 ModAttributeTypes.EATING_SPEED,
                                 LevelBasedValue.perLevel(0.5f),
@@ -163,7 +164,7 @@ public class EnchmodEnchantmentDatagen {
         //Petrifying Gaze
         register(context, ModEnchantmentKeys.PETRIFYING_GAZE, 2, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.petrifying_gaze"),
                                 ModAttributeTypes.PETRIFICATION_SLOWDOWN,
                                 LevelBasedValue.perLevel(0.25f),
@@ -174,7 +175,7 @@ public class EnchmodEnchantmentDatagen {
         //Reach
         register(context, ModEnchantmentKeys.REACH, 3, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.reach"),
                                 Attributes.BLOCK_INTERACTION_RANGE,
                                 LevelBasedValue.perLevel(0.5f),
@@ -184,7 +185,7 @@ public class EnchmodEnchantmentDatagen {
         //Iron Stance
         register(context, ModEnchantmentKeys.IRON_STANCE, 1, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
-                        new SlotBasedEnchantmentAttributeEffect(
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.iron_stance"),
                                 Attributes.KNOCKBACK_RESISTANCE,
                                 LevelBasedValue.perLevel(0.25f),
@@ -206,7 +207,7 @@ public class EnchmodEnchantmentDatagen {
         //Hitchhiker
         register(context, ModEnchantmentKeys.HITCHHIKER, 5, EquipmentSlotGroup.FEET, b -> {
             addSlotBoundAttributes(b,
-                    new SlotBasedEnchantmentAttributeEffect(
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.hitchhiker"),
                             ModAttributeTypes.JUMPING_EXHAUSTION,
                             LevelBasedValue.perLevel(-0.08f),
@@ -214,7 +215,7 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
             addSlotBoundAttributes(b,
-                    new SlotBasedEnchantmentAttributeEffect(
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.hitchhiker"),
                             ModAttributeTypes.SPRINTING_EXHAUSTION,
                             LevelBasedValue.perLevel(-0.12f),
@@ -297,7 +298,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.5f, 0.25f), LevelBasedValue.perLevel(0.6f, 0.4f))
+                    new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.5f, 0.25f), LevelBasedValue.perLevel(0.4f, 0.3f))
             );
         });
         //Skull Breaker
@@ -798,7 +799,7 @@ public class EnchmodEnchantmentDatagen {
         //Now also grants a reduction to swimming hunger drain
         register(context, DEPTH_STRIDER, 3, EquipmentSlotGroup.FEET, b -> {
             addSlotBoundAttributes(b,
-                    new SlotBasedEnchantmentAttributeEffect(
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.depth_strider"),
                             Attributes.WATER_MOVEMENT_EFFICIENCY,
                             LevelBasedValue.perLevel(0.4f, 0.3f),
@@ -806,7 +807,7 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
             addSlotBoundAttributes(b,
-                    new SlotBasedEnchantmentAttributeEffect(
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.depth_strider"),
                             ModAttributeTypes.SWIMMING_EXHAUSTION,
                             LevelBasedValue.perLevel(-0.25f),
@@ -1029,13 +1030,13 @@ public class EnchmodEnchantmentDatagen {
         context.register(key, builder.build(key.location()));
     }
 
-    private static void addSlotBoundAttributes(Enchantment.Builder builder, SlotBasedEnchantmentAttributeEffect... effects) {
-        for (SlotBasedEnchantmentAttributeEffect effect : effects) {
-            withEffect(builder, ModEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get(), effect);
+    private static void addSlotBoundAttributes(Enchantment.Builder builder, LodestoneSlotBasedEnchantmentAttributeEffect... effects) {
+        for (LodestoneSlotBasedEnchantmentAttributeEffect effect : effects) {
+            withEffect(builder, LodestoneEnchantmentComponents.SLOT_BOUND_ATTRIBUTES.get(), effect);
         }
     }
 
-    private static void withEffect(Enchantment.Builder builder, DataComponentType<List<SlotBasedEnchantmentAttributeEffect>> componentType, SlotBasedEnchantmentAttributeEffect effect) {
+    private static void withEffect(Enchantment.Builder builder, DataComponentType<List<LodestoneSlotBasedEnchantmentAttributeEffect>> componentType, LodestoneSlotBasedEnchantmentAttributeEffect effect) {
         builder.getEffectsList(componentType).add(effect);
     }
 }

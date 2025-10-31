@@ -28,12 +28,14 @@ public class EnchModItemTagDatagen extends ItemTagsProvider {
     @SuppressWarnings("unchecked")
     @Override
     protected void addTags(Provider pProvider) {
-        tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
-                .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
             lang.addItemTags(this);
         }
+
+
+        tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
+                .add(Items.BOOK, Items.ENCHANTED_BOOK);
 
         tag(ModTags.ItemTags.AFFECTED_BY_DRAW_SPEED).addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
 

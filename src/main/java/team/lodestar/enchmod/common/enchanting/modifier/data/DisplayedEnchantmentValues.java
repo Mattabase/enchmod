@@ -1,11 +1,10 @@
-package team.lodestar.enchmod.common.enchanting.modifier;
+package team.lodestar.enchmod.common.enchanting.modifier.data;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Stream;
 
 public final class DisplayedEnchantmentValues {
+
     private ArrayList<DisplayedEnchantmentValue> values;
 
     public DisplayedEnchantmentValues(List<DisplayedEnchantmentValue> values) {

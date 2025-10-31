@@ -19,11 +19,10 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.neoforged.neoforge.common.extensions.IAttributeExtension;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentAttributeHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.core.handlers.attribute.SweepAttackHandler;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -79,8 +78,7 @@ public class DisplayedAttributeTweaks {
                 }
             }
             if (base != null) {
-                var lookup = player.level().registryAccess().asGetterLookup();
-                float added = EnchantmentValueEffectHelper.getAccurateValue(lookup, stack, component, 0);
+                float added = LodestoneEnchantmentValueEffectHelper.getComponentValue(stack, component, 0);
                 if (added != 0) {
                     map.put(modified, growAttribute(base, added));
                 }
@@ -90,7 +88,7 @@ public class DisplayedAttributeTweaks {
 
     public static void modifyAttributes(Multimap<Holder<Attribute>, AttributeModifier> map, Holder<Attribute> modified, Holder<Attribute> modifier) {
         if (map.containsKey(modified)) {
-            var modifiers = EnchantmentAttributeHelper.asAttributeModifiers(map);
+            var modifiers = LodestoneEnchantmentAttributeHelper.asAttributeModifiers(map);
             Collection<AttributeModifier> needsRecalculation = new ArrayList<>(map.get(modified));
             map.removeAll(modified);
             for (AttributeModifier attributeModifier : needsRecalculation) {
@@ -106,7 +104,7 @@ public class DisplayedAttributeTweaks {
     public static AttributeModifier scaleAttribute(ItemAttributeModifiers modifiers, AttributeModifier modified, Holder<Attribute> modifier) {
         var player = Minecraft.getInstance().player;
         float playerBase = (float) player.getAttributeBaseValue(modifier);
-        float itemBase = EnchantmentAttributeHelper.getBaseValue(modifiers, playerBase, modifier);
+        float itemBase = LodestoneEnchantmentAttributeHelper.getBaseValue(modifiers, playerBase, modifier);
         return new AttributeModifier(modified.id(), modified.amount() * itemBase, AttributeModifier.Operation.ADD_VALUE);
     }
 

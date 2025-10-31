@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.core.handlers;
 
-import net.minecraft.core.HolderGetter;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
@@ -10,18 +9,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.client.FakeLootContext;
 import team.lodestar.enchmod.common.data.attachment.SomersaultData;
-import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
+import team.lodestar.enchmod.common.enchanting.effects.whirlwind.*;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.lodestone.systems.enchanting.*;
 
-import java.util.List;
+import java.util.*;
 
-import static team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper.fetchEnchantmentEffectValues;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.isChargedAttack;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.*;
 
 public class SomersaultHandler {
 
@@ -61,11 +60,10 @@ public class SomersaultHandler {
         else if (entity.level() instanceof ServerLevel serverLevel) {
             if (data.whirlwindActive() && data.incrementWhirlwindTime() && !data.isGrounded()) {
                 var weapon = entity.getMainHandItem();
-                var lookup = serverLevel.registryAccess().asGetterLookup();
-                float[] values = fetchEnchantmentEffectValues(lookup, weapon, ModEnchantmentEffects.TRIGGER_WHIRLWIND.value(),
-                        new float[]{2f, 1f});
-                //Radius, Power
-                WhirlwindHandler.triggerWhirlwind(serverLevel, weapon, entity, values[0], values[1] * 0.5f, true);
+                var effect = findEnchantmentEffect(weapon, byType(TriggerWhirlwindEffect.class));
+                float radius = effect.getValue(TriggerWhirlwindEffect::radius, 2f);
+                float power = effect.getValue(TriggerWhirlwindEffect::power, 1f);
+                WhirlwindHandler.triggerWhirlwind(serverLevel, weapon, entity, radius, power * 0.5f, true);
             }
         }
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, data);
@@ -78,7 +76,7 @@ public class SomersaultHandler {
         //Slightly less strict attack strength scale requirement,
         // !onGround !onClimbable !inWater !isPassenger !isSprinting checks replaced with a check for somersault data
         if (ModEnchantmentKeys.hasEnchantment(attacker.level(), ModEnchantmentKeys.SOMERSAULT, weaponItem)) {
-            boolean canCrit = EnchantmentEffectCommonsHelper.isChargedAttack(attacker, 0.75f)
+            boolean canCrit = isChargedAttack(attacker, 0.75f)
                     && attacker.hasData(ModAttachmentTypes.SOMERSAULT_DATA)
                     && !attacker.hasEffect(MobEffects.BLINDNESS)
                     && target instanceof LivingEntity;

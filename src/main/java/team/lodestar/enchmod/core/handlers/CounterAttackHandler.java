@@ -5,7 +5,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentValueEffectHelper;
 import team.lodestar.enchmod.common.network.payloads.crit.CounterCritParticleDataPayload;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
@@ -13,6 +12,7 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.EntityHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 public class CounterAttackHandler {
 
@@ -31,7 +31,7 @@ public class CounterAttackHandler {
     public static void triggerCounterAttack(ServerLevel level, LivingEntity attacker, ItemStack weapon, LivingEntity target, float power) {
         MobEffectInstance effect = attacker.getEffect(ModMobEffectTypes.COUNTER);
         if (effect != null) {
-            float damage = EnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
+            float damage = LodestoneEnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
             target.hurt(DamageTypeHelper.create(level, ModDamageTypeKeys.COUNTER_ATTACK, attacker), damage);
             PacketDistributor.sendToPlayersTrackingEntity(target, new CounterCritParticleDataPayload(target));
             attacker.removeEffect(effect.getEffect());

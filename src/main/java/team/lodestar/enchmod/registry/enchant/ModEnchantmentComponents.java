@@ -4,23 +4,17 @@ import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
-import net.minecraft.world.level.storage.loot.parameters.*;
 import net.neoforged.neoforge.registries.*;
 import team.lodestar.enchmod.*;
-import team.lodestar.enchmod.common.enchanting.effects.generic.SlotBasedEnchantmentAttributeEffect;
+import team.lodestar.lodestone.registry.common.*;
 
 import java.util.*;
 import java.util.function.Supplier;
 
+import static team.lodestar.lodestone.registry.common.LodestoneEnchantmentComponents.*;
+
 public class ModEnchantmentComponents {
     public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MOD_ID);
-
-    public static final Supplier<DataComponentType<List<SlotBasedEnchantmentAttributeEffect>>> SLOT_BOUND_ATTRIBUTES =
-            ENCHANTMENT_COMPONENTS.register("slot_bound_attributes", () ->
-                    DataComponentType.<List<SlotBasedEnchantmentAttributeEffect>>builder()
-                            .persistent(SlotBasedEnchantmentAttributeEffect.CODEC.codec().listOf())
-                            .build()
-            );
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> ITEM_CONTEXT_MOB_EXPERIENCE =
             valueEffect("item_context_mob_experience");
@@ -66,48 +60,15 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_BLOCK =
             targetedEffect("on_shield_block");
 
-    public static final LootContextParamSet ENCHANTED_ENTITY = LootContextParamSets.register(
-            "enchmod_enchanted_entity",
-            builder -> builder.required(LootContextParams.THIS_ENTITY)
-                    .required(LootContextParams.ENCHANTMENT_LEVEL)
-                    .required(LootContextParams.ORIGIN)
-                    .optional(LootContextParams.TOOL)
-    );
-    public static final LootContextParamSet ENCHANTED_DAMAGE = LootContextParamSets.register(
-            "enchmod_enchanted_damage",
-            builder -> builder.required(LootContextParams.THIS_ENTITY)
-                    .required(LootContextParams.ENCHANTMENT_LEVEL)
-                    .required(LootContextParams.ORIGIN)
-                    .required(LootContextParams.DAMAGE_SOURCE)
-                    .optional(LootContextParams.DIRECT_ATTACKING_ENTITY)
-                    .optional(LootContextParams.ATTACKING_ENTITY)
-                    .optional(LootContextParams.TOOL)
-    );
-
-    private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> valueEffect(
-            String name) {
-        return ENCHANTMENT_COMPONENTS.register(name, () ->
-                DataComponentType.<List<ConditionalEffect<EnchantmentValueEffect>>>builder()
-                        .persistent(ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_ITEM).listOf())
-                        .build()
-        );
+    private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> valueEffect(String name) {
+        return LodestoneEnchantmentComponents.valueEffect(ENCHANTMENT_COMPONENTS, name);
     }
 
-    private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> entityEffect(
-            String name) {
-        return ENCHANTMENT_COMPONENTS.register(name, () ->
-                DataComponentType.<List<ConditionalEffect<EnchantmentEntityEffect>>>builder()
-                        .persistent(ConditionalEffect.codec(EnchantmentEntityEffect.CODEC, ENCHANTED_ENTITY).listOf())
-                        .build()
-        );
+    private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> entityEffect(String name) {
+        return LodestoneEnchantmentComponents.entityEffect(ENCHANTMENT_COMPONENTS, name);
     }
 
-    private static Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> targetedEffect(
-            String name) {
-        return ENCHANTMENT_COMPONENTS.register(name, () ->
-                DataComponentType.<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>builder()
-                        .persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, ENCHANTED_DAMAGE).listOf())
-                        .build()
-        );
+    private static Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> targetedEffect(String name) {
+        return LodestoneEnchantmentComponents.targetedEffect(ENCHANTMENT_COMPONENTS, name);
     }
 }

@@ -6,9 +6,9 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.network.*;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.common.network.payloads.crit.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.registry.enchant.*;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 public class FrenzyHandler {
 
@@ -27,7 +27,7 @@ public class FrenzyHandler {
         //Copied from Player#attack, has all the same checks except for the !isSprinting check
         var weaponItem = attacker.getMainHandItem();
         if (ModEnchantmentKeys.hasEnchantment(attacker.level(), ModEnchantmentKeys.FRENZY, weaponItem)) {
-            boolean canCrit = EnchantmentEffectCommonsHelper.isChargedAttack(attacker)
+            boolean canCrit = LodestoneEnchantmentEffectCommonsHelper.isChargedAttack(attacker)
                     && attacker.fallDistance > 0.0F
                     && !attacker.onGround()
                     && !attacker.onClimbable()

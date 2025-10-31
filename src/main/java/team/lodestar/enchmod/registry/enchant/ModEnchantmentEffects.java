@@ -18,7 +18,6 @@ import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffe
 import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.ModifyProjectileGravityEffect;
 import team.lodestar.enchmod.common.enchanting.effects.generic.RepairItemEffect;
-import team.lodestar.enchmod.common.enchanting.effects.generic.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.AddRicochetToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
@@ -26,8 +25,6 @@ import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwin
 public class ModEnchantmentEffects {
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MOD_ID);
     public static final DeferredRegister<MapCodec<? extends EnchantmentLocationBasedEffect>> LOCATION_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_LOCATION_BASED_EFFECT_TYPE, EnchMod.MOD_ID);
-
-    public static final Holder<MapCodec<? extends EnchantmentLocationBasedEffect>> ATTRIBUTES = registerLocationBasedEffect("attributes", SlotBasedEnchantmentAttributeEffect.CODEC);
 
     //Generic
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DROP_ARROW = registerEntityEffect("drop_arrow", DropArrowEffect.CODEC);

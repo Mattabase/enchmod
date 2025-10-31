@@ -6,13 +6,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.core.handlers.WhirlwindHandler;
+import team.lodestar.lodestone.systems.enchanting.*;
 
 public record ChargeWhirlwindEffect(LevelBasedValue hitThreshold) implements EnchantmentEntityEffect {
 
@@ -24,7 +23,7 @@ public record ChargeWhirlwindEffect(LevelBasedValue hitThreshold) implements Enc
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         LivingEntity attacker = item.owner();
         if (attacker != null) {
-            if (EnchantmentEffectCommonsHelper.isChargedAttack(attacker)) {
+            if (LodestoneEnchantmentEffectCommonsHelper.isChargedAttack(attacker)) {
                 int hitThreshold = Mth.floor(hitThreshold().calculate(enchantmentLevel));
                 WhirlwindHandler.chargeWhirlwind(attacker, hitThreshold);
             }

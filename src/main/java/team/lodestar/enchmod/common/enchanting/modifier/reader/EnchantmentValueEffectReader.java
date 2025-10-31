@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.modifier;
+package team.lodestar.enchmod.common.enchanting.modifier.reader;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -12,6 +12,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import team.lodestar.enchmod.common.enchanting.modifier.*;
+import team.lodestar.enchmod.common.enchanting.modifier.data.*;
 
 import java.util.Optional;
 

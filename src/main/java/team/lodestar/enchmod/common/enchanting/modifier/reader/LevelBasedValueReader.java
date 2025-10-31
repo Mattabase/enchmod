@@ -1,14 +1,13 @@
-package team.lodestar.enchmod.common.enchanting.modifier;
+package team.lodestar.enchmod.common.enchanting.modifier.reader;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentAttributeHelper;
+import team.lodestar.enchmod.common.enchanting.modifier.*;
+import team.lodestar.enchmod.common.enchanting.modifier.data.*;
 
 import java.util.Optional;
 

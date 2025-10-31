@@ -16,7 +16,6 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.MarathonData;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
-import team.lodestar.enchmod.common.enchanting.effects.generic.SlotBasedEnchantmentAttributeEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
@@ -25,11 +24,6 @@ import team.lodestar.enchmod.core.listeners.*;
 
 @EventBusSubscriber()
 public class GameEvents {
-
-    @SubscribeEvent
-    public static void modifyAttributes(ItemAttributeModifierEvent event) {
-        SlotBasedEnchantmentAttributeEffect.modifyAttributes(event);
-    }
 
     @SubscribeEvent
     public static void registerListeners(AddReloadListenerEvent event) {

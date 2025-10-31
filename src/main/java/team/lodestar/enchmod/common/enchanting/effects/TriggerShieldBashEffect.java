@@ -11,10 +11,12 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEntityEffectHelper;
 import team.lodestar.enchmod.core.handlers.ShieldBashHandler;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
+import team.lodestar.lodestone.systems.enchanting.*;
+
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.disableShield;
+import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.hasEnchantmentEffect;
 
 public record TriggerShieldBashEffect(LevelBasedValue damage, LevelBasedValue force, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
 
@@ -31,12 +33,12 @@ public record TriggerShieldBashEffect(LevelBasedValue damage, LevelBasedValue fo
             return;
         }
         ItemStack shield = item.itemStack();
-        if (EnchantmentEntityEffectHelper.hasEnchantmentEffect(level.registryAccess().asGetterLookup(), shield, ModEnchantmentEffects.TRIGGER_VECTOR_READING.value())) {
+        if (hasEnchantmentEffect(shield, LodestoneEntityEnchantmentEffectFilter.byRegistry(ModEnchantmentEffects.TRIGGER_VECTOR_READING))) {
             return;
         }
 
         int cooldown = Mth.floor(cooldown().calculate(enchantmentLevel) * 20);
-        if (EnchantmentEffectCommonsHelper.triggerShieldAbility(shieldUser, shield, cooldown)) {
+        if (disableShield(shieldUser, shield, cooldown)) {
             float damage = damage().calculate(enchantmentLevel);
             float force = force().calculate(enchantmentLevel);
             ShieldBashHandler.triggerShieldBash(level, shieldUser, damage, force, true);

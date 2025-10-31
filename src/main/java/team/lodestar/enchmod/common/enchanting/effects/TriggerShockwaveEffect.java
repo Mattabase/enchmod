@@ -6,18 +6,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.enchanting.helper.EnchantmentEffectCommonsHelper;
 import team.lodestar.enchmod.core.handlers.KnockbackHandler;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.systems.enchanting.*;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 
 public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue launch) implements EnchantmentEntityEffect {
@@ -34,7 +33,7 @@ public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue laun
         if (attacker == null) {
             return;
         }
-        if (!EnchantmentEffectCommonsHelper.isChargedAttack(attacker)) {
+        if (!LodestoneEnchantmentEffectCommonsHelper.isChargedAttack(attacker)) {
             return;
         }
 
@@ -63,9 +62,6 @@ public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue laun
         float launch = launch().calculate(enchantmentLevel);
         var damageSource = attacker.damageSources().mobAttack(attacker);
         var targets = level.getEntitiesOfClass(LivingEntity.class, area, KnockbackHandler.knockbackPredicate(attacker, 5f));
-        if (entity instanceof LivingEntity livingTarget) {
-            targets.add(livingTarget);
-        }
         targets.forEach(target -> {
             var knockbackVelocity = KnockbackHandler.getAppliedKnockback(attacker, target, damageSource, force, 0.25f);
             if (knockbackVelocity.length() > 0.0) {
