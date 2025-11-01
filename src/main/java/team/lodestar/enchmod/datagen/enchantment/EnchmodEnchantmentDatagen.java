@@ -79,8 +79,8 @@ public class EnchmodEnchantmentDatagen {
 
         });
 
-        //Wisdom
-        register(context, ModEnchantmentKeys.WISDOM, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        //Insight
+        register(context, ModEnchantmentKeys.INSIGHT, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.BLOCK_EXPERIENCE,
                     new MultiplyValue(LevelBasedValue.perLevel(1.2f, 0.2f)),

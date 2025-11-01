@@ -31,6 +31,7 @@ import java.util.stream.Stream;
 import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem;
 
 public class EnchantmentTooltipRenderer {
+
     private static final Component EMPTY = Component.translatable("enchmod.container.empty_tome").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
 
     public static void renderTooltip(GuiGraphics guiGraphics, ItemStack stack, int x, int y, EnchantmentTooltipType type) {

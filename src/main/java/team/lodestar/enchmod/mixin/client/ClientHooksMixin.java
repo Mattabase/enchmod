@@ -22,7 +22,7 @@ import java.util.List;
 public class ClientHooksMixin {
 
     @Inject(method = "gatherTooltipComponentsFromElements", at = @At(value = "RETURN"), slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/neoforged/neoforge/client/event/RenderTooltipEvent$GatherComponents;getMaxWidth()I")), cancellable = true)
-    private static void enchmod$cacheRenderedComponent(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements, int mouseX, int screenWidth, int screenHeight, Font fallbackFont, CallbackInfoReturnable<List<ClientTooltipComponent>> cir, @Local(name = "font") Font font, @Local RenderTooltipEvent.GatherComponents event) {
+    private static void enchmod$addEnchantmentTooltip(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements, int mouseX, int screenWidth, int screenHeight, Font fallbackFont, CallbackInfoReturnable<List<ClientTooltipComponent>> cir, @Local(name = "font") Font font, @Local RenderTooltipEvent.GatherComponents event) {
         cir.setReturnValue(EnchantmentTooltipRenderer.addToTooltip(stack, elements, cir.getReturnValue(), mouseX, screenWidth, font, event));
     }
 }

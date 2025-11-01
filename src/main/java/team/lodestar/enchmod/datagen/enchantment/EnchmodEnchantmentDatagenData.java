@@ -27,7 +27,7 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Unused gear is empowered.")
                 .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.WISDOM)
+        addEnchantmentKeys(ModEnchantmentKeys.INSIGHT)
                 .description("Acquire more XP from all sources.")
                 .subtext("Grow in Spirit.")
                 .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
