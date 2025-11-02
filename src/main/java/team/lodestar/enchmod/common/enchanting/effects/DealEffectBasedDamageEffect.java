@@ -29,12 +29,16 @@ public record DealEffectBasedDamageEffect(Holder<MobEffect> effect, ResourceKey<
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof LivingEntity target) {
+            if (target.isDeadOrDying()) {
+                return;
+            }
             LivingEntity attacker = item.owner();
             if (attacker != null) {
                 var instance = attacker.getEffect(effect());
                 float power = power().calculate(enchantmentLevel);
                 if (instance != null) {
                     float damage = (instance.getAmplifier() + 1) * power;
+                    target.invulnerableTime = 0;
                     target.hurt(DamageTypeHelper.create(level, damageType(), attacker), damage);
                     PacketDistributor.sendToPlayersTrackingEntity(target, new FrenzyCritParticleDataPayload(target));
                 }

@@ -23,6 +23,7 @@ import org.apache.commons.lang3.mutable.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.AttackWhileUsingItemPayload;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.*;
+import team.lodestar.lodestone.registry.common.tag.*;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -159,7 +160,7 @@ public class EnchantmentComponentHandler {
                 .setDamageContext(level, target, source, shield)
                 .triggerEntityEffects(shield, target, target);
 
-        if (!otherItem.is(ModTags.ItemTags.SHIELD_ENCHANTABLE)) {
+        if (!otherItem.is(LodestoneItemTags.SHIELD_ENCHANTABLE)) {
             createTargetedEffectActivator(ModEnchantmentComponents.ON_SHIELD_BLOCK.get(), level)
                     .setDamageContext(level, target, source, otherItem)
                     .triggerEntityEffects(otherItem, target, target);

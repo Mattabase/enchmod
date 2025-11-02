@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
-import team.lodestar.enchmod.core.handlers.attribute.SweepAttackHandler;
 
 import java.util.Optional;
 
@@ -55,12 +54,6 @@ public class PlayerMixin {
         EnchantmentComponentHandler.handleCriticalHit(player, target, damageSource, weapon);
     }
 
-    @ModifyArg(method = "jumpFromGround", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;causeFoodExhaustion(F)V"))
-    private float enchmod$modifyJumpHungerDrain(float exhaustion) {
-        Player player = (Player) (Object) this;
-        return exhaustion * HungerDrainHandler.modifyJumpingHungerDrain(player);
-    }
-
     @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
     private AABB enchmod$modifySweepingRadius(AABB aabb) {
         Player player = (Player)((Object)this);
@@ -69,7 +62,7 @@ public class PlayerMixin {
             enchmod$cancelParticle = true;
             aabb = forwardStrike.get();
         }
-        return SweepAttackHandler.modifySweepingArea(player, aabb);
+        return aabb;
     }
 
     @Inject(method = "sweepAttack", at = @At("HEAD"), cancellable = true)

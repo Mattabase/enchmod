@@ -46,21 +46,6 @@ public class ModTags {
             );
         }
 
-        public static final TagKey<Item> ENCHANTMENT_HOLDER = tag("enchantment_holder");
-
-        public static final TagKey<Item> AFFECTED_BY_DRAW_SPEED = tag("affected_by_draw_speed");
-
-        public static final TagKey<Item> MELEE_ENCHANTABLE = vanilla("enchantable/melee");
-        public static final TagKey<Item> RANGED_ENCHANTABLE = vanilla("enchantable/ranged");
-        public static final TagKey<Item> WEAPON_ENCHANTABLE = vanilla("enchantable/weapon");
-
-        public static final TagKey<Item> SHIELD_ENCHANTABLE = vanilla("enchantable/shield");
-        public static final TagKey<Item> AXE_ENCHANTABLE = vanilla("enchantable/axe");
-        public static final TagKey<Item> KNIFE_ENCHANTABLE = vanilla("enchantable/knife");
-
-        public static final TagKey<Item> FD_KNIVES = tag("farmersdelight:tools/knives");
-        public static final TagKey<Item> C_KNIVES = tag("c:tools/knives");
-
         public static TagKey<Item> vanilla(String path) {
             return ModTags.tag(Registries.ITEM, "minecraft:" + path);
         }

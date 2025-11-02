@@ -22,6 +22,7 @@ import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentToolti
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -94,7 +95,7 @@ public class EnchantmentTooltipRenderer {
                     either.ifRight(toAdd::add);
                 }
             }
-            boolean isHolder = stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
+            boolean isHolder = stack.is(LodestoneItemTags.ENCHANTMENT_HOLDER);
             if (isHolder) {
                 EnchantmentTooltipConfig.cacheTooltipConfig(EnchantmentTooltipType.ENCHANTMENT_HOLDER.createConfig(c -> c.withFallback(EMPTY)));
             }

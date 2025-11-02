@@ -6,8 +6,6 @@
     "AbstractArrowMixin",
     "AnvilMenuMixin",
     "AttributesMixin",
-    "AttributeUtilMixin",
-    "BowItemMixin",
     "CrossbowItemMixin",
     "EnchantingTableBlockMixin",
     "EnchantmentHelperMixin",
@@ -25,7 +23,6 @@
     "ProjectileWeaponItemMixin",
     "ServerEntityMixin",
     "ServerPlayerMixin",
-    "SwordItemMixin",
     "ThrownTridentMixin",
     "server.EnchantCommandMixin"
   ],

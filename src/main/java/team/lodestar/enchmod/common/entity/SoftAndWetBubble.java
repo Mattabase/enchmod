@@ -216,8 +216,8 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         var damageType = isExplosive() ? ModDamageTypeKeys.SOFT_AND_WET_EXPLOSION : ModDamageTypeKeys.SOFT_AND_WET_POP;
         var source = DamageTypeHelper.create(level, damageType, this, owner);
         for (LivingEntity target : targets) {
-            target.invulnerableTime = 0;
             var cached = target.getDeltaMovement();
+            target.invulnerableTime = 0;
             target.hurt(source, damage);
             target.setDeltaMovement(cached);
         }

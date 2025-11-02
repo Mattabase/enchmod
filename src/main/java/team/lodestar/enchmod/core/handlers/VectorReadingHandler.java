@@ -114,6 +114,7 @@ public class VectorReadingHandler {
         var optional = data.findUnfavorableAngle(target, directAttacker);
         if (optional.isPresent()) {
             var angle = optional.get();
+            target.invulnerableTime = 0;
             target.hurt(DamageTypeHelper.create(level, ModDamageTypeKeys.DRAGONS_DREAM, attacker), angle.damage());
 
             ModParticleEffectTypes.VECTOR_READING_DAMAGE.createEffect()

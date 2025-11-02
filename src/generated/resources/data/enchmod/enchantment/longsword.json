@@ -21,7 +21,7 @@
           "base": 0.25,
           "per_level_above_first": 0.25
         },
-        "attribute": "enchmod:sweeping_damage_radius",
+        "attribute": "wayward_attributes:sweeping_damage_radius",
         "id": "enchmod:enchantment.longsword",
         "operation": "add_value"
       },

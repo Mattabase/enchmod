@@ -39,7 +39,7 @@
         "requirements": {
           "condition": "minecraft:match_tool",
           "predicate": {
-            "items": "#minecraft:enchantable/melee"
+            "items": "#lodestone:enchantable/melee"
           }
         }
       }
@@ -58,7 +58,7 @@
         "requirements": {
           "condition": "minecraft:match_tool",
           "predicate": {
-            "items": "#minecraft:enchantable/ranged"
+            "items": "#lodestone:enchantable/ranged"
           }
         }
       }

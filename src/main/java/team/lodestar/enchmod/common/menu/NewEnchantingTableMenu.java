@@ -38,6 +38,7 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.block.BlockStateHelper;
+import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
 
@@ -147,7 +148,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     public boolean isValidItem(ItemStack stack) {
-        if (stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER)) {
+        if (stack.is(LodestoneItemTags.ENCHANTMENT_HOLDER)) {
             return true;
         }
         return stack.isEnchantable() || stack.isEnchanted();

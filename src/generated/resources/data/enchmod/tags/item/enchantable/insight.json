@@ -1,6 +1,6 @@
 {
   "values": [
-    "#minecraft:enchantable/weapon",
+    "#lodestone:enchantable/weapon",
     "#minecraft:enchantable/mining"
   ]
 }

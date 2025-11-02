@@ -21,7 +21,7 @@
           "base": -0.25,
           "per_level_above_first": -0.25
         },
-        "attribute": "enchmod:swimming_exhaustion",
+        "attribute": "wayward_attributes:swimming_exhaustion",
         "id": "enchmod:enchantment.depth_strider",
         "operation": "add_multiplied_total"
       }

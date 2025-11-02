@@ -3,6 +3,7 @@ package team.lodestar.enchmod.datagen.enchantment;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.enchantment.Enchantments;
 import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.lodestone.registry.common.tag.*;
 
 import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase.addEnchantmentKeys;
 
@@ -14,24 +15,24 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.KNOCKBACK)
                 .description("Increases the knockback strength of the weapon.")
                 .subtext("Blunt amount trauma.")
-                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE);
+                .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.PUNCH)
                 .changedName("Knockback")
                 .description("Increases the knockback strength of the weapon.")
                 .subtext("Blunt amount trauma.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.FIRE_ASPECT)
                 .description("Hits ignite enemies. Ignited enemies take damage over time.")
                 .subtext("IT BURNS.")
-                .validItems(ModTags.ItemTags.MELEE_ENCHANTABLE);
+                .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.FLAME)
                 .changedName("Fire Aspect")
                 .description("Hits ignite enemies. Ignited enemies take damage over time.")
                 .subtext("IT BURNS.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.PROTECTION)
                 .changedName("Contact Protection")
@@ -102,25 +103,25 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.SHARPNESS)
                 .description("Increases the damage of the item.")
                 .subtext("Deep cut.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
+                .validItems(ItemTags.SWORD_ENCHANTABLE, LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
                 .addTreasureStatus();
 
         addEnchantmentKeys(Enchantments.SMITE)
                 .description("Needs a description.")
                 .subtext("Needs a sub.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE, LodestoneItemTags.AXE_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.BANE_OF_ARTHROPODS)
                 .changedName("Anthropaws")
                 .description("Kills spawn friendly silverfishes :)")
                 .subtext("Bugs.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE, LodestoneItemTags.AXE_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.LOOTING)
                 .changedName("Luck")
                 .description("Grants extra loot from various sources.")
                 .subtext("Is on your side.")
-                .validItems(ModTags.ItemTags.WEAPON_ENCHANTABLE);
+                .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.SWEEPING_EDGE)
                 .description("Increases the damage and radius of sweeping attacks.")
@@ -153,13 +154,13 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.POWER)
                 .description("Increases the damage of arrows fired from the bow.")
                 .subtext("Sharper arrows.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE)
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE)
                 .addTreasureStatus();
 
         addEnchantmentKeys(Enchantments.INFINITY)
                 .description("Allows the bow to fire normal arrows for free. You must have at least one arrow for this to work.")
                 .subtext("Fills the empty quiver.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.LUCK_OF_THE_SEA)
                 .changedName("Luck")
@@ -206,7 +207,7 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.PIERCING)
                 .description("Allows projectiles to pierce through mobs.")
                 .subtext("Going through.")
-                .validItems(ModTags.ItemTags.RANGED_ENCHANTABLE);
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.DENSITY)
                 .description("Increases attack damage based on your fall distance.")

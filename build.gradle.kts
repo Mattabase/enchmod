@@ -66,7 +66,8 @@ neoForge {
                     "--mod", project.property("mod_id").toString(),
                     "--all",
                     "--output", file("src/generated/resources/").absolutePath,
-                    "--existing", file("src/main/resources/").absolutePath
+                    "--existing", file("src/main/resources/").absolutePath,
+                    "--existing-mod", "lodestone"
             )
         }
 
@@ -159,6 +160,9 @@ dependencies {
     compileOnlyApi(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
     runtimeOnly(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
 
+    compileOnlyApi(("team.lodestar.wayward_attributes:wayward_attributes:${property("minecraft_version")}-${property("wayward_attributes_version")}"))
+    runtimeOnly(("team.lodestar.wayward_attributes:wayward_attributes:${property("minecraft_version")}-${property("wayward_attributes_version")}"))
+
     //Farmer's Delight
     localRuntime("curse.maven:farmers-delight-398521:6917256")
     //Dungeon's Delight
@@ -183,7 +187,8 @@ val generateModMetadata by tasks.registering(ProcessResources::class) {
             "mod_license" to project.findProperty("mod_license") as String,
             "mod_version" to project.findProperty("mod_version") as String,
             "mod_authors" to project.findProperty("mod_authors") as String,
-            "mod_description" to project.findProperty("mod_description") as String
+            "mod_description" to project.findProperty("mod_description") as String,
+            "lodestone_version_range" to project.findProperty("lodestone_version_range") as String
     )
     inputs.properties(replaceProperties)
     expand(replaceProperties)

@@ -25,7 +25,7 @@
             {
               "condition": "minecraft:match_tool",
               "predicate": {
-                "items": "#minecraft:enchantable/ranged"
+                "items": "#lodestone:enchantable/ranged"
               }
             },
             {
@@ -68,7 +68,7 @@
               "term": {
                 "condition": "minecraft:match_tool",
                 "predicate": {
-                  "items": "#minecraft:enchantable/ranged"
+                  "items": "#lodestone:enchantable/ranged"
                 }
               }
             }

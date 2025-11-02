@@ -13,6 +13,7 @@ import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
+import team.lodestar.wayward_attributes.registry.*;
 
 import java.util.*;
 
@@ -62,8 +63,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
         add("enchmod.container.enchant.reroll.bookshelves", "Bookshelves Stock More");
 
         add("enchmod.container.empty_tome", "An Empty Book, It's Magic Spent");
-
-        add("attribute.name.player.sweeping_damage_ratio", "Sweeping Damage");
     }
 
     public void addCategoryNames() {
@@ -119,8 +118,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey(Attributes.WATER_MOVEMENT_EFFICIENCY, "Water Movement Efficiency");
 
         //Modded Attribute Effects
-        addModifierKey(ModAttributeTypes.DRAW_SPEED, "Draw Speed");
-        addModifierKey(ModAttributeTypes.SWEEPING_DAMAGE_RADIUS, "Sweep Radius");
+        addModifierKey(WaywardAttributeTypes.ARROW_DAMAGE, "Arrow Damage");
+        addModifierKey(WaywardAttributeTypes.ARROW_VELOCITY, "Arrow Velocity");
+        addModifierKey(WaywardAttributeTypes.DRAW_SPEED, "Draw Speed");
+        addModifierKey(WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS, "Sweep Radius");
 
         addModifierKey(ModAttributeTypes.EATING_SPEED, "Eating Speed");
         addModifierKey(ModAttributeTypes.DETECTION_RADIUS, "Detection Radius");

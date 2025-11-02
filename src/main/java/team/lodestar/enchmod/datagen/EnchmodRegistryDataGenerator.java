@@ -8,6 +8,7 @@ import net.minecraft.data.registries.RegistryPatchGenerator;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.datagen.enchantment.EnchmodEnchantmentDatagen;
+import team.lodestar.lodestone.*;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -19,6 +20,6 @@ public class EnchmodRegistryDataGenerator extends DatapackBuiltinEntriesProvider
             .add(Registries.DAMAGE_TYPE, EnchmodDamageTypeDatagen::bootstrap);
 
     public EnchmodRegistryDataGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, RegistryPatchGenerator.createLookup(registries, BUILDER), Set.of("minecraft", EnchMod.MOD_ID));
+        super(output, RegistryPatchGenerator.createLookup(registries, BUILDER), Set.of("minecraft", EnchMod.MOD_ID, LodestoneLib.LODESTONE));
     }
 }

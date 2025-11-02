@@ -21,7 +21,7 @@
           "base": -0.12,
           "per_level_above_first": -0.12
         },
-        "attribute": "enchmod:sweeping_damage_radius",
+        "attribute": "wayward_attributes:sweeping_damage_radius",
         "id": "enchmod:enchantment.cutthroat",
         "operation": "add_multiplied_total"
       },

@@ -1,6 +1,6 @@
 {
   "remove": [
-    "#minecraft:enchantable/knife"
+    "#lodestone:enchantable/knife"
   ],
   "values": [
     "#minecraft:enchantable/sword"
