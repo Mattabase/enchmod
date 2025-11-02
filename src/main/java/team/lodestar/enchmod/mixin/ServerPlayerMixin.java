@@ -20,20 +20,4 @@ public abstract class ServerPlayerMixin {
             ci.cancel();
         }
     }
-
-    @ModifyArg(method = "checkMovementStatistics",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;causeFoodExhaustion(F)V"),
-            slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isSwimming()Z"), to = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;onClimbable()Z")))
-    private float enchmod$modifySwimmingHungerDrain(float exhaustion) {
-        Player player = (Player) (Object) this;
-        return exhaustion * HungerDrainHandler.modifySwimmingHungerDrain(player);
-    }
-
-    @ModifyArg(method = "checkMovementStatistics",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;causeFoodExhaustion(F)V", ordinal = 0),
-            slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isSprinting()Z")))
-    private float enchmod$modifySprintingHungerDrain(float exhaustion) {
-        Player player = (Player) (Object) this;
-        return exhaustion * HungerDrainHandler.modifySprintingHungerDrain(player);
-    }
 }

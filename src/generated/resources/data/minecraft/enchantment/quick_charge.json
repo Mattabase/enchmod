@@ -11,7 +11,7 @@
           "base": 0.25,
           "per_level_above_first": 0.25
         },
-        "attribute": "enchmod:draw_speed",
+        "attribute": "wayward_attributes:draw_speed",
         "id": "enchmod:enchantment.quick_charge",
         "operation": "add_value"
       }

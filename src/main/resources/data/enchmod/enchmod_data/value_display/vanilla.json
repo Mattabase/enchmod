@@ -31,10 +31,10 @@
       "display" : [
         {
           "name" : "ranged_damage",
-          "filter" : "enchantable/ranged",
-          "base_attribute": "enchmod:arrow_damage",
+          "filter" : "lodestone:enchantable/ranged",
+          "base_attribute": "wayward_attributes:arrow_damage",
           "post_processor" : {
-            "attribute" : "enchmod:arrow_velocity",
+            "attribute" : "wayward_attributes:arrow_velocity",
             "type" : "multiply"
           },
           "effectively_an_attribute" : true

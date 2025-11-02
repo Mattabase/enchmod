@@ -48,7 +48,9 @@ import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.registry.common.*;
+import team.lodestar.lodestone.registry.common.tag.*;
 import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.wayward_attributes.registry.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -79,8 +81,8 @@ public class EnchmodEnchantmentDatagen {
 
         });
 
-        //Wisdom
-        register(context, ModEnchantmentKeys.WISDOM, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        //Insight
+        register(context, ModEnchantmentKeys.INSIGHT, 5, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.BLOCK_EXPERIENCE,
                     new MultiplyValue(LevelBasedValue.perLevel(1.2f, 0.2f)),
@@ -104,7 +106,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
                     new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP, LevelBasedValue.perLevel(2, 0.5f)),
-                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.MELEE_ENCHANTABLE))
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.MELEE_ENCHANTABLE))
             );
             //Tools
             b.withEffect(
@@ -116,7 +118,7 @@ public class EnchmodEnchantmentDatagen {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHOOT.get(),
                     new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP, LevelBasedValue.perLevel(2, 0.5f)),
-                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE))
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE))
             );
         });
         //Bubble Preservation
@@ -209,7 +211,7 @@ public class EnchmodEnchantmentDatagen {
             addSlotBoundAttributes(b,
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.hitchhiker"),
-                            ModAttributeTypes.JUMPING_EXHAUSTION,
+                            WaywardAttributeTypes.JUMPING_EXHAUSTION,
                             LevelBasedValue.perLevel(-0.08f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
@@ -217,7 +219,7 @@ public class EnchmodEnchantmentDatagen {
             addSlotBoundAttributes(b,
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.hitchhiker"),
-                            ModAttributeTypes.SPRINTING_EXHAUSTION,
+                            WaywardAttributeTypes.SPRINTING_EXHAUSTION,
                             LevelBasedValue.perLevel(-0.12f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
@@ -349,7 +351,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.cutthroat"),
-                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
+                            WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS,
                             LevelBasedValue.perLevel(-0.12f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
@@ -379,7 +381,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.longsword"),
-                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
+                            WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS,
                             LevelBasedValue.perLevel(0.25f),
                             AttributeModifier.Operation.ADD_VALUE
                     )
@@ -482,7 +484,7 @@ public class EnchmodEnchantmentDatagen {
                     new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1f, 2f), LevelBasedValue.perLevel(2f, 0.5f)),
 
                     AllOfCondition.allOf(
-                            MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE)),
+                            MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE)),
                             InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE)))
                     )
             );
@@ -491,7 +493,7 @@ public class EnchmodEnchantmentDatagen {
                     new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1f, 2f), LevelBasedValue.perLevel(4f, 2f)),
                     AllOfCondition.allOf(
                             MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE)),
-                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModTags.ItemTags.RANGED_ENCHANTABLE)))
+                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE)))
                     )
             );
 
@@ -504,7 +506,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
                     new ApplyStackingEffect(ModMobEffectTypes.BULLSEYE,
-                            LevelBasedValue.constant(8f), LevelBasedValue.perLevel(4f, 2f))
+                            LevelBasedValue.constant(10f), LevelBasedValue.perLevel(4f, 2f))
             );
             b.withEffect(
                     ModEnchantmentComponents.ON_RANGED_HIT.get(),
@@ -561,7 +563,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.heavy_shot"),
-                            ModAttributeTypes.DRAW_SPEED,
+                            WaywardAttributeTypes.DRAW_SPEED,
                             new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.perLevel(4.0f, 1.0f)),
                             AttributeModifier.Operation.ADD_VALUE
                     )
@@ -624,20 +626,34 @@ public class EnchmodEnchantmentDatagen {
 
 
         //Frenzy
-        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.ATTACKER,
-                        new ApplyMobEffect(
-                                HolderSet.direct(ModMobEffectTypes.FRENZY),
-                                LevelBasedValue.perLevel(1f, 0.75f),
-                                LevelBasedValue.perLevel(1f, 0.75f),
-                                LevelBasedValue.constant(0.0f),
-                                LevelBasedValue.constant(0.0f)
-                        )
-                )
-        );
+        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new ApplyMobEffect(
+                            HolderSet.direct(ModMobEffectTypes.FRENZY),
+                            LevelBasedValue.perLevel(1f, 0.75f),
+                            LevelBasedValue.perLevel(1f, 0.75f),
+                            LevelBasedValue.constant(0.0f),
+                            LevelBasedValue.constant(0.0f)
+                    ),
+                    InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE)))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new ApplyMobEffect(
+                            HolderSet.direct(ModMobEffectTypes.FRENZY),
+                            LevelBasedValue.perLevel(1f, 0.75f),
+                            LevelBasedValue.perLevel(1f, 0.75f),
+                            LevelBasedValue.constant(0.0f),
+                            LevelBasedValue.constant(0.0f)
+                    ),
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE))
+            );
+        });
         //Soul Eater
         register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -809,7 +825,7 @@ public class EnchmodEnchantmentDatagen {
             addSlotBoundAttributes(b,
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.depth_strider"),
-                            ModAttributeTypes.SWIMMING_EXHAUSTION,
+                            WaywardAttributeTypes.SWIMMING_EXHAUSTION,
                             LevelBasedValue.perLevel(-0.25f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
@@ -855,7 +871,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             ResourceLocation.withDefaultNamespace("enchantment.sweeping_edge"),
-                            ModAttributeTypes.SWEEPING_DAMAGE_RADIUS,
+                            WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS,
                             new LevelBasedValue.Fraction(LevelBasedValue.perLevel(1.0f, 0.5f), LevelBasedValue.constant(4f)),
                             AttributeModifier.Operation.ADD_VALUE
                     )
@@ -903,7 +919,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.multishot"),
-                            ModAttributeTypes.DRAW_SPEED,
+                            WaywardAttributeTypes.DRAW_SPEED,
                             new LevelBasedValue.Fraction(LevelBasedValue.perLevel(-1.0f), LevelBasedValue.constant(20.0f)),
                             AttributeModifier.Operation.ADD_VALUE
                     )
@@ -930,7 +946,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.quick_charge"),
-                            ModAttributeTypes.DRAW_SPEED,
+                            WaywardAttributeTypes.DRAW_SPEED,
                             LevelBasedValue.perLevel(0.25f),
                             AttributeModifier.Operation.ADD_VALUE
                     )

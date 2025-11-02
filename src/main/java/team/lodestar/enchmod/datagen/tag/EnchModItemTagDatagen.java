@@ -25,31 +25,11 @@ public class EnchModItemTagDatagen extends ItemTagsProvider {
         super(pOutput, pLookupProvider, pBlockTags, EnchMod.MOD_ID, existingFileHelper);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     protected void addTags(Provider pProvider) {
-
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
             lang.addItemTags(this);
         }
-
-
-        tag(ModTags.ItemTags.ENCHANTMENT_HOLDER)
-                .add(Items.BOOK, Items.ENCHANTED_BOOK);
-
-        tag(ModTags.ItemTags.AFFECTED_BY_DRAW_SPEED).addTags(ModTags.ItemTags.RANGED_ENCHANTABLE);
-
-        tag(ModTags.ItemTags.MELEE_ENCHANTABLE).addTags(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.AXE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.KNIFE_ENCHANTABLE);
-        tag(ModTags.ItemTags.RANGED_ENCHANTABLE).addTags(ItemTags.CROSSBOW_ENCHANTABLE, ItemTags.BOW_ENCHANTABLE);
-        tag(ModTags.ItemTags.WEAPON_ENCHANTABLE).addTags(ModTags.ItemTags.MELEE_ENCHANTABLE, ModTags.ItemTags.RANGED_ENCHANTABLE);
-
-        tag(ModTags.ItemTags.SHIELD_ENCHANTABLE).add(Items.SHIELD);
-        tag(ModTags.ItemTags.AXE_ENCHANTABLE).addTags(ItemTags.AXES);
-        tag(ModTags.ItemTags.KNIFE_ENCHANTABLE).addTags(ModTags.ItemTags.FD_KNIVES, ModTags.ItemTags.C_KNIVES);
-
-        tag(ModTags.ItemTags.FD_KNIVES);
-        tag(ModTags.ItemTags.C_KNIVES);
-
     }
 
     public final IntrinsicTagAppender<Item> enchantmentTag(ResourceKey<Enchantment> enchantment) {

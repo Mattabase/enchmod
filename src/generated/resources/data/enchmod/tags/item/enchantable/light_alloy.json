@@ -1,6 +1,6 @@
 {
   "values": [
     "#minecraft:enchantable/mace",
-    "#minecraft:enchantable/knife"
+    "#lodestone:enchantable/knife"
   ]
 }

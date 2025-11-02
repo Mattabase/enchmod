@@ -1,7 +1,7 @@
 {
   "values": [
-    "#minecraft:enchantable/melee",
-    "#minecraft:enchantable/ranged",
+    "#lodestone:enchantable/melee",
+    "#lodestone:enchantable/ranged",
     "#minecraft:enchantable/mining"
   ]
 }

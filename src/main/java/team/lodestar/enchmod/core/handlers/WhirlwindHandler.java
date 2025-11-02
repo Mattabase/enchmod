@@ -49,7 +49,10 @@ public class WhirlwindHandler {
             area = area.inflate(0, radius, 0);
         }
         float damage = LodestoneEnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
-        for (Entity otherTarget : level.getEntities(attacker, area, t -> whirlwindCanHitEntity(attacker, t))) {
+        for (Entity otherTarget : level.getEntities(attacker, area, t -> isValidTarget(attacker, t))) {
+            if (otherTarget instanceof LivingEntity living && living.isDeadOrDying()) {
+                continue;
+            }
             //TODO: implement line of sight checks
             var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.WHIRLWIND, attacker);
             otherTarget.invulnerableTime = 0;
@@ -68,8 +71,8 @@ public class WhirlwindHandler {
         builder.spawn(level);
     }
 
-    protected static boolean whirlwindCanHitEntity(LivingEntity attacker, Entity pTarget) {
-        if (pTarget instanceof TamableAnimal tamableAnimal) {
+    protected static boolean isValidTarget(LivingEntity attacker, Entity target) {
+        if (target instanceof TamableAnimal tamableAnimal) {
             if (tamableAnimal.isTame()) {
                 return false;
             }
@@ -77,10 +80,13 @@ public class WhirlwindHandler {
                 return false;
             }
         }
-        if (!pTarget.canBeHitByProjectile()) {
+        if (target instanceof LivingEntity living && living.isDeadOrDying()) {
+            return false;
+        }
+        if (!target.canBeHitByProjectile()) {
             return false;
         } else {
-            return pTarget != attacker && !attacker.isPassengerOfSameVehicle(pTarget);
+            return target != attacker && !attacker.isPassengerOfSameVehicle(target);
         }
     }
 }

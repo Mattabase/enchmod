@@ -22,6 +22,7 @@ import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentToolti
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -31,6 +32,7 @@ import java.util.stream.Stream;
 import static net.minecraft.world.item.enchantment.EnchantmentHelper.runIterationOnItem;
 
 public class EnchantmentTooltipRenderer {
+
     private static final Component EMPTY = Component.translatable("enchmod.container.empty_tome").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
 
     public static void renderTooltip(GuiGraphics guiGraphics, ItemStack stack, int x, int y, EnchantmentTooltipType type) {
@@ -93,7 +95,7 @@ public class EnchantmentTooltipRenderer {
                     either.ifRight(toAdd::add);
                 }
             }
-            boolean isHolder = stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
+            boolean isHolder = stack.is(LodestoneItemTags.ENCHANTMENT_HOLDER);
             if (isHolder) {
                 EnchantmentTooltipConfig.cacheTooltipConfig(EnchantmentTooltipType.ENCHANTMENT_HOLDER.createConfig(c -> c.withFallback(EMPTY)));
             }

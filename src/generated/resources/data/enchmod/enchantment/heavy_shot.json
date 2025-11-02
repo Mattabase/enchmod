@@ -19,7 +19,7 @@
             "per_level_above_first": -1.0
           }
         },
-        "attribute": "enchmod:draw_speed",
+        "attribute": "wayward_attributes:draw_speed",
         "id": "enchmod:enchantment.heavy_shot",
         "operation": "add_value"
       }

@@ -1,7 +1,7 @@
 {
   "anvil_cost": 1,
   "description": {
-    "translate": "enchantment.enchmod.wisdom"
+    "translate": "enchantment.enchmod.insight"
   },
   "effects": {
     "enchmod:item_context_mob_experience": [
@@ -53,6 +53,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/wisdom",
+  "supported_items": "#enchmod:enchantable/insight",
   "weight": 1
 }

@@ -23,7 +23,44 @@
           },
           "to_apply": "enchmod:frenzy"
         },
-        "enchanted": "attacker"
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "#lodestone:enchantable/ranged"
+            }
+          }
+        }
+      }
+    ],
+    "enchmod:on_ranged_hit": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "minecraft:apply_mob_effect",
+          "max_amplifier": 0.0,
+          "max_duration": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.75
+          },
+          "min_amplifier": 0.0,
+          "min_duration": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.75
+          },
+          "to_apply": "enchmod:frenzy"
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "#lodestone:enchantable/ranged"
+          }
+        }
       }
     ]
   },

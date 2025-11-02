@@ -14,6 +14,7 @@ import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -100,7 +101,7 @@ public class EnchantRollProvider {
         if (stack.isEmpty()) {
             return false;
         }
-        if (!stack.is(ModTags.ItemTags.ENCHANTMENT_HOLDER) && !stack.supportsEnchantment(enchantment)) {
+        if (!stack.is(LodestoneItemTags.ENCHANTMENT_HOLDER) && !stack.supportsEnchantment(enchantment)) {
             return false;
         }
         var enchantmentRegistry = access.registryOrThrow(Registries.ENCHANTMENT);

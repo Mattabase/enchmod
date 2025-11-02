@@ -19,7 +19,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> FLUX_ASPECT = keyOf("flux_aspect");
 
     //Tool
-    public static final ResourceKey<Enchantment> WISDOM = keyOf("wisdom");
+    public static final ResourceKey<Enchantment> INSIGHT = keyOf("insight");
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 

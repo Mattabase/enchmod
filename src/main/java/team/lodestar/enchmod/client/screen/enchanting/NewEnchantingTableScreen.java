@@ -26,6 +26,7 @@ import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTabl
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
 
@@ -121,7 +122,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         var itemSlot = menu.getEnchantItemSlot();
         var item = itemSlot.getItem();
         boolean hasItem = !item.isEmpty();
-        boolean hasBook = item.is(ModTags.ItemTags.ENCHANTMENT_HOLDER);
+        boolean hasBook = item.is(LodestoneItemTags.ENCHANTMENT_HOLDER);
         var player = Minecraft.getInstance().player;
         boolean isCreative = player != null && player.isCreative();
         var bricks = item.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);

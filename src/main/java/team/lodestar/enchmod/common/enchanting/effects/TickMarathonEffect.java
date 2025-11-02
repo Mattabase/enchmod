@@ -72,6 +72,10 @@ public record TickMarathonEffect(LevelBasedValue warmUpDuration, LevelBasedValue
 
         boolean triggeredPunt = false;
         for (LivingEntity target : targets) {
+            if (target.isDeadOrDying()) {
+                continue;
+            }
+            target.invulnerableTime = 0;
             target.hurt(damageSource, puntDamage);
             var knockbackVelocity = KnockbackHandler.getAppliedKnockback(sprinter, target, damageSource, puntForce, 0.5f);
             if (knockbackVelocity.length() > 0.0) {
