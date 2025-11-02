@@ -7,6 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
@@ -30,7 +31,10 @@ public class PetrifyingGazeHandler {
             if (entity instanceof LivingEntity theLooker) {
                 double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
                 if (gaze > 0) {
-                    var hitResult = raycastForEntity(level, theLooker, 10, true);
+                    float distance = 10;
+                    if (theLooker.getUseItem().is(Items.SPYGLASS))
+                        distance *= 10;
+                    var hitResult = raycastForEntity(level, theLooker, distance, true);
                     if (hitResult instanceof EntityHitResult entityHit) {
                         if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
                             int amplifier = Mth.floor(gaze * 4 - 1);
