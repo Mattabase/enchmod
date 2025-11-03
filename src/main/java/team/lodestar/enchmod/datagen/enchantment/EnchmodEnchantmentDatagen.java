@@ -427,7 +427,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new TriggerCounterDamageEffect(LevelBasedValue.perLevel(0.4f, 0.3f))
+                    new TriggerCounterDamageEffect(LevelBasedValue.perLevel(0.5f, 0.3f))
             );
             b.withEffect(
                     ModEnchantmentComponents.ON_SHIELD_BLOCK.get(),

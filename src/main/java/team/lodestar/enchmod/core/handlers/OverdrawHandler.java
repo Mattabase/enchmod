@@ -25,9 +25,6 @@ public class OverdrawHandler {
             if (stack.is(Tags.Items.TOOLS_BOW)) {
                 int timeLeft = event.getDuration();
                 int time = stack.getUseDuration(entity) - timeLeft;
-                if (entity instanceof Player player) {
-                    time = net.neoforged.neoforge.event.EventHooks.onArrowLoose(stack, level, player, time, !stack.isEmpty());
-                }
                 float power = BowItem.getPowerForTime(time);
                 if (power >= 1.0f) {
                     float drawSpeed = (float) entity.getAttributeValue(WaywardAttributeTypes.DRAW_SPEED);

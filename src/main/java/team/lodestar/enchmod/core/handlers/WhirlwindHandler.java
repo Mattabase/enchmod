@@ -55,7 +55,6 @@ public class WhirlwindHandler {
             }
             //TODO: implement line of sight checks
             var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.WHIRLWIND, attacker);
-            otherTarget.invulnerableTime = 0;
             otherTarget.hurt(damageSource, damage);
         }
     }
