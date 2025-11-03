@@ -14,12 +14,14 @@ import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifier
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.*;
 
 public final class EnchantmentTooltipEntry {
 
     private final EnchantmentTooltipConfig config;
     private final Holder<Enchantment> enchantment;
     private final int level;
+    private final boolean visible;
 
     private Component enchantmentName;
     private Component enchantmentDescription;
@@ -27,10 +29,11 @@ public final class EnchantmentTooltipEntry {
     private Component enchantmentSubtext;
     private List<EnchantmentCategory> categories;
 
-    public EnchantmentTooltipEntry(EnchantmentTooltipConfig config, Holder<Enchantment> enchantment, int level) {
+    public EnchantmentTooltipEntry(EnchantmentTooltipConfig config, Holder<Enchantment> enchantment, int level, boolean visible) {
         this.config = config;
         this.enchantment = enchantment;
         this.level = level;
+        this.visible = visible;
     }
 
     public EnchantmentTooltipConfig getConfig() {
@@ -43,6 +46,10 @@ public final class EnchantmentTooltipEntry {
 
     public int getLevel() {
         return level;
+    }
+
+    public boolean isVisible() {
+        return visible;
     }
 
     public Component getEnchantmentName() {
@@ -97,19 +104,19 @@ public final class EnchantmentTooltipEntry {
         }
     }
 
-    public void addToTooltip(EnchantmentModifierDataStack dataStack, List<Either<Component, ClientTooltipComponent>> tooltip, ItemStack stack) {
-        tooltip.add(Either.right(new EnchantmentTooltipComponent(this)));
+    public void addToTooltip(EnchantmentModifierDataStack dataStack, Consumer<Either<Component, ClientTooltipComponent>> acceptor, ItemStack stack) {
+        acceptor.accept(Either.right(new EnchantmentTooltipComponent(this)));
         if (config.hasDescription()) {
-            tooltip.add(Either.left(getEnchantmentDescription()));
+            acceptor.accept(Either.left(getEnchantmentDescription()));
         }
         if (config.hasModifiers()) {
             var modifiers = getEnchantmentModifiers(dataStack, stack);
             for (Component modifier : modifiers) {
-                tooltip.add(Either.left(modifier));
+                acceptor.accept(Either.left(modifier));
             }
         }
         if (config.hasSubtext()) {
-            tooltip.add(Either.left(getEnchantmentSubtext()));
+            acceptor.accept(Either.left(getEnchantmentSubtext()));
         }
     }
 

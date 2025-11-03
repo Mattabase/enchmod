@@ -50,25 +50,6 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return mutable.toImmutable();
     }
 
-    public List<EnchantmentInstance> asEnchantmentInstances() {
-        List<EnchantmentInstance> enchantments = new ArrayList<>();
-        var bricks = getEnchantmentBricks();
-        var boons = boons();
-        if (bricks.isEmpty() && boons.isEmpty())
-            return Collections.emptyList();
-
-        Object2IntOpenHashMap<EnchantmentBrick> enchantmentsMap = new Object2IntOpenHashMap<>();
-        for (EnchantmentBrick brick : bricks) {
-            enchantmentsMap.addTo(brick, 1);
-        }
-        for (Holder<Enchantment> boon : boons) {
-            var brick = EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA.get(boon.getKey());
-            enchantmentsMap.addTo(brick, 1);
-        }
-        enchantmentsMap.forEach((brick, level) -> enchantments.add(brick.asEnchantmentInstance(level)));
-        return enchantments;
-    }
-
     public void fillIntoItemEnchantments(ItemEnchantments.Mutable enchantmentsMutable) {
         enchantmentsMutable.removeIf(e -> true);
         ItemEnchantments enchantments = asItemEnchantments();
@@ -117,25 +98,35 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         return enchantmentBelt.getEnchantmentBricks();
     }
 
-    public boolean hasEnchantmentBricks() {
-        return !getEnchantmentBricks().isEmpty();
+    public Object2IntOpenHashMap<Holder<Enchantment>> getVisibleEnchantments() {
+        return getAllEnchantments(false);
     }
 
     public Object2IntOpenHashMap<Holder<Enchantment>> getAllEnchantments() {
+        return getAllEnchantments(true);
+    }
+
+    public Object2IntOpenHashMap<Holder<Enchantment>> getAllEnchantments(boolean includeBoons) {
         Object2IntOpenHashMap<Holder<Enchantment>> enchantments = new Object2IntOpenHashMap<>();
-        List<EnchantmentBrick> bricks = enchantmentBelt.getEnchantmentBricks();
-        for (EnchantmentBrick brick : bricks) {
+        for (EnchantmentBrick brick : enchantmentBelt.getEnchantmentBricks()) {
             enchantments.addTo(brick.enchantment(), 1);
         }
-        for (Holder<Enchantment> boon : boons) {
-            enchantments.addTo(boon, 1);
+        for (EnchantmentBrick brick : cursedBelt.getEnchantmentBricks()) {
+            enchantments.addTo(brick.enchantment(), 1);
+        }
+        if (includeBoons) {
+            for (Holder<Enchantment> boon : boons) {
+                enchantments.addTo(boon, 1);
+            }
         }
         return enchantments;
     }
 
+
     public EnchantmentBrickDataComponent applyBoons(ItemStack stack) {
         return applyBoons(stack, getEnchantmentCapacity());
     }
+
     public EnchantmentBrickDataComponent applyBoons(ItemStack stack, int magicLevel) {
         var boons = EnchantmentBoon.findValidBoons(stack, magicLevel);
         return applyBoons(boons);
@@ -171,8 +162,9 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
 
     /**
      * Limits the level of a specified enchantment on the effectType
+     *
      * @param enchantment The enchantment to reduce
-     * @param level The level which to stop at
+     * @param level       The level which to stop at
      * @return The effectType with the specified enchantment reduced
      */
     public EnchantmentBrickDataComponent limitEnchantment(Holder<Enchantment> enchantment, int level) {
@@ -182,8 +174,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
             int existingLevel = component.getEnchantmentLevel(enchantment);
             if (existingLevel > level) {
                 component = component.removeEnchantment(enchantment);
-            }
-            else {
+            } else {
                 break;
             }
         }
@@ -193,6 +184,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     /**
      * Forcefully adds a brick onto the item stack, increasing capacity even past the natural gainLimit if needed.
      * This should only ever be called by exterior means, such as the enchant command or other mods.
+     *
      * @param brick The brick to add
      */
     public EnchantmentBrickDataComponent forceAddBrick(ItemStack stack, EnchantmentBrick brick, int level) {

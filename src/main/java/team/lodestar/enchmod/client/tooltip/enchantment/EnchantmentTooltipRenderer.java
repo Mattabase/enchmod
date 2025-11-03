@@ -20,6 +20,7 @@ import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponen
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.registry.common.tag.*;

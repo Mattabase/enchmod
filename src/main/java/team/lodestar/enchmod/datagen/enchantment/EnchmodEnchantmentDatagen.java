@@ -147,7 +147,7 @@ public class EnchmodEnchantmentDatagen {
                 addSlotBoundAttributes(b,
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.stealth"),
-                                ModAttributeTypes.DETECTION_RADIUS,
+                                WaywardAttributeTypes.DETECTION_RADIUS,
                                 LevelBasedValue.perLevel(-0.2f),
                                 AttributeModifier.Operation.ADD_VALUE
                         ))
@@ -158,7 +158,7 @@ public class EnchmodEnchantmentDatagen {
                 addSlotBoundAttributes(b,
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.quick_eater"),
-                                ModAttributeTypes.EATING_SPEED,
+                                WaywardAttributeTypes.EATING_SPEED,
                                 LevelBasedValue.perLevel(0.5f),
                                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         ))
@@ -212,7 +212,7 @@ public class EnchmodEnchantmentDatagen {
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.hitchhiker"),
                             WaywardAttributeTypes.JUMPING_EXHAUSTION,
-                            LevelBasedValue.perLevel(-0.08f),
+                            LevelBasedValue.perLevel(-0.1f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
@@ -220,7 +220,7 @@ public class EnchmodEnchantmentDatagen {
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.hitchhiker"),
                             WaywardAttributeTypes.SPRINTING_EXHAUSTION,
-                            LevelBasedValue.perLevel(-0.12f),
+                            LevelBasedValue.perLevel(-0.15f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );

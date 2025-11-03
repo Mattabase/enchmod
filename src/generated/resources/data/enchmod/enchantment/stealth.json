@@ -11,7 +11,7 @@
           "base": -0.2,
           "per_level_above_first": -0.2
         },
-        "attribute": "enchmod:detection_radius",
+        "attribute": "wayward_attributes:detection_radius",
         "id": "enchmod:enchantment.stealth",
         "operation": "add_value"
       }

@@ -71,11 +71,6 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void modifyEating(LivingEntityUseItemEvent.Start event) {
-        QuickEaterHandler.modifyEating(event);
-    }
-
-    @SubscribeEvent
     public static void arrowLoose(ArrowLooseEvent event) {
         RecoilHandler.handleRecoil(event);
         EnchantmentComponentHandler.handleArrowLoose(event);
@@ -127,10 +122,5 @@ public class GameEvents {
     @SubscribeEvent
     public static void livingDrops(LivingDropsEvent event) {
         EnchantmentComponentHandler.handleMobDrops(event);
-    }
-
-    @SubscribeEvent
-    public static void livingVisibility(LivingEvent.LivingVisibilityEvent event) {
-        StealthHandler.handleStealth(event);
     }
 }

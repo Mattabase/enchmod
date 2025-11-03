@@ -15,14 +15,6 @@ import static team.lodestar.lodestone.registry.common.LodestoneAttributes.*;
 public class ModAttributeTypes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, EnchMod.MOD_ID);
 
-    public static final DeferredHolder<Attribute, Attribute> EATING_SPEED = registerAttribute(ATTRIBUTES,
-            LodestoneRangedAttribute.create(EnchMod.path("eating_speed"), 1.0D, 0.0D, 2048.0D)
-                    .forcePercentageDisplay().setSyncable(true));
-
-    public static final DeferredHolder<Attribute, Attribute> DETECTION_RADIUS = registerAttribute(ATTRIBUTES,
-            LodestoneRangedAttribute.create(EnchMod.path("detection_radius"), 1.0D, 0.0D, 2048.0D)
-                    .forcePercentageDisplay().setSyncable(true));
-
     public static final DeferredHolder<Attribute, Attribute> PETRIFICATION_SLOWDOWN = registerAttribute(ATTRIBUTES,
             LodestoneRangedAttribute.create(EnchMod.path("petrification_slowdown"), 0.0D, 0.0D, 2048.0D)
                     .forcePercentageDisplay().setSyncable(true));

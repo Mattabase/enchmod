@@ -26,7 +26,8 @@ public class EnchantmentTooltipEntries {
 
     public EnchantmentTooltipEntries(EnchantmentBrickDataComponent component, EnchantmentTooltipConfig config) {
         List<EnchantmentTooltipEntry> tooltipEntries = new ArrayList<>();
-        Object2IntOpenHashMap<Holder<Enchantment>> enchantments = component.getAllEnchantments();
+        var enchantments = component.getAllEnchantments();
+        var visibleEnchantments = component.getVisibleEnchantments();
         var holderlookup$provider = Minecraft.getInstance().level.registryAccess();
         var holderset = getTagOrEmpty(holderlookup$provider, Registries.ENCHANTMENT, EnchantmentTags.TOOLTIP_ORDER);
 
@@ -34,14 +35,27 @@ public class EnchantmentTooltipEntries {
         for (Holder<Enchantment> holder : holderset) {
             int i = enchantments.getInt(holder);
             if (i > 0) {
-                tooltipEntries.add(new EnchantmentTooltipEntry(config, holder, i));
+                boolean visible = visibleEnchantments.containsKey(holder);
+
+                if (config.getDisplayLimit() != null) {
+                    if (!holder.equals(config.getDisplayLimit())) {
+                        visible = false;
+                    }
+                }
+                tooltipEntries.add(new EnchantmentTooltipEntry(config, holder, i, visible));
                 enchantments.remove(holder, i);
             }
         }
         //Adds the remaining enchantments in brick order to the list
         for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.object2IntEntrySet()) {
-            Holder<Enchantment> holder = entry.getKey();
-            tooltipEntries.add(new EnchantmentTooltipEntry(config, holder, entry.getIntValue()));
+            var holder = entry.getKey();
+            boolean visible = visibleEnchantments.containsKey(holder);
+            if (config.getDisplayLimit() != null) {
+                if (!holder.equals(config.getDisplayLimit())) {
+                    visible = false;
+                }
+            }
+            tooltipEntries.add(new EnchantmentTooltipEntry(config, holder, entry.getIntValue(), visible));
         }
 
         this.tooltipEntries = Collections.unmodifiableList(tooltipEntries);
@@ -61,84 +75,5 @@ public class EnchantmentTooltipEntries {
         }
 
         return HolderSet.direct(new Holder[0]);
-    }
-
-    /**
-     * Splits each effectType where necessary into several components spanning across several lines.
-     * Designed to mimic the behavior of {@link net.neoforged.neoforge.client.ClientHooks#gatherTooltipComponentsFromElements} with Components instead
-     *
-     * @param tooltip The tooltip to split
-     * @return The split tooltip
-     */
-    public static List<Component> splitComponent(List<Component> tooltip) {
-        var minecraft = Minecraft.getInstance();
-        var window = minecraft.getWindow();
-        int screenWidth = minecraft.screen.width;
-        int mouseX = (int) (minecraft.mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
-        Font font = minecraft.font;
-
-        boolean needsWrap = false;
-        int width = tooltip.stream()
-                .mapToInt(font::width)
-                .max()
-                .orElse(0);
-        int tooltipX = mouseX + 12;
-        if (tooltipX + width + 4 > screenWidth) {
-            tooltipX = mouseX - 16 - width;
-            if (tooltipX < 4) // if the tooltip doesn't fit on the screen
-            {
-                if (mouseX > screenWidth / 2)
-                    width = mouseX - 12 - 8;
-                else
-                    width = screenWidth - 16 - mouseX;
-                needsWrap = true;
-            }
-        }
-
-        int fWidth = width;
-        if (needsWrap) {
-            return tooltip.stream().map(e -> splitComponent(e, fWidth)).flatMap(Collection::stream).toList();
-        }
-        return tooltip;
-    }
-
-    /**
-     * Trims a effectType to a specified text width
-     *
-     * @param component The effectType to trim
-     * @param width     The limiting width
-     * @return A list of components containing either the original effectType or a list of it in split form
-     */
-    public static List<Component> splitComponent(Component component, int width) {
-        Font font = Minecraft.getInstance().font;
-        String text = component.getString() + "\n";
-        Style style = component.getStyle();
-        List<Component> components = new ArrayList<>();
-        StringBuilder line = new StringBuilder();
-        StringBuilder word = new StringBuilder();
-        for (int i = 0; i < text.length(); i++) {
-            char chr = text.charAt(i);
-            if (chr == ' ' || chr == '\n') {
-                if (!word.isEmpty()) {
-                    if (font.width(line.toString()) + font.width(word.toString()) > width) {
-                        commitComponent(components, line, style);
-                        line = new StringBuilder();
-                    }
-                    line.append(word).append(' ');
-                    word = new StringBuilder();
-                }
-                continue;
-            }
-            word.append(chr);
-        }
-        if (!line.isEmpty()) {
-            line.deleteCharAt(line.length() - 1); //Removes the last added space
-            commitComponent(components, line, style);
-        }
-        return components;
-    }
-
-    private static void commitComponent(List<Component> components, StringBuilder line, Style style) {
-        components.add(Component.literal(line.toString()).withStyle(style));
     }
 }

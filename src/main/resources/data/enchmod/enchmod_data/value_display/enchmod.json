@@ -7,9 +7,9 @@
     { "attribute": "wayward_attributes:arrow_velocity" },
     { "attribute": "wayward_attributes:draw_speed" },
     { "attribute": "wayward_attributes:sweeping_damage_radius" },
+    { "attribute": "wayward_attributes:eating_speed" },
+    { "attribute": "wayward_attributes:detection_radius" },
 
-    { "attribute": "enchmod:eating_speed" },
-    { "attribute": "enchmod:detection_radius" },
     { "attribute": "enchmod:petrification_slowdown" }
   ],
   "displayed_value_components": [

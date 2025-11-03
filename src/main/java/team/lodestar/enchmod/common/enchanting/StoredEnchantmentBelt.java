@@ -125,7 +125,12 @@ public class StoredEnchantmentBelt {
         var brick = enchantment.enchantmentBrick;
         newBricks.set(slot, Optional.of(new EnchantmentBrickStorage(brick)));
         for (int i = 1; i < brick.shape().getWidthInSlots(); i++) {
-            newBricks.set(slot+i, Optional.empty());
+            int index = slot + i;
+            if (newBricks.size() <= index) {
+                newBricks.add(Optional.empty());
+                continue;
+            }
+            newBricks.set(index, Optional.empty());
         }
     }
 }

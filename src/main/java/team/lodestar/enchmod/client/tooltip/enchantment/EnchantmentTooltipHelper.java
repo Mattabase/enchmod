@@ -101,25 +101,26 @@ public class EnchantmentTooltipHelper {
         }
         EnchantmentModifierDataStack dataStack = new EnchantmentModifierDataStack();
         for (EnchantmentTooltipEntry entry : entries) {
-            if (config.getDisplayLimit() != null) {
-                if (!entry.getEnchantment().equals(config.getDisplayLimit())) {
+            if (entry.getLevel() > 0) {
+                if (!entry.isVisible()) {
+                    //A bit ugly, we don't want to add the tooltip if it's not visible, but we still need it to update the data stack as if it was shown
+                    entry.addToTooltip(dataStack, e -> {}, stack);
                     continue;
                 }
-            }
-            if (entry.getLevel() > 0) {
-                entry.addToTooltip(dataStack, tooltip, stack);
+                entry.addToTooltip(dataStack, tooltip::add, stack);
             }
         }
         return tooltip;
     }
 
     public static List<Component> getEnchantmentEffectTooltip(EnchantmentModifierDataStack dataStack, EnchantmentTooltipConfig config, ItemStack stack, Holder<Enchantment> enchantment, int level) {
+        var referencedStack = config.getReferencedStack();
         var reduced = stack.copy();
         int reducedLevel = config.getLevelForComparison(level);
         var type = ModDataComponents.ENCHANTMENT_BRICKS;
         var component = stack.getOrDefault(type, EnchantmentBrickDataComponent.EMPTY);
         reduced.set(type, component.limitEnchantment(enchantment, reducedLevel));
-        var args = dataStack.createMethodArgs(config.getReferencedStack(), reduced, stack, enchantment);
+        var args = dataStack.createMethodArgs(referencedStack, reduced, stack, enchantment);
         return getEnchantmentComparisonTooltip(args, -1);
     }
 

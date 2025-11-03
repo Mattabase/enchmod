@@ -123,8 +123,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey(WaywardAttributeTypes.DRAW_SPEED, "Draw Speed");
         addModifierKey(WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS, "Sweep Radius");
 
-        addModifierKey(ModAttributeTypes.EATING_SPEED, "Eating Speed");
-        addModifierKey(ModAttributeTypes.DETECTION_RADIUS, "Detection Radius");
+        addModifierKey(WaywardAttributeTypes.EATING_SPEED, "Eating Speed");
+        addModifierKey(WaywardAttributeTypes.DETECTION_RADIUS, "Detection Radius");
         addModifierKey(ModAttributeTypes.PETRIFICATION_SLOWDOWN, "Petrification Slowdown");
     }
 
