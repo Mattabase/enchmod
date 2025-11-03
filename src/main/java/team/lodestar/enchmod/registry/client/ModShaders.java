@@ -9,7 +9,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.lodestone.systems.rendering.shader.LodestoneShaderRegistry;
 import team.lodestar.lodestone.systems.rendering.shader.ShaderHolder;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = EnchMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(value = Dist.CLIENT, modid = EnchMod.MOD_ID)
 public class ModShaders {
     public static final LodestoneShaderRegistry SHADERS = new LodestoneShaderRegistry(EnchMod.MOD_ID);
 
