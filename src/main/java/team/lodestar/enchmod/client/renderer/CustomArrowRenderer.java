@@ -3,7 +3,6 @@ package team.lodestar.enchmod.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.Util;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
@@ -11,47 +10,47 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-
-import java.util.function.Function;
+import team.lodestar.lodestone.helpers.*;
 
 public class CustomArrowRenderer {
 
-    public static final Function<ResourceLocation, ResourceLocation> HEAVY = Util.memoize(r ->
-            EnchMod.path(r.getPath().replace("arrow", "heavy_arrow")));
-    public static final Function<ResourceLocation, ResourceLocation> NAILING = Util.memoize(r ->
-            EnchMod.path(r.getPath().replace("arrow", "nailing_arrow")));
-    public static final Function<ResourceLocation, ResourceLocation> HEAVY_NAILING = Util.memoize(r ->
-            EnchMod.path(r.getPath().replace("arrow", "heavy_nailing_arrow")));
+    public record ArrowType(String name, int length, int width, int fletchingSize) {
+
+    }
+
+    public static final ArrowType DEFAULT = new ArrowType("default", 16, 5, 5);
+
+    public static final ArrowType HEAVY = new ArrowType("heavy", 18, 6, 6);
+    public static final ArrowType NAILING = new ArrowType("nailing", 19, 5, 5);
+    public static final ArrowType SPLINTERING = new ArrowType("splintering", 5, 2, 3);
+
+    public static final ArrowType HEAVY_NAILING = new ArrowType("heavy_nailing", 23, 6, 7);
+    public static final ArrowType HEAVY_SPLINTERING = new ArrowType("heavy_splintering", 3, 3, 3);
+    public static final ArrowType SPLINTERING_NAILING = new ArrowType("splintering_nailing", 5, 2, 2);
+
+    public static final ArrowType HEAVY_SPLINTERING_NAILING = new ArrowType("heavy_splintering_nailing", 6, 3, 3);
+
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         ArrowProjectileData data = entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        if (!data.isNailing && !data.isHeavy && !data.isBubble) {
+        if (!data.isHeavy && !data.isNailing && !data.isSplintering && !data.isBubble && !data.isAcid && !data.isBomb) {
             return false;
         }
 
-        ResourceLocation texture = original.getTextureLocation(entity);
-        float arrowLength = 16;
-        float arrowWidth = 5;
-        float fletchingSize = 5;
-        if (data.isHeavy && data.isNailing) {
-            arrowLength = 22;
-            arrowWidth = 6;
-            fletchingSize = 7;
-            texture = HEAVY_NAILING.apply(texture);
-        }
-        else if (data.isHeavy) {
-            arrowLength = 18;
-            arrowWidth = 6;
-            fletchingSize = 6;
-            texture = HEAVY.apply(texture);
-        }
-        else if (data.isNailing) {
-            arrowLength = 19;
-            texture = NAILING.apply(texture);
+        var texture = original.getTextureLocation(entity);
+        var type = getPermutation(data.isHeavy, data.isNailing, data.isSplintering);
+        float arrowLength = type.length;
+        float arrowWidth = type.width;
+        float fletchingSize = type.fletchingSize;
+        var arrowPath = texture.getPath();
+        var arrowName = arrowPath.substring(arrowPath.lastIndexOf("/") + 1);
+        var newName = type.name + "_" + arrowName;
+        texture = texture.withPath(s -> s.replace(arrowName, newName));
+        if (texture.getNamespace().equals("minecraft")) {
+            texture = ResourceLocation.fromNamespaceAndPath("enchmod", texture.getPath());
         }
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
         renderArrow(entity, poseStack, vertexConsumer, packedLight, partialTicks, arrowLength, arrowWidth, fletchingSize);
@@ -67,7 +66,7 @@ public class CustomArrowRenderer {
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
-        float f9 = (float)entity.shakeTime - partialTicks;
+        float f9 = (float) entity.shakeTime - partialTicks;
         if (f9 > 0.0F) {
             float f10 = -Mth.sin(f9 * 3.0F) * f9;
             poseStack.mulPose(Axis.ZP.rotationDegrees(f10));
@@ -89,10 +88,10 @@ public class CustomArrowRenderer {
         float fletchingTop = arrowWidth / textureSize;
         float fletchingBottom = fletchingTop + fletchingRight;
 
-        float halfLength = arrowLength/2;
-        float halfWidth = arrowWidth/2;
-        float halfSize = fletchingSize/2;
-        float fletchingOffset = -halfLength+1;
+        float halfLength = arrowLength / 2;
+        float halfWidth = arrowWidth / 2;
+        float halfSize = fletchingSize / 2;
+        float fletchingOffset = -halfLength + 1;
         vertex(pose, vertexConsumer, fletchingOffset, -halfSize, -halfSize, fletchingLeft, fletchingTop, -1, 0, 0, packedLight);
         vertex(pose, vertexConsumer, fletchingOffset, -halfSize, halfSize, fletchingRight, fletchingTop, -1, 0, 0, packedLight);
         vertex(pose, vertexConsumer, fletchingOffset, halfSize, halfSize, fletchingRight, fletchingBottom, -1, 0, 0, packedLight);
@@ -131,5 +130,33 @@ public class CustomArrowRenderer {
                 .setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(packedLight)
                 .setNormal(pose, (float) normalX, (float) normalZ, (float) normalY);
+    }
+
+    public static ArrowType getPermutation(boolean isHeavy, boolean isNailing, boolean isSplintering) {
+        if (isHeavy && isNailing && isSplintering) {
+            return HEAVY_SPLINTERING_NAILING;
+        }
+
+        if (isHeavy && isNailing) {
+            return HEAVY_NAILING;
+        }
+        if (isHeavy && isSplintering) {
+            return HEAVY_SPLINTERING;
+        }
+        if (isNailing && isSplintering) {
+            return SPLINTERING_NAILING;
+        }
+
+        if (isHeavy) {
+            return HEAVY;
+        }
+        if (isNailing) {
+            return NAILING;
+        }
+        if (isSplintering) {
+            return SPLINTERING;
+        }
+
+        return DEFAULT;
     }
 }

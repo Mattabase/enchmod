@@ -77,6 +77,10 @@ public class GameEvents {
     }
 
     @SubscribeEvent
+    public static void itemUseTick(LivingEntityUseItemEvent.Tick event) {
+        OverdrawHandler.tickOverdraw(event);
+    }
+    @SubscribeEvent
     public static void entityTick(EntityTickEvent.Post event) {
         StunnedEffect.tickStun(event);
         GrowthHandler.countGrowth(event);

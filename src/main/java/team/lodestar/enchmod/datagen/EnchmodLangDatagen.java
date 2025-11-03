@@ -151,6 +151,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Modded Value Effects
         addModifierKey("enchmod:item_context_mob_experience", "Experience Looting");
         addModifierKey("enchmod:recoil_force", "Recoil Force");
+        addModifierKey("enchmod:bow_inaccuracy", "Deviation");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
         addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
         addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");

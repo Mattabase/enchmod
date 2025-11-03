@@ -187,6 +187,10 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
         //Bows
+        addEnchantmentKeys(ModEnchantmentKeys.HIPSTER)
+                .description("Increases draw speed at the cost of accuracy and damage. Bows fire automatically.")
+                .subtext("Hip-Fire!")
+                .validItems(ItemTags.BOW_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.BULLSEYE)
                 .description("Fired arrows grant a stacking increase to arrow damage upon successful impact. Missing undoes the effect.")
                 .subtext("Continuing Shot.")

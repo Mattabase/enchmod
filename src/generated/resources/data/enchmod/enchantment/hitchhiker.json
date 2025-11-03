@@ -8,8 +8,8 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": -0.08,
-          "per_level_above_first": -0.08
+          "base": -0.1,
+          "per_level_above_first": -0.1
         },
         "attribute": "wayward_attributes:jumping_exhaustion",
         "id": "enchmod:enchantment.hitchhiker",
@@ -18,8 +18,8 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": -0.12,
-          "per_level_above_first": -0.12
+          "base": -0.15,
+          "per_level_above_first": -0.15
         },
         "attribute": "wayward_attributes:sprinting_exhaustion",
         "id": "enchmod:enchantment.hitchhiker",

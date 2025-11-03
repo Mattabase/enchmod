@@ -76,6 +76,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
 
     //Bows
+    public static final ResourceKey<Enchantment> HIPSTER = keyOf("hipster");
     public static final ResourceKey<Enchantment> BULLSEYE = keyOf("bullseye");
 
     //Crossbows

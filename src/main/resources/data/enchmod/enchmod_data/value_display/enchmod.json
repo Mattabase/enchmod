@@ -15,6 +15,7 @@
   "displayed_value_components": [
     { "component": "enchmod:item_context_mob_experience", "base_value": 1 },
     { "component": "enchmod:recoil_force" },
+    { "component": "enchmod:bow_inaccuracy", "base_value": 1 },
 
     { "component": "enchmod:wind_up_cooldown" },
 

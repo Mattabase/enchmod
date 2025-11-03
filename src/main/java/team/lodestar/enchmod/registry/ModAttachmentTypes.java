@@ -48,9 +48,9 @@ public class ModAttachmentTypes {
             "suplex_data", () -> AttachmentType.builder(SuplexData::new)
                     .serialize(SuplexData.CODEC).build());
 
-    public static final Supplier<AttachmentType<DrawSpeedData>> DRAW_SPEED_DATA = ATTACHMENT_TYPES.register(
-            "draw_speed_data", () -> AttachmentType.builder(() -> new DrawSpeedData())
-                    .serialize(DrawSpeedData.CODEC).build());
+    public static final Supplier<AttachmentType<OverdrawData>> OVERDRAW_DATA = ATTACHMENT_TYPES.register(
+            "overdraw_data", () -> AttachmentType.builder(() -> new OverdrawData())
+                    .serialize(OverdrawData.CODEC).build());
 
     public static final Supplier<AttachmentType<MarathonData>> MARATHON_DATA = ATTACHMENT_TYPES.register(
             "marathon_data", () -> AttachmentType.builder(MarathonData::new)

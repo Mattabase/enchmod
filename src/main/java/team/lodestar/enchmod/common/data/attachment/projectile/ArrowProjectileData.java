@@ -23,6 +23,7 @@ public class ArrowProjectileData extends AbstractProjectileData {
             Codec.INT.fieldOf("acidRainCounter").forGetter(c -> c.acidRainCounter),
             Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
             Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
+            Codec.BOOL.fieldOf("isSplintering").forGetter(c -> c.isSplintering),
             Codec.BOOL.fieldOf("isBubble").forGetter(c -> c.isBubble),
             Codec.BOOL.fieldOf("isAcid").forGetter(c -> c.isAcid),
             Codec.BOOL.fieldOf("isBomb").forGetter(c -> c.isBomb)
@@ -54,6 +55,7 @@ public class ArrowProjectileData extends AbstractProjectileData {
 
     public boolean isHeavy;
     public boolean isNailing;
+    public boolean isSplintering;
 
     public boolean isBubble;
     public boolean isAcid;
@@ -66,7 +68,7 @@ public class ArrowProjectileData extends AbstractProjectileData {
                                int bombTimer,
                                int bubbleCounter, int bubbleTimer,
                                double acidRainDistance, int acidRainCounter,
-                               boolean isHeavy, boolean isNailing,
+                               boolean isHeavy, boolean isNailing, boolean isSplintering,
                                boolean isBubble, boolean isAcid, boolean isBomb) {
         super(dataTypes);
         this.bombTimer = bombTimer;

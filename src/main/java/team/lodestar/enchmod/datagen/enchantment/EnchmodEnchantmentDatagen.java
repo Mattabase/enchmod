@@ -500,6 +500,35 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Bullseye
+        register(context, ModEnchantmentKeys.HIPSTER, 3, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.hipster"),
+                            WaywardAttributeTypes.DRAW_SPEED,
+                            LevelBasedValue.perLevel(0.5f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.hipster"),
+                            WaywardAttributeTypes.ARROW_DAMAGE,
+                            LevelBasedValue.perLevel(-0.15f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.BOW_AUTOFIRE_DELAY.get(),
+                    new AddValue(LevelBasedValue.perLevel(0.2f, -0.05f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.BOW_INACCURACY.get(),
+                    new MultiplyValue(LevelBasedValue.perLevel(1.5f, 0.5f))
+            );
+        });
+        //Bullseye
         register(context, ModEnchantmentKeys.BULLSEYE, 3, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_RANGED_HIT.get(),

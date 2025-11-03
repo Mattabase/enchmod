@@ -11,8 +11,6 @@ import team.lodestar.lodestone.registry.common.*;
 import java.util.*;
 import java.util.function.Supplier;
 
-import static team.lodestar.lodestone.registry.common.LodestoneEnchantmentComponents.*;
-
 public class ModEnchantmentComponents {
     public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MOD_ID);
 
@@ -25,9 +23,14 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");
 
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");
+
+
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> BOW_AUTOFIRE_DELAY =
+            valueEffect("bow_autofire_delay");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> BOW_INACCURACY =
+            valueEffect("bow_inaccuracy");
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_BASE_DAMAGE =
             valueEffect("head_stomper_base_damage");
