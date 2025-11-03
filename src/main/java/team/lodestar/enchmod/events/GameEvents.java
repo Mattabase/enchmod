@@ -14,6 +14,7 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.MarathonData;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.core.handlers.*;
@@ -126,5 +127,10 @@ public class GameEvents {
     @SubscribeEvent
     public static void livingDrops(LivingDropsEvent event) {
         EnchantmentComponentHandler.handleMobDrops(event);
+    }
+
+    @SubscribeEvent
+    public static void livingIncomingDamage(LivingIncomingDamageEvent event) {
+        InvulnerabilityTicksHandler.handleInvulnerabilityTicks(event);
     }
 }
