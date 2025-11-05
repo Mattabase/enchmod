@@ -38,7 +38,8 @@ public class AbstractArrowMixin {
     @ModifyArg(method = "onHitEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;igniteForSeconds(F)V"))
     private float enchmod$replaceBurnDuration(float seconds) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
-        return FireAspectHandler.getBurnDuration(arrow);
+        float enchantmentBurn = FireAspectHandler.getBurnDuration(arrow);
+        return enchantmentBurn > 0 ? enchantmentBurn : seconds;
     }
 
     @Inject(method = "onHitBlock", at = @At("HEAD"))
