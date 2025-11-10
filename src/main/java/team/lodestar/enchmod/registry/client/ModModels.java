@@ -1,29 +1,34 @@
 package team.lodestar.enchmod.registry.client;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.client.model.BookModel;
+import team.lodestar.lodestone.systems.model.IRenderableModel;
+import team.lodestar.lodestone.systems.model.geo.BedrockGeometryModel;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @EventBusSubscriber(modid = EnchMod.MOD_ID, value = Dist.CLIENT)
-public class ModModels implements ResourceManagerReloadListener {
-    public static BookModel bookModel;
+public class ModModels {
+    public static List<IRenderableModel> MODELS = new ArrayList<>();
 
-    @SubscribeEvent
-    public static void onClientSetup(RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener(new ModModels());
+    public static final BedrockGeometryModel BOOK = register(new BedrockGeometryModel(EnchMod.path("models/book3.geo.json")));
+
+    public static <T extends IRenderableModel> T register(T model) {
+        MODELS.add(model);
+        return model;
     }
 
-    @Override
-    public void onResourceManagerReload(ResourceManager resourceManager) {
-        EntityModelSet modelSet = Minecraft.getInstance().getEntityModels();
-        bookModel = new BookModel(modelSet.bakeLayer(BookModel.LAYER_LOCATION));
-        EnchMod.LOGGER.info("EnchMod has been initialized!");
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void loadModels(FMLClientSetupEvent event) {
+        MODELS.forEach(IRenderableModel::loadModel);
+    }
+
+    public static void cleanup() {
+        MODELS.forEach(IRenderableModel::cleanup);
     }
 }

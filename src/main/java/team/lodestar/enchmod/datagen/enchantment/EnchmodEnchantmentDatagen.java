@@ -411,10 +411,18 @@ public class EnchmodEnchantmentDatagen {
                     new ChargeWhirlwindEffect(LevelBasedValue.constant(3f))
             );
             b.withEffect(
-                    EnchantmentEffectComponents.POST_ATTACK,
+                    ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f))
+                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f)),
+                    InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.KNIFE_ENCHANTABLE)))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(1f), LevelBasedValue.perLevel(0.75f, 0.5f)),
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.KNIFE_ENCHANTABLE))
             );
         });
         //Somersault

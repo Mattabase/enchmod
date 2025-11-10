@@ -212,4 +212,12 @@ public class EnchantmentComponentHandler {
                 .triggerEntityEffects(rangedWeapon, item.owner(), entity);
     }
 
+    public static void onPostAttack(ServerLevel level, EnchantedItemInUse item, DamageSource source, Entity target) {
+        var weapon = item.itemStack();
+        var enchanted = item.owner();
+        createTargetedEffectActivator(ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(), level)
+                .setDamageContext(level, target, source, weapon)
+                .triggerEntityEffects(weapon, enchanted, target);
+    }
+
 }

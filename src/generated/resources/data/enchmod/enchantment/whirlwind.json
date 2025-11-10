@@ -4,17 +4,7 @@
     "translate": "enchantment.enchmod.whirlwind"
   },
   "effects": {
-    "enchmod:on_direct_hit": [
-      {
-        "affected": "attacker",
-        "effect": {
-          "type": "enchmod:charge_whirlwind",
-          "hitThreshold": 3.0
-        },
-        "enchanted": "attacker"
-      }
-    ],
-    "minecraft:post_attack": [
+    "enchmod:item_context_post_attack": [
       {
         "affected": "attacker",
         "effect": {
@@ -29,6 +19,48 @@
             "base": 2.0,
             "per_level_above_first": 1.0
           }
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "#lodestone:enchantable/knife"
+            }
+          }
+        }
+      },
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "enchmod:trigger_whirlwind",
+          "power": {
+            "type": "minecraft:linear",
+            "base": 0.75,
+            "per_level_above_first": 0.5
+          },
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 1.0
+          }
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "#lodestone:enchantable/knife"
+          }
+        }
+      }
+    ],
+    "enchmod:on_direct_hit": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "enchmod:charge_whirlwind",
+          "hitThreshold": 3.0
         },
         "enchanted": "attacker"
       }

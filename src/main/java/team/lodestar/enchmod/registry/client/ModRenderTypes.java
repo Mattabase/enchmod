@@ -24,7 +24,7 @@ public class ModRenderTypes extends LodestoneRenderTypes {
     public static final RenderType ORTHO_BOOK = RenderType.create("orthographic_book",
             DefaultVertexFormat.POSITION_TEX, QUADS, 256,
             RenderType.CompositeState.builder()
-                    .setTextureState(new TextureStateShard(EnchMod.path("textures/gui/sprites/book_test.png"), false, false))
+                    .setTextureState(new TextureStateShard(EnchMod.path("textures/gui/sprites/book.png"), false, false))
                     .setShaderState(ModShaders.ORTHO_BOOK.getShard())
                     .setCullState(RenderType.CULL)
                     .setOutputState(BookRenderer.getOutputState())

@@ -11,10 +11,8 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import org.joml.*;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.registry.client.ModModels;
@@ -39,7 +37,7 @@ public class BookRenderer extends BeforeLevelRenderPass {
 
     @Override
     public void render(DeltaTracker deltaTracker, Camera camera, GameRenderer gameRenderer, Matrix4f viewMat, Matrix4f projMat) {
-        target.setClearColor(0, 0, 0, 0);
+        target.setClearColor(0, 0, 1, 1);
         target.clear(Minecraft.ON_OSX);
         Minecraft mc = Minecraft.getInstance();
         MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
@@ -57,14 +55,31 @@ public class BookRenderer extends BeforeLevelRenderPass {
 
         VertexConsumer vc = bufferSource.getBuffer(ModRenderTypes.ORTHO_BOOK);
 
-        var model = ModModels.bookModel;
         float time = Minecraft.getInstance().level.getGameTime() + deltaTracker.getGameTimeDeltaTicks();
         float degrees = time/100f;
+        degrees = 0;
         float rads = (float) Math.toRadians(sinBetween(-80, 80, degrees));
-        model.root().xRot = rads;
+
+        //model.root().xRot = rads;
         float zScaleFactor = (float) (1.0f/Math.cos(rads));
-        poseStack.scale(1, 1, zScaleFactor);
-        model.renderToBuffer(poseStack, vc, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        //poseStack.scale(1, 1, zScaleFactor);
+        //model.renderToBuffer(poseStack, vc, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        float scale = 0.33f;
+        float deg = -40f;
+        float zScale = (float) (1.0f/Math.cos(Math.toRadians(deg)));
+        poseStack.scale(scale, scale, scale * zScale);
+        poseStack.translate(0, 10, 0);
+        var book = ModModels.BOOK;
+        var root = book.getRootBone();
+        root.setRotation(180 + deg, 180, 0);
+        //root.setRotation(180 + sinBetween(-80, 80, degrees),0,0);
+
+        float angle = (float) (90*(0.5+0.5*Math.sin(time/20f)));
+        //angle = 0;
+        root.getChild("bindy_bit").setRotation(0, 0, angle);
+        root.getChild("bindy_bit").getChild("cover").setRotation(0, 0, angle);
+
+        book.render(poseStack, ModRenderTypes.ORTHO_BOOK, bufferSource);
         bufferSource.endBatch(ModRenderTypes.ORTHO_BOOK);
 
         matrix4fstack.popMatrix();
@@ -84,6 +99,7 @@ public class BookRenderer extends BeforeLevelRenderPass {
 
     @Override
     public void resize(int width, int height) {
+        target = new TextureTarget(ORTHO_BOOK_SIZE.x()*10, ORTHO_BOOK_SIZE.y()*10, true, Minecraft.ON_OSX);
     }
 
     public static RenderTarget getTarget() {
