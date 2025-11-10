@@ -32,13 +32,6 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> BOW_INACCURACY =
             valueEffect("bow_inaccuracy");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_BASE_DAMAGE =
-            valueEffect("head_stomper_base_damage");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_DAMAGE_PER_FALLEN_BLOCK =
-            valueEffect("head_stomper_damage_per_fallen_block");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> HEAD_STOMPER_KNOCKBACK_FORCE =
-            valueEffect("head_stomper_knockback_force");
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_DROP_SPAWNED =
             entityEffect("on_drop_spawned");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_BROKEN =
