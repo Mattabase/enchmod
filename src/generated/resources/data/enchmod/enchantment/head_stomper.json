@@ -4,35 +4,21 @@
     "translate": "enchantment.enchmod.head_stomper"
   },
   "effects": {
-    "enchmod:head_stomper_base_damage": [
+    "minecraft:tick": [
       {
         "effect": {
-          "type": "minecraft:add",
-          "value": {
+          "type": "enchmod:tick_head_stomper",
+          "baseDamage": {
             "type": "minecraft:linear",
             "base": 4.0,
             "per_level_above_first": 3.0
-          }
-        }
-      }
-    ],
-    "enchmod:head_stomper_damage_per_fallen_block": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
+          },
+          "damagePerFallenBlock": {
             "type": "minecraft:linear",
             "base": 1.0,
             "per_level_above_first": 0.5
-          }
-        }
-      }
-    ],
-    "enchmod:head_stomper_knockback_force": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": {
+          },
+          "knockbackForce": {
             "type": "minecraft:linear",
             "base": 0.75,
             "per_level_above_first": 0.25

@@ -140,7 +140,8 @@ public class EnchmodEnchantmentDatagen {
                                 Attributes.SCALE,
                                 LevelBasedValue.perLevel(-0.05f),
                                 AttributeModifier.Operation.ADD_VALUE
-                        ))
+                        )
+                )
         );
         //Stealth
         register(context, ModEnchantmentKeys.STEALTH, 2, EquipmentSlotGroup.ARMOR, b ->
@@ -150,7 +151,8 @@ public class EnchmodEnchantmentDatagen {
                                 WaywardAttributeTypes.DETECTION_RADIUS,
                                 LevelBasedValue.perLevel(-0.2f),
                                 AttributeModifier.Operation.ADD_VALUE
-                        ))
+                        )
+                )
         );
 
         //Quick Eater
@@ -161,7 +163,8 @@ public class EnchmodEnchantmentDatagen {
                                 WaywardAttributeTypes.EATING_SPEED,
                                 LevelBasedValue.perLevel(0.5f),
                                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                        ))
+                        )
+                )
         );
         //Petrifying Gaze
         register(context, ModEnchantmentKeys.PETRIFYING_GAZE, 2, EquipmentSlotGroup.ARMOR, b ->
@@ -171,7 +174,8 @@ public class EnchmodEnchantmentDatagen {
                                 ModAttributeTypes.PETRIFICATION_SLOWDOWN,
                                 LevelBasedValue.perLevel(0.25f),
                                 AttributeModifier.Operation.ADD_VALUE
-                        ))
+                        )
+                )
         );
 
         //Reach
@@ -182,7 +186,8 @@ public class EnchmodEnchantmentDatagen {
                                 Attributes.BLOCK_INTERACTION_RANGE,
                                 LevelBasedValue.perLevel(0.5f),
                                 AttributeModifier.Operation.ADD_VALUE
-                        ))
+                        )
+                )
         );
         //Iron Stance
         register(context, ModEnchantmentKeys.IRON_STANCE, 1, EquipmentSlotGroup.ARMOR, b ->
@@ -192,7 +197,8 @@ public class EnchmodEnchantmentDatagen {
                                 Attributes.KNOCKBACK_RESISTANCE,
                                 LevelBasedValue.perLevel(0.25f),
                                 AttributeModifier.Operation.ADD_VALUE
-                        ))
+                        )
+                )
         );
 
         //Marathon
@@ -203,7 +209,8 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(8, 4),
                             LevelBasedValue.perLevel(1.4f, 0.3f),
                             LevelBasedValue.perLevel(6f, 2f),
-                            LevelBasedValue.perLevel(2f))
+                            LevelBasedValue.perLevel(2f)
+                    )
             );
         });
         //Hitchhiker
@@ -228,16 +235,12 @@ public class EnchmodEnchantmentDatagen {
         //Head Stomper
         register(context, ModEnchantmentKeys.HEAD_STOMPER, 3, EquipmentSlotGroup.FEET, b -> {
             b.withEffect(
-                    ModEnchantmentComponents.HEAD_STOMPER_BASE_DAMAGE.get(),
-                    new AddValue(LevelBasedValue.perLevel(4.0f, 3f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.HEAD_STOMPER_DAMAGE_PER_FALLEN_BLOCK.get(),
-                    new AddValue(LevelBasedValue.perLevel(1.0f, 0.5f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.HEAD_STOMPER_KNOCKBACK_FORCE.get(),
-                    new AddValue(LevelBasedValue.perLevel(0.75f, 0.25f))
+                EnchantmentEffectComponents.TICK,
+                new TickHeadStomperEffect(
+                        LevelBasedValue.perLevel(4.0f, 3f),
+                        LevelBasedValue.perLevel(1.0f, 0.5f),
+                        LevelBasedValue.perLevel(0.75f, 0.25f)
+                )
             );
         });
 
@@ -271,7 +274,8 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
                     new TriggerShieldBashEffect(LevelBasedValue.perLevel(6f, 4f),
                             LevelBasedValue.perLevel(1f, 0.5f),
-                            LevelBasedValue.perLevel(4f, -0.5f))
+                            LevelBasedValue.perLevel(4f, -0.5f)
+                    )
             );
         });
         //Vector Reading
@@ -281,7 +285,8 @@ public class EnchmodEnchantmentDatagen {
                     new TriggerVectorReadingEffect(LevelBasedValue.perLevel(4f, 2f),
                             LevelBasedValue.perLevel(3f, 1f),
                             LevelBasedValue.constant(12f),
-                            LevelBasedValue.constant(10f))
+                            LevelBasedValue.constant(10f)
+                    )
             );
         });
 
@@ -471,7 +476,8 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
                     new ApplyStackingEffect(ModMobEffectTypes.RAGE,
-                            LevelBasedValue.perLevel(5f, 2.5f), LevelBasedValue.perLevel(4f, 2f))
+                            LevelBasedValue.perLevel(5f, 2.5f), LevelBasedValue.perLevel(4f, 2f)
+                    )
             );
         });
 
@@ -657,7 +663,8 @@ public class EnchmodEnchantmentDatagen {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateAcidRainArrowEffect(
-                            LevelBasedValue.perLevel(12f, 8f), LevelBasedValue.constant(4f))
+                            LevelBasedValue.perLevel(12f, 8f), LevelBasedValue.constant(4f)
+                    )
             );
         });
 
@@ -806,7 +813,8 @@ public class EnchmodEnchantmentDatagen {
                     DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
                                     .tag(TagPredicate.is(DamageTypeTags.IS_EXPLOSION))
-                                    .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                    .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                                    )
                     )
             );
             b.withEffect(
@@ -827,7 +835,8 @@ public class EnchmodEnchantmentDatagen {
                         DamageSourceCondition.hasDamageSource(
                                 DamageSourcePredicate.Builder.damageType()
                                         .tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE))
-                                        .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                        .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                                        )
                         )
                 )
         );
