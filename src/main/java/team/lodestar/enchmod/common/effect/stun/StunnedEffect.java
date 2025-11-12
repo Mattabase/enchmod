@@ -4,6 +4,7 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.*;
 import net.neoforged.neoforge.event.tick.*;
 import team.lodestar.enchmod.*;
@@ -41,6 +42,9 @@ public class StunnedEffect extends MobEffect {
         if (entity instanceof Player) {
             effectType = ModMobEffectTypes.DAZED;
             duration *= 2;
+        }
+        if (entity instanceof Creeper creeper) {
+            creeper.setSwellDir(0);
         }
         entity.addEffect(new MobEffectInstance(effectType, duration));
         var data = entity.getData(ModAttachmentTypes.STUN_EFFECT_DATA);
