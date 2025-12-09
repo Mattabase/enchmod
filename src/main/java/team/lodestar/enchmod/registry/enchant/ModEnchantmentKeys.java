@@ -33,6 +33,7 @@ public class ModEnchantmentKeys {
     //Chestplate
     public static final ResourceKey<Enchantment> REACH = keyOf("reach");
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
+    public static final ResourceKey<Enchantment> HEALING_AURA = keyOf("healing_aura");
 
     //Leggings
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");

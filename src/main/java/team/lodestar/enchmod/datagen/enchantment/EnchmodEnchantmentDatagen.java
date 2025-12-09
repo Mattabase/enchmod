@@ -200,19 +200,26 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
+        //Healing Aura
+        register(context, ModEnchantmentKeys.HEALING_AURA, 2, EquipmentSlotGroup.ARMOR, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.TICK,
+                        new TickHealingAuraEffect(
+                                LevelBasedValue.constant(2),
+                                LevelBasedValue.lookup(List.of(4f, 2f), LevelBasedValue.constant(1)))
+                )
+        );
 
         //Marathon
-        register(context, ModEnchantmentKeys.MARATHON, 3, EquipmentSlotGroup.FEET, b -> {
-            b.withEffect(
-                    EnchantmentEffectComponents.TICK,
-                    new TickMarathonEffect(
-                            LevelBasedValue.perLevel(8, 4),
-                            LevelBasedValue.perLevel(1.4f, 0.3f),
-                            LevelBasedValue.perLevel(6f, 2f),
-                            LevelBasedValue.perLevel(2f)
-                    )
-            );
-        });
+        register(context, ModEnchantmentKeys.MARATHON, 3, EquipmentSlotGroup.FEET, b -> b.withEffect(
+                EnchantmentEffectComponents.TICK,
+                new TickMarathonEffect(
+                        LevelBasedValue.perLevel(8, 4),
+                        LevelBasedValue.perLevel(1.4f, 0.3f),
+                        LevelBasedValue.perLevel(6f, 2f),
+                        LevelBasedValue.perLevel(2f)
+                )
+        ));
         //Hitchhiker
         register(context, ModEnchantmentKeys.HITCHHIKER, 5, EquipmentSlotGroup.FEET, b -> {
             addSlotBoundAttributes(b,

@@ -66,6 +66,11 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Stand your ground.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.HEALING_AURA)
+                .description("Nearby creatures slowly recover lost health.")
+                .subtext("Weave miracles into life.")
+                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+
         // Leggings
         addEnchantmentKeys(ModEnchantmentKeys.STEALTH)
                 .description("Enemy aggression range is hindered. Sneaking for an extended duration cloaks you in shadows.")
