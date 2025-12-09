@@ -105,11 +105,11 @@ public class PullHopHandler {
                     .setBehavior(DirectionalParticleBehavior.directional(movement.normalize().multiply(0.25f, 1f, 0.25f)))
                     .setColorData(color)
                     .enableForcedSpawn()
-                    .setMotion(movement.scale(0.05f))
+                    .setMotion(movement.scale(0.2f))
                     .setLifetime(8)
                     .enableNoClip()
                     .spawn(level, player.position());
-            MotionLineParticleEffects.spawnMotionLines(player, color, 2, 10);
+            MotionLineParticleEffects.spawnMotionLines(player, color, 2, 10, b -> b.setRenderType(LodestoneWorldParticleRenderType.ADDITIVE));
         }
     }
 }
