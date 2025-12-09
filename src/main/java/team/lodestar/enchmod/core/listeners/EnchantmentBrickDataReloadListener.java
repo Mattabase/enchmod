@@ -7,6 +7,7 @@ import com.google.gson.JsonParseException;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
@@ -50,20 +51,42 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
                     var key = brick.enchantment().getKey();
                     ENCHANTMENT_DATA.put(key, brick);
                 });
-            }
-            catch (JsonParseException exception) {
+            } catch (JsonParseException exception) {
                 EnchMod.LOGGER.info("Could not parse Enchantment Brick Data: ", exception);
             }
         }
         populateUnknownEntries(getRegistryLookup());
     }
 
-    private void populateUnknownEntries(HolderLookup.Provider provider) {
-        provider.lookupOrThrow(Registries.ENCHANTMENT).listElements()
-            .forEach(enchantment -> ENCHANTMENT_DATA.computeIfAbsent(enchantment.key(), key -> createUnknownEntryFor(enchantment)));
+    public static EnchantmentBrick getEnchantmentBrickSafe(Registry<Enchantment> registry, ResourceKey<Enchantment> key) {
+        if (!ENCHANTMENT_DATA.containsKey(key)) {
+            createUnknownEntry(registry, key);
+        }
+        return ENCHANTMENT_DATA.get(key);
     }
 
-    private EnchantmentBrick createUnknownEntryFor(Holder<Enchantment> enchantment) {
+    public static EnchantmentBrick getEnchantmentBrickSafe(Holder<Enchantment> holder) {
+        var key = holder.getKey();
+        if (!ENCHANTMENT_DATA.containsKey(key)) {
+            createUnknownEntry(holder);
+        }
+        return ENCHANTMENT_DATA.get(key);
+    }
+
+    private static void createUnknownEntry(Holder<Enchantment> holder) {
+        ENCHANTMENT_DATA.computeIfAbsent(holder.getKey(), key -> createUnknownEntryFor(holder));
+    }
+
+    private static void createUnknownEntry(Registry<Enchantment> registry, ResourceKey<Enchantment> key) {
+        ENCHANTMENT_DATA.computeIfAbsent(key, k -> createUnknownEntryFor(registry.getHolder(k).orElseThrow()));
+    }
+
+    private static void populateUnknownEntries(HolderLookup.Provider provider) {
+        provider.lookupOrThrow(Registries.ENCHANTMENT).listElements()
+                .forEach(EnchantmentBrickDataReloadListener::createUnknownEntry);
+    }
+
+    private static EnchantmentBrick createUnknownEntryFor(Holder<Enchantment> enchantment) {
         Enchantment.EnchantmentDefinition definition = enchantment.value().definition();
 
         if (definition.maxLevel() == 1)

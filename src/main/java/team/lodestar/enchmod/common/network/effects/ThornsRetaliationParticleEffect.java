@@ -9,6 +9,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.client.particle.effects.WeaponParticleEffects;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.helpers.RandomHelper;
@@ -68,6 +70,7 @@ public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType<Th
         return Optional.of(ThornsRetaliationEffectData.STREAM_CODEC);
     }
 
+    @OnlyIn(Dist.CLIENT)
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, ThornsRetaliationEffectData extraData) {
         var direction = extraData.getDirection();

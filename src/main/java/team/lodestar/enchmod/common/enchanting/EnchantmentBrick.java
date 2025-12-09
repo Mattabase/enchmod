@@ -3,12 +3,10 @@ package team.lodestar.enchmod.common.enchanting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.*;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
@@ -61,9 +59,9 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
     public static EnchantmentBrick getEnchantmentNetworkedBrick(Registry<Enchantment> registry, int id) {
         Enchantment enchantment = registry.byId(id);
         if (enchantment == null) {
-            throw new NoSuchElementException("Enchantment with numeral newId: \"" + id + "\" does not exist. This is most likely a networking error");
+            throw new NoSuchElementException("Enchantment with numeral network id: \"" + id + "\" does not exist. This is most likely a networking error");
         }
-        return getEnchantmentBrick(registry.getResourceKey(enchantment).orElseThrow());
+        return getEnchantmentBrick(registry, registry.getResourceKey(enchantment).orElseThrow());
     }
 
     /**
@@ -79,23 +77,15 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
      * Returns an EnchantmentBrick tied based Enchantment Holder
      */
     public static EnchantmentBrick getEnchantmentBrick(Holder<Enchantment> holder) {
-        return getEnchantmentBrick(holder.getKey());
-    }
-
-    /**
-     * @author SammySemicolon
-     * Returns an EnchantmentBrick tied based Enchantment Key
-     */
-    public static EnchantmentBrick getEnchantmentBrick(ResourceLocation key) {
-        return getEnchantmentBrick(ResourceKey.create(Registries.ENCHANTMENT, key));
+        return EnchantmentBrickDataReloadListener.getEnchantmentBrickSafe(holder);
     }
 
     /**
      * @author SammySemicolon
      * Returns an EnchantmentBrick tied based Enchantment ID
      */
-    public static EnchantmentBrick getEnchantmentBrick(ResourceKey<Enchantment> key) {
-        return EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA.get(key);
+    public static EnchantmentBrick getEnchantmentBrick(Registry<Enchantment> registry, ResourceKey<Enchantment> key) {
+        return EnchantmentBrickDataReloadListener.getEnchantmentBrickSafe(registry, key);
     }
 
     public boolean isCurse() {

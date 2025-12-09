@@ -8,6 +8,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
@@ -43,7 +45,8 @@ public class PetrifyingGazeParticleEffect extends NetworkedParticleEffectType<Pe
     public Optional<StreamCodec<ByteBuf, ? extends NetworkedParticleEffectExtraData>> getExtraCodec() {
         return Optional.of(PulseParticleEffectData.STREAM_CODEC);
     }
-    
+
+    @OnlyIn(Dist.CLIENT)
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, PulseParticleEffectData extraData) {
         var transparencyData = GenericParticleData.create(extraData.alpha(), 0.25f * extraData.alpha()).setEasing(Easing.QUAD_IN).build();

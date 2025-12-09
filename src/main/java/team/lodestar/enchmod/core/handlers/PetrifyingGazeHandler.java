@@ -30,7 +30,7 @@ public class PetrifyingGazeHandler {
         if (entity.level() instanceof ServerLevel level) {
             if (entity instanceof LivingEntity theLooker) {
                 double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
-                if (gaze > 0) {
+                if (gaze > 0.1f) {
                     float distance = 10;
                     if (theLooker.getUseItem().is(Items.SPYGLASS))
                         distance *= 10;

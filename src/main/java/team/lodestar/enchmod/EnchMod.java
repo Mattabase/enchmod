@@ -36,6 +36,8 @@ public class EnchMod
         ModLevelBasedValues.LEVEL_BASED_VALUES.register(modEventBus);
         ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        ModParticleEffectTypes.init();
     }
 
     public static ResourceLocation path(String path) {
