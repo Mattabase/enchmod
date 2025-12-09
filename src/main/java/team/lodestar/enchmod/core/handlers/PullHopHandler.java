@@ -28,11 +28,14 @@ import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
 
+import java.awt.*;
+
 import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
 import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.byRegistry;
 import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
 
 public class PullHopHandler {
+    public static final Color PULL_HOP_COLOR = new Color(131, 239, 41);
 
     public static void triggerPullHop(LivingEvent.LivingJumpEvent event) {
         LivingEntity entity = event.getEntity();
@@ -93,9 +96,9 @@ public class PullHopHandler {
             var level = player.level();
             var random = player.getRandom();
             var movement = player.getDeltaMovement();
-            var color = ColorParticleData.createGrayParticleColor(random);
+            var color = ColorParticleData.create(PULL_HOP_COLOR).build();
             WorldParticleBuilder.create(ModParticleTypes.SMALL_PULSE)
-                    .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
+                    .setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
                     .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.5f)))
                     .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                     .setTransparencyData(GenericParticleData.create(1f, 0.9f).build())
