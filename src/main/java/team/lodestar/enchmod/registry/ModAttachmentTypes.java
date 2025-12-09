@@ -48,6 +48,10 @@ public class ModAttachmentTypes {
             "suplex_data", () -> AttachmentType.builder(SuplexData::new)
                     .serialize(SuplexData.CODEC).build());
 
+    public static final Supplier<AttachmentType<PullHopData>> PULL_HOP_DATA = ATTACHMENT_TYPES.register(
+            "pull_hop_data", () -> AttachmentType.builder(() -> new PullHopData())
+                    .serialize(PullHopData.CODEC).sync(PullHopData.STREAM_CODEC).build());
+
     public static final Supplier<AttachmentType<OverdrawData>> OVERDRAW_DATA = ATTACHMENT_TYPES.register(
             "overdraw_data", () -> AttachmentType.builder(() -> new OverdrawData())
                     .serialize(OverdrawData.CODEC).build());

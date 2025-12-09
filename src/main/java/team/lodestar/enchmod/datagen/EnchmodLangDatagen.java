@@ -153,9 +153,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:recoil_force", "Recoil Force");
         addModifierKey("enchmod:bow_inaccuracy", "Deviation");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
-        addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
-        addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");
-        addModifierKey("enchmod:head_stomper_knockback_force", "Stomp Knockback Force");
 
         //Compat Value Effects
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
@@ -241,6 +238,14 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Shockwave
         addModifierKey("enchmod:shockwave_force", "Shockwave Force");
         addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");
+        //Head Stomper
+        addModifierKey("enchmod:base_stomp_damage", "Stomp Damage");
+        addModifierKey("enchmod:stomp_damage_per_fallen_block", "Stomp Damage Gain");
+        addModifierKey("enchmod:stomp_knockback_force", "Knockback Force");
+        //Pull Hop
+        addModifierKey("enchmod:pull_hop_activations", "Consecutive Hops");
+        addModifierKey("enchmod:pull_hop_velocity", "Hop Velocity");
+
         //Soul Eater
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");

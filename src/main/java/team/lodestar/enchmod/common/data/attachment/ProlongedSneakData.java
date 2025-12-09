@@ -12,8 +12,6 @@ public class ProlongedSneakData {
             Codec.INT.fieldOf("sneakTime").forGetter(c -> c.sneakTime)
     ).apply(obj, ProlongedSneakData::new));
 
-    public static final StreamCodec<ByteBuf, ProlongedSneakData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
-
     private int sneakTime;
 
     public ProlongedSneakData() {

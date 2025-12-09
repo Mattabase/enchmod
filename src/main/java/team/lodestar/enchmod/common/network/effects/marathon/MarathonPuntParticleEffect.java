@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import team.lodestar.enchmod.client.particle.effects.MotionLineParticleEffects;
 import team.lodestar.enchmod.client.particle.effects.WeaponParticleEffects;
 import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModParticleTypes;
@@ -57,7 +58,7 @@ public class MarathonPuntParticleEffect extends NetworkedParticleEffectType<Mara
         if (level.getEntity(extraData.target()) instanceof LivingEntity target) {
             int delay = extraData.delay;
             var pos = positionData.getAsVector();
-            var transparencyData = GenericParticleData.create(1f, 0.4f).setEasing(Easing.QUAD_IN).build();
+            var transparencyData = GenericParticleData.create(1f, 0.2f).setEasing(Easing.QUAD_IN).build();
             WorldParticleBuilder.create(ModParticleTypes.MARATHON_PUNT.get())
                     .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                     .setSpinData(SpinParticleData.create(0.5f, 0f))
@@ -69,33 +70,7 @@ public class MarathonPuntParticleEffect extends NetworkedParticleEffectType<Mara
                     .setLifetime(8)
                     .enableNoClip()
                     .spawn(level, pos.x(), pos.y(), pos.z());
-
-            var builder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES.get())
-                    .setBehavior(SparkParticleBehavior.sparkBehavior())
-                    .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                    .setScaleData(GenericParticleData.create(0.75f, 0f))
-                    .setLengthData(GenericParticleData.create(1.25f))
-                    .setTransparencyData(transparencyData)
-                    .setColorData(colorData.getColor())
-                    .enableForcedSpawn()
-                    .setLifetime(10)
-                    .enableNoClip();
-            for (int i = 0; i < 40; i++) {
-                builder.setLifeDelay(delay + i)
-                        .clearSpawnActors()
-                        .addSpawnActor(p -> {
-                            float offsetScale = 0.4f;
-                            Vec3 offset = new Vec3(
-                                    RandomHelper.randomBetween(random, -offsetScale, offsetScale),
-                                    RandomHelper.randomBetween(random, -offsetScale, offsetScale),
-                                    RandomHelper.randomBetween(random, -offsetScale, offsetScale)
-                            );
-                            var position = target.position().add(0, target.getBbHeight() / 2, 0).add(offset);
-                            p.setParticlePosition(position);
-                            p.setParticleSpeed(target.getDeltaMovement().scale(0.2f));
-                        })
-                        .spawn(level, pos);
-            }
+            MotionLineParticleEffects.spawnMotionLines(target, colorData.getColor(), delay, 40, b -> b.setTransparencyData(transparencyData));
         }
     }
 }

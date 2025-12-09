@@ -16,14 +16,17 @@ public class ModEnchantmentComponents {
 
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ITEM_CONTEXT_POST_ATTACK =
             targetedEffect("item_context_post_attack");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> ITEM_CONTEXT_MOB_EXPERIENCE =
-            valueEffect("item_context_mob_experience");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ITEM_CONTEXT_PROJECTILE_SPAWNED =
             entityEffect("item_context_projectile_spawned");
+
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> ITEM_CONTEXT_MOB_EXPERIENCE =
+            valueEffect("item_context_mob_experience");
 
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> PULL_HOP_VELOCITY =
+            valueEffect("pull_hop_velocity");
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");

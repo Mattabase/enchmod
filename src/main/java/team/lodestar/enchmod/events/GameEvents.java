@@ -82,6 +82,7 @@ public class GameEvents {
     public static void itemUseTick(LivingEntityUseItemEvent.Tick event) {
         OverdrawHandler.tickOverdraw(event);
     }
+
     @SubscribeEvent
     public static void entityTick(EntityTickEvent.Post event) {
         StunnedEffect.tickStun(event);
@@ -93,6 +94,11 @@ public class GameEvents {
         SomersaultHandler.handleSomersault(event);
         BubbleArrowsHandler.tickBubbleArrows(event);
         VectorReadingHandler.handleDragonsDreamIndicator(event);
+    }
+
+    @SubscribeEvent
+    public static void livingIncomingDamage(LivingIncomingDamageEvent event) {
+        InvulnerabilityTicksHandler.handleInvulnerabilityTicks(event);
     }
 
     @SubscribeEvent
@@ -109,6 +115,11 @@ public class GameEvents {
         EnchantmentComponentHandler.handleArrowDamage(event);
         VectorReadingHandler.handleDragonsDreamDamage(event);
         CloakedEffect.removeCloak(event);
+    }
+
+    @SubscribeEvent
+    public static void livingJump(LivingEvent.LivingJumpEvent event) {
+        PullHopHandler.triggerPullHop(event);
     }
 
     @SubscribeEvent
@@ -129,10 +140,5 @@ public class GameEvents {
     @SubscribeEvent
     public static void livingDrops(LivingDropsEvent event) {
         EnchantmentComponentHandler.handleMobDrops(event);
-    }
-
-    @SubscribeEvent
-    public static void livingIncomingDamage(LivingIncomingDamageEvent event) {
-        InvulnerabilityTicksHandler.handleInvulnerabilityTicks(event);
     }
 }

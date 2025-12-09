@@ -209,6 +209,10 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Fired arrows grant a stacking increase to arrow damage upon successful impact. Missing undoes the effect.")
                 .subtext("Continuing Shot.")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOP)
+                .description("Jumping while holding a fully drawn bow enables a directional hop. Fire to recharge.")
+                .subtext("Hop while charging a bow!")
+                .validItems(ItemTags.BOW_ENCHANTABLE);
 
         //Crossbows
         addEnchantmentKeys(ModEnchantmentKeys.NAILING)

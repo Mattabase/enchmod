@@ -601,6 +601,17 @@ public class EnchmodEnchantmentDatagen {
                     new DealEffectBasedDamageEffect(ModMobEffectTypes.BULLSEYE, ModDamageTypeKeys.BULLSEYE, LevelBasedValue.constant(1f))
             );
         });
+        //Pull-Hop
+        register(context, ModEnchantmentKeys.PULL_HOP, 5, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_SHOOT.get(),
+                    new RechargePullHopEffect(LevelBasedValue.perLevel(1f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.PULL_HOP_VELOCITY.get(),
+                    new AddValue(LevelBasedValue.constant(1f))
+            );
+        });
 
         //Nailing
         register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.HAND, b -> {

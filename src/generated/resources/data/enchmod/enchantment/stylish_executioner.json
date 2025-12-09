@@ -4,6 +4,18 @@
     "translate": "enchantment.enchmod.stylish_executioner"
   },
   "effects": {
+    "enchmod:on_direct_hit": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:deal_effect_based_damage",
+          "damageType": "enchmod:stylish_executioner",
+          "effect": "enchmod:cloaked",
+          "power": 4.0
+        },
+        "enchanted": "attacker"
+      }
+    ],
     "enchmod:on_kill": [
       {
         "affected": "attacker",
@@ -14,18 +26,6 @@
             "base": 8.0,
             "per_level_above_first": 6.0
           }
-        },
-        "enchanted": "attacker"
-      }
-    ],
-    "minecraft:post_attack": [
-      {
-        "affected": "victim",
-        "effect": {
-          "type": "enchmod:deal_effect_based_damage",
-          "damageType": "enchmod:stylish_executioner",
-          "effect": "enchmod:cloaked",
-          "power": 4.0
         },
         "enchanted": "attacker"
       }
