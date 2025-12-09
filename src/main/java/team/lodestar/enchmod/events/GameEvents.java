@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.MarathonData;
+import team.lodestar.enchmod.common.effect.CloakedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
@@ -107,6 +108,7 @@ public class GameEvents {
         FireAspectHandler.triggerFireAspect(event);
         EnchantmentComponentHandler.handleArrowDamage(event);
         VectorReadingHandler.handleDragonsDreamDamage(event);
+        CloakedEffect.removeCloak(event);
     }
 
     @SubscribeEvent

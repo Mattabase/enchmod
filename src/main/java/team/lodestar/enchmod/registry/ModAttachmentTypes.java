@@ -65,4 +65,8 @@ public class ModAttachmentTypes {
             "vector_reading_data", () -> AttachmentType.builder(VectorReadingData::new)
                     .serialize(VectorReadingData.CODEC)
                     .sync(VectorReadingData.STREAM_CODEC).build());
+
+    public static final Supplier<AttachmentType<ProlongedSneakData>> PROLONGED_SNEAK_DATA = ATTACHMENT_TYPES.register(
+            "prolonged_sneak_data", () -> AttachmentType.builder(() -> new ProlongedSneakData())
+                    .serialize(ProlongedSneakData.CODEC).build());
 }

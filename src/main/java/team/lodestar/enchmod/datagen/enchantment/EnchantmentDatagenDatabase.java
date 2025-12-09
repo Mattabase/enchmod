@@ -8,6 +8,7 @@ import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.neoforged.fml.ModList;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
 import team.lodestar.enchmod.datagen.tag.EnchModItemTagDatagen;
@@ -116,7 +117,13 @@ public class EnchantmentDatagenDatabase {
             key.ifLeft(k -> {
                 var tag = datagen.enchantmentTag(k);
                 for (TagKey<Item> validItem : validItems) {
-                    tag.addTag(validItem);
+                    String mod = validItem.location().getNamespace();
+                    if (mod.equals("minecraft") || ModList.get().isLoaded(mod)) {
+                        tag.addTag(validItem);
+                    }
+                    else {
+                        tag.addOptionalTag(validItem);
+                    }
                 }
                 for (TagKey<Item> invalidItem : invalidItems) {
                     tag.remove(invalidItem);

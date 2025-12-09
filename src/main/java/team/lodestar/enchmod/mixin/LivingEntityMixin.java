@@ -1,7 +1,10 @@
 package team.lodestar.enchmod.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -10,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import team.lodestar.enchmod.common.effect.CloakedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 
 import java.util.Stack;
@@ -17,7 +21,8 @@ import java.util.Stack;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
 
-    @Shadow public abstract boolean equipmentHasChanged(ItemStack oldItem, ItemStack newItem);
+    @Shadow
+    protected Stack<DamageContainer> damageContainers;
 
     @Inject(method = "isImmobile", at = @At("HEAD"), cancellable = true)
     private void enchmod$isImmobile(CallbackInfoReturnable<Boolean> cir) {
@@ -27,11 +32,14 @@ public abstract class LivingEntityMixin {
         }
     }
 
-    @Shadow
-    protected Stack<DamageContainer> damageContainers;
-
     @ModifyConstant(method = "hurt", constant = @Constant(floatValue = 10.0F, ordinal = 0))
     private float injected(float constant) {
         return damageContainers.peek().getPostAttackInvulnerabilityTicks() / 2f;
+    }
+
+
+    @WrapOperation(method = "updateInvisibilityStatus", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/core/Holder;)Z"))
+    private boolean enchmod$updateInvisibilityStatus(LivingEntity instance, Holder<MobEffect> effect, Operation<Boolean> original) {
+        return original.call(instance, effect) || CloakedEffect.isInvisible(instance);
     }
 }

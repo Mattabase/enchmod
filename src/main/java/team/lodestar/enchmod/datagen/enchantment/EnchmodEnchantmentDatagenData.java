@@ -67,7 +67,7 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.HEALING_AURA)
-                .description("Nearby creatures slowly recover lost health.")
+                .description("Recovers health of nearby creatures, and yours if any are healed.")
                 .subtext("Weave miracles into life.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
@@ -134,7 +134,7 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY)
                 .description("Increases attack speed at the cost of damage.")
                 .subtext("Fudging the numbers.")
-                .validItems(ItemTags.MACE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
+                .validItems(ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
 
         // Swords
         addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT)
@@ -151,7 +151,7 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.WHIRLWIND)
                 .description("Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage")
                 .subtext("Consecutive strikes are followed by a spin attack.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE);
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.SOMERSAULT)
                 .description("Critical hits throw you upwards")
@@ -164,6 +164,11 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.SWORD_ENCHANTABLE)
                 .invalidItems(LodestoneItemTags.KNIFE_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.STYLISH_EXECUTIONER)
+                .description("Kills cloak you in shadow for a brief duration.")
+                .subtext("The boast which sucks the air from the room.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
+
         //Swords & Tridents
         addEnchantmentKeys(ModEnchantmentKeys.FORWARD_STRIKE)
                 .description("Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.")
@@ -172,6 +177,10 @@ public class EnchmodEnchantmentDatagenData {
                 .invalidItems(LodestoneItemTags.KNIFE_ENCHANTABLE);
 
         //Tridents
+        addEnchantmentKeys(ModEnchantmentKeys.POP_POP)
+                .description("Kills spawn bubbles. Bubbles home in on nearby targets and deal chip damage.")
+                .subtext("Soapy water.")
+                .validItems(ItemTags.TRIDENT_ENCHANTABLE);
 
         //Melee Weapons
         addEnchantmentKeys(ModEnchantmentKeys.RAGE)

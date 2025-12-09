@@ -63,11 +63,13 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> WHIRLWIND = keyOf("whirlwind");
     public static final ResourceKey<Enchantment> SOMERSAULT = keyOf("somersault");
     public static final ResourceKey<Enchantment> COUNTER_ATTACK = keyOf("counter_attack");
+    public static final ResourceKey<Enchantment> STYLISH_EXECUTIONER = keyOf("stylish_executioner");
 
     //Swords & Tridents
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
 
     //Tridents
+    public static final ResourceKey<Enchantment> POP_POP = keyOf("pop_pop");
 
     //Melee Weapons
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");

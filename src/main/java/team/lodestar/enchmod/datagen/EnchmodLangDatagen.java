@@ -186,6 +186,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:stacking_effect_duration", "Effect Duration");
         addModifierKey("enchmod:stacking_effect_limit", "Effect Stack Limit");
         addModifierKey("enchmod:damage_per_stack", "Damage Per Stack");
+        addModifierKey("enchmod:damage_per_stack_stylish_executioner", "Cloaked Damage Bonus");
 
         //Gravity
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
@@ -222,6 +223,9 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         //Stun
         addModifierKey("enchmod:stun_duration", "Stun Duration");
+        //Stealth
+        addModifierKey("enchmod:sneak_time", "Sneaking Duration");
+        addModifierKey("enchmod:cloak_duration", "Cloak Duration");
         //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
         //Marathon
@@ -230,14 +234,17 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
         addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");
         //Wind Up
-        addModifierKey("enchmod:wind_up_potency", "Effect Potency");
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
+        //Healing Aura
+        addModifierKey("enchmod:healing_amount", "Applied Healing");
+        addModifierKey("enchmod:healing_interval", "Healing Interval");
         //Shockwave
         addModifierKey("enchmod:shockwave_force", "Shockwave Force");
         addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");
         //Soul Eater
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");
+
         //Shield Bash
         addModifierKey("enchmod:bash_damage", "Bash Damage");
         addModifierKey("enchmod:bash_force", "Bash Force");

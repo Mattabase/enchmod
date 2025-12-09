@@ -196,6 +196,52 @@
     ],
     "subtitle": "enchmod.subtitle.skull_breaker"
   },
+  "soul_exhumed": {
+    "sounds": [
+      {
+        "name": "mob/goat/eat1",
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/goat/eat2",
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/goat/eat3",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "enchmod.subtitle.soul_exhumed"
+  },
+  "stealth_activates": {
+    "sounds": [
+      {
+        "name": "mob/phantom/flap1",
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/phantom/flap2",
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/phantom/flap3",
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/phantom/flap4",
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/phantom/flap5",
+        "pitch": 0.6
+      },
+      {
+        "name": "mob/phantom/flap6",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "enchmod.subtitle.stealth_activates"
+  },
   "tool_winds_up": {
     "sounds": [
       "enchmod:enchant/wind_up/charge1",

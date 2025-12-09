@@ -132,7 +132,7 @@ public class EnchantmentTooltipHelper {
     public static List<Component> getEnchantmentComparisonTooltip(EnchantmentModifierDataStack.Args dataStack, int capacity) {
         List<Component> tooltip = new ArrayList<>();
         if (capacity != -1) {
-            addModifierComponent(tooltip, MAGIC_CAPACITY, capacity, capacity + 1, true);
+            addModifierComponent(tooltip, dataStack, MAGIC_CAPACITY, capacity, capacity + 1, true);
         }
         for (DisplayTypes.DisplayedAttribute display : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ATTRIBUTES.values()) {
             addAttributeModifierComponent(tooltip, dataStack, display);
@@ -167,7 +167,7 @@ public class EnchantmentTooltipHelper {
             dataStack.setNewBaseValue(attribute, newValue);
             String key = createModifierLangKey(data.attribute());
             boolean isComparison = oldValue != 0;
-            addModifierComponent(tooltip, key, actualOldValue, actualNewValue, isComparison);
+            addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
         }
     }
 
@@ -183,7 +183,7 @@ public class EnchantmentTooltipHelper {
         if (actualOldValue != actualNewValue) {
             var key = display.name().map(EnchantmentModifierDisplayDataReloadListener::createModifierLangKey).orElse(createModifierLangKey(component));
             boolean isComparison = oldValue != 0;
-            addModifierComponent(tooltip, key, actualOldValue, actualNewValue, isComparison);
+            addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
             dataStack.setNewBaseValue(component, newValue);
             if (display.effectivelyAnAttribute()) {
                 var optional = display.baseAttribute();
@@ -207,20 +207,27 @@ public class EnchantmentTooltipHelper {
                 String id = enchantmentValue.id();
                 String key = createModifierLangKey(id);
                 boolean isComparison = oldValue != 0;
-                addModifierComponent(tooltip, key, oldValue, newValue, isComparison);
+                addModifierComponent(tooltip, dataStack, key, oldValue, newValue, isComparison);
                 dataStack.setNewBaseValue(id, newValue);
             }
         }
     }
 
-    public static void addModifierComponent(Collection<Component> tooltip, String key, float oldValue, float newValue, boolean isComparison) {
+    public static void addModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, String key, float oldValue, float newValue, boolean isComparison) {
+        var language = Language.getInstance();
+        var filter = dataStack.getFilter();
         var componentKey = key;
+        if (filter != null) {
+            var enchantmentSpecific = key + "_" + filter.getKey().location().getPath();
+            if (language.has(enchantmentSpecific)) {
+                componentKey = enchantmentSpecific;
+            }
+        }
         if (isComparison) {
             componentKey = EnchantmentModifierDisplayDataReloadListener.comparison(key);
         }
         var left = Component.literal(FORMAT.format(oldValue)).withStyle(ChatFormatting.GRAY);
         var right = Component.literal(FORMAT.format(newValue)).withStyle(ChatFormatting.GRAY);
-        Language language = Language.getInstance();
         MutableComponent component = Component.literal("┇ ").withStyle(ChatFormatting.DARK_GRAY);
         if (language.has(key)) {
             component.append(Component.translatable(componentKey, left, right).withStyle(ChatFormatting.DARK_GRAY));

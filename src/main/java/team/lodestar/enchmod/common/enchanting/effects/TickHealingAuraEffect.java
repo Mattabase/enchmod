@@ -41,12 +41,16 @@ public record TickHealingAuraEffect(LevelBasedValue healingAmount, LevelBasedVal
         float horizontalRadius = 6f;
         float verticalRadius = 4f;
         var aabb = entity.getBoundingBox().inflate(horizontalRadius, verticalRadius, horizontalRadius);
+        boolean success = false;
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, aabb)) {
             if (target == healer) {
                 continue;
             }
-
             target.heal(healedAmount);
+            success = true;
+        }
+        if (success) {
+            healer.heal(healedAmount);
         }
     }
 

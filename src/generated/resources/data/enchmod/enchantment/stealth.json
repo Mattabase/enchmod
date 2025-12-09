@@ -15,6 +15,19 @@
         "id": "enchmod:enchantment.stealth",
         "operation": "add_value"
       }
+    ],
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "enchmod:tick_stealth",
+          "cloakDuration": {
+            "type": "minecraft:linear",
+            "base": 4.0,
+            "per_level_above_first": 2.0
+          },
+          "sneakTime": 4.0
+        }
+      }
     ]
   },
   "max_cost": {

@@ -33,6 +33,8 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.SHIELD_BASH, s -> definition(s).with(sounds("enchant/shield_bash/bash", 4)));
         this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
         this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
+        this.add(ModSoundEvents.STEALTH_CLOAKING, s -> definition(s).with(sounds("minecraft:mob/phantom/flap", 6, se -> se.pitch(0.6f))));
+        this.add(ModSoundEvents.SOUL_EATER_CONSUME, s -> definition(s).with(sounds("minecraft:mob/goat/eat", 3, se -> se.pitch(0.6f))));
 
         this.add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> definition(s).with(sounds("enchant/marathon/punt_light", 3)));
         this.add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> definition(s).with(sounds("enchant/marathon/impact_light", 3)));

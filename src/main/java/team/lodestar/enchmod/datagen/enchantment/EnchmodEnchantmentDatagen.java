@@ -28,6 +28,8 @@ import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelP
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effects.cloaked.EnterStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effects.cloaked.TickStealthEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
@@ -144,16 +146,22 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Stealth
-        register(context, ModEnchantmentKeys.STEALTH, 2, EquipmentSlotGroup.ARMOR, b ->
-                addSlotBoundAttributes(b,
-                        new LodestoneSlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.stealth"),
-                                WaywardAttributeTypes.DETECTION_RADIUS,
-                                LevelBasedValue.perLevel(-0.2f),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                )
-        );
+        register(context, ModEnchantmentKeys.STEALTH, 2, EquipmentSlotGroup.ARMOR, b -> {
+            addSlotBoundAttributes(b,
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.stealth"),
+                            WaywardAttributeTypes.DETECTION_RADIUS,
+                            LevelBasedValue.perLevel(-0.2f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.TICK,
+                    new TickStealthEffect(
+                            LevelBasedValue.constant(4),
+                            LevelBasedValue.perLevel(4f, 2f)
+            ));
+        });
 
         //Quick Eater
         register(context, ModEnchantmentKeys.QUICK_EATER, 2, EquipmentSlotGroup.ARMOR, b ->
@@ -456,6 +464,21 @@ public class EnchmodEnchantmentDatagen {
                     new ApplyCounterEffect(LevelBasedValue.constant(0.75f))
             );
         });
+        //Stylish Executioner
+        register(context, ModEnchantmentKeys.STYLISH_EXECUTIONER, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_KILL.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new EnterStealthEffect(LevelBasedValue.perLevel(8f, 6f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new DealEffectBasedDamageEffect(ModMobEffectTypes.CLOAKED, ModDamageTypeKeys.STYLISH_EXECUTIONER, LevelBasedValue.constant(4f))
+            );
+        });
 
         //Forward Strike
         register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
@@ -469,6 +492,19 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
+
+        //Pop Pop
+        register(context, ModEnchantmentKeys.POP_POP, 3, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_KILL.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new SpawnBubblesEffect(LevelBasedValue.perLevel(4f, 2f),
+                            LevelBasedValue.constant(2f),
+                            LevelBasedValue.perLevel(4f)
+                    )
+            );
+        });
 
         //Rage
         register(context, ModEnchantmentKeys.RAGE, 3, EquipmentSlotGroup.MAINHAND, b -> {

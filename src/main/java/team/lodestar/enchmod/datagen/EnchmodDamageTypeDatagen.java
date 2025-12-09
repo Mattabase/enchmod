@@ -16,6 +16,8 @@ public class EnchmodDamageTypeDatagen {
         register(context, ModDamageTypeKeys.MARATHON_PUNT);
         register(context, ModDamageTypeKeys.DRAGONS_DREAM);
         register(context, ModDamageTypeKeys.COUNTER_ATTACK);
+        register(context, ModDamageTypeKeys.STYLISH_EXECUTIONER);
+
         register(context, ModDamageTypeKeys.SOFT_AND_WET_POP);
         register(context, ModDamageTypeKeys.SOFT_AND_WET_EXPLOSION);
     }

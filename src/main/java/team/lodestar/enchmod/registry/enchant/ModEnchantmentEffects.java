@@ -9,6 +9,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effects.cloaked.EnterStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effects.cloaked.TickStealthEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
@@ -55,8 +57,13 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_WHIRLWIND = registerEntityEffect("charge_whirlwind", ChargeWhirlwindEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WHIRLWIND = registerEntityEffect("trigger_whirlwind", TriggerWhirlwindEffect.CODEC);
 
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_STEALTH = registerEntityEffect("tick_stealth", TickStealthEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ENTER_STEALTH = registerEntityEffect("enter_stealth", EnterStealthEffect.CODEC);
+
+
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SPAWN_BUBBLES = registerEntityEffect("spawn_bubbles", SpawnBubblesEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MARATHON = registerEntityEffect("tick_marathon", TickMarathonEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_HEALING_AURA = registerEntityEffect("tick_healing_aura", TickHealingAuraEffect.CODEC);

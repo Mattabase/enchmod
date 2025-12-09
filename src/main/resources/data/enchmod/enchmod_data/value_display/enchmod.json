@@ -247,6 +247,31 @@
       ]
     },
     {
+      "effect_type" : "enchmod:tick_stealth",
+      "value_readers" : [
+        {
+          "id" : "enchmod:sneak_time",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:cloak_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:enter_stealth",
+      "value_readers" : [
+        {
+          "id" : "enchmod:cloak_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:apply_stun",
       "value_readers" : [
         {
@@ -266,6 +291,26 @@
         },
         {
           "id" : "enchmod:suplex_influence_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:spawn_bubbles",
+      "value_readers" : [
+        {
+          "id" : "enchmod:bubble_count",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_lifetime",
           "type" : "add",
           "base" : 0
         }
@@ -302,6 +347,21 @@
       "value_readers" : [
         {
           "id" : "enchmod:wind_up_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:tick_healing_aura",
+      "value_readers" : [
+        {
+          "id" : "enchmod:healing_amount",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:healing_interval",
           "type" : "add",
           "base" : 0
         }
