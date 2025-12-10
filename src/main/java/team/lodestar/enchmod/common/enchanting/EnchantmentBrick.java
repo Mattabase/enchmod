@@ -27,6 +27,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
 
     public static final int MAX_WIDTH = 3;
 
+    //TODO: Clean this up I think
     public static final Codec<Optional<EnchantmentBrick>> CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT)).xmap(
             d -> d.map(EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA::get),
             d -> d.map(EnchantmentBrick::getKey));
@@ -34,7 +35,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
     public static final Codec<List<Optional<EnchantmentBrick>>> LIST_CODEC = CODEC.listOf();
 
     public static final StreamCodec<ByteBuf, Optional<EnchantmentBrick>> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
-    public static final StreamCodec<ByteBuf, List<Optional<EnchantmentBrick>>> STREAM_LIST_CODEC = ByteBufCodecs.fromCodec(LIST_CODEC);
+    public static final StreamCodec<ByteBuf, List<Optional<EnchantmentBrick>>> LIST_STREAM_CODEC = ByteBufCodecs.fromCodec(LIST_CODEC);
 
     public static Codec<EnchantmentBrick> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
@@ -43,6 +44,9 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
                     ResourceLocation.CODEC.fieldOf("texture").forGetter(EnchantmentBrick::icon)
             ).apply(instance, EnchantmentBrick::new)
     );
+    public static final StreamCodec<ByteBuf, EnchantmentBrick> DIRECT_STREAM_CODEC = ByteBufCodecs.fromCodec(DIRECT_CODEC);
+    public static final StreamCodec<ByteBuf, List<EnchantmentBrick>> DIRECT_LIST_STREAM_CODEC = ByteBufCodecs.fromCodec(DIRECT_CODEC.listOf());
+
 
     /**
      * @author SammySemicolon

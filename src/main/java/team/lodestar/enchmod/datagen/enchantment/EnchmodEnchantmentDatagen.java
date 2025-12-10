@@ -602,7 +602,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Pull-Hop
-        register(context, ModEnchantmentKeys.PULL_HOP, 5, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.PULL_HOP, 3, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHOOT.get(),
                     new RechargePullHopEffect(LevelBasedValue.perLevel(1f))

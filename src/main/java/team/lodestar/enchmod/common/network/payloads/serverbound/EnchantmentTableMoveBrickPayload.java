@@ -88,7 +88,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         BlockPos.STREAM_CODEC.encode(buf, pos);
         EnchantmentBrick.STREAM_CODEC.encode(buf, Optional.of(brick));
         buf.writeInt(oldSlot);

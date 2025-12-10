@@ -2,23 +2,41 @@ package team.lodestar.enchmod.common.enchanting.modifier;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
+import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.common.enchanting.modifier.reader.*;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static net.minecraft.core.registries.Registries.*;
+
 public class DisplayTypes {
 
     public record DisplayedAttribute(Holder<Attribute> attribute, Optional<Holder<Attribute>> baseAttribute) {
+
+        public static final Codec<DisplayedAttribute> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+                Attribute.CODEC.fieldOf("attribute").forGetter(DisplayedAttribute::attribute),
+                Attribute.CODEC.optionalFieldOf("base_attribute").forGetter(DisplayedAttribute::baseAttribute)
+        ).apply(inst, DisplayedAttribute::new));
+
+        public static final StreamCodec<ByteBuf, DisplayedAttribute> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+
+        public static final StreamCodec<ByteBuf, List<DisplayedAttribute>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
 
         public static DisplayedAttribute create(RegistryOps<JsonElement> context, JsonObject json) {
             var attribute = Attribute.CODEC.parse(context, json.get("attribute")).result().orElseThrow();
@@ -28,6 +46,17 @@ public class DisplayTypes {
     }
 
     public record DisplayedValueComponent(DataComponentType<?> valueComponent, String componentName, List<EnchantmentValueEffectReader> interpreters) {
+
+        public static final Codec<DisplayedValueComponent> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+                EnchantmentEffectComponents.COMPONENT_CODEC.fieldOf("component").forGetter(DisplayedValueComponent::valueComponent),
+                Codec.STRING.fieldOf("component_name").forGetter(DisplayedValueComponent::componentName),
+                EnchantmentValueEffectReader.CODEC.listOf().fieldOf("interpreters").forGetter(DisplayedValueComponent::interpreters)
+        ).apply(inst, DisplayedValueComponent::new));
+
+        public static final StreamCodec<ByteBuf, DisplayedValueComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+
+        public static final StreamCodec<ByteBuf, List<DisplayedValueComponent>> LIST_STREAM_CODEC =
+                STREAM_CODEC.apply(ByteBufCodecs.list());
 
         public EnchantmentValueEffectReader findMatching(ItemStack stack) {
             if (interpreters.size() == 1) {
@@ -67,6 +96,14 @@ public class DisplayTypes {
     }
 
     public record DisplayedEntityEffect(MapCodec<? extends EnchantmentEntityEffect> entityEffect, EnchantmentEntityEffectReader reader) {
+
+        public static final Codec<DisplayedEntityEffect> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+                EnchantmentEntityEffectReader.CODEC.fieldOf("reader").forGetter(DisplayedEntityEffect::reader)
+        ).apply(inst, reader -> new DisplayedEntityEffect(reader.effectType(), reader)));
+
+        public static final StreamCodec<ByteBuf, DisplayedEntityEffect> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+
+        public static final StreamCodec<ByteBuf, List<DisplayedEntityEffect>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
 
         public static DisplayedEntityEffect create(RegistryOps<JsonElement> context, JsonObject json) {
             var interpreter = EnchantmentEntityEffectReader.CODEC.parse(context, json).result().orElseThrow();

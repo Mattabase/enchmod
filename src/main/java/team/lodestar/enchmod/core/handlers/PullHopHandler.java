@@ -60,7 +60,7 @@ public class PullHopHandler {
                     } else {
                         Vec3 movement = entity.getDeltaMovement();
                         movement = movement.add(entity.getLookAngle().multiply(velocity, 0, velocity));
-                        entity.setDeltaMovement(movement.add(0, 0.25f, 0));
+                        entity.setDeltaMovement(movement.add(0, -0.15f, 0));
                         entity.hasImpulse = true;
                     }
                     entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
@@ -86,7 +86,7 @@ public class PullHopHandler {
                 var sidestepVector = new Vec3(0, 1, 0).cross(forwardsVector);
                 var direction = forwardsVector.scale(forwards).add(sidestepVector.scale(sidestep));
                 movement = movement.add(direction.multiply(velocity, 0, velocity));
-                movement = movement.add(0, 0.25f, 0);
+                movement = movement.add(0, -0.15f, 0);
                 player.setDeltaMovement(movement);
             }
             spawnParticle(player);
@@ -99,17 +99,20 @@ public class PullHopHandler {
             var color = ColorParticleData.create(PULL_HOP_COLOR).build();
             WorldParticleBuilder.create(ModParticleTypes.SMALL_PULSE)
                     .setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
-                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.5f)))
+                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.75f, 1f)))
                     .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
-                    .setTransparencyData(GenericParticleData.create(1f, 0.9f).build())
+                    .setTransparencyData(GenericParticleData.create(1f, 0.7f).build())
                     .setBehavior(DirectionalParticleBehavior.directional(movement.normalize().multiply(0.25f, 1f, 0.25f)))
                     .setColorData(color)
                     .enableForcedSpawn()
                     .setMotion(movement.scale(0.2f))
-                    .setLifetime(8)
+                    .setLifetime(6)
                     .enableNoClip()
                     .spawn(level, player.position());
-            MotionLineParticleEffects.spawnMotionLines(player, color, 2, 10, b -> b.setRenderType(LodestoneWorldParticleRenderType.ADDITIVE));
+            MotionLineParticleEffects.spawnMotionLines(player, color, 2, 4, b ->
+                    b.setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
+                            .modifyScaleData(d -> d.multiplyValue(0.5f))
+                            .modifyLengthData(d -> d.multiplyValue(0.75f)));
         }
     }
 }

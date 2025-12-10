@@ -1,6 +1,10 @@
 package team.lodestar.enchmod.common.enchanting.modifier;
 
+import io.netty.buffer.ByteBuf;
 import it.unimi.dsi.fastutil.floats.FloatBinaryOperator;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 
 public enum OperationType implements StringRepresentable {
@@ -23,6 +27,7 @@ public enum OperationType implements StringRepresentable {
 
     public static final EnumCodec<OperationType> CODEC = StringRepresentable.fromEnum(OperationType::values);
 
+    public static final StreamCodec<ByteBuf, OperationType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     @Override
     public String getSerializedName() {

@@ -25,7 +25,7 @@ import java.util.Map;
 
 public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReloadListener {
 
-    public static final Map<ResourceKey<Enchantment>, EnchantmentBrick> ENCHANTMENT_DATA = new HashMap<>();
+    public static Map<ResourceKey<Enchantment>, EnchantmentBrick> ENCHANTMENT_DATA = new HashMap<>();
 
     private static final Gson GSON = new GsonBuilder().create();
 

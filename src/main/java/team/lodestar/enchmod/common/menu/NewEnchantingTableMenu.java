@@ -2,9 +2,7 @@ package team.lodestar.enchmod.common.menu;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -17,7 +15,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -30,12 +27,10 @@ import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpdateBricksPayload;
-import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.block.BlockStateHelper;
 import team.lodestar.lodestone.registry.common.tag.*;
@@ -64,14 +59,14 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public static NewEnchantingTableMenu create(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf data) {
         var blockPos = BlockPos.STREAM_CODEC.decode(data);
-        var bricks = EnchantmentBrick.STREAM_LIST_CODEC.decode(data);
+        var bricks = EnchantmentBrick.LIST_STREAM_CODEC.decode(data);
         var scribbleSeed = data.readInt();
         return new NewEnchantingTableMenu(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL, blockPos, bricks, scribbleSeed);
     }
 
     public static void writeData(RegistryFriendlyByteBuf data, BlockPos pos, List<Optional<EnchantmentBrick>> bricks, int scribbleSeed) {
         BlockPos.STREAM_CODEC.encode(data, pos);
-        EnchantmentBrick.STREAM_LIST_CODEC.encode(data, bricks);
+        EnchantmentBrick.LIST_STREAM_CODEC.encode(data, bricks);
         data.writeInt(scribbleSeed);
     }
 

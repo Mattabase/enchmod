@@ -5,20 +5,20 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.mojang.serialization.JsonOps;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
 
 import java.util.ArrayList;
 import java.util.Map;
+import java.util.stream.Stream;
 
 public class EnchantmentBoonDataReloadListener extends SimpleJsonResourceReloadListener {
 
@@ -43,7 +43,7 @@ public class EnchantmentBoonDataReloadListener extends SimpleJsonResourceReloadL
             var object = objectIn.get(location).getAsJsonObject();
 
             try {
-                var result = EnchantmentBoon.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).result();
+                var result = EnchantmentBoon.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).result();
                 result.ifPresent(ENCHANTMENT_BOONS::add);
             } catch (JsonParseException exception) {
                 EnchMod.LOGGER.info("Could not parse Bonus Enchantment Source Data: ", exception);

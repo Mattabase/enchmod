@@ -30,7 +30,7 @@ public class SyncBubbleItemDataPayload extends OneSidedPayloadData {
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         buf.writeInt(entityId);
         BubbleItemData.STREAM_CODEC.encode(buf, data);
     }
