@@ -160,7 +160,7 @@ public class EnchmodEnchantmentDatagen {
                     new TickStealthEffect(
                             LevelBasedValue.constant(4),
                             LevelBasedValue.perLevel(4f, 2f)
-            ));
+                    ));
         });
 
         //Quick Eater
@@ -197,6 +197,17 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
+        //Meditation
+        register(context, ModEnchantmentKeys.MEDITATION, 2, EquipmentSlotGroup.ARMOR, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.TICK,
+                        new TickMeditationEffect(
+                                LevelBasedValue.constant(1),
+                                LevelBasedValue.constant(0.2f),
+                                LevelBasedValue.lookup(List.of(5f, 4f), LevelBasedValue.constant(3f))
+                        )
+                )
+        );
         //Iron Stance
         register(context, ModEnchantmentKeys.IRON_STANCE, 1, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
@@ -214,7 +225,7 @@ public class EnchmodEnchantmentDatagen {
                         EnchantmentEffectComponents.TICK,
                         new TickHealingAuraEffect(
                                 LevelBasedValue.constant(2),
-                                LevelBasedValue.lookup(List.of(4f, 2f), LevelBasedValue.constant(1)))
+                                LevelBasedValue.lookup(List.of(4f, 2f), LevelBasedValue.constant(1f)))
                 )
         );
 

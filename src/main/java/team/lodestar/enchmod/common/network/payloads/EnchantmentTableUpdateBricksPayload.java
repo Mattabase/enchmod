@@ -30,7 +30,7 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
 
     public EnchantmentTableUpdateBricksPayload(FriendlyByteBuf buf) {
         this.pos = BlockPos.STREAM_CODEC.decode(buf);
-        this.bricks = EnchantmentBrick.LIST_STREAM_CODEC.decode(buf);
+        this.bricks = EnchantmentBrick.LIST_STREAM_LOOKUP_CODEC.decode(buf);
         this.scribbleSeed = buf.readInt();
     }
 
@@ -50,7 +50,7 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
     @Override
     public void serialize(RegistryFriendlyByteBuf buf) {
         BlockPos.STREAM_CODEC.encode(buf, pos);
-        EnchantmentBrick.LIST_STREAM_CODEC.encode(buf, bricks);
+        EnchantmentBrick.LIST_STREAM_LOOKUP_CODEC.encode(buf, bricks);
         buf.writeInt(scribbleSeed);
     }
 }

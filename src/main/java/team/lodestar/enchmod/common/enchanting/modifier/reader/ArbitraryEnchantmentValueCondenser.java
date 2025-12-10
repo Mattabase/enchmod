@@ -2,9 +2,13 @@ package team.lodestar.enchmod.common.enchanting.modifier.reader;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import team.lodestar.enchmod.common.enchanting.modifier.*;
 import team.lodestar.enchmod.common.enchanting.modifier.data.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,6 +20,15 @@ public record ArbitraryEnchantmentValueCondenser(String newId, List<Integer> ind
             ComparisonType.CODEC.optionalFieldOf("condition", ComparisonType.EQUAL).forGetter(ArbitraryEnchantmentValueCondenser::type)
     ).apply(instance, ArbitraryEnchantmentValueCondenser::new));
 
+    public static final StreamCodec<RegistryFriendlyByteBuf, ArbitraryEnchantmentValueCondenser> STREAM_CODEC =
+            StreamCodec.composite(
+                    ByteBufCodecs.STRING_UTF8, ArbitraryEnchantmentValueCondenser::newId,
+                    ByteBufCodecs.collection(ArrayList::new, ByteBufCodecs.VAR_INT), ArbitraryEnchantmentValueCondenser::indices,
+                    ComparisonType.STREAM_CODEC, ArbitraryEnchantmentValueCondenser::type,
+                    ArbitraryEnchantmentValueCondenser::new
+            );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, List<ArbitraryEnchantmentValueCondenser>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
 
     public Optional<DisplayedEnchantmentValue> reduce(List<DisplayedEnchantmentValue> values) {
         int first = indices.getFirst();

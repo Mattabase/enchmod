@@ -60,6 +60,10 @@ public class ModAttachmentTypes {
             "marathon_data", () -> AttachmentType.builder(MarathonData::new)
                     .serialize(MarathonData.CODEC).build());
 
+    public static final Supplier<AttachmentType<MeditationData>> MEDITATION_DATA = ATTACHMENT_TYPES.register(
+            "meditation_data", () -> AttachmentType.builder(() -> new MeditationData())
+                    .serialize(MeditationData.CODEC).build());
+
     public static final Supplier<AttachmentType<SomersaultData>> SOMERSAULT_DATA = ATTACHMENT_TYPES.register(
             "somersault_data", () -> AttachmentType.builder(SomersaultData::new)
                     .serialize(SomersaultData.CODEC)

@@ -25,9 +25,15 @@ public record EnchantmentBoon(Holder<Enchantment> enchantment, Ingredient suitab
             ExtraCodecs.POSITIVE_INT.listOf().fieldOf("levelRequirements").forGetter(EnchantmentBoon::levelRequirements)
     ).apply(instance, EnchantmentBoon::new));
 
-    public static final StreamCodec<ByteBuf, EnchantmentBoon> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentBoon> STREAM_CODEC =
+            StreamCodec.composite(
+                    Enchantment.STREAM_CODEC, EnchantmentBoon::enchantment,
+                    Ingredient.CONTENTS_STREAM_CODEC, EnchantmentBoon::suitableItems,
+                    ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), EnchantmentBoon::levelRequirements,
+                    EnchantmentBoon::new
+            );
 
-    public static final StreamCodec<ByteBuf, List<EnchantmentBoon>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
+    public static final StreamCodec<RegistryFriendlyByteBuf, List<EnchantmentBoon>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
 
     public static ArrayList<EnchantmentBoon> findValidBoons(ItemStack stack, int magicLevel) {
         ArrayList<EnchantmentBoon> boons = new ArrayList<>();

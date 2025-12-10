@@ -8,6 +8,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -34,9 +35,17 @@ public class DisplayTypes {
                 Attribute.CODEC.optionalFieldOf("base_attribute").forGetter(DisplayedAttribute::baseAttribute)
         ).apply(inst, DisplayedAttribute::new));
 
-        public static final StreamCodec<ByteBuf, DisplayedAttribute> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<RegistryFriendlyByteBuf, DisplayedAttribute> STREAM_CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.holderRegistry(Registries.ATTRIBUTE),
+                        DisplayedAttribute::attribute,
+                        ByteBufCodecs.optional(ByteBufCodecs.holderRegistry(Registries.ATTRIBUTE)),
+                        DisplayedAttribute::baseAttribute,
+                        DisplayedAttribute::new
+                );
 
-        public static final StreamCodec<ByteBuf, List<DisplayedAttribute>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
+        public static final StreamCodec<RegistryFriendlyByteBuf, List<DisplayedAttribute>> LIST_STREAM_CODEC =
+                STREAM_CODEC.apply(ByteBufCodecs.list());
 
         public static DisplayedAttribute create(RegistryOps<JsonElement> context, JsonObject json) {
             var attribute = Attribute.CODEC.parse(context, json.get("attribute")).result().orElseThrow();
@@ -53,10 +62,17 @@ public class DisplayTypes {
                 EnchantmentValueEffectReader.CODEC.listOf().fieldOf("interpreters").forGetter(DisplayedValueComponent::interpreters)
         ).apply(inst, DisplayedValueComponent::new));
 
-        public static final StreamCodec<ByteBuf, DisplayedValueComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<RegistryFriendlyByteBuf, DisplayedValueComponent> STREAM_CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.registry(ENCHANTMENT_EFFECT_COMPONENT_TYPE), DisplayedValueComponent::valueComponent,
+                        ByteBufCodecs.STRING_UTF8, DisplayedValueComponent::componentName,
+                        EnchantmentValueEffectReader.LIST_STREAM_CODEC, DisplayedValueComponent::interpreters,
+                        DisplayedValueComponent::new
+                );
 
-        public static final StreamCodec<ByteBuf, List<DisplayedValueComponent>> LIST_STREAM_CODEC =
+        public static final StreamCodec<RegistryFriendlyByteBuf, List<DisplayedValueComponent>> LIST_STREAM_CODEC =
                 STREAM_CODEC.apply(ByteBufCodecs.list());
+
 
         public EnchantmentValueEffectReader findMatching(ItemStack stack) {
             if (interpreters.size() == 1) {
@@ -101,9 +117,15 @@ public class DisplayTypes {
                 EnchantmentEntityEffectReader.CODEC.fieldOf("reader").forGetter(DisplayedEntityEffect::reader)
         ).apply(inst, reader -> new DisplayedEntityEffect(reader.effectType(), reader)));
 
-        public static final StreamCodec<ByteBuf, DisplayedEntityEffect> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<RegistryFriendlyByteBuf, DisplayedEntityEffect> STREAM_CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.registry(ENCHANTMENT_ENTITY_EFFECT_TYPE), DisplayedEntityEffect::entityEffect,
+                        EnchantmentEntityEffectReader.STREAM_CODEC, DisplayedEntityEffect::reader,
+                        DisplayedEntityEffect::new
+                );
 
-        public static final StreamCodec<ByteBuf, List<DisplayedEntityEffect>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
+        public static final StreamCodec<RegistryFriendlyByteBuf, List<DisplayedEntityEffect>> LIST_STREAM_CODEC =
+                STREAM_CODEC.apply(ByteBufCodecs.list());
 
         public static DisplayedEntityEffect create(RegistryOps<JsonElement> context, JsonObject json) {
             var interpreter = EnchantmentEntityEffectReader.CODEC.parse(context, json).result().orElseThrow();

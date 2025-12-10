@@ -5,6 +5,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -16,6 +20,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import static net.minecraft.core.registries.Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE;
+
 public record EnchantmentEntityEffectReader(MapCodec<? extends EnchantmentEntityEffect> effectType,
                                             List<LevelBasedValueReader> valueReaders, List<ArbitraryEnchantmentValueCondenser> condensers) {
 
@@ -26,6 +32,18 @@ public record EnchantmentEntityEffectReader(MapCodec<? extends EnchantmentEntity
             LevelBasedValueReader.CODEC.listOf().fieldOf("value_readers").forGetter(EnchantmentEntityEffectReader::valueReaders),
             ArbitraryEnchantmentValueCondenser.CODEC.listOf().optionalFieldOf("value_condensers", Collections.emptyList()).forGetter(EnchantmentEntityEffectReader::condensers)
     ).apply(instance, EnchantmentEntityEffectReader::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentEntityEffectReader> STREAM_CODEC =
+            StreamCodec.composite(
+                    ByteBufCodecs.registry(ENCHANTMENT_ENTITY_EFFECT_TYPE), EnchantmentEntityEffectReader::effectType,
+                    LevelBasedValueReader.LIST_STREAM_CODEC, EnchantmentEntityEffectReader::valueReaders,
+                    ArbitraryEnchantmentValueCondenser.LIST_STREAM_CODEC, EnchantmentEntityEffectReader::condensers,
+                    EnchantmentEntityEffectReader::new
+            );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, List<EnchantmentEntityEffectReader>> LIST_STREAM_CODEC =
+            STREAM_CODEC.apply(ByteBufCodecs.list());
+
 
     public Optional<DisplayedEnchantmentValues> getModifiers(EnchantmentModifierDataStack.Args dataStack, LocatedEnchantmentEffect<?> effect) {
         if (!effect.isPresent()) {

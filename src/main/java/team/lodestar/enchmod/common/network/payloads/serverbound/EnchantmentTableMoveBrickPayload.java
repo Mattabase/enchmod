@@ -23,15 +23,15 @@ import java.util.*;
 
 public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
 
-    public static final StringRepresentable.EnumCodec<BrickLocation> CODEC = StringRepresentable.fromEnum(BrickLocation::values);
-
-    public static final StreamCodec<ByteBuf, BrickLocation> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
-
     public enum BrickLocation implements StringRepresentable {
         BOOK("book"),
         BELT("belt"),
         CURSED_BELT_CURSE("cursed_belt_curse"),
         CURSED_BELT_ENCHANTMENT("cursed_belt_enchantment");
+
+        public static final StringRepresentable.EnumCodec<BrickLocation> CODEC = StringRepresentable.fromEnum(BrickLocation::values);
+
+        public static final StreamCodec<ByteBuf, BrickLocation> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
         public final String name;
 
@@ -63,11 +63,11 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
 
     public EnchantmentTableMoveBrickPayload(FriendlyByteBuf buf) {
         this.pos = BlockPos.STREAM_CODEC.decode(buf);
-        this.brick = EnchantmentBrick.STREAM_CODEC.decode(buf).orElseThrow();
+        this.brick = EnchantmentBrick.STREAM_LOOKUP_CODEC.decode(buf).orElseThrow();
         this.oldSlot = buf.readInt();
-        this.oldLocation = STREAM_CODEC.decode(buf);
+        this.oldLocation = BrickLocation.STREAM_CODEC.decode(buf);
         this.newSlot = buf.readInt();
-        this.newLocation = STREAM_CODEC.decode(buf);
+        this.newLocation = BrickLocation.STREAM_CODEC.decode(buf);
     }
 
     @Override
@@ -90,11 +90,11 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
     @Override
     public void serialize(RegistryFriendlyByteBuf buf) {
         BlockPos.STREAM_CODEC.encode(buf, pos);
-        EnchantmentBrick.STREAM_CODEC.encode(buf, Optional.of(brick));
+        EnchantmentBrick.STREAM_LOOKUP_CODEC.encode(buf, Optional.of(brick));
         buf.writeInt(oldSlot);
-        STREAM_CODEC.encode(buf, oldLocation);
+        BrickLocation.STREAM_CODEC.encode(buf, oldLocation);
         buf.writeInt(newSlot);
-        STREAM_CODEC.encode(buf, newLocation);
+        BrickLocation.STREAM_CODEC.encode(buf, newLocation);
     }
 
     public EnchantmentBrick getBrickAtLocation(Player player, Level level, BrickLocation location, int slot) {

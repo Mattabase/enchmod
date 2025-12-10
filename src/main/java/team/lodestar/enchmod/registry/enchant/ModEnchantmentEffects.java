@@ -65,6 +65,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SPAWN_BUBBLES = registerEntityEffect("spawn_bubbles", SpawnBubblesEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MARATHON = registerEntityEffect("tick_marathon", TickMarathonEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MEDITATION = registerEntityEffect("tick_meditation", TickMeditationEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_HEALING_AURA = registerEntityEffect("tick_healing_aura", TickHealingAuraEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHOCKWAVE = registerEntityEffect("trigger_shockwave", TriggerShockwaveEffect.CODEC);

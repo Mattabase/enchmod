@@ -44,7 +44,7 @@ public class GameEvents {
     @SubscribeEvent
     public static void syncListeners(OnDatapackSyncEvent event) {
         event.getRelevantPlayers().forEach(p -> {
-            PacketDistributor.sendToPlayer(p, new SyncReloadListenerDataPayload());
+            p.connection.send(new SyncReloadListenerDataPayload());
         });
     }
 

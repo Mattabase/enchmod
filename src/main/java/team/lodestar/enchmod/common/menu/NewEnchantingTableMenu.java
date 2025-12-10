@@ -59,14 +59,14 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public static NewEnchantingTableMenu create(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf data) {
         var blockPos = BlockPos.STREAM_CODEC.decode(data);
-        var bricks = EnchantmentBrick.LIST_STREAM_CODEC.decode(data);
+        var bricks = EnchantmentBrick.LIST_STREAM_LOOKUP_CODEC.decode(data);
         var scribbleSeed = data.readInt();
         return new NewEnchantingTableMenu(containerId, playerInventory, new ItemStackHandler(2), ContainerLevelAccess.NULL, blockPos, bricks, scribbleSeed);
     }
 
     public static void writeData(RegistryFriendlyByteBuf data, BlockPos pos, List<Optional<EnchantmentBrick>> bricks, int scribbleSeed) {
         BlockPos.STREAM_CODEC.encode(data, pos);
-        EnchantmentBrick.LIST_STREAM_CODEC.encode(data, bricks);
+        EnchantmentBrick.LIST_STREAM_LOOKUP_CODEC.encode(data, bricks);
         data.writeInt(scribbleSeed);
     }
 

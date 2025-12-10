@@ -17,7 +17,7 @@ public class EnchantmentBrickStorage {
 
     public static final Codec<Optional<EnchantmentBrickStorage>> CODEC = ModUtils.optionalCodec(RecordCodecBuilder.create(obj ->
             obj.group(
-                    EnchantmentBrick.CODEC.fieldOf("brick").forGetter(EnchantmentBrickStorage::getEnchantmentBrick)
+                    EnchantmentBrick.LOOKUP_CODEC.fieldOf("brick").forGetter(EnchantmentBrickStorage::getEnchantmentBrick)
             ).apply(obj, EnchantmentBrickStorage::fromCodec)));
 
     public static final Codec<List<Optional<EnchantmentBrickStorage>>> LIST_CODEC = CODEC.listOf();

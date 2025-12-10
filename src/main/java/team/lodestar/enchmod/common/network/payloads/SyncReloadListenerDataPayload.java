@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -28,31 +29,19 @@ import team.lodestar.lodestone.systems.network.OneSidedPayloadData;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-//TODO: Switch over to the Neoforge synced data attachment thing
 public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
 
-    public static final StreamCodec<ByteBuf, SyncReloadListenerDataPayload> STREAM_CODEC =
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncReloadListenerDataPayload> STREAM_CODEC =
             StreamCodec.composite(
-                    EnchantmentBoon.LIST_STREAM_CODEC,
-                    p -> p.enchantmentBoons,
-
-                    EnchantmentBrick.DIRECT_LIST_STREAM_CODEC,
-                    p -> p.enchantmentBricks,
-
-                    EnchantmentCategory.LIST_STREAM_CODEC,
-                    p -> p.enchantmentCategories,
-
-                    DisplayTypes.DisplayedAttribute.LIST_STREAM_CODEC,
-                    p -> p.displayedAttributes,
-
-                    DisplayTypes.DisplayedValueComponent.LIST_STREAM_CODEC,
-                    p -> p.displayedValues,
-
-                    DisplayTypes.DisplayedEntityEffect.LIST_STREAM_CODEC,
-                    p -> p.displayedEffects,
-
+                    EnchantmentBoon.LIST_STREAM_CODEC, p -> p.enchantmentBoons,
+                    EnchantmentBrick.LIST_STREAM_CODEC, p -> p.enchantmentBricks,
+                    EnchantmentCategory.LIST_STREAM_CODEC, p -> p.enchantmentCategories,
+                    DisplayTypes.DisplayedAttribute.LIST_STREAM_CODEC, p -> p.displayedAttributes,
+                    DisplayTypes.DisplayedValueComponent.LIST_STREAM_CODEC, p -> p.displayedValues,
+                    DisplayTypes.DisplayedEntityEffect.LIST_STREAM_CODEC, p -> p.displayedEffects,
                     SyncReloadListenerDataPayload::new
             );
+
     private final List<EnchantmentBoon> enchantmentBoons;
     private final List<EnchantmentBrick> enchantmentBricks;
     private final List<EnchantmentCategory> enchantmentCategories;
@@ -78,10 +67,16 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
         this.displayedEffects = displayedEffects;
     }
 
-    public static SyncReloadListenerDataPayload deserialize(FriendlyByteBuf buf) {
+    public static SyncReloadListenerDataPayload deserialize(RegistryFriendlyByteBuf buf) {
         return STREAM_CODEC.decode(buf);
     }
 
+    @Override
+    public void serialize(RegistryFriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
     public void handle(IPayloadContext context) {
         var clientBoons = EnchantmentBoonDataReloadListener.ENCHANTMENT_BOONS;
         var clientBricks = EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA;
@@ -119,10 +114,5 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
         for (DisplayTypes.DisplayedEntityEffect displayedEffect : displayedEffects) {
             clientEffectDisplay.put(displayedEffect.entityEffect(), displayedEffect);
         }
-    }
-
-    @Override
-    public void serialize(RegistryFriendlyByteBuf buf) {
-        STREAM_CODEC.encode(buf, this);
     }
 }

@@ -39,6 +39,7 @@ public record EnchantmentCategory(ResourceLocation id, ResourceLocation texture,
             TagKey.codec(Registries.ITEM).listOf().optionalFieldOf("blacklist", Collections.emptyList()).forGetter(EnchantmentCategory::blacklist)
     ).apply(instance, EnchantmentCategory::new));
 
+    //TODO: make this a proper stream codec
     public static final StreamCodec<ByteBuf, EnchantmentCategory> STREAM_CODEC = ByteBufCodecs.fromCodec(DIRECT_CODEC);
 
     public static final StreamCodec<ByteBuf, List<EnchantmentCategory>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());

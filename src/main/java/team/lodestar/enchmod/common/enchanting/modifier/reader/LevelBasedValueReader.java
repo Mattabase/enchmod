@@ -2,13 +2,19 @@ package team.lodestar.enchmod.common.enchanting.modifier.reader;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
+import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.common.enchanting.modifier.*;
 import team.lodestar.enchmod.common.enchanting.modifier.data.*;
 
+import java.util.List;
 import java.util.Optional;
 
 public record LevelBasedValueReader(String id, OperationType type, float base, boolean selfComparisonOnly, Optional<Holder<Attribute>> baseAttribute) {
@@ -20,6 +26,18 @@ public record LevelBasedValueReader(String id, OperationType type, float base, b
             Codec.BOOL.optionalFieldOf("self_comparison_only", true).forGetter(LevelBasedValueReader::selfComparisonOnly),
             Attribute.CODEC.optionalFieldOf("base_attribute").forGetter(LevelBasedValueReader::baseAttribute)
     ).apply(instance, LevelBasedValueReader::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, LevelBasedValueReader> STREAM_CODEC =
+            StreamCodec.composite(
+                    ByteBufCodecs.STRING_UTF8, LevelBasedValueReader::id,
+                    OperationType.STREAM_CODEC, LevelBasedValueReader::type,
+                    ByteBufCodecs.FLOAT, LevelBasedValueReader::base,
+                    ByteBufCodecs.BOOL, LevelBasedValueReader::selfComparisonOnly,
+                    ByteBufCodecs.optional(Attribute.STREAM_CODEC), LevelBasedValueReader::baseAttribute,
+                    LevelBasedValueReader::new
+            );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, List<LevelBasedValueReader>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
 
     public DisplayedEnchantmentValue process(EnchantmentModifierDataStack.Args dataStack, Holder<Enchantment> enchantment, LevelBasedValue value, int enchantmentLevel) {
         float baseValue = dataStack.getBaseValueOrDefault(this);

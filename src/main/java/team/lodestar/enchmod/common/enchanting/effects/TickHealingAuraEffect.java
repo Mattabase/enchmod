@@ -33,11 +33,11 @@ public record TickHealingAuraEffect(LevelBasedValue healingAmount, LevelBasedVal
         if (healer == null) {
             return;
         }
-        int interval = Mth.floor(healingInterval.calculate(enchantmentLevel));
+        int interval = Mth.floor(healingInterval.calculate(enchantmentLevel)*20);
         if (level.getGameTime() % interval != 0) {
             return;
         }
-        float healedAmount = healingInterval.calculate(enchantmentLevel);
+        float healedAmount = healingAmount.calculate(enchantmentLevel);
         float horizontalRadius = 6f;
         float verticalRadius = 4f;
         var aabb = entity.getBoundingBox().inflate(horizontalRadius, verticalRadius, horizontalRadius);
