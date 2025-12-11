@@ -17,8 +17,8 @@
 
     { "component": "enchmod:recoil_force" },
     { "component": "enchmod:pull_hop_velocity" },
-
     { "component": "enchmod:wind_up_cooldown" },
+    { "component": "enchmod:twin_catch_chance" },
 
     { "component": "enchmod:bow_inaccuracy", "base_value": 1 }
   ],

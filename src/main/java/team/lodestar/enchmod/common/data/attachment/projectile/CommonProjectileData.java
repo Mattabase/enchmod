@@ -13,10 +13,12 @@ import java.util.List;
 public class CommonProjectileData extends AbstractProjectileData {
     public static final Codec<CommonProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             ProjectileDataType.CODEC.listOf().fieldOf("data").forGetter(c -> c.dataTypes),
-            Codec.INT.fieldOf("ricochetCounter").forGetter(c -> c.ricochetCounter),
             Codec.DOUBLE.fieldOf("growthDistance").forGetter(c -> c.growthDistance),
-            Codec.INT.fieldOf("growthCounter").forGetter(c -> c.growthCounter)
-    ).apply(obj, CommonProjectileData::new));
+            Codec.INT.fieldOf("growthCounter").forGetter(c -> c.growthCounter),
+            Codec.DOUBLE.fieldOf("bubbleTrailDistance").forGetter(c -> c.bubbleTrailDistance),
+            Codec.INT.fieldOf("bubbleTrailCounter").forGetter(c -> c.bubbleTrailCounter),
+            Codec.INT.fieldOf("ricochetCounter").forGetter(c -> c.ricochetCounter)
+            ).apply(obj, CommonProjectileData::new));
 
     public static final StreamCodec<ByteBuf, CommonProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
@@ -26,24 +28,53 @@ public class CommonProjectileData extends AbstractProjectileData {
     public ProjectileDataType growthGainInterval = addDataType("growthGainInterval", 0.0f);
     public ProjectileDataType growthGainLimit = addDataType("growthGainLimit", 0.0f);
 
+    public ProjectileDataType bubbleTrailInterval = addDataType("bubbleTrailInterval", 0.0f);
+    public ProjectileDataType bubbleTrailBubbleDamage = addDataType("bubbleTrailBubbleDamage", 0.0f);
+    public ProjectileDataType bubbleTrailBubbleDuration = addDataType("bubbleTrailBubbleDuration", 0.0f);
+    public ProjectileDataType bubbleTrailBubbleLimit = addDataType("bubbleTrailBubbleLimit", 0.0f);
+
     public ProjectileDataType ricochetDamageGain = addDataType("ricochetDamageGain", 0.0f);
     public ProjectileDataType ricochetLimit = addDataType("ricochetLimit", 0.0f);
 
-    public int ricochetCounter;
-
     public double growthDistance;
     public int growthCounter;
+
+    public double bubbleTrailDistance;
+    public int bubbleTrailCounter;
+
+    public int ricochetCounter;
 
     public CommonProjectileData() {
     }
 
     public CommonProjectileData(List<ProjectileDataType> dataTypes,
-                                int ricochetCounter,
-                                double growthDistance, int growthCounter) {
+                                double growthDistance, int growthCounter,
+                                double bubbleTrailDistance, int bubbleTrailCounter,
+                                int ricochetCounter) {
         super(dataTypes);
-        this.ricochetCounter = ricochetCounter;
         this.growthDistance = growthDistance;
         this.growthCounter = growthCounter;
+        this.bubbleTrailDistance = bubbleTrailDistance;
+        this.bubbleTrailCounter = bubbleTrailCounter;
+        this.ricochetCounter = ricochetCounter;
+    }
+
+    public void setBubbleTrail(float bubbleTrailInterval, float bubbleTrailBubbleDamage, float bubbleTrailBubbleDuration) {
+        this.bubbleTrailInterval.setValue(bubbleTrailInterval);
+        this.bubbleTrailBubbleDamage.setValue(bubbleTrailBubbleDamage);
+        this.bubbleTrailBubbleDuration.setDuration(bubbleTrailBubbleDuration);
+    }
+
+    public void increaseGrowthCounter() {
+        growthCounter++;
+    }
+
+    public void increaseBubbleTrailCounter() {
+        bubbleTrailCounter++;
+    }
+
+    public void incrementRicochetCounter() {
+        ricochetCounter++;
     }
 
     public boolean canRicochet() {
@@ -52,13 +83,5 @@ public class CommonProjectileData extends AbstractProjectileData {
 
     public float getRicochetFactor() {
         return (float) ricochetCounter / ricochetLimit.getValue();
-    }
-
-    public void incrementRicochetCounter() {
-        ricochetCounter++;
-    }
-
-    public void increaseGrowthCounter() {
-        growthCounter++;
     }
 }

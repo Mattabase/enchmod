@@ -150,9 +150,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         //Modded Value Effects
         addModifierKey("enchmod:item_context_mob_experience", "Experience Looting");
+
         addModifierKey("enchmod:recoil_force", "Recoil Force");
         addModifierKey("enchmod:bow_inaccuracy", "Deviation");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
+        addModifierKey("enchmod:twin_catch_chance", "Bonus Chance");
 
         //Compat Value Effects
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");

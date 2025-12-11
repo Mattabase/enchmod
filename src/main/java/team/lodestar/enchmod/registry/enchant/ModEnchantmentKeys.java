@@ -23,6 +23,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 
+    //Fishing Rod
+    public static final ResourceKey<Enchantment> TWIN_CATCH = keyOf("twin_catch");
+
     //Armor
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
 
@@ -47,8 +50,8 @@ public class ModEnchantmentKeys {
     //Shields
     public static final ResourceKey<Enchantment> TAUNT = keyOf("taunt");
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
-    public static final ResourceKey<Enchantment> VECTOR_READING = keyOf("vector_reading");
     public static final ResourceKey<Enchantment> SHIELD_BASH = keyOf("shield_bash");
+    public static final ResourceKey<Enchantment> VECTOR_READING = keyOf("vector_reading");
 
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
@@ -71,6 +74,7 @@ public class ModEnchantmentKeys {
 
     //Tridents
     public static final ResourceKey<Enchantment> POP_POP = keyOf("pop_pop");
+    public static final ResourceKey<Enchantment> BUBBLE_TRAIL = keyOf("bubble_trail");
 
     //Melee Weapons
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");

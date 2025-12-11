@@ -12,6 +12,7 @@
     "EnchantmentMixin",
     "EnchantmentTableBlockEntityMixin",
     "EntityFlagsPredicateMixin",
+    "FishingHookMixin",
     "GrindstoneMenuMixin",
     "GrindstoneMenuMixin$GrindstoneMenuSlotMixin",
     "ItemEnchantmentsMixin",

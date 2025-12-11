@@ -2,6 +2,7 @@ package team.lodestar.enchmod.registry.enchant;
 
 import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
+import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.neoforged.neoforge.registries.*;
@@ -27,9 +28,10 @@ public class ModEnchantmentComponents {
             valueEffect("recoil_force");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> PULL_HOP_VELOCITY =
             valueEffect("pull_hop_velocity");
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> TWIN_CATCH_CHANCE =
+            valueEffect("twin_catch_chance");
 
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> BOW_AUTOFIRE_DELAY =

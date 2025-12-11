@@ -38,6 +38,12 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Keeps your drops safe.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
 
+        // Fishing Rod
+        addEnchantmentKeys(ModEnchantmentKeys.TWIN_CATCH)
+                .description("Sometimes reel in items as if you did so twice.")
+                .subtext("Have another!")
+                .validItems(ItemTags.FISHING_ENCHANTABLE);
+
         // Armor
         addEnchantmentKeys(ModEnchantmentKeys.SHRINK)
                 .description("Shrink in scale.")
@@ -59,6 +65,11 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.REACH)
                 .description("Increases block reach.")
                 .subtext("Your hands reach further.")
+                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.MEDITATION)
+                .description("Remaining still and abstaining from using items rapidly recovers lost health after a brief delay.")
+                .subtext("Meditate to restore lost health.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.IRON_STANCE)
@@ -180,6 +191,11 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.POP_POP)
                 .description("Kills spawn bubbles. Bubbles home in on nearby targets and deal chip damage.")
                 .subtext("Soapy water.")
+                .validItems(ItemTags.TRIDENT_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_TRAIL)
+                .description("Your thrown trident leaves behind a trail of bubbles. Bubbles home in on nearby targets and deal chip damage.")
+                .subtext("Aquatic trail.")
                 .validItems(ItemTags.TRIDENT_ENCHANTABLE);
 
         //Melee Weapons

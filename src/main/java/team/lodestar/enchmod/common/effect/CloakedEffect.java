@@ -36,10 +36,12 @@ public class CloakedEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
-        if (!livingEntity.isCrouching()) {
+        boolean isCrouching = livingEntity.isCrouching();
+        boolean isStationary = livingEntity.getDeltaMovement().length() < 0.1f;
+        if (!isCrouching && !isStationary) {
             var instance = livingEntity.getEffect(ModMobEffectTypes.CLOAKED);
             if (instance != null && instance.duration > 1) {
-                instance.duration = Math.max(instance.duration - 4, 1);
+                instance.duration = Math.max(instance.duration - 2, 1);
             }
         }
         return true;
@@ -52,8 +54,8 @@ public class CloakedEffect extends MobEffect {
     public static void applyCloak(LivingEntity cloaked, float duration) {
         if (!cloaked.hasEffect(ModMobEffectTypes.CLOAKED)) {
             var level = cloaked.level();
-            float horizontalRadius = 16f;
-            float verticalRadius = 8f;
+            float horizontalRadius = 8f;
+            float verticalRadius = 4f;
             var aabb = cloaked.getBoundingBox().inflate(horizontalRadius, verticalRadius, horizontalRadius);
             for (Mob target : level.getEntitiesOfClass(Mob.class, aabb)) {
                 if (cloaked.equals(target.getTarget())) {
@@ -63,8 +65,8 @@ public class CloakedEffect extends MobEffect {
             SoundHelper.playSound(cloaked, ModSoundEvents.STEALTH_CLOAKING.get(), 0.5f, RandomHelper.randomBetween(level.random, 0.9f, 1.1f));
         }
         cloaked.addEffect(new MobEffectInstance(ModMobEffectTypes.CLOAKED, Mth.floor(duration*20), 0));
-
     }
+
     public static void removeCloak(LivingDamageEvent.Post event) {
         var source = event.getSource();
         if (source.getDirectEntity() instanceof LivingEntity entity) {

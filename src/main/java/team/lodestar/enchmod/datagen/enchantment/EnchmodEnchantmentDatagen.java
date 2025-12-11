@@ -30,6 +30,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
 import team.lodestar.enchmod.common.enchanting.effects.cloaked.EnterStealthEffect;
 import team.lodestar.enchmod.common.enchanting.effects.cloaked.TickStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.AddBubbleTrailToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
@@ -131,6 +132,14 @@ public class EnchmodEnchantmentDatagen {
                                 LevelBasedValue.perLevel(20f, 10f),
                                 LevelBasedValue.perLevel(0.05f)
                         )
+                )
+        );
+
+        //Twin Catch
+        register(context, ModEnchantmentKeys.TWIN_CATCH, 3, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(),
+                        new AddValue(LevelBasedValue.perLevel(0.25f))
                 )
         );
 
@@ -481,7 +490,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_KILL.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new EnterStealthEffect(LevelBasedValue.perLevel(8f, 6f))
+                    new EnterStealthEffect(LevelBasedValue.perLevel(6f, 4f))
             );
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
@@ -514,6 +523,15 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.constant(2f),
                             LevelBasedValue.perLevel(4f)
                     )
+            );
+        });
+        //Bubble Trail
+        register(context, ModEnchantmentKeys.BUBBLE_TRAIL, 2, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new AddBubbleTrailToProjectileEffect(LevelBasedValue.constant(1.5f),
+                            LevelBasedValue.constant(4f),
+                            LevelBasedValue.perLevel(6f))
             );
         });
 
@@ -704,11 +722,11 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.BOMB_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateBombArrowEffect(LevelBasedValue.perLevel(3, 2), LevelBasedValue.perLevel(6.0f))
+                    new CreateBombArrowEffect(LevelBasedValue.constant(3), LevelBasedValue.perLevel(6f, 4f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(-4f, -2f)),
+                    new AddValue(LevelBasedValue.perLevel(-1.5f, -1f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )

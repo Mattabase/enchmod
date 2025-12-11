@@ -3,22 +3,31 @@ package team.lodestar.enchmod.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import it.unimi.dsi.fastutil.objects.AbstractObject2BooleanMap;
+import it.unimi.dsi.fastutil.objects.Object2BooleanArrayMap;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.lodestone.helpers.*;
+
+import java.util.ArrayList;
 
 public class CustomArrowRenderer {
 
     public record ArrowType(String name, int length, int width, int fletchingSize) {
 
     }
+
+    public static final AbstractObject2BooleanMap<ResourceLocation> TEXTURE_STATUS = new Object2BooleanArrayMap<>();
 
     public static final ArrowType DEFAULT = new ArrowType("default", 16, 5, 5);
 
@@ -31,7 +40,6 @@ public class CustomArrowRenderer {
     public static final ArrowType SPLINTERING_NAILING = new ArrowType("splintering_nailing", 5, 2, 2);
 
     public static final ArrowType HEAVY_SPLINTERING_NAILING = new ArrowType("heavy_splintering_nailing", 6, 3, 3);
-
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
@@ -51,6 +59,18 @@ public class CustomArrowRenderer {
         texture = texture.withPath(s -> s.replace(arrowName, newName));
         if (texture.getNamespace().equals("minecraft")) {
             texture = ResourceLocation.fromNamespaceAndPath("enchmod", texture.getPath());
+        }
+        if (!TEXTURE_STATUS.containsKey(texture)) {
+            var resourceManager = Minecraft.getInstance().getResourceManager();
+            boolean isReal = resourceManager.getResource(texture).isPresent();
+            TEXTURE_STATUS.put(texture, isReal);
+            if (!isReal) {
+                EnchMod.LOGGER.warn("Arrow Renderer: {} is missing a proper texture for enchantment created arrow variants. If this is your mod, please submit a Pull Request to add in the missing textures. Thank you", original.getClass());
+            }
+        }
+        if (!TEXTURE_STATUS.getBoolean(texture)) {
+            //Use the regular texture as a failsafe
+            texture = original.getTextureLocation(entity);
         }
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
         renderArrow(entity, poseStack, vertexConsumer, packedLight, partialTicks, arrowLength, arrowWidth, fletchingSize);

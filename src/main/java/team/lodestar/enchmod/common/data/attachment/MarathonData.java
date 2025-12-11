@@ -6,9 +6,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -45,7 +43,7 @@ public class MarathonData {
         this.marathonPresence = marathonPresence;
     }
 
-    public static MarathonData tickMarathon(LivingEntity entity, int limit, float speed) {
+    public static void tickMarathon(LivingEntity entity, int limit, float speed) {
         MarathonData data = entity.getData(ModAttachmentTypes.MARATHON_DATA);
         if (data.marathonLimit < limit) {
             data.marathonLimit = limit;
@@ -54,7 +52,6 @@ public class MarathonData {
             data.marathonSpeed = speed;
         }
         data.increment(entity, limit);
-        return data;
     }
 
     public static void decrementMarathon(EntityTickEvent event) {

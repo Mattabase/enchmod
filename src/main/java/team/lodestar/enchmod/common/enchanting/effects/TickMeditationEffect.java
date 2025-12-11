@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -27,7 +28,10 @@ public record TickMeditationEffect(LevelBasedValue healingAmount, LevelBasedValu
             return;
         }
         var data = healer.getData(ModAttachmentTypes.MEDITATION_DATA);
-        if (healer.getDeltaMovement().length() < 0.1f) {
+        boolean isStationary = healer.getDeltaMovement().length() < 0.1f;
+        boolean isNotUsingItem = !healer.isUsingItem();
+        boolean isNotSwingingWeapon = !(healer instanceof Player player) || player.getAttackStrengthScale(0.5f) > 0.8f;
+        if (isStationary && isNotUsingItem && isNotSwingingWeapon) {
             int delay = Mth.floor(healingDelay.calculate(enchantmentLevel) * 20);
             data.increment();
             int stillTime = data.getStillTime();
