@@ -63,28 +63,28 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.HEAD_ARMOR_ENCHANTABLE);
 
         // Chestplate
-        addEnchantmentKeys(ModEnchantmentKeys.REACH, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.REACH, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Increases block reach.")
                 .subtext("Your hands reach further.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.MEDITATION, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.MEDITATION, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Remaining still and abstaining from using items rapidly recovers lost health after a brief delay.")
                 .subtext("Meditate to restore lost health.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.IRON_STANCE, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.IRON_STANCE, EnchantmentBrick.BrickShape.SMALL, 1)
                 .description("Knockback taken is reduced.")
                 .subtext("Stand your ground.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.HEALING_AURA, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.HEALING_AURA, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Recovers health of nearby creatures, and yours if any are healed.")
                 .subtext("Weave miracles into life.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         // Leggings
-        addEnchantmentKeys(ModEnchantmentKeys.STEALTH, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.STEALTH, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Enemy aggression range is hindered. Sneaking for an extended duration cloaks you in shadows.")
                 .subtext("Shadows conceal you.")
                 .validItems(ItemTags.LEG_ARMOR_ENCHANTABLE);
