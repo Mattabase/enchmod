@@ -531,7 +531,8 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new AddBubbleTrailToProjectileEffect(LevelBasedValue.constant(1.5f),
                             LevelBasedValue.constant(4f),
-                            LevelBasedValue.perLevel(6f))
+                            LevelBasedValue.perLevel(6f),
+                            LevelBasedValue.perLevel(30f))
             );
         });
 

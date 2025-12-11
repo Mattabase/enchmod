@@ -175,17 +175,26 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:ignite_duration", "Ignite Duration");
 
 
-        //Mending
+        //Repair Item
         addModifierKey("enchmod:mending_interval", "Mending Interval");
         addModifierKey("enchmod:mending_restoration", "Mended Durability");
-        //Bubble Preservation
-        addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
-        addModifierKey("enchmod:bubble_speed", "Bubble Speed");
         //Stacking Effect & Stacking Effect Damage
         addModifierKey("enchmod:stacking_effect_duration", "Effect Duration");
         addModifierKey("enchmod:stacking_effect_limit", "Effect Stack Limit");
         addModifierKey("enchmod:damage_per_stack", "Damage Per Stack");
+        addModifierKey("enchmod:damage_per_stack_rage", "Rage Damage Bonus");
         addModifierKey("enchmod:damage_per_stack_stylish_executioner", "Cloaked Damage Bonus");
+
+        //Bubble Preservation
+        addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
+        addModifierKey("enchmod:bubble_speed", "Bubble Speed");
+        //Bubbles
+        addModifierKey("enchmod:bubble_count", "Bubbles");
+        addModifierKey("enchmod:bubble_limit", "Bubble Limit");
+        addModifierKey("enchmod:bubble_damage", "Bubble Damage");
+        addModifierKey("enchmod:bubble_lifetime", "Bubble Lifespan");
+        addModifierKey("enchmod:bubble_interval", "Bubble Interval");
+
 
         //Gravity
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
@@ -200,10 +209,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:growth_damage_gain", "Damage Gain");
         addModifierKey("enchmod:growth_limit", "Gain Limit");
         addModifierKey("enchmod:growth_interval", "Gain Interval");
-        //Bubble Arrows
-        addModifierKey("enchmod:bubble_count", "Bubbles");
-        addModifierKey("enchmod:bubble_damage", "Bubble Damage");
-        addModifierKey("enchmod:bubble_lifetime", "Bubble Lifespan");
         //Nailing
         addModifierKey("enchmod:carry_duration", "Carry Duration");
         addModifierKey("enchmod:pin_duration", "Pin Duration");

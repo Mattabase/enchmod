@@ -11,6 +11,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effects.*;
 import team.lodestar.enchmod.common.enchanting.effects.cloaked.EnterStealthEffect;
 import team.lodestar.enchmod.common.enchanting.effects.cloaked.TickStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effects.projectile.AddBubbleTrailToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
 import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
@@ -31,10 +32,14 @@ public class ModEnchantmentEffects {
     //Generic
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DROP_ARROW = registerEntityEffect("drop_arrow", DropArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> REPAIR_ITEM = registerEntityEffect("repair_item", RepairItemEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> LAUNCH_FORWARD = registerEntityEffect("launch_forward", LaunchForwardEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> PUT_ITEM_IN_BUBBLE = registerEntityEffect("put_item_in_bubble", PutItemInBubbleEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STACKING_EFFECT = registerEntityEffect("apply_stacking_effect", ApplyStackingEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DEAL_EFFECT_BASED_DAMAGE = registerEntityEffect("deal_effect_based_damage", DealEffectBasedDamageEffect.CODEC);
+
+    //Bubbles
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SPAWN_BUBBLES = registerEntityEffect("spawn_bubbles", SpawnBubblesEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ADD_BUBBLE_TRAIL = registerEntityEffect("add_bubble_trail", AddBubbleTrailToProjectileEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> PUT_ITEM_IN_BUBBLE = registerEntityEffect("put_item_in_bubble", PutItemInBubbleEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BUBBLE_ARROW = registerEntityEffect("create_bubble_arrow", CreateBubbleArrowEffect.CODEC);
 
     //Ranged
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyProjectileGravityEffect.CODEC);
@@ -44,7 +49,6 @@ public class ModEnchantmentEffects {
     //Arrow Types
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BOMB_ARROW = registerEntityEffect("create_bomb_arrow", CreateBombArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_HEAVY_ARROW = registerEntityEffect("create_heavy_arrow", CreateHeavyArrowEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BUBBLE_ARROW = registerEntityEffect("create_bubble_arrow", CreateBubbleArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_NAILING_ARROW = registerEntityEffect("create_nailing_arrow", CreateNailingArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BURNING_ARROW = registerEntityEffect("create_burning_arrow", CreateBurningArrowEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_ACID_RAIN_ARROW = registerEntityEffect("create_acid_rain_arrow", CreateAcidRainArrowEffect.CODEC);
@@ -63,7 +67,6 @@ public class ModEnchantmentEffects {
 
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> SPAWN_BUBBLES = registerEntityEffect("spawn_bubbles", SpawnBubblesEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MARATHON = registerEntityEffect("tick_marathon", TickMarathonEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MEDITATION = registerEntityEffect("tick_meditation", TickMeditationEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);

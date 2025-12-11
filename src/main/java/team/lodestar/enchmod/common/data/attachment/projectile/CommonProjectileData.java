@@ -59,7 +59,7 @@ public class CommonProjectileData extends AbstractProjectileData {
         this.ricochetCounter = ricochetCounter;
     }
 
-    public void setBubbleTrail(float bubbleTrailInterval, float bubbleTrailBubbleDamage, float bubbleTrailBubbleDuration) {
+    public void setBubbleTrail(float bubbleTrailInterval, float bubbleTrailBubbleDamage, float bubbleTrailBubbleDuration, int bubbleTrailBubbleLimit) {
         this.bubbleTrailInterval.setValue(bubbleTrailInterval);
         this.bubbleTrailBubbleDamage.setValue(bubbleTrailBubbleDamage);
         this.bubbleTrailBubbleDuration.setDuration(bubbleTrailBubbleDuration);

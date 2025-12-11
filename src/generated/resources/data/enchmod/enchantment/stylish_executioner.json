@@ -23,8 +23,8 @@
           "type": "enchmod:enter_stealth",
           "cloakDuration": {
             "type": "minecraft:linear",
-            "base": 8.0,
-            "per_level_above_first": 6.0
+            "base": 6.0,
+            "per_level_above_first": 4.0
           }
         },
         "enchanted": "attacker"

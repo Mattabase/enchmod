@@ -37,13 +37,12 @@ public class BubbleTrailHandler {
             data.bubbleTrailDistance += movedDistance;
             double threshold = (counter + 0.5f) * bubbleInterval;
             if (data.bubbleTrailDistance > threshold) {
-                float pitch = 1 + counter / (float) bubbleDuration;
-                Bubble
-                ModParticleEffectTypes.GROWTH.createEffect(projectile.position())
-                        .customData(new GrowthParticleEffect.GrowthParticleEffectData(projectile.getDeltaMovement().normalize()))
-                        .color(color)
-                        .spawn(level);
-                data.increaseGrowthCounter();
+                Vec3 position = currentPos.add(projectile.getDeltaMovement()).add(0, projectile.getBbHeight()/2f, 0);
+                BubbleArrowsHandler.createBubble()
+                        .setOwner(projectile.getOwner())
+                        .figureOutInfinity(level, projectile.getWeaponItem())
+                        .spawnBubble(level, position, Vec3.ZERO, bubbleDamage, bubbleDuration);
+                data.increaseBubbleTrailCounter();
             }
         }
     }
