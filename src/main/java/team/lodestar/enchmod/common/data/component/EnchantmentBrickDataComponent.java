@@ -133,6 +133,9 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     }
 
     public EnchantmentBrickDataComponent applyBoons(ArrayList<EnchantmentBoon> addedBoons) {
+        if (true) {
+            return this;
+        }
         if (addedBoons.isEmpty()) {
             return this;
         }
