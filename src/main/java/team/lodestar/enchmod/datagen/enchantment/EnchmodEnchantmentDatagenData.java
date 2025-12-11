@@ -90,38 +90,39 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.LEG_ARMOR_ENCHANTABLE);
 
         // Boots
-        addEnchantmentKeys(ModEnchantmentKeys.MARATHON, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.MARATHON, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Sprinting gradually accelerates, jumping or halting undoes the benefit.")
                 .subtext("Accelerate as you sprint.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.HITCHHIKER, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.HITCHHIKER, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Jumping and sprinting drain hunger at a slower pace.")
                 .subtext("Preserve your stamina.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.HEAD_STOMPER, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.HEAD_STOMPER, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Falling on a mob causes you to jump, dealing damage and knockback in the process.")
                 .subtext("Improvised parkour.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
         // Shields
-        addEnchantmentKeys(ModEnchantmentKeys.TAUNT, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.TAUNT, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("After dealing damage to an enemy, guarding with your shield will pull them towards you.")
                 .subtext("Bring them in.")
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.TEMPEST, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.TEMPEST, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("While shielding, being attacked forms a wind blast that knocks away nearby mobs.")
                 .subtext("Retaliate with a powerful wind.")
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.SHIELD_BASH, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.SHIELD_BASH, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Attack while guarding to perform a shield bash, dealing high damage and knockback. Puts the shield on cooldown afterwards.")
                 .subtext("Shed your scales and bash.")
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.VECTOR_READING, EnchantmentBrick.BrickShape.LARGE, 1)
+        //TODO: Probably gonna remove this one
+        addEnchantmentKeys(ModEnchantmentKeys.VECTOR_READING, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Attack while guarding to release a binding pulse. Creatures caught within are assigned an unfavorable direction. Any attack vector that aligns with it enables a damage bonus.")
                 .subtext("Dragon's Dream.")
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
