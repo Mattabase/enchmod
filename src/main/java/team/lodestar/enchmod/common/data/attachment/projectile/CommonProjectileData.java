@@ -63,6 +63,7 @@ public class CommonProjectileData extends AbstractProjectileData {
         this.bubbleTrailInterval.setValue(bubbleTrailInterval);
         this.bubbleTrailBubbleDamage.setValue(bubbleTrailBubbleDamage);
         this.bubbleTrailBubbleDuration.setDuration(bubbleTrailBubbleDuration);
+        this.bubbleTrailBubbleLimit.setValue(bubbleTrailBubbleLimit);
     }
 
     public void increaseGrowthCounter() {

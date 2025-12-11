@@ -485,7 +485,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Stylish Executioner
-        register(context, ModEnchantmentKeys.STYLISH_EXECUTIONER, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.STYLISH_EXECUTIONER, 1, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_KILL.get(),
                     EnchantmentTarget.ATTACKER,
@@ -529,10 +529,10 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.BUBBLE_TRAIL, 2, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new AddBubbleTrailToProjectileEffect(LevelBasedValue.constant(1.5f),
+                    new AddBubbleTrailToProjectileEffect(LevelBasedValue.constant(2.5f),
                             LevelBasedValue.constant(4f),
-                            LevelBasedValue.perLevel(6f),
-                            LevelBasedValue.perLevel(30f))
+                            LevelBasedValue.perLevel(4f),
+                            LevelBasedValue.constant(30f))
             );
         });
 

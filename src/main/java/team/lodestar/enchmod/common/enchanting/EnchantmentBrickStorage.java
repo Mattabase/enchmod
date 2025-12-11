@@ -2,7 +2,11 @@ package team.lodestar.enchmod.common.enchanting;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import team.lodestar.enchmod.common.*;
+import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -21,6 +25,15 @@ public class EnchantmentBrickStorage {
             ).apply(obj, EnchantmentBrickStorage::fromCodec)));
 
     public static final Codec<List<Optional<EnchantmentBrickStorage>>> LIST_CODEC = CODEC.listOf();
+
+    public static final StreamCodec<ByteBuf, Optional<EnchantmentBrickStorage>> STREAM_CODEC =
+            EnchantmentBrick.STREAM_LOOKUP_CODEC
+                    .apply(ByteBufCodecs::optional)
+                    .map(
+                            brick -> brick.map(EnchantmentBrickStorage::fromCodec),
+                            storage -> storage.map(EnchantmentBrickStorage::getEnchantmentBrick)
+                    );
+    public static final StreamCodec<ByteBuf, List<Optional<EnchantmentBrickStorage>>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
 
     public static final EnchantmentBrickStorage EMPTY = new EnchantmentBrickStorage(null);
 

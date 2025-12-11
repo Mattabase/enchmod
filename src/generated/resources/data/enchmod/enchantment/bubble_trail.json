@@ -11,15 +11,11 @@
           "bubbleDamage": 4.0,
           "bubbleDuration": {
             "type": "minecraft:linear",
-            "base": 6.0,
-            "per_level_above_first": 6.0
+            "base": 4.0,
+            "per_level_above_first": 4.0
           },
-          "bubbleInterval": 1.5,
-          "bubbleLimit": {
-            "type": "minecraft:linear",
-            "base": 30.0,
-            "per_level_above_first": 30.0
-          }
+          "bubbleInterval": 2.5,
+          "bubbleLimit": 30.0
         }
       }
     ]

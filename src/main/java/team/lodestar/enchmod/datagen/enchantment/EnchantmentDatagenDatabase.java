@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.datagen.enchantment;
 
+import com.google.gson.JsonObject;
 import com.machinezoo.noexception.optional.OptionalBoolean;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.resources.ResourceKey;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.fml.ModList;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
 import team.lodestar.enchmod.datagen.tag.EnchModItemTagDatagen;
 import team.lodestar.enchmod.datagen.tag.EnchmodEnchantmentTagDatagen;
@@ -28,19 +30,21 @@ public class EnchantmentDatagenDatabase {
         CompatEnchantmentDatagenData.init();
     }
 
-    public static EnchantmentDatagenData addEnchantmentKeys(ResourceLocation key) {
-        EnchantmentDatagenData builder = new EnchantmentDatagenData(key);
+    public static EnchantmentDatagenData addEnchantmentKeys(ResourceLocation key, EnchantmentBrick.BrickShape shape, int maxLevel) {
+        EnchantmentDatagenData builder = new EnchantmentDatagenData(key, shape, maxLevel);
         DATA.add(builder);
         return builder;
     }
-    public static EnchantmentDatagenData addEnchantmentKeys(ResourceKey<Enchantment> key) {
-        EnchantmentDatagenData builder = new EnchantmentDatagenData(key);
+    public static EnchantmentDatagenData addEnchantmentKeys(ResourceKey<Enchantment> key, EnchantmentBrick.BrickShape shape, int maxLevel) {
+        EnchantmentDatagenData builder = new EnchantmentDatagenData(key, shape, maxLevel);
         DATA.add(builder);
         return builder;
     }
 
     public static class EnchantmentDatagenData {
         private final Either<ResourceKey<Enchantment>, ResourceLocation> key;
+        private final EnchantmentBrick.BrickShape shape;
+        private final int maxLevel;
         private String name;
         private String description;
         private String subtext;
@@ -50,12 +54,16 @@ public class EnchantmentDatagenDatabase {
         private final List<TagKey<Item>> validItems = new ArrayList<>();
         private final List<TagKey<Item>> invalidItems = new ArrayList<>();
 
-        public EnchantmentDatagenData(ResourceKey<Enchantment> key) {
+        public EnchantmentDatagenData(ResourceKey<Enchantment> key, EnchantmentBrick.BrickShape shape, int maxLevel) {
             this.key = Either.left(key);
+            this.shape = shape;
+            this.maxLevel = maxLevel;
         }
 
-        public EnchantmentDatagenData(ResourceLocation key) {
+        public EnchantmentDatagenData(ResourceLocation key, EnchantmentBrick.BrickShape shape, int maxLevel) {
             this.key = Either.right(key);
+            this.shape = shape;
+            this.maxLevel = maxLevel;
         }
 
         public EnchantmentDatagenData changedName(String name) {
@@ -108,6 +116,15 @@ public class EnchantmentDatagenDatabase {
             langDatagen.add(langKey, enchantmentName);
             langDatagen.add(langKey + ".desc", description);
             langDatagen.add(langKey + ".subtext", subtext);
+        }
+
+        public JsonObject addBrickData(EnchantmentBrickDatagen datagen) {
+            JsonObject object = new JsonObject();
+            var location = key.map(ResourceKey::location, r -> r);
+            object.addProperty("enchantment", location.toString());
+            object.addProperty("shape", shape.getSerializedName());
+            object.addProperty("texture", datagen.getTextureLocation(location));
+            return object;
         }
 
         public void addItemTags(EnchModItemTagDatagen datagen) {

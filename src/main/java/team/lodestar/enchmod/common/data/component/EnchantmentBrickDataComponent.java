@@ -4,32 +4,47 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.core.*;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.*;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
-import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
 import java.util.function.*;
 
-public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBelt, StoredEnchantmentBelt cursedBelt, List<Holder<Enchantment>> boons) implements TooltipProvider {
+public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBelt, StoredEnchantmentBelt cursedBelt, Object2IntOpenHashMap<Holder<Enchantment>> boons) implements TooltipProvider {
+
+    private static final Codec<Object2IntOpenHashMap<Holder<Enchantment>>> BOON_CODEC = Codec.unboundedMap(Enchantment.CODEC, ItemEnchantments.LEVEL_CODEC)
+            .xmap(Object2IntOpenHashMap::new, Function.identity());
+    public static final StreamCodec<RegistryFriendlyByteBuf, Object2IntOpenHashMap<Holder<Enchantment>>> STREAM_BOON_CODEC =
+            ByteBufCodecs.map(Object2IntOpenHashMap::new, Enchantment.STREAM_CODEC, ByteBufCodecs.VAR_INT);
 
     public static final Codec<EnchantmentBrickDataComponent> CODEC = RecordCodecBuilder.create(obj ->
             obj.group(
-                    StoredEnchantmentBelt.CODEC.fieldOf("enchantmentBelt").forGetter(EnchantmentBrickDataComponent::enchantmentBelt),
-                    StoredEnchantmentBelt.CODEC.fieldOf("cursedBelt").forGetter(EnchantmentBrickDataComponent::cursedBelt),
-                    Enchantment.CODEC.listOf().fieldOf("boons").forGetter(EnchantmentBrickDataComponent::boons)
+                    StoredEnchantmentBelt.CODEC.optionalFieldOf("enchantmentBelt", StoredEnchantmentBelt.EMPTY).forGetter(EnchantmentBrickDataComponent::enchantmentBelt),
+                    StoredEnchantmentBelt.CODEC.optionalFieldOf("cursedBelt", StoredEnchantmentBelt.EMPTY).forGetter(EnchantmentBrickDataComponent::cursedBelt),
+                    BOON_CODEC.optionalFieldOf("boons", new Object2IntOpenHashMap<>()).forGetter(EnchantmentBrickDataComponent::boons)
             ).apply(obj, EnchantmentBrickDataComponent::new));
 
+    public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentBrickDataComponent> STREAM_CODEC =
+            StreamCodec.composite(
+                    StoredEnchantmentBelt.STREAM_CODEC, EnchantmentBrickDataComponent::enchantmentBelt,
+                    StoredEnchantmentBelt.STREAM_CODEC, EnchantmentBrickDataComponent::cursedBelt,
+                    STREAM_BOON_CODEC, EnchantmentBrickDataComponent::boons,
+                    EnchantmentBrickDataComponent::new
+            );
+
     public static final int MAX_SLOTS = 9;
-    public static final EnchantmentBrickDataComponent EMPTY = new EnchantmentBrickDataComponent(StoredEnchantmentBelt.EMPTY, StoredEnchantmentBelt.EMPTY, Collections.emptyList());
+    public static final EnchantmentBrickDataComponent EMPTY = new EnchantmentBrickDataComponent();
 
     public EnchantmentBrickDataComponent() {
-        this(StoredEnchantmentBelt.EMPTY, StoredEnchantmentBelt.EMPTY, Collections.emptyList());
+        this(StoredEnchantmentBelt.EMPTY, StoredEnchantmentBelt.EMPTY, new Object2IntOpenHashMap<>());
     }
 
     public static void redirectEnchanting(ItemStack stack, Holder<Enchantment> enchantment, int enchantmentLevel) {
@@ -115,9 +130,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
             enchantments.addTo(brick.enchantment(), 1);
         }
         if (includeBoons) {
-            for (Holder<Enchantment> boon : boons) {
-                enchantments.addTo(boon, 1);
-            }
+            boons.forEach(enchantments::addTo);
         }
         return enchantments;
     }
@@ -139,11 +152,12 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
         if (addedBoons.isEmpty()) {
             return this;
         }
-        List<Holder<Enchantment>> boons = new ArrayList<>(boons());
+        var boons = boons().clone();
+
         for (EnchantmentBoon addedBoon : addedBoons) {
-            boons.add(addedBoon.enchantment());
+            boons.addTo(addedBoon.enchantment(), 1);
         }
-        return new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt, Collections.unmodifiableList(boons));
+        return new EnchantmentBrickDataComponent(enchantmentBelt, cursedBelt, boons);
     }
 
     public EnchantmentBrickDataComponent increaseCapacity(ItemStack stack, boolean isCurse, int amount) {
@@ -230,13 +244,12 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
     public EnchantmentBrickDataComponent removeEnchantment(Holder<Enchantment> enchantment) {
         var newEnchantmentBelt = enchantmentBelt().removeEnchantment(enchantment);
         var newCursedBelt = cursedBelt();
-        var newBoons = new ArrayList<>(boons());
+        var newBoons = boons().clone();
         if (newEnchantmentBelt.equals(enchantmentBelt())) {
             newCursedBelt = newCursedBelt.removeEnchantment(enchantment);
             if (newCursedBelt.equals(cursedBelt())) {
-                int index = boons().lastIndexOf(enchantment);
-                if (index != -1) {
-                    newBoons.remove(index);
+                if (newBoons.containsKey(enchantment)) {
+                    newBoons.addTo(enchantment, -1);
                 }
             }
         }

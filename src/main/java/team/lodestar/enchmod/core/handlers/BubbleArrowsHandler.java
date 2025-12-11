@@ -61,6 +61,8 @@ public class BubbleArrowsHandler {
         public Entity owner;
         public Entity aspectBearer;
         public boolean isInfinity, isExplosive;
+        public int delay = -1;
+        public boolean addUpwardsVelocity = true;
 
         public BubbleSpawner setOwner(Entity owner) {
             this.owner = owner;
@@ -95,20 +97,32 @@ public class BubbleArrowsHandler {
             return this;
         }
 
+        public BubbleSpawner setDelay(int delay) {
+            this.delay = delay;
+            return this;
+        }
+
+        public BubbleSpawner noUpwardsVelocity() {
+            addUpwardsVelocity = false;
+            return this;
+        }
+
         public void spawnBubble(ServerLevel level, Vec3 bubblePosition, Vec3 bubbleVelocity, float bubbleDamage, float bubbleLifetime) {
             float speed = RandomHelper.randomBetween(level.getRandom(), 1f, 2f);
-            var spawnDelay = RandomHelper.randomBetween(level.getRandom(), 4, 16);
+            var spawnDelay = delay > 0 ? delay : RandomHelper.randomBetween(level.getRandom(), 4, 16);
             int lifetime = Mth.floor(bubbleLifetime * RandomHelper.randomBetween(level.getRandom(), 0.8f, 1.2f));
             var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, owner,
                     speed, bubbleDamage, lifetime, spawnDelay, isInfinity, isExplosive);
             if (aspectBearer != null) {
                 AspectProjectileData.copyOver(aspectBearer, bubble, 0.5f);
             }
-            bubble.setDeltaMovement(
-                    RandomHelper.randomBetween(level.random, -0.1f, 0.1f),
-                    RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
-                    RandomHelper.randomBetween(level.random, -0.1f, 0.1f)
-            );
+            if (addUpwardsVelocity) {
+                bubble.setDeltaMovement(
+                        RandomHelper.randomBetween(level.random, -0.1f, 0.1f),
+                        RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
+                        RandomHelper.randomBetween(level.random, -0.1f, 0.1f)
+                );
+            }
             level.addFreshEntity(bubble);
             bubble.hurtMarked = true;
         }

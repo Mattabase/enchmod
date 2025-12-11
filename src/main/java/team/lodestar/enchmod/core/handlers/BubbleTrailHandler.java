@@ -35,13 +35,16 @@ public class BubbleTrailHandler {
             var currentPos = projectile.position();
             double movedDistance = currentPos.distanceTo(lastPos);
             data.bubbleTrailDistance += movedDistance;
-            double threshold = (counter + 0.5f) * bubbleInterval;
+            double threshold = (counter + 0.25f) * bubbleInterval;
             if (data.bubbleTrailDistance > threshold) {
-                Vec3 position = currentPos.add(projectile.getDeltaMovement()).add(0, projectile.getBbHeight()/2f, 0);
+                var velocity = projectile.getDeltaMovement();
+                var position = currentPos.add(velocity);
                 BubbleArrowsHandler.createBubble()
-                        .setOwner(projectile.getOwner())
                         .figureOutInfinity(level, projectile.getWeaponItem())
-                        .spawnBubble(level, position, Vec3.ZERO, bubbleDamage, bubbleDuration);
+                        .setOwner(projectile.getOwner())
+                        .noUpwardsVelocity()
+                        .setDelay(2)
+                        .spawnBubble(level, position, velocity.scale(-0.1f), bubbleDamage, bubbleDuration);
                 data.increaseBubbleTrailCounter();
             }
         }

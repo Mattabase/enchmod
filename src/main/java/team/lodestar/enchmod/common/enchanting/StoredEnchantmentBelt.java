@@ -2,7 +2,10 @@ package team.lodestar.enchmod.common.enchanting;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 import javax.annotation.Nullable;
@@ -19,6 +22,13 @@ public class StoredEnchantmentBelt {
                     EnchantmentBrickStorage.LIST_CODEC.fieldOf("enchantments").forGetter(StoredEnchantmentBelt::getStoredEnchantments),
                     Codec.INT.fieldOf("capacity").forGetter(StoredEnchantmentBelt::getCapacity)
             ).apply(obj, StoredEnchantmentBelt::new));
+
+    public static final StreamCodec<ByteBuf, StoredEnchantmentBelt> STREAM_CODEC =
+            StreamCodec.composite(
+                    EnchantmentBrickStorage.LIST_STREAM_CODEC, StoredEnchantmentBelt::getStoredEnchantments,
+                    ByteBufCodecs.VAR_INT, StoredEnchantmentBelt::getCapacity,
+                    StoredEnchantmentBelt::new
+            );
 
     public static final StoredEnchantmentBelt EMPTY = new StoredEnchantmentBelt(Collections.emptyList(), 0);
 

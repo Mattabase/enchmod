@@ -21,6 +21,8 @@ public class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<EnchantmentBrickDataComponent>> ENCHANTMENT_BRICKS = DATA_COMPONENTS.registerComponentType(
             "enchantment_bricks",
             builder -> builder.persistent(EnchantmentBrickDataComponent.CODEC)
+                    .networkSynchronized(EnchantmentBrickDataComponent.STREAM_CODEC)
+                    .cacheEncoding()
     );
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<WindUpStatusDataComponent>> WIND_UP_STATUS = DATA_COMPONENTS.registerComponentType(
