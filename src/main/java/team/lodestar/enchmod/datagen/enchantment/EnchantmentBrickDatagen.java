@@ -23,7 +23,7 @@ public record EnchantmentBrickDatagen(PackOutput packOutput, String modId) imple
     public CompletableFuture<?> run(CachedOutput cache) {
         PackOutput.PathProvider pathProvider = packOutput.createPathProvider(DATA_PACK, "enchmod_data/enchant");
         List<CompletableFuture<?>> results = new ArrayList<>();
-        for (EnchantmentDatagenDatabase.EnchantmentDatagenData datum : EnchantmentDatagenDatabase.DATA) {
+        for (EnchantmentDatagenDatabase.EnchantmentDatagenData datum : EnchantmentDatagenDatabase.DATA.values()) {
             JsonObject json = datum.addBrickData(this);
             results.add(DataProvider.saveStable(cache, json, pathProvider.json(datum.getKey())));
         }

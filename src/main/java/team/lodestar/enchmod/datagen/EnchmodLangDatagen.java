@@ -46,7 +46,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
             add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
-        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
+        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addLang(this);
         }
 

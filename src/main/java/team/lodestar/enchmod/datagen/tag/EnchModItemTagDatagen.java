@@ -27,7 +27,7 @@ public class EnchModItemTagDatagen extends ItemTagsProvider {
 
     @Override
     protected void addTags(Provider pProvider) {
-        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
+        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addItemTags(this);
         }
     }

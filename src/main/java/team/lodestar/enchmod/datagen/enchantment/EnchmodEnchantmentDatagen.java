@@ -76,16 +76,16 @@ public class EnchmodEnchantmentDatagen {
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
         //Frost Aspect
-        register(context, ModEnchantmentKeys.FROST_ASPECT, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.FROST_ASPECT, EquipmentSlotGroup.MAINHAND, b -> {
 
         });
         //Flux Aspect
-        register(context, ModEnchantmentKeys.FLUX_ASPECT, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.FLUX_ASPECT, EquipmentSlotGroup.MAINHAND, b -> {
 
         });
 
         //Insight
-        register(context, ModEnchantmentKeys.INSIGHT, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.INSIGHT, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.BLOCK_EXPERIENCE,
                     new MultiplyValue(LevelBasedValue.perLevel(1.2f, 0.2f)),
@@ -98,7 +98,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Wind Up
-        register(context, ModEnchantmentKeys.WIND_UP, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.WIND_UP, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
                     new AddValue(LevelBasedValue.perLevel(10.0f, -0.5f))
@@ -125,7 +125,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Bubble Preservation
-        register(context, ModEnchantmentKeys.BUBBLE_PRESERVATION, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.BUBBLE_PRESERVATION, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.ON_DROP_SPAWNED.get(),
                         new PutItemInBubbleEffect(
@@ -136,7 +136,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Twin Catch
-        register(context, ModEnchantmentKeys.TWIN_CATCH, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.TWIN_CATCH, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(),
                         new AddValue(LevelBasedValue.perLevel(0.25f))
@@ -144,7 +144,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Shrink
-        register(context, ModEnchantmentKeys.SHRINK, 2, EquipmentSlotGroup.ARMOR, b ->
+        register(context, ModEnchantmentKeys.SHRINK, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.shrink.scale"),
@@ -155,7 +155,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Stealth
-        register(context, ModEnchantmentKeys.STEALTH, 2, EquipmentSlotGroup.ARMOR, b -> {
+        register(context, ModEnchantmentKeys.STEALTH, EquipmentSlotGroup.ARMOR, b -> {
             addSlotBoundAttributes(b,
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.stealth"),
@@ -173,7 +173,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Quick Eater
-        register(context, ModEnchantmentKeys.QUICK_EATER, 2, EquipmentSlotGroup.ARMOR, b ->
+        register(context, ModEnchantmentKeys.QUICK_EATER, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.quick_eater"),
@@ -184,7 +184,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Petrifying Gaze
-        register(context, ModEnchantmentKeys.PETRIFYING_GAZE, 2, EquipmentSlotGroup.ARMOR, b ->
+        register(context, ModEnchantmentKeys.PETRIFYING_GAZE, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.petrifying_gaze"),
@@ -196,7 +196,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Reach
-        register(context, ModEnchantmentKeys.REACH, 3, EquipmentSlotGroup.ARMOR, b ->
+        register(context, ModEnchantmentKeys.REACH, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.reach"),
@@ -207,7 +207,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Meditation
-        register(context, ModEnchantmentKeys.MEDITATION, 2, EquipmentSlotGroup.ARMOR, b ->
+        register(context, ModEnchantmentKeys.MEDITATION, EquipmentSlotGroup.ARMOR, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.TICK,
                         new TickMeditationEffect(
@@ -218,7 +218,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Iron Stance
-        register(context, ModEnchantmentKeys.IRON_STANCE, 1, EquipmentSlotGroup.ARMOR, b ->
+        register(context, ModEnchantmentKeys.IRON_STANCE, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.iron_stance"),
@@ -229,7 +229,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Healing Aura
-        register(context, ModEnchantmentKeys.HEALING_AURA, 2, EquipmentSlotGroup.ARMOR, b ->
+        register(context, ModEnchantmentKeys.HEALING_AURA, EquipmentSlotGroup.ARMOR, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.TICK,
                         new TickHealingAuraEffect(
@@ -239,7 +239,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Marathon
-        register(context, ModEnchantmentKeys.MARATHON, 3, EquipmentSlotGroup.FEET, b -> b.withEffect(
+        register(context, ModEnchantmentKeys.MARATHON, EquipmentSlotGroup.FEET, b -> b.withEffect(
                 EnchantmentEffectComponents.TICK,
                 new TickMarathonEffect(
                         LevelBasedValue.perLevel(8, 4),
@@ -249,7 +249,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         ));
         //Hitchhiker
-        register(context, ModEnchantmentKeys.HITCHHIKER, 5, EquipmentSlotGroup.FEET, b -> {
+        register(context, ModEnchantmentKeys.HITCHHIKER, EquipmentSlotGroup.FEET, b -> {
             addSlotBoundAttributes(b,
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.hitchhiker"),
@@ -268,7 +268,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Head Stomper
-        register(context, ModEnchantmentKeys.HEAD_STOMPER, 3, EquipmentSlotGroup.FEET, b -> {
+        register(context, ModEnchantmentKeys.HEAD_STOMPER, EquipmentSlotGroup.FEET, b -> {
             b.withEffect(
                 EnchantmentEffectComponents.TICK,
                 new TickHeadStomperEffect(
@@ -280,11 +280,11 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Taunt
-        register(context, ModEnchantmentKeys.TAUNT, 3, EquipmentSlotGroup.OFFHAND, b -> {
+        register(context, ModEnchantmentKeys.TAUNT, EquipmentSlotGroup.OFFHAND, b -> {
 
         });
         //Tempest
-        register(context, ModEnchantmentKeys.TEMPEST, 3, EquipmentSlotGroup.OFFHAND, b -> {
+        register(context, ModEnchantmentKeys.TEMPEST, EquipmentSlotGroup.OFFHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHIELD_BLOCK.get(),
                     EnchantmentTarget.VICTIM,
@@ -304,7 +304,7 @@ public class EnchmodEnchantmentDatagen {
                     ));
         });
         //Shield Bash
-        register(context, ModEnchantmentKeys.SHIELD_BASH, 3, EquipmentSlotGroup.OFFHAND, b -> {
+        register(context, ModEnchantmentKeys.SHIELD_BASH, EquipmentSlotGroup.OFFHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
                     new TriggerShieldBashEffect(LevelBasedValue.perLevel(6f, 4f),
@@ -314,7 +314,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Vector Reading
-        register(context, ModEnchantmentKeys.VECTOR_READING, 2, EquipmentSlotGroup.OFFHAND, b -> {
+        register(context, ModEnchantmentKeys.VECTOR_READING, EquipmentSlotGroup.OFFHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
                     new TriggerVectorReadingEffect(LevelBasedValue.perLevel(4f, 2f),
@@ -326,7 +326,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Suplex
-        register(context, ModEnchantmentKeys.SUPLEX, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.SUPLEX, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
@@ -335,7 +335,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Shockwave
-        register(context, ModEnchantmentKeys.SHOCKWAVE, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.SHOCKWAVE, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
@@ -344,7 +344,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Skull Breaker
-        register(context, ModEnchantmentKeys.SKULL_BREAKER, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.SKULL_BREAKER, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
@@ -354,7 +354,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Light Alloy
-        register(context, ModEnchantmentKeys.LIGHT_ALLOY, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.LIGHT_ALLOY, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
@@ -376,7 +376,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Cutthroat
-        register(context, ModEnchantmentKeys.CUTTHROAT, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.CUTTHROAT, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
@@ -407,7 +407,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Long Sword
-        register(context, ModEnchantmentKeys.LONGSWORD, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.LONGSWORD, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
@@ -438,7 +438,7 @@ public class EnchmodEnchantmentDatagen {
 
         });
         //Whirlwind
-        register(context, ModEnchantmentKeys.WHIRLWIND, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.WHIRLWIND, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
@@ -461,7 +461,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Somersault
-        register(context, ModEnchantmentKeys.SOMERSAULT, 2, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.SOMERSAULT, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                         EnchantmentTarget.ATTACKER,
@@ -470,7 +470,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Counter Attack
-        register(context, ModEnchantmentKeys.COUNTER_ATTACK, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.COUNTER_ATTACK, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
@@ -485,12 +485,12 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Stylish Executioner
-        register(context, ModEnchantmentKeys.STYLISH_EXECUTIONER, 1, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.STYLISH_EXECUTIONER, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_KILL.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new EnterStealthEffect(LevelBasedValue.perLevel(6f, 4f))
+                    new EnterStealthEffect(LevelBasedValue.perLevel(8f, 4f))
             );
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
@@ -501,7 +501,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Forward Strike
-        register(context, ModEnchantmentKeys.FORWARD_STRIKE, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.FORWARD_STRIKE, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
@@ -514,7 +514,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Pop Pop
-        register(context, ModEnchantmentKeys.POP_POP, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.POP_POP, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_KILL.get(),
                     EnchantmentTarget.ATTACKER,
@@ -526,7 +526,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Bubble Trail
-        register(context, ModEnchantmentKeys.BUBBLE_TRAIL, 2, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.BUBBLE_TRAIL, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new AddBubbleTrailToProjectileEffect(LevelBasedValue.constant(2.5f),
@@ -537,7 +537,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Rage
-        register(context, ModEnchantmentKeys.RAGE, 3, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.RAGE, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
                     EnchantmentTarget.ATTACKER,
@@ -555,7 +555,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Growth
-        register(context, ModEnchantmentKeys.GROWTH, 2, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.GROWTH, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new AddGrowthToProjectileEffect(
@@ -565,7 +565,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Ricochet
-        register(context, ModEnchantmentKeys.RICOCHET, 3, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.RICOCHET, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(),
                     new AddRicochetToProjectileEffect(LevelBasedValue.perLevel(1f, 2f), LevelBasedValue.perLevel(2f, 0.5f)),
@@ -587,7 +587,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Bullseye
-        register(context, ModEnchantmentKeys.HIPSTER, 3, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.HIPSTER, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
@@ -616,7 +616,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Bullseye
-        register(context, ModEnchantmentKeys.BULLSEYE, 3, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.BULLSEYE, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_RANGED_HIT.get(),
                     EnchantmentTarget.ATTACKER,
@@ -632,7 +632,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Pull-Hop
-        register(context, ModEnchantmentKeys.PULL_HOP, 3, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.PULL_HOP, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_SHOOT.get(),
                     new RechargePullHopEffect(LevelBasedValue.perLevel(1f))
@@ -644,7 +644,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Nailing
-        register(context, ModEnchantmentKeys.NAILING, 2, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.NAILING, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateNailingArrowEffect(LevelBasedValue.perLevel(0.8f, 0.4f), LevelBasedValue.perLevel(0.4f, 0.2f))
@@ -656,14 +656,14 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Recoil
-        register(context, ModEnchantmentKeys.RECOIL, 5, EquipmentSlotGroup.HAND, b ->
+        register(context, ModEnchantmentKeys.RECOIL, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.RECOIL_FORCE.get(),
                         new AddValue(LevelBasedValue.perLevel(1f))
                 )
         );
         //Heavy Shot
-        register(context, ModEnchantmentKeys.HEAVY_SHOT, 3, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.HEAVY_SHOT, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateHeavyArrowEffect()
@@ -697,14 +697,14 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Eagle’s Eye
-        register(context, ModEnchantmentKeys.EAGLES_EYE, 5, EquipmentSlotGroup.HAND, b ->
+        register(context, ModEnchantmentKeys.EAGLES_EYE, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                         new ModifyProjectileGravityEffect(new ExponentialValue(LevelBasedValue.constant(0.86f), LevelBasedValue.perLevel(1.0f)))
                 )
         );
         //Bubble Arrows
-        register(context, ModEnchantmentKeys.BUBBLE_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.BUBBLE_ARROWS, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2f),
@@ -720,7 +720,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Bomb Arrows
-        register(context, ModEnchantmentKeys.BOMB_ARROWS, 2, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.BOMB_ARROWS, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateBombArrowEffect(LevelBasedValue.constant(3), LevelBasedValue.perLevel(6f, 4f))
@@ -734,7 +734,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Arrow Preservation
-        register(context, ModEnchantmentKeys.ARROW_PRESERVATION, 1, EquipmentSlotGroup.HAND, b ->
+        register(context, ModEnchantmentKeys.ARROW_PRESERVATION, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.ATTACKER,
@@ -743,7 +743,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Acid Rain
-        register(context, ModEnchantmentKeys.ACID_RAIN, 3, EquipmentSlotGroup.HAND, b -> {
+        register(context, ModEnchantmentKeys.ACID_RAIN, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateAcidRainArrowEffect(
@@ -754,7 +754,7 @@ public class EnchmodEnchantmentDatagen {
 
 
         //Frenzy
-        register(context, ModEnchantmentKeys.FRENZY, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.FRENZY, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
@@ -783,7 +783,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Soul Eater
-        register(context, ModEnchantmentKeys.SOUL_EATER, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, ModEnchantmentKeys.SOUL_EATER, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.ON_KILL.get(),
                         EnchantmentTarget.ATTACKER,
@@ -814,13 +814,13 @@ public class EnchmodEnchantmentDatagen {
 
 
         //Can now go on tridents, axes and maces, 25% more effective
-        register(context, KNOCKBACK, 2, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, KNOCKBACK, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.KNOCKBACK,
                         new AddValue(LevelBasedValue.perLevel(1.25f))
                 )
         );
-        register(context, PUNCH, 2, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, PUNCH, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.KNOCKBACK,
                         new AddValue(LevelBasedValue.perLevel(1.25f))
@@ -828,7 +828,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Can now go on tridents and axes
-        register(context, FIRE_ASPECT, 2, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, FIRE_ASPECT, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.ATTACKER,
@@ -837,7 +837,7 @@ public class EnchmodEnchantmentDatagen {
                         DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_FIRE_ASPECT)))
                 )
         );
-        register(context, FLAME, 2, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, FLAME, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                         new CreateBurningArrowEffect(
@@ -846,7 +846,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level halved, Effectiveness doubled, added Contact Damage Requirement
-        register(context, PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> b
+        register(context, PROTECTION, EquipmentSlotGroup.ARMOR, b -> b
                 .withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
                         new AddValue(LevelBasedValue.perLevel(2.0f)),
@@ -856,7 +856,7 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Max level halved, Effectiveness doubled, Ignites Direct Attackers
-        register(context, FIRE_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> b
+        register(context, FIRE_PROTECTION, EquipmentSlotGroup.ARMOR, b -> b
                 .withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
                         new AddValue(LevelBasedValue.perLevel(4.0f)),
@@ -890,7 +890,7 @@ public class EnchmodEnchantmentDatagen {
                         )
                 ));
         //Max level halved, Effectiveness doubled
-        register(context, BLAST_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b -> {
+        register(context, BLAST_PROTECTION, EquipmentSlotGroup.ARMOR, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
                     new AddValue(LevelBasedValue.perLevel(4.0f)),
@@ -912,7 +912,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
         //Max level halved, Effectiveness doubled
-        register(context, PROJECTILE_PROTECTION, 2, EquipmentSlotGroup.ARMOR, b ->
+        register(context, PROJECTILE_PROTECTION, EquipmentSlotGroup.ARMOR, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
                         new AddValue(LevelBasedValue.perLevel(4.0f)),
@@ -926,7 +926,7 @@ public class EnchmodEnchantmentDatagen {
         );
         //Max level increased by one, Chance changed from 15% per level to a flat 40%, with an added 10% per level
         //Damage originally 1-5, now 1-2 per level
-        register(context, THORNS, 3, EquipmentSlotGroup.CHEST, b ->
+        register(context, THORNS, EquipmentSlotGroup.CHEST, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.VICTIM,
@@ -943,7 +943,7 @@ public class EnchmodEnchantmentDatagen {
 
         //Scaling adjusted from 0.33 per level to 0.4 for the first level and 0.3 for the two after
         //Now also grants a reduction to swimming hunger drain
-        register(context, DEPTH_STRIDER, 3, EquipmentSlotGroup.FEET, b -> {
+        register(context, DEPTH_STRIDER, EquipmentSlotGroup.FEET, b -> {
             addSlotBoundAttributes(b,
                     new LodestoneSlotBasedEnchantmentAttributeEffect(
                             EnchMod.path("enchantment.depth_strider"),
@@ -963,7 +963,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Max level set to 3, Stat bonus unchanged
-        register(context, SHARPNESS, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, SHARPNESS, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(1.0f, 0.5f))
@@ -971,7 +971,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 2, has an entirely new effect
-        register(context, SMITE, 2, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, SMITE, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.ON_KILL.get(),
                         EnchantmentTarget.ATTACKER,
@@ -987,7 +987,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level is now 5, effect scaling adjusted accordingly
-        register(context, SWEEPING_EDGE, 5, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, SWEEPING_EDGE, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
@@ -1008,7 +1008,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
-        register(context, EFFICIENCY, 5, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, EFFICIENCY, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
@@ -1021,7 +1021,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 3, can also go on crossbows
-        register(context, POWER, 5, EquipmentSlotGroup.HAND, b ->
+        register(context, POWER, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE,
                         new AddValue(LevelBasedValue.perLevel(0.1f)),
@@ -1032,16 +1032,16 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Can also go to crossbows, no longer exclusive with mending
-        register(context, INFINITY, 1, EquipmentSlotGroup.HAND, b -> {
+        register(context, INFINITY, EquipmentSlotGroup.HAND, b -> {
         });
 
         //Max level increased, effect adjusted to compensate
-        register(context, LURE, 5, EquipmentSlotGroup.HAND, b ->
+        register(context, LURE, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0f)))
         );
 
         //Max level set to 5, spread modifier reduced, now reduces draw speed slightly
-        register(context, MULTISHOT, 5, EquipmentSlotGroup.HAND, b -> {
+        register(context, MULTISHOT, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0f)));
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0f)));
 
@@ -1057,7 +1057,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Charge Time component replaced for attribute
-        register(context, QUICK_CHARGE, 5, EquipmentSlotGroup.HAND, b -> {
+        register(context, QUICK_CHARGE, EquipmentSlotGroup.HAND, b -> {
             b.withSpecialEffect(
                     EnchantmentEffectComponents.CROSSBOW_CHARGING_SOUNDS,
                     List.of(
@@ -1084,7 +1084,7 @@ public class EnchmodEnchantmentDatagen {
         });
 
         //Max level set to 5, up from 4, can also go on bows.
-        register(context, PIERCING, 5, EquipmentSlotGroup.HAND, b ->
+        register(context, PIERCING, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.PROJECTILE_PIERCING,
                         new AddValue(LevelBasedValue.perLevel(1.0f))
@@ -1092,7 +1092,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 3 down from 5, originally each level gave 50% extra duration per block, not the first gives 100% while the latter two grant 75%
-        register(context, DENSITY, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, DENSITY, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK,
                         new AddValue(LevelBasedValue.perLevel(1.0f, 0.75f))
@@ -1100,7 +1100,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 3 down from 4, 20% Armor Piercing per level instead of 15%
-        register(context, BREACH, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, BREACH, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.ARMOR_EFFECTIVENESS,
                         new AddValue(LevelBasedValue.perLevel(-0.2f))
@@ -1108,7 +1108,7 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Effectiveness slightly lowered, similar to how it was before mojang buffed the hell out of it.
-        register(context, WIND_BURST, 3, EquipmentSlotGroup.MAINHAND, b ->
+        register(context, WIND_BURST, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.ATTACKER,
@@ -1136,15 +1136,16 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Durability gain is now a passive overtime effect
-        register(context, MENDING, 2, EquipmentSlotGroup.ANY, b ->
+        register(context, MENDING, EquipmentSlotGroup.ANY, b ->
                 b.withEffect(EnchantmentEffectComponents.TICK,
                         new RepairItemEffect(LevelBasedValue.perLevel(10f, -2f), LevelBasedValue.constant(2f)))
         );
     }
 
-    public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, int maxLevel, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {
+    public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {
         TagKey<Item> enchantable = ModTags.ItemTags.ENCHANTABLE_TAGS.get(enchantment);
-        register(context, enchantment, enchantable, maxLevel, group, effect);
+        var data = EnchantmentDatagenDatabase.DATA.get(enchantment.location());
+        register(context, enchantment, enchantable, data.getMaxLevel(), group, effect);
     }
 
     public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, TagKey<Item> enchantable, int maxLevel, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {
@@ -1169,10 +1170,6 @@ public class EnchmodEnchantmentDatagen {
 
     private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder, Consumer<Enchantment.Builder> builderConsumer) {
         builderConsumer.accept(builder);
-        context.register(key, builder.build(key.location()));
-    }
-
-    private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder) {
         context.register(key, builder.build(key.location()));
     }
 

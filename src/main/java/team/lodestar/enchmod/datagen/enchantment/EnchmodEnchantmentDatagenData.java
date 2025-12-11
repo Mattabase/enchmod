@@ -13,12 +13,12 @@ public class EnchmodEnchantmentDatagenData {
     public static void init() {
 
         //Aspect
-        addEnchantmentKeys(ModEnchantmentKeys.FROST_ASPECT, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.FROST_ASPECT, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Hits chill enemies. Killed mobs are turned into ice cubes that, if hit, will be flung forwards. Ice cubes shatter on impact")
                 .subtext("Freeze your enemies.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.FLUX_ASPECT, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.FLUX_ASPECT, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Hits charge enemies. Charged enemies chain damage taken to other charged enemies.")
                 .subtext("Weave lightning between your foes.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE);
@@ -63,7 +63,7 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.HEAD_ARMOR_ENCHANTABLE);
 
         // Chestplate
-        addEnchantmentKeys(ModEnchantmentKeys.REACH, EnchantmentBrick.BrickShape.MEDIUM, 2)
+        addEnchantmentKeys(ModEnchantmentKeys.REACH, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Increases block reach.")
                 .subtext("Your hands reach further.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
@@ -128,143 +128,143 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
 
         // Axes & Maces
-        addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")
                 .subtext("Controlled knockback")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.SHOCKWAVE, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.SHOCKWAVE, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Critical hits create a powerful wave that launches enemies up and away.")
                 .subtext("Shatter the earth.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.SKULL_BREAKER, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.SKULL_BREAKER, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Critical strikes stun the struck target.")
                 .subtext("Cripple them.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
 
         // Maces
-        addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Increases attack speed at the cost of damage.")
                 .subtext("Fudging the numbers.")
                 .validItems(ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
 
         // Swords
-        addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Increases attack speed at the cost of attack reach and sweep radius.")
                 .subtext("Stab, Shank, Skewer.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.LONGSWORD, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.LONGSWORD, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Increases attack reach and sweep radius at the cost of attack speed.")
                 .subtext("A blade most trusted.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE)
                 .invalidItems(LodestoneItemTags.KNIFE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.WHIRLWIND, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.WHIRLWIND, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Every third consecutive attack becomes a radial spin attack, attacking all nearby enemies with increased damage")
                 .subtext("Consecutive strikes are followed by a spin attack.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.SOMERSAULT, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.SOMERSAULT, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Critical hits throw you upwards")
                 .subtext("Ale-hop!")
                 .validItems(ItemTags.SWORD_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.COUNTER_ATTACK, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.COUNTER_ATTACK, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Blocking any attack with a shield empowers your held sword. An empowered blade deals extra damage")
                 .subtext("A successful block empowers your next strike.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE)
                 .invalidItems(LodestoneItemTags.KNIFE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.STYLISH_EXECUTIONER, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.STYLISH_EXECUTIONER, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Kills cloak you in shadow for a brief duration.")
                 .subtext("The boast which sucks the air from the room.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
 
         //Swords & Tridents
-        addEnchantmentKeys(ModEnchantmentKeys.FORWARD_STRIKE, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.FORWARD_STRIKE, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.")
                 .subtext("Jab, not sweep.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE)
                 .invalidItems(LodestoneItemTags.KNIFE_ENCHANTABLE);
 
         //Tridents
-        addEnchantmentKeys(ModEnchantmentKeys.POP_POP, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.POP_POP, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Kills spawn bubbles. Bubbles home in on nearby targets and deal chip damage.")
                 .subtext("Soapy water.")
                 .validItems(ItemTags.TRIDENT_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_TRAIL, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_TRAIL, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Your thrown trident leaves behind a trail of bubbles. Bubbles home in on nearby targets and deal chip damage.")
                 .subtext("Aquatic trail.")
                 .validItems(ItemTags.TRIDENT_ENCHANTABLE);
 
         //Melee Weapons
-        addEnchantmentKeys(ModEnchantmentKeys.RAGE, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.RAGE, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Kills increase damage dealt.")
                 .subtext("Berserk.")
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
 
 
         //Tridents & Bows & Crossbows
-        addEnchantmentKeys(ModEnchantmentKeys.GROWTH, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.GROWTH, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Projectile damage scales with distance.")
                 .subtext("Strike like a meteorite.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.RICOCHET, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.RICOCHET, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Fired projectiles bounce.")
                 .subtext("Empowering bounces!")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
         //Bows
-        addEnchantmentKeys(ModEnchantmentKeys.HIPSTER, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.HIPSTER, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Increases draw speed at the cost of accuracy and damage. Bows fire automatically.")
                 .subtext("Hip-Fire!")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
-        addEnchantmentKeys(ModEnchantmentKeys.BULLSEYE, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.BULLSEYE, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Fired arrows grant a stacking increase to arrow damage upon successful impact. Missing undoes the effect.")
                 .subtext("Continuing Shot.")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
-        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOP, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOP, EnchantmentBrick.BrickShape.SMALL, 3)
                 .description("Jumping while holding a fully drawn bow enables a directional hop. Fire to recharge.")
                 .subtext("Hop while charging a bow!")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
 
         //Crossbows
-        addEnchantmentKeys(ModEnchantmentKeys.NAILING, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.NAILING, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Fired Arrows are longer and bulkier, dealing more damage and carrying hit target with them. Pin enemies to walls for a brief stun.")
                 .subtext("Arrows pin mobs.")
                 .validItems(ItemTags.CROSSBOW_ENCHANTABLE);
 
         //Bows & Crossbows
-        addEnchantmentKeys(ModEnchantmentKeys.RECOIL, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.RECOIL, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Flings the holder in the opposite direction of the shot.")
                 .subtext("Throw your weight around.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.ACID_RAIN, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.ACID_RAIN, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Fired arrows leave behind a trailing puddle of short-lived acid puddles.")
                 .subtext("Snail trail.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.HEAVY_SHOT, EnchantmentBrick.BrickShape.MEDIUM, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.HEAVY_SHOT, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Fired arrows are significantly heavier and deal more damage. Reduces bow draw speed")
                 .subtext("Greater Weight, Greater Damage")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.EAGLES_EYE, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.EAGLES_EYE, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Fired arrows have less gravity.")
                 .subtext("Your arrows feel lighter.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.BOMB_ARROWS, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.BOMB_ARROWS, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Fired arrows carry an explosive charge.")
                 .subtext("Tick Tock.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_ARROWS, EnchantmentBrick.BrickShape.LARGE, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.BUBBLE_ARROWS, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Fired arrows create bubbles when embedded into ground. Bubbles home in on nearby targets and deal chip damage.")
                 .subtext("Soft and Wet.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
@@ -275,12 +275,12 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
         //All Weapons
-        addEnchantmentKeys(ModEnchantmentKeys.FRENZY, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.FRENZY, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting")
                 .subtext("Feel the flow of combat.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.SOUL_EATER, EnchantmentBrick.BrickShape.SMALL, 1)
+        addEnchantmentKeys(ModEnchantmentKeys.SOUL_EATER, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Slaying undead enemies recovers health and hunger.")
                 .subtext("Consume and incorporate.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE);

@@ -18,11 +18,13 @@ import team.lodestar.enchmod.datagen.tag.EnchmodEnchantmentTagDatagen;
 import team.lodestar.lodestone.helpers.DataHelper;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 public class EnchantmentDatagenDatabase {
 
-    public static final ArrayList<EnchantmentDatagenData> DATA = new ArrayList<>();
+    public static final HashMap<ResourceLocation, EnchantmentDatagenData> DATA = new LinkedHashMap<>();
 
     static {
         VanillaEnchantmentDatagenData.init();
@@ -32,12 +34,12 @@ public class EnchantmentDatagenDatabase {
 
     public static EnchantmentDatagenData addEnchantmentKeys(ResourceLocation key, EnchantmentBrick.BrickShape shape, int maxLevel) {
         EnchantmentDatagenData builder = new EnchantmentDatagenData(key, shape, maxLevel);
-        DATA.add(builder);
+        DATA.put(key, builder);
         return builder;
     }
     public static EnchantmentDatagenData addEnchantmentKeys(ResourceKey<Enchantment> key, EnchantmentBrick.BrickShape shape, int maxLevel) {
         EnchantmentDatagenData builder = new EnchantmentDatagenData(key, shape, maxLevel);
-        DATA.add(builder);
+        DATA.put(key.location(), builder);
         return builder;
     }
 
@@ -64,6 +66,10 @@ public class EnchantmentDatagenDatabase {
             this.key = Either.right(key);
             this.shape = shape;
             this.maxLevel = maxLevel;
+        }
+
+        public int getMaxLevel() {
+            return maxLevel;
         }
 
         public EnchantmentDatagenData changedName(String name) {

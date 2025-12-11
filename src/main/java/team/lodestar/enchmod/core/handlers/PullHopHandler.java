@@ -39,19 +39,26 @@ public class PullHopHandler {
 
     public static void triggerPullHop(LivingEvent.LivingJumpEvent event) {
         LivingEntity entity = event.getEntity();
-        if (entity.isUsingItem()) {
-            var level = entity.level();
+        boolean hasPullHopData = entity.hasData(ModAttachmentTypes.PULL_HOP_DATA);
+        boolean canHop = entity.isUsingItem();
+        var level = entity.level();
+        long gameTime = level.getGameTime();
+        if (!canHop && hasPullHopData) {
+            var data = entity.getData(ModAttachmentTypes.PULL_HOP_DATA);
+            canHop = data.canHopViaGracePeriod(level);
+        }
+        if (canHop) {
             var usedItem = entity.getUseItem();
             if (ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, usedItem) > 0) {
                 //Hardcoded to the Pull Hop enchantment, rather than the enchantment component value to avoid unnecessary overhead
-                if (!entity.hasData(ModAttachmentTypes.PULL_HOP_DATA)) {
+                if (!hasPullHopData) {
                     var effect = findEnchantmentEffect(usedItem, byType(RechargePullHopEffect.class));
                     float activations = effect.getValue(RechargePullHopEffect::activations, 0f);
-                    entity.setData(ModAttachmentTypes.PULL_HOP_DATA, new PullHopData(Mth.floor(activations)));
+                    entity.setData(ModAttachmentTypes.PULL_HOP_DATA, new PullHopData(Mth.floor(activations), gameTime));
                     entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
                 }
                 var data = entity.getData(ModAttachmentTypes.PULL_HOP_DATA);
-                if (data.tryHop()) {
+                if (data.tryHop(level)) {
                     var velocity = LodestoneEnchantmentValueEffectHelper.getComponentValue(usedItem, ModEnchantmentComponents.PULL_HOP_VELOCITY.get(), 0);
                     if (entity instanceof Player player) {
                         if (level.isClientSide) {
