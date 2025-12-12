@@ -47,6 +47,7 @@ public class EnchantmentDatagenDatabase {
         private final Either<ResourceKey<Enchantment>, ResourceLocation> key;
         private final EnchantmentBrick.BrickShape shape;
         private final int maxLevel;
+        private String texture;
         private String name;
         private String description;
         private String subtext;
@@ -70,6 +71,11 @@ public class EnchantmentDatagenDatabase {
 
         public int getMaxLevel() {
             return maxLevel;
+        }
+
+        public EnchantmentDatagenData changedTexture(String texture) {
+            this.texture = texture;
+            return this;
         }
 
         public EnchantmentDatagenData changedName(String name) {
@@ -129,7 +135,7 @@ public class EnchantmentDatagenDatabase {
             var location = key.map(ResourceKey::location, r -> r);
             object.addProperty("enchantment", location.toString());
             object.addProperty("shape", shape.getSerializedName());
-            object.addProperty("texture", datagen.getTextureLocation(location));
+            object.addProperty("texture", datagen.getTextureLocation(texture != null ? texture : location.getPath()));
             return object;
         }
 

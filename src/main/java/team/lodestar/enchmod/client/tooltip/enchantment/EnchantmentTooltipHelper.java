@@ -12,15 +12,19 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.common.enchanting.modifier.data.DisplayedEnchantmentValues;
 import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.common.enchanting.modifier.helper.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 import team.lodestar.lodestone.systems.enchanting.*;
 
 import java.text.DecimalFormat;
@@ -44,6 +48,7 @@ public class EnchantmentTooltipHelper {
         if (enchantmentLevel < 0) {
             return header;
         }
+        int maxLevel = enchantment.value().getMaxLevel();
         var leftNumeral = CommonComponents.space().append(Component.translatable("enchantment.level." + enchantmentLevel));
         if (!config.hasFancyName()) {
             return header.append(leftNumeral).withStyle(ChatFormatting.GRAY);
@@ -52,6 +57,9 @@ public class EnchantmentTooltipHelper {
         int maxEnchantmentLevel = enchantment.value().getMaxLevel();
         if (enchantmentLevel > maxEnchantmentLevel) {
             leftNumeral.withStyle(ChatFormatting.GOLD);
+        }
+        if (maxLevel == 1) {
+            return header.append(leftNumeral);
         }
         var separator = Component.literal("/").withStyle(ChatFormatting.DARK_GRAY);
         var rightColor = enchantmentLevel >= maxEnchantmentLevel ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY;
@@ -71,6 +79,31 @@ public class EnchantmentTooltipHelper {
         var id = enchantment.getKey().location();
         var key = "enchantment." + id.getNamespace() + "." + id.getPath();
         return Component.translatable(key + ".subtext").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    public static List<Component> getEnchantmentTechnicalDetailsTooltip(ItemStack stack, Holder<Enchantment> enchantment) {
+        var details = new ArrayList<Component>();
+        var equivalent = EnchantmentConversion.findEquivalentEnchantments(enchantment);
+        if (equivalent.isEmpty()) {
+            var id = enchantment.getKey().location();
+            details.add(Component.literal(id.toString()).withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            MutableComponent component = Component.literal("[").withStyle(ChatFormatting.DARK_GRAY);
+            for (int i = 0; i < equivalent.size(); i++) {
+                Holder<Enchantment> otherEnchantment = equivalent.get(i);
+                var id = otherEnchantment.getKey().location();
+                boolean isEncompassed = stack.is(LodestoneItemTags.ENCHANTMENT_HOLDER) || stack.supportsEnchantment(otherEnchantment);
+                var style = isEncompassed ? ChatFormatting.GRAY : ChatFormatting.DARK_GRAY;
+                component.append(Component.literal(id.toString()).withStyle(style));
+                if (i != equivalent.size() - 1) {
+                    component.append(Component.literal(" / ").withStyle(ChatFormatting.DARK_GRAY));
+                }
+            }
+            component.append(Component.literal("]").withStyle(ChatFormatting.DARK_GRAY));
+            details.add(component);
+        }
+        return details;
     }
 
     public static List<Component> createTooltip(List<Component> original, ItemStack stack) {

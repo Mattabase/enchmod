@@ -1,9 +1,9 @@
 {
   "textures": [
-    "enchmod:thorns/thorns_0",
-    "enchmod:thorns/thorns_1",
-    "enchmod:thorns/thorns_2",
-    "enchmod:thorns/thorns_3",
-    "enchmod:thorns/thorns_4"
+    "enchmod:thorns/thorn_0",
+    "enchmod:thorns/thorn_1",
+    "enchmod:thorns/thorn_2",
+    "enchmod:thorns/thorn_3",
+    "enchmod:thorns/thorn_4"
   ]
 }

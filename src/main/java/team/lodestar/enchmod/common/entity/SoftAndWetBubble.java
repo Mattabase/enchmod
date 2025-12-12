@@ -177,7 +177,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
                 var direction = targetPos.subtract(bubblePos).normalize();
                 var velocity = getDeltaMovement();
                 double rate = Mth.clamp(velocity.length(), 0.25f, 3f) * speed;
-                setDeltaMovement(velocity.add(direction.scale(rate * 0.05f)));
+                setDeltaMovement(velocity.add(direction.scale(rate * 0.08f)));
 
                 if (target.getBoundingBox().inflate(0.5f, 0.3f, 0.5f).contains(position())) {
                     pop(level);
@@ -238,7 +238,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
             }
         }
         if ((level.getGameTime() + hashCode() % 400) % 24L == 0) {
-            var aabb = getBoundingBox().inflate(20);
+            var aabb = getBoundingBox().inflate(30);
             List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, aabb,
                     target -> isValidTarget(level, target, owner));
             LivingEntity nearest = null;

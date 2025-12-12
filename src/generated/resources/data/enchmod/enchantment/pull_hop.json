@@ -4,8 +4,9 @@
     "translate": "enchantment.enchmod.pull_hop"
   },
   "effects": {
-    "enchmod:on_shoot": [
+    "enchmod:on_ranged_hit": [
       {
+        "affected": "attacker",
         "effect": {
           "type": "enchmod:recharge_pull_hop",
           "activations": {
@@ -13,7 +14,8 @@
             "base": 1.0,
             "per_level_above_first": 1.0
           }
-        }
+        },
+        "enchanted": "attacker"
       }
     ],
     "enchmod:pull_hop_velocity": [

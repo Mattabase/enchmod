@@ -15,7 +15,7 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public class MarathonData {
 
-    private static final int MARATHON_FADEOUT = 3;
+    private static final int MARATHON_FADEOUT = 10;
     private static final ResourceLocation MARATHON_MODIFIER = EnchMod.path("marathon_acceleration");
 
     public static final Codec<MarathonData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
@@ -56,11 +56,9 @@ public class MarathonData {
 
     public static void decrementMarathon(EntityTickEvent event) {
         if (event.getEntity() instanceof LivingEntity entity) {
-            if (entity.level().getGameTime() % 5L == 0) {
-                if (entity.hasData(ModAttachmentTypes.MARATHON_DATA)) {
-                    MarathonData data = entity.getData(ModAttachmentTypes.MARATHON_DATA);
-                    data.decrementMarathon(entity);
-                }
+            if (entity.hasData(ModAttachmentTypes.MARATHON_DATA)) {
+                MarathonData data = entity.getData(ModAttachmentTypes.MARATHON_DATA);
+                data.decrementMarathon(entity);
             }
         }
     }
@@ -79,7 +77,11 @@ public class MarathonData {
             marathonStacks += 1;
             updateAttribute(entity);
         }
-        marathonPresence = MARATHON_FADEOUT;
+        if (marathonPresence < MARATHON_FADEOUT) {
+            if (entity.level().getGameTime() % 3L == 0) {
+                marathonPresence++;
+            }
+        }
     }
 
     public void reset(LivingEntity entity) {

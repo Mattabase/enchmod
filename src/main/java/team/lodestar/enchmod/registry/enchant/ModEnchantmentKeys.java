@@ -28,6 +28,7 @@ public class ModEnchantmentKeys {
 
     //Armor
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
+    public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
 
     //Helmet
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
@@ -35,12 +36,11 @@ public class ModEnchantmentKeys {
 
     //Chestplate
     public static final ResourceKey<Enchantment> REACH = keyOf("reach");
-    public static final ResourceKey<Enchantment> MEDITATION = keyOf("meditation");
-    public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
     public static final ResourceKey<Enchantment> HEALING_AURA = keyOf("healing_aura");
 
     //Leggings
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
+    public static final ResourceKey<Enchantment> MEDITATION = keyOf("meditation");
 
     //Boots
     public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");

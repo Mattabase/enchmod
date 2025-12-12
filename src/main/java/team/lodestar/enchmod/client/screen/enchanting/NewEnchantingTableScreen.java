@@ -25,7 +25,6 @@ import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
-import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
@@ -126,7 +125,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         var player = Minecraft.getInstance().player;
         boolean isCreative = player != null && player.isCreative();
         var bricks = item.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        int capacity = bricks.enchantmentBelt().getCapacity();
+        int capacity = bricks.enchantments().getCapacity();
         boolean isMaxLevel = capacity >= EnchantmentBrickDataComponent.MAX_SLOTS;
 
         lapisSlot.setActive(hasItem);
@@ -229,7 +228,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int x = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 39;
         float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
-        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).getEnchantmentCapacity();
+        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).getEnchantmentBeltCapacity();
 
         if (!menu.getEnchantItemSlot().hasItem() || slots >= EnchantmentBrickDataComponent.MAX_SLOTS) {
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);

@@ -28,8 +28,10 @@ public class PullHopData {
     }
 
     public boolean canHopViaGracePeriod(Level level) {
-        return level.getGameTime() - gracePeriodSnapshot < 3;
+        var timePassed = (level.getGameTime() - gracePeriodSnapshot);
+        return timePassed < 4;
     }
+
     public boolean tryHop(Level level) {
         if (availableHops > 0) {
             availableHops--;
@@ -39,7 +41,8 @@ public class PullHopData {
         return false;
     }
 
-    public void reset(int availableHops) {
+    public void reset(Level level, int availableHops) {
         this.availableHops = availableHops;
+        this.gracePeriodSnapshot = level.getGameTime();
     }
 }

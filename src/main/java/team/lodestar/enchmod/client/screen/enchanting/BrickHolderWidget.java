@@ -3,11 +3,14 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.enchantment.Enchantment;
 import org.joml.Vector2i;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
+import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 
 import java.util.*;
 
@@ -42,9 +45,10 @@ public abstract class BrickHolderWidget extends AbstractWidget {
         if (screen.heldBrick != null) {
             int focusedSlot = getFocusedSlot(mouseX, mouseY);
             if (focusedBrick != focusedSlot) {
-                if (canInsertBrick(focusedSlot, screen.heldBrick)) {
+                var heldBrick = replaceInsertedEnchantment(focusedSlot, screen.heldBrick);
+                if (canInsertBrick(focusedSlot, heldBrick)) {
                     Vector2i pos = getSlotPosition(focusedSlot);
-                    guiGraphics.blitSprite(screen.heldBrick.shape().getHighlightTexture(), pos.x, pos.y, screen.heldBrick.shape().getWidthInPixels(), 16);
+                    guiGraphics.blitSprite(heldBrick.shape().getHighlightTexture(), pos.x, pos.y, heldBrick.shape().getWidthInPixels(), 16);
                 }
             }
         }
@@ -81,6 +85,10 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public abstract int getDisplayedEnchantmentLevel(EnchantmentBrick brick, int index);
 
     public abstract EnchantmentTooltipType getBrickTooltipType();
+
+    public EnchantmentBrick replaceInsertedEnchantment(int slot, EnchantmentBrick brick) {
+        return brick;
+    }
 
     public List<Optional<EnchantmentBrick>> getEnchantmentBricks() {
         return bricks;
@@ -168,8 +176,12 @@ public abstract class BrickHolderWidget extends AbstractWidget {
      */
     protected boolean tryInsertBrick(int mouseX, int mouseY, EnchantmentBrick brick) {
         int index = getFocusedSlot(mouseX, mouseY);
-        if (index != -1 && canInsertBrick(index, brick)) {
-            insertBrick(index, brick);
+        if (index == -1) {
+            return false;
+        }
+        var modified = replaceInsertedEnchantment(index, brick);
+        if (canInsertBrick(index, modified)) {
+            insertBrick(index, modified);
             return true;
         }
         return false;

@@ -157,13 +157,13 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     private void upgradeButtonClicked(Player player) {
         ItemStack heldItem = getEnchantItemSlot().getItem();
         EnchantmentBrickDataComponent component = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        int unlockedSlots = component.getEnchantmentCapacity();
+        int unlockedSlots = component.getEnchantmentBeltCapacity();
         int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
         int playerXp = ModUtils.getTotalExperience(player);
 
         if (player.isCreative() || playerXp >= neededXp) {
-            component = component.increaseCapacity(heldItem, false, 1);
+            component = component.increaseEnchantmentCapacity(heldItem, 1);
             heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
             playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
             player.giveExperiencePoints(-neededXp);

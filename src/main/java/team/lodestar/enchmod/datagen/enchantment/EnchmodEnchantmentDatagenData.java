@@ -29,7 +29,7 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Unused gear is empowered.")
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE, LodestoneItemTags.RANGED_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.INSIGHT, EnchantmentBrick.BrickShape.SMALL, 5)
+        addEnchantmentKeys(ModEnchantmentKeys.INSIGHT, EnchantmentBrick.BrickShape.SMALL, 2)
                 .description("Acquire more XP from all sources.")
                 .subtext("Grow in Spirit.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
@@ -51,6 +51,11 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("You're tiny!")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.IRON_STANCE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("Knockback taken is reduced.")
+                .subtext("Stand your ground.")
+                .validItems(ItemTags.ARMOR_ENCHANTABLE);
+
         // Helmet
         addEnchantmentKeys(ModEnchantmentKeys.QUICK_EATER, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Food eating is accelerated")
@@ -68,25 +73,20 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Your hands reach further.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.MEDITATION, EnchantmentBrick.BrickShape.LARGE, 2)
-                .description("Remaining still and abstaining from using items rapidly recovers lost health after a brief delay.")
-                .subtext("Meditate to restore lost health.")
-                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
-
-        addEnchantmentKeys(ModEnchantmentKeys.IRON_STANCE, EnchantmentBrick.BrickShape.SMALL, 1)
-                .description("Knockback taken is reduced.")
-                .subtext("Stand your ground.")
-                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
-
         addEnchantmentKeys(ModEnchantmentKeys.HEALING_AURA, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Recovers health of nearby creatures, and yours if any are healed.")
-                .subtext("Weave miracles into life.")
+                .subtext("Share your miracle with others.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         // Leggings
         addEnchantmentKeys(ModEnchantmentKeys.STEALTH, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Enemy aggression range is hindered. Sneaking for an extended duration cloaks you in shadows.")
                 .subtext("Shadows conceal you.")
+                .validItems(ItemTags.LEG_ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.MEDITATION, EnchantmentBrick.BrickShape.LARGE, 2)
+                .description("Remaining still and abstaining from using items rapidly recovers lost health after a brief delay.")
+                .subtext("Meditate to restore lost health.")
                 .validItems(ItemTags.LEG_ARMOR_ENCHANTABLE);
 
         // Boots
@@ -228,7 +228,7 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Continuing Shot.")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.PULL_HOP, EnchantmentBrick.BrickShape.SMALL, 3)
-                .description("Jumping while holding a fully drawn bow enables a directional hop. Fire to recharge.")
+                .description("Jumping while holding a fully drawn bow enables a directional hop. Hit a target to recharge.")
                 .subtext("Hop while charging a bow!")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
 

@@ -36,7 +36,7 @@ public class GrowthHandler {
             var currentPos = projectile.position();
             double movedDistance = currentPos.distanceTo(lastPos);
             data.growthDistance += movedDistance;
-            double threshold = (counter + 0.75f) * growthInterval;
+            double threshold = (counter + 0.5f) * growthInterval;
             if (data.growthDistance > threshold) {
                 float pitch = 1 + counter / (float) growthLimit;
                 level.playSound(null, projectile, ModSoundEvents.GROWTH.get(), projectile.getSoundSource(),

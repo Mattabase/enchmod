@@ -9,6 +9,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
@@ -49,8 +50,25 @@ public class PullHopHandler {
         }
         if (canHop) {
             var usedItem = entity.getUseItem();
-            if (ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, usedItem) > 0) {
-                //Hardcoded to the Pull Hop enchantment, rather than the enchantment component value to avoid unnecessary overhead
+            int enchantmentLevel;
+            if (usedItem.isEmpty()) {
+                var mainHandItem = entity.getMainHandItem();
+                var offHandItem = entity.getMainHandItem();
+                int mainHandEnchantmentLevel = ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, mainHandItem);
+                int offHandEnchantmentLevel = ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, offHandItem);
+                if (mainHandEnchantmentLevel > offHandEnchantmentLevel) {
+                    enchantmentLevel = mainHandEnchantmentLevel;
+                    usedItem = mainHandItem;
+                }
+                else {
+                    enchantmentLevel = offHandEnchantmentLevel;
+                    usedItem = offHandItem;
+                }
+            }
+            else {
+                enchantmentLevel = ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, usedItem);
+            }
+            if (enchantmentLevel > 0) {
                 if (!hasPullHopData) {
                     var effect = findEnchantmentEffect(usedItem, byType(RechargePullHopEffect.class));
                     float activations = effect.getValue(RechargePullHopEffect::activations, 0f);
@@ -67,7 +85,7 @@ public class PullHopHandler {
                     } else {
                         Vec3 movement = entity.getDeltaMovement();
                         movement = movement.add(entity.getLookAngle().multiply(velocity, 0, velocity));
-                        entity.setDeltaMovement(movement.add(0, -0.15f, 0));
+                        entity.setDeltaMovement(movement);
                         entity.hasImpulse = true;
                     }
                     entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
@@ -80,7 +98,7 @@ public class PullHopHandler {
 
         public static void handlePullHopPlayerMovement(Player player, float velocity) {
             var minecraft = Minecraft.getInstance();
-            if (minecraft.player.equals(player)) {
+            if (player.equals(minecraft.player)) {
                 Options options = minecraft.options;
                 int left = options.keyLeft.isDown() ? 1 : 0;
                 int right = options.keyRight.isDown() ? 1 : 0;
@@ -93,7 +111,6 @@ public class PullHopHandler {
                 var sidestepVector = new Vec3(0, 1, 0).cross(forwardsVector);
                 var direction = forwardsVector.scale(forwards).add(sidestepVector.scale(sidestep));
                 movement = movement.add(direction.multiply(velocity, 0, velocity));
-                movement = movement.add(0, -0.15f, 0);
                 player.setDeltaMovement(movement);
             }
             spawnParticle(player);

@@ -120,7 +120,7 @@ public class AnvilHandler {
         bricksA = bricksA.removeAllBricks();
         bricksB = bricksB.removeAllBricks();
         List<EnchantmentBrick> leftoverBricks = new LinkedList<>();
-        int freeSlots = bricksA.enchantmentBelt().getCapacity();
+        int freeSlots = bricksA.enchantments().getCapacity();
         while (!bricksToFill.isEmpty()) {
             pair.a.set(ModDataComponents.ENCHANTMENT_BRICKS, bricksA);
             EnchantmentBrick brick = bricksToFill.remove();

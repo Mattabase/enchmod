@@ -19,6 +19,7 @@ public class VanillaEnchantmentDatagenData {
 
         addEnchantmentKeys(Enchantments.PUNCH, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .changedName("Knockback")
+                .changedTexture("knockback")
                 .description("Increases the knockback strength of the weapon.")
                 .subtext("Blunt amount trauma.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
@@ -30,12 +31,35 @@ public class VanillaEnchantmentDatagenData {
 
         addEnchantmentKeys(Enchantments.FLAME, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .changedName("Fire Aspect")
+                .changedTexture("fire_aspect")
                 .description("Hits ignite enemies. Ignited enemies take damage over time.")
                 .subtext("IT BURNS.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
+        addEnchantmentKeys(Enchantments.LOOTING, EnchantmentBrick.BrickShape.LARGE, 3)
+                .changedName("Luck")
+                .changedTexture("luck")
+                .description("Grants extra loot from various sources.")
+                .subtext("Is on your side.")
+                .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE);
+
+        addEnchantmentKeys(Enchantments.FORTUNE, EnchantmentBrick.BrickShape.LARGE, 3)
+                .changedName("Luck")
+                .changedTexture("luck")
+                .description("Grants extra loot from various sources.")
+                .subtext("Is on your side.")
+                .validItems(ItemTags.MINING_ENCHANTABLE);
+
+        addEnchantmentKeys(Enchantments.LUCK_OF_THE_SEA, EnchantmentBrick.BrickShape.LARGE, 3)
+                .changedName("Luck")
+                .changedTexture("luck")
+                .description("Grants extra loot from various sources.")
+                .subtext("Is on your side.")
+                .validItems(ItemTags.FISHING_ENCHANTABLE);
+
         addEnchantmentKeys(Enchantments.PROTECTION, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .changedName("Contact Protection")
+                .changedTexture("contact_protection")
                 .description("Reduces damage from physical attacks.")
                 .subtext("Endure punches & strikes.")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
@@ -117,11 +141,6 @@ public class VanillaEnchantmentDatagenData {
                 .subtext("Bugs.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, LodestoneItemTags.AXE_ENCHANTABLE);
 
-        addEnchantmentKeys(Enchantments.LOOTING, EnchantmentBrick.BrickShape.LARGE, 3)
-                .changedName("Luck")
-                .description("Grants extra loot from various sources.")
-                .subtext("Is on your side.")
-                .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.SWEEPING_EDGE, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Increases the damage and radius of sweeping attacks.")
@@ -145,12 +164,6 @@ public class VanillaEnchantmentDatagenData {
                 .validItems(ItemTags.DURABILITY_ENCHANTABLE)
                 .addTreasureStatus();
 
-        addEnchantmentKeys(Enchantments.FORTUNE, EnchantmentBrick.BrickShape.LARGE, 3)
-                .changedName("Luck")
-                .description("Grants extra loot from various sources.")
-                .subtext("Is on your side.")
-                .validItems(ItemTags.MINING_ENCHANTABLE);
-
         addEnchantmentKeys(Enchantments.POWER, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Increases the damage of arrows fired from the bow.")
                 .subtext("Sharper arrows.")
@@ -161,12 +174,6 @@ public class VanillaEnchantmentDatagenData {
                 .description("Allows the bow to fire normal arrows for free. You must have at least one arrow for this to work.")
                 .subtext("Fills the empty quiver.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
-
-        addEnchantmentKeys(Enchantments.LUCK_OF_THE_SEA, EnchantmentBrick.BrickShape.LARGE, 3)
-                .changedName("Luck")
-                .description("Grants extra loot from various sources.")
-                .subtext("Is on your side.")
-                .validItems(ItemTags.FISHING_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.LURE, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Decreases the amount of time it takes for a fish to bite the hook.")

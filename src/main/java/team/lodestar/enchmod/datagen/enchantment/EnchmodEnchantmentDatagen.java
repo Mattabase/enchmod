@@ -88,12 +88,12 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.INSIGHT, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.BLOCK_EXPERIENCE,
-                    new MultiplyValue(LevelBasedValue.perLevel(1.2f, 0.2f)),
+                    new MultiplyValue(LevelBasedValue.perLevel(1.4f, 0.2f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.MINING_ENCHANTABLE))
             );
             b.withEffect(
                     ModEnchantmentComponents.ITEM_CONTEXT_MOB_EXPERIENCE.get(),
-                    new MultiplyValue(LevelBasedValue.perLevel(1.2f, 0.2f)),
+                    new MultiplyValue(LevelBasedValue.perLevel(1.4f, 0.2f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.WEAPON_ENCHANTABLE))
             );
         });
@@ -154,23 +154,17 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
-        //Stealth
-        register(context, ModEnchantmentKeys.STEALTH, EquipmentSlotGroup.ARMOR, b -> {
-            addSlotBoundAttributes(b,
-                    new LodestoneSlotBasedEnchantmentAttributeEffect(
-                            EnchMod.path("enchantment.stealth"),
-                            WaywardAttributeTypes.DETECTION_RADIUS,
-                            LevelBasedValue.perLevel(-0.2f),
-                            AttributeModifier.Operation.ADD_VALUE
-                    )
-            );
-            b.withEffect(
-                    EnchantmentEffectComponents.TICK,
-                    new TickStealthEffect(
-                            LevelBasedValue.constant(4),
-                            LevelBasedValue.perLevel(4f, 2f)
-                    ));
-        });
+        //Iron Stance
+        register(context, ModEnchantmentKeys.IRON_STANCE, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.iron_stance"),
+                                Attributes.KNOCKBACK_RESISTANCE,
+                                LevelBasedValue.perLevel(0.2f),
+                                AttributeModifier.Operation.ADD_VALUE
+                        )
+                )
+        );
 
         //Quick Eater
         register(context, ModEnchantmentKeys.QUICK_EATER, EquipmentSlotGroup.ARMOR, b ->
@@ -206,6 +200,33 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
+        //Healing Aura
+        register(context, ModEnchantmentKeys.HEALING_AURA, EquipmentSlotGroup.ARMOR, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.TICK,
+                        new TickHealingAuraEffect(
+                                LevelBasedValue.constant(2),
+                                LevelBasedValue.lookup(List.of(4f, 2f), LevelBasedValue.constant(1f)))
+                )
+        );
+
+        //Stealth
+        register(context, ModEnchantmentKeys.STEALTH, EquipmentSlotGroup.ARMOR, b -> {
+            addSlotBoundAttributes(b,
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.stealth"),
+                            WaywardAttributeTypes.DETECTION_RADIUS,
+                            LevelBasedValue.perLevel(-0.2f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.TICK,
+                    new TickStealthEffect(
+                            LevelBasedValue.constant(4),
+                            LevelBasedValue.perLevel(4f, 2f)
+                    ));
+        });
         //Meditation
         register(context, ModEnchantmentKeys.MEDITATION, EquipmentSlotGroup.ARMOR, b ->
                 b.withEffect(
@@ -215,26 +236,6 @@ public class EnchmodEnchantmentDatagen {
                                 LevelBasedValue.constant(0.2f),
                                 LevelBasedValue.lookup(List.of(5f, 4f), LevelBasedValue.constant(3f))
                         )
-                )
-        );
-        //Iron Stance
-        register(context, ModEnchantmentKeys.IRON_STANCE, EquipmentSlotGroup.ARMOR, b ->
-                addSlotBoundAttributes(b,
-                        new LodestoneSlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.iron_stance"),
-                                Attributes.KNOCKBACK_RESISTANCE,
-                                LevelBasedValue.perLevel(0.25f),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
-                )
-        );
-        //Healing Aura
-        register(context, ModEnchantmentKeys.HEALING_AURA, EquipmentSlotGroup.ARMOR, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.TICK,
-                        new TickHealingAuraEffect(
-                                LevelBasedValue.constant(2),
-                                LevelBasedValue.lookup(List.of(4f, 2f), LevelBasedValue.constant(1f)))
                 )
         );
 
@@ -413,7 +414,7 @@ public class EnchmodEnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.longsword"),
                             Attributes.ENTITY_INTERACTION_RANGE,
-                            LevelBasedValue.perLevel(0.1f),
+                            LevelBasedValue.perLevel(0.2f, 0.15f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
@@ -422,7 +423,7 @@ public class EnchmodEnchantmentDatagen {
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.longsword"),
                             WaywardAttributeTypes.SWEEPING_DAMAGE_RADIUS,
-                            LevelBasedValue.perLevel(0.25f),
+                            LevelBasedValue.perLevel(0.2f),
                             AttributeModifier.Operation.ADD_VALUE
                     )
             );
@@ -634,7 +635,9 @@ public class EnchmodEnchantmentDatagen {
         //Pull-Hop
         register(context, ModEnchantmentKeys.PULL_HOP, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
-                    ModEnchantmentComponents.ON_SHOOT.get(),
+                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
                     new RechargePullHopEffect(LevelBasedValue.perLevel(1f))
             );
             b.withEffect(
@@ -788,18 +791,11 @@ public class EnchmodEnchantmentDatagen {
                         ModEnchantmentComponents.ON_KILL.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.VICTIM,
-                        new TriggerSoulEaterEffect(LevelBasedValue.constant(4), LevelBasedValue.constant(2)),
-                        AllOfCondition.allOf(
-                                LootItemRandomChanceCondition.randomChance(
-                                        EnchantmentLevelProvider.forEnchantmentLevel(
-                                                LevelBasedValue.lookup(List.of(0.25f, 0.35f, 0.5f, 0.75f, 1f), LevelBasedValue.perLevel(0.4f, 0.15f))
-                                        )
-                                ),
+                        new TriggerSoulEaterEffect(LevelBasedValue.perLevel(4, 1), LevelBasedValue.perLevel(2, 1)),
                                 LootItemEntityPropertyCondition.hasProperties(
                                         LootContext.EntityTarget.THIS,
                                         EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
                                 )
-                        )
                 )
         );
     }
@@ -843,6 +839,17 @@ public class EnchmodEnchantmentDatagen {
                         new CreateBurningArrowEffect(
                                 LevelBasedValue.perLevel(4f))
                 )
+        );
+
+        //Max level set to 1, instantly provides all three levels of effectiveness
+        register(context, LOOTING, EquipmentSlotGroup.HAND, b -> {}
+        );
+        //Max level set to 1, instantly provides all three levels of effectiveness
+        register(context, FORTUNE, EquipmentSlotGroup.HAND, b -> {}
+        );
+        //Max level set to 1, instantly provides all three levels of effectiveness
+        register(context, LUCK_OF_THE_SEA, EquipmentSlotGroup.HAND, b -> b
+                .withEffect(EnchantmentEffectComponents.FISHING_LUCK_BONUS, new AddValue(LevelBasedValue.perLevel(1.0F)))
         );
 
         //Max level halved, Effectiveness doubled, added Contact Damage Requirement
@@ -897,8 +904,7 @@ public class EnchmodEnchantmentDatagen {
                     DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
                                     .tag(TagPredicate.is(DamageTypeTags.IS_EXPLOSION))
-                                    .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                                    )
+                                    .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
                     )
             );
             b.withEffect(

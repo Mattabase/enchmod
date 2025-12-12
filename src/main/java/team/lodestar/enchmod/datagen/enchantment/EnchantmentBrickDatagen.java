@@ -35,7 +35,7 @@ public record EnchantmentBrickDatagen(PackOutput packOutput, String modId) imple
         return "Enchantment Bricks";
     }
 
-    public String getTextureLocation(ResourceLocation path) {
-        return modId + ":enchant/" + path.getPath();
+    public String getTextureLocation(String texture) {
+        return modId + ":enchant/" + texture;
     }
 }

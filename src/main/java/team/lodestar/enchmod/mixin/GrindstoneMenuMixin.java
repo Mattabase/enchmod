@@ -38,13 +38,13 @@ public class GrindstoneMenuMixin {
                 EnchantmentBrickDataComponent data = stack.get(ModDataComponents.ENCHANTMENT_BRICKS.get());
 
                 int upgradeXp = 0;
-                for (int i = 0; i < data.enchantmentBelt().getCapacity(); i++) {
+                for (int i = 0; i < data.enchantments().getCapacity(); i++) {
                     int slot = Mth.clamp(i, 0, 8);
                     upgradeXp += Config.slotUpgradeCosts[slot];
                 }
                 xp += (int) (upgradeXp * 0.9f);
 
-                for (EnchantmentBrick brick : data.enchantmentBelt().getEnchantmentBricks()){
+                for (EnchantmentBrick brick : data.enchantments().getEnchantmentBricks()){
                     xp += brick.enchantment().value().getMinCost(0);
                 }
                 cir.setReturnValue(xp);

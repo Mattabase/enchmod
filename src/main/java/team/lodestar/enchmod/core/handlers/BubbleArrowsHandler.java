@@ -28,13 +28,13 @@ public class BubbleArrowsHandler {
     public static void trySpawnBubble(ServerLevel level, AbstractArrow arrow, boolean forceSpawn) {
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         float bubbleDamage = data.bubbleDamage.getValue();
-        int bubbleCount = data.bubbleCount.asInteger();
-        float bubbleLifetime = data.bubbleDuration.asDuration();
+        int bubbleCount = data.bubbleCount.floor();
+        int bubbleLifetime = data.bubbleDuration.floor();
         if (bubbleDamage <= 0 || bubbleCount <= 0 || bubbleLifetime <= 0) return;
 
         int counter = data.bubbleCounter;
         if (counter < bubbleCount) {
-            if (forceSpawn || data.bubbleTimer++ >= 8) {
+            if (forceSpawn || data.bubbleTimer++ >= 4) {
                 data.bubbleTimer = 0;
                 data.incrementBubbleCounter();
                 spawnBubble(level, arrow, bubbleDamage, bubbleLifetime);
@@ -108,8 +108,8 @@ public class BubbleArrowsHandler {
         }
 
         public void spawnBubble(ServerLevel level, Vec3 bubblePosition, Vec3 bubbleVelocity, float bubbleDamage, float bubbleLifetime) {
-            float speed = RandomHelper.randomBetween(level.getRandom(), 1f, 2f);
-            var spawnDelay = delay > 0 ? delay : RandomHelper.randomBetween(level.getRandom(), 4, 16);
+            float speed = RandomHelper.randomBetween(level.getRandom(), 1.5f, 3f);
+            var spawnDelay = delay > 0 ? delay : RandomHelper.randomBetween(level.getRandom(), 2, 8);
             int lifetime = Mth.floor(bubbleLifetime * RandomHelper.randomBetween(level.getRandom(), 0.8f, 1.2f));
             var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, owner,
                     speed, bubbleDamage, lifetime, spawnDelay, isInfinity, isExplosive);

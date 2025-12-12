@@ -76,13 +76,35 @@ public class StoredEnchantmentBelt {
         return getOccupiedSlots() == 0;
     }
 
+    public boolean canFit(EnchantmentBrick brick) {
+        return getFreeSlots() >= brick.shape().getWidthInSlots();
+    }
+
+    /**
+     * Increases the enchantment capacity of the belt.
+     *
+     * @param amount The capacity to add
+     * @return The updated belt
+     */
     public StoredEnchantmentBelt increaseCapacity(int amount) {
         return new StoredEnchantmentBelt(List.copyOf(enchantments), capacity + amount);
+    }
+
+    /**
+     * Decreases the enchantment capacity of the belt.
+     * Do not call on the regular belt. Boons, which are tied to its capacity, are applied permanently and do not support being undone.
+     *
+     * @param amount The capacity to remove
+     * @return The updated belt
+     */
+    public StoredEnchantmentBelt decreaseCapacity(int amount) {
+        return new StoredEnchantmentBelt(List.copyOf(enchantments), capacity - amount);
     }
 
     public StoredEnchantmentBelt addBrick(EnchantmentBrick brick) {
         return wedgeBrick(brick, getOccupiedSlots());
     }
+
     public StoredEnchantmentBelt addBricks(Collection<EnchantmentBrick> bricks) {
         var belt = this;
         for (var brick : bricks) {
@@ -93,7 +115,7 @@ public class StoredEnchantmentBelt {
 
     public StoredEnchantmentBelt wedgeBrick(EnchantmentBrick brick, int slot) {
         ArrayList<Optional<EnchantmentBrickStorage>> newBricks = new ArrayList<>(enchantments);
-        while (newBricks.size() <= Math.max(slot, capacity-1)) {
+        while (newBricks.size() <= Math.max(slot, capacity - 1)) {
             newBricks.add(Optional.empty());
         }
         addBrick(newBricks, new EnchantmentBrickStorage(brick), slot);
@@ -101,14 +123,7 @@ public class StoredEnchantmentBelt {
     }
 
     public StoredEnchantmentBelt removeEnchantment(Holder<Enchantment> enchantment) {
-        int index = -1;
-        for (int i = enchantments.size()-1; i >= 0; i--) {
-            Optional<EnchantmentBrickStorage> storage = enchantments.get(i);
-            if (storage.isPresent() && storage.get().enchantmentBrick.enchantment().is(enchantment)) {
-                index = i;
-                break;
-            }
-        }
+        var index = getEnchantmentIndex(enchantment);
         if (index != -1) {
             return removeBrick(index);
         }
@@ -126,6 +141,22 @@ public class StoredEnchantmentBelt {
 
     public StoredEnchantmentBelt removeAllBricks() {
         return new StoredEnchantmentBelt(Collections.emptyList(), capacity);
+    }
+
+    public int getEnchantmentIndex(Holder<Enchantment> enchantment) {
+        int index = -1;
+        for (int i = enchantments.size() - 1; i >= 0; i--) {
+            var optional = enchantments.get(i);
+            if (optional.isEmpty()) {
+                continue;
+            }
+            var storage = optional.get();
+            if (storage.enchantmentBrick.getKey().equals(enchantment.getKey())) {
+                index = i;
+                break;
+            }
+        }
+        return index;
     }
 
     private void addBrick(ArrayList<Optional<EnchantmentBrickStorage>> newBricks, @Nullable EnchantmentBrickStorage enchantment, int slot) {

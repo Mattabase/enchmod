@@ -1,19 +1,14 @@
 package team.lodestar.enchmod.client.tooltip;
 
-import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.core.*;
 import net.minecraft.resources.*;
-import net.minecraft.world.item.enchantment.*;
 import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipEntries;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.common.enchanting.*;
-import team.lodestar.enchmod.registry.*;
 
 public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipComponent {
 
@@ -46,7 +41,7 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
 
     @Override
     public void renderImage(Font font, int pX, int pY, GuiGraphics pGuiGraphics) {
-        int regularNotches = component.getEnchantmentCapacity();
+        int regularNotches = component.getEnchantmentBeltCapacity();
         int totalNotches = component.getTotalCapacity();
         if (areNotchesVisible()) {
             for (int i = 0; i < totalNotches; i++) {
@@ -60,10 +55,10 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
     private @NotNull ResourceLocation getNotchTexture(int i, int regularNotches) {
         ResourceLocation texture;
         if (i >= regularNotches) {
-            boolean isCursedAndEmpty = (i - regularNotches) < component.getOccupiedCursedSlotCount();
+            boolean isCursedAndEmpty = (i - regularNotches) < component.getOccupiedCursedSlots();
             texture = isCursedAndEmpty ? NOTCH_CURSED_FILLED : NOTCH_CURSED_EMPTY;
         } else {
-            boolean isEmpty = i < component.getOccupiedEnchantmentSlotCount();
+            boolean isEmpty = i < component.getOccupiedEnchantmentSlots();
             texture = isEmpty ? NOTCH_FILLED : NOTCH_EMPTY;
         }
         return texture;
@@ -78,6 +73,6 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
     }
 
     public boolean isFull() {
-        return component.getTotalCapacity() == component.getOccupiedEnchantmentSlotCount();
+        return component.getTotalCapacity() == component.getOccupiedEnchantmentSlots();
     }
 }

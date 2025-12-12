@@ -27,7 +27,7 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> definition(s).with(sounds("ui/close", 2)));
         this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
 
-        this.add(ModSoundEvents.GROWTH, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
+        this.add(ModSoundEvents.GROWTH, s -> definition(s).with(sound("enchant/growth/growth")));
         this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
         this.add(ModSoundEvents.WHIRLWIND, s -> definition(s).with(sounds("enchant/whirlwind/whirlwind", 1)));
         this.add(ModSoundEvents.SHIELD_BASH, s -> definition(s).with(sounds("enchant/shield_bash/bash", 4)));

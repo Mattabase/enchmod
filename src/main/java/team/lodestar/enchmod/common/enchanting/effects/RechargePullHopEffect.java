@@ -25,7 +25,7 @@ public record RechargePullHopEffect(LevelBasedValue activations) implements Ench
         var bunny = item.owner();
         if (bunny != null) {
             int activations = Mth.floor(this.activations.calculate(enchantmentLevel));
-            bunny.getData(ModAttachmentTypes.PULL_HOP_DATA).reset(activations);
+            bunny.getData(ModAttachmentTypes.PULL_HOP_DATA).reset(level, activations);
             bunny.syncData(ModAttachmentTypes.PULL_HOP_DATA);
         }
     }

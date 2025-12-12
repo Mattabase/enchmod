@@ -74,34 +74,7 @@
   },
   "growth": {
     "sounds": [
-      {
-        "name": "entity/player/attack/sweep1",
-        "pitch": 1.75
-      },
-      {
-        "name": "entity/player/attack/sweep2",
-        "pitch": 1.75
-      },
-      {
-        "name": "entity/player/attack/sweep3",
-        "pitch": 1.75
-      },
-      {
-        "name": "entity/player/attack/sweep4",
-        "pitch": 1.75
-      },
-      {
-        "name": "entity/player/attack/sweep5",
-        "pitch": 1.75
-      },
-      {
-        "name": "entity/player/attack/sweep6",
-        "pitch": 1.75
-      },
-      {
-        "name": "entity/player/attack/sweep7",
-        "pitch": 1.75
-      }
+      "enchmod:enchant/growth/growth"
     ],
     "subtitle": "enchmod.subtitle.growth"
   },

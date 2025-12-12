@@ -14,7 +14,9 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
+import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.List;
@@ -44,7 +46,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             scrollFac = Math.clamp((float) (pMouseX - getX()) / getWidth(), 0f, 1f);
         }
         var bricks = screen.getMenu().getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        int capacity = isCursed ? bricks.getCurseCapacity() : bricks.getEnchantmentCapacity();
+        int capacity = isCursed ? bricks.getCursedBeltCapacity() : bricks.getEnchantmentBeltCapacity();
         int leftEdge = getX();
         int rightEdge = leftEdge + getWidth();
 
@@ -64,7 +66,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     public List<Optional<EnchantmentBrickStorage>> getStoredEnchantmentBricks() {
         var stack = screen.getMenu().getEnchantItemSlot().getItem();
         var bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        var belt = isCursed ? bricks.cursedBelt() : bricks.enchantmentBelt();
+        var belt = isCursed ? bricks.cursedEnchantments() : bricks.enchantments();
         return belt.getStoredEnchantments();
     }
 
@@ -120,7 +122,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
         boolean canInsert = true;
         var bricks = screen.heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        int capacity = bricks.enchantmentBelt().getCapacity();
+        int capacity = bricks.enchantments().getCapacity();
         for (int i = slot; i < slot + width; i++) {
             if (i > capacity - 1) {
                 canInsert = false;
@@ -139,7 +141,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
     @Override
     public EnchantmentTableMoveBrickPayload.BrickLocation getBrickLocation() {
-        return EnchantmentTableMoveBrickPayload.BrickLocation.BELT;
+        return EnchantmentTableMoveBrickPayload.BrickLocation.ENCHANTMENTS;
     }
 
     @Override
@@ -151,6 +153,23 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     @Override
     public EnchantmentTooltipType getBrickTooltipType() {
         return EnchantmentTooltipType.BELT_RUNE;
+    }
+
+    @Override
+    public EnchantmentBrick replaceInsertedEnchantment(int slot, EnchantmentBrick brick) {
+        ItemStack stack = screen.heldItem;
+        Holder<Enchantment> enchantment = brick.enchantment();
+        if (!EnchantRollProvider.canBeApplied(screen.getMenu().getRegistryAccess(), stack, enchantment)) {
+            var optional = EnchantmentConversion.tryFindAppropriateEnchantment(stack, enchantment);
+            if (optional.isEmpty()) {
+                return brick;
+            }
+            var modified = optional.get();
+            if (EnchantRollProvider.canBeApplied(screen.getMenu().getRegistryAccess(), stack, modified)) {
+                return EnchantmentBrickDataReloadListener.getEnchantmentBrickSafe(modified);
+            }
+        }
+        return brick;
     }
 
     private void applyScissorCut() {

@@ -11,14 +11,16 @@ import team.lodestar.enchmod.core.listeners.EnchantmentConversionDataReloadListe
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public record EnchantmentConversion(List<Holder<Enchantment>> matchingEnchantments) {
+public record  EnchantmentConversion(List<Holder<Enchantment>> matchingEnchantments, int forcedLevel) {
 
     public static Codec<EnchantmentConversion> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                    Enchantment.CODEC.listOf().fieldOf("matching_enchantments").forGetter(EnchantmentConversion::matchingEnchantments)
+                    Enchantment.CODEC.listOf().fieldOf("matching_enchantments").forGetter(EnchantmentConversion::matchingEnchantments),
+                    Codec.INT.optionalFieldOf("forcedLevel", -1).forGetter(EnchantmentConversion::forcedLevel)
             ).apply(instance, EnchantmentConversion::new)
     );
 
@@ -49,5 +51,17 @@ public record EnchantmentConversion(List<Holder<Enchantment>> matchingEnchantmen
             }
         }
         return Optional.empty();
+    }
+
+
+    public static List<Holder<Enchantment>> findEquivalentEnchantments(Holder<Enchantment> original) {
+        var conversions = EnchantmentConversionDataReloadListener.ENCHANTMENT_CONVERSIONS;
+        for (EnchantmentConversion conversion : conversions) {
+            List<Holder<Enchantment>> matchingEnchantments = conversion.matchingEnchantments;
+            if (matchingEnchantments.contains(original)) {
+                return matchingEnchantments;
+            }
+        }
+        return Collections.emptyList();
     }
 }

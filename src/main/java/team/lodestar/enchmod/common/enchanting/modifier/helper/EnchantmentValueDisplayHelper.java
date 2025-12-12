@@ -24,7 +24,9 @@ public class EnchantmentValueDisplayHelper {
     @Nonnull
     public static DisplayedEnchantmentValues getEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayTypes.DisplayedEntityEffect display) {
         DisplayedEnchantmentValues interpretation = new DisplayedEnchantmentValues(new ArrayList<>());
-        var filter = LodestoneEntityEnchantmentEffectFilter.byRegistry(display.entityEffect()).withEnchantmentFilter(dataStack.getFilter());
+        var filter = LodestoneEntityEnchantmentEffectFilter.byRegistry(display.entityEffect())
+                .withEnchantmentFilter(dataStack.getFilter())
+                .withComparisonBroker(dataStack.getEnchantedStack());
         var effect = LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect(item, filter);
         display.reader().getModifiers(dataStack, effect).ifPresent(interpretation::fuse);
         return interpretation;
