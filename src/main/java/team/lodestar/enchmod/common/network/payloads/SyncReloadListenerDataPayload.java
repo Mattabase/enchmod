@@ -1,32 +1,21 @@
 package team.lodestar.enchmod.common.network.payloads;
 
 import com.google.common.collect.ImmutableList;
-import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.attachment.BubbleItemData;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
-import team.lodestar.enchmod.core.listeners.EnchantmentBoonDataReloadListener;
-import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
-import team.lodestar.enchmod.core.listeners.EnchantmentCategoryDataReloadListener;
-import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.systems.network.OneSidedPayloadData;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 
 public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
@@ -50,12 +39,12 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
     private final List<DisplayTypes.DisplayedEntityEffect> displayedEffects;
 
     public SyncReloadListenerDataPayload() {
-        this(EnchantmentBoonDataReloadListener.ENCHANTMENT_BOONS,
-                ImmutableList.copyOf(EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA.values()),
-                ImmutableList.copyOf(EnchantmentCategoryDataReloadListener.CATEGORY_DATA.values()),
-                ImmutableList.copyOf(EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ATTRIBUTES.values()),
-                ImmutableList.copyOf(EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS.values()),
-                ImmutableList.copyOf(EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ENTITY_EFFECTS.values()));
+        this(ImmutableList.copyOf(ModEnchantmentData.ENCHANTMENT_BOONS.values()),
+                ImmutableList.copyOf(ModEnchantmentData.ENCHANTMENT_BRICKS.values()),
+                ImmutableList.copyOf(ModEnchantmentData.ENCHANTMENT_CATEGORIES.values()),
+                ImmutableList.copyOf(ModEnchantmentData.DISPLAYED_ATTRIBUTES.values()),
+                ImmutableList.copyOf(ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS.values()),
+                ImmutableList.copyOf(ModEnchantmentData.DISPLAYED_ENTITY_EFFECTS.values()));
     }
 
     public SyncReloadListenerDataPayload(List<EnchantmentBoon> enchantmentBoons, List<EnchantmentBrick> enchantmentBricks, List<EnchantmentCategory> enchantmentCategories, List<DisplayTypes.DisplayedAttribute> displayedAttributes, List<DisplayTypes.DisplayedValueComponent> displayedValues, List<DisplayTypes.DisplayedEntityEffect> displayedEffects) {
@@ -78,21 +67,32 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
 
     @Override
     public void handle(IPayloadContext context) {
-        var clientBoons = EnchantmentBoonDataReloadListener.ENCHANTMENT_BOONS;
-        var clientBricks = EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA;
-        var clientCategories = EnchantmentCategoryDataReloadListener.CATEGORY_DATA;
+        var clientBoons = ModEnchantmentData.ENCHANTMENT_BOONS;
+        var clientBricks = ModEnchantmentData.ENCHANTMENT_BRICKS;
+        var clientCategories = ModEnchantmentData.ENCHANTMENT_CATEGORIES;
 
-        var clientAttributeDisplay = EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ATTRIBUTES;
-        var clientValueDisplay = EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS;
-        var clientEffectDisplay = EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ENTITY_EFFECTS;
+        var clientAttributeDisplay = ModEnchantmentData.DISPLAYED_ATTRIBUTES;
+        var clientValueDisplay = ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS;
+        var clientEffectDisplay = ModEnchantmentData.DISPLAYED_ENTITY_EFFECTS;
 
         clientBoons.clear();
-        clientBoons.addAll(enchantmentBoons);
+        for (EnchantmentBoon enchantmentBoon : enchantmentBoons) {
+            var enchantment = enchantmentBoon.enchantment();
+            var appropriated = new EnchantmentBoon(
+                    appropriateHolder(enchantment, Registries.ENCHANTMENT),
+                    enchantmentBoon.suitableItems(), enchantmentBoon.levelRequirements()
+            );
+            clientBoons.put(enchantment.getKey(), appropriated);
+        }
 
         clientBricks.clear();
         for (EnchantmentBrick enchantmentBrick : enchantmentBricks) {
-            ResourceKey<Enchantment> key = enchantmentBrick.enchantment().getKey();
-            clientBricks.put(key, enchantmentBrick);
+            var enchantment = enchantmentBrick.enchantment();
+            var appropriated = new EnchantmentBrick(
+                    appropriateHolder(enchantment, Registries.ENCHANTMENT),
+                    enchantmentBrick.shape(), enchantmentBrick.icon()
+            );
+            clientBricks.put(enchantment.getKey(), appropriated);
         }
 
         clientCategories.clear();
@@ -114,5 +114,12 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
         for (DisplayTypes.DisplayedEntityEffect displayedEffect : displayedEffects) {
             clientEffectDisplay.put(displayedEffect.entityEffect(), displayedEffect);
         }
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    public <T> Holder.Reference<T> appropriateHolder(Holder<T> thing, ResourceKey<Registry<T>> registryKey) {
+        var registryAccess = Minecraft.getInstance().level.registryAccess();
+        Registry<T> registry = registryAccess.registry(registryKey).orElseThrow();
+        return registry.getHolderOrThrow(thing.getKey());
     }
 }

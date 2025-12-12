@@ -20,6 +20,7 @@ import team.lodestar.enchmod.common.enchanting.modifier.data.DisplayedEnchantmen
 import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 import team.lodestar.lodestone.systems.enchanting.*;
 
@@ -163,13 +164,13 @@ public class EnchantmentTooltipHelper {
         if (capacity != -1) {
             addModifierComponent(tooltip, dataStack, MAGIC_CAPACITY, capacity, capacity + 1, true);
         }
-        for (DisplayTypes.DisplayedAttribute display : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ATTRIBUTES.values()) {
+        for (DisplayTypes.DisplayedAttribute display : ModEnchantmentData.DISPLAYED_ATTRIBUTES.values()) {
             addAttributeModifierComponent(tooltip, dataStack, display);
         }
-        for (DisplayTypes.DisplayedValueComponent display : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS.values()) {
+        for (DisplayTypes.DisplayedValueComponent display : ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS.values()) {
             addValueModifierComponent(tooltip, dataStack, display);
         }
-        for (DisplayTypes.DisplayedEntityEffect display : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ENTITY_EFFECTS.values()) {
+        for (DisplayTypes.DisplayedEntityEffect display : ModEnchantmentData.DISPLAYED_ENTITY_EFFECTS.values()) {
             addEntityModifierComponent(tooltip, dataStack, display);
         }
         return tooltip;

@@ -5,7 +5,6 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -17,7 +16,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
-import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.common.enchanting.modifier.reader.*;
 
 import java.util.ArrayList;
@@ -30,7 +28,7 @@ public class DisplayTypes {
 
     public record DisplayedAttribute(Holder<Attribute> attribute, Optional<Holder<Attribute>> baseAttribute) {
 
-        public static final Codec<DisplayedAttribute> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+        public static final Codec<DisplayedAttribute> DIRECT_CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 Attribute.CODEC.fieldOf("attribute").forGetter(DisplayedAttribute::attribute),
                 Attribute.CODEC.optionalFieldOf("base_attribute").forGetter(DisplayedAttribute::baseAttribute)
         ).apply(inst, DisplayedAttribute::new));
@@ -56,7 +54,7 @@ public class DisplayTypes {
 
     public record DisplayedValueComponent(DataComponentType<?> valueComponent, String componentName, List<EnchantmentValueEffectReader> interpreters) {
 
-        public static final Codec<DisplayedValueComponent> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+        public static final Codec<DisplayedValueComponent> DIRECT_CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 EnchantmentEffectComponents.COMPONENT_CODEC.fieldOf("component").forGetter(DisplayedValueComponent::valueComponent),
                 Codec.STRING.fieldOf("component_name").forGetter(DisplayedValueComponent::componentName),
                 EnchantmentValueEffectReader.CODEC.listOf().fieldOf("interpreters").forGetter(DisplayedValueComponent::interpreters)
@@ -113,7 +111,7 @@ public class DisplayTypes {
 
     public record DisplayedEntityEffect(MapCodec<? extends EnchantmentEntityEffect> entityEffect, EnchantmentEntityEffectReader reader) {
 
-        public static final Codec<DisplayedEntityEffect> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+        public static final Codec<DisplayedEntityEffect> DIRECT_CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 EnchantmentEntityEffectReader.CODEC.fieldOf("reader").forGetter(DisplayedEntityEffect::reader)
         ).apply(inst, reader -> new DisplayedEntityEffect(reader.effectType(), reader)));
 

@@ -19,13 +19,11 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 
-import java.util.HashMap;
 import java.util.Map;
 
 public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReloadListener {
-
-    public static Map<ResourceKey<Enchantment>, EnchantmentBrick> ENCHANTMENT_DATA = new HashMap<>();
 
     private static final Gson GSON = new GsonBuilder().create();
 
@@ -39,7 +37,7 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> objectIn, ResourceManager resourceManagerIn, ProfilerFiller profilerIn) {
-        ENCHANTMENT_DATA.clear();
+        ModEnchantmentData.ENCHANTMENT_BRICKS.clear();
 
         for (int i = 0; i < objectIn.size(); i++) {
             var location = (ResourceLocation) objectIn.keySet().toArray()[i];
@@ -49,7 +47,7 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
                 var result = EnchantmentBrick.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).result();
                 result.ifPresent(brick -> {
                     var key = brick.enchantment().getKey();
-                    ENCHANTMENT_DATA.put(key, brick);
+                    ModEnchantmentData.ENCHANTMENT_BRICKS.put(key, brick);
                 });
             } catch (JsonParseException exception) {
                 EnchMod.LOGGER.info("Could not parse Enchantment Brick Data: ", exception);
@@ -59,26 +57,26 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
     }
 
     public static EnchantmentBrick getEnchantmentBrickSafe(Registry<Enchantment> registry, ResourceKey<Enchantment> key) {
-        if (!ENCHANTMENT_DATA.containsKey(key)) {
+        if (!ModEnchantmentData.ENCHANTMENT_BRICKS.containsKey(key)) {
             createUnknownEntry(registry, key);
         }
-        return ENCHANTMENT_DATA.get(key);
+        return ModEnchantmentData.ENCHANTMENT_BRICKS.get(key);
     }
 
     public static EnchantmentBrick getEnchantmentBrickSafe(Holder<Enchantment> holder) {
         var key = holder.getKey();
-        if (!ENCHANTMENT_DATA.containsKey(key)) {
+        if (!ModEnchantmentData.ENCHANTMENT_BRICKS.containsKey(key)) {
             createUnknownEntry(holder);
         }
-        return ENCHANTMENT_DATA.get(key);
+        return ModEnchantmentData.ENCHANTMENT_BRICKS.get(key);
     }
 
     private static void createUnknownEntry(Holder<Enchantment> holder) {
-        ENCHANTMENT_DATA.computeIfAbsent(holder.getKey(), key -> createUnknownEntryFor(holder));
+        ModEnchantmentData.ENCHANTMENT_BRICKS.computeIfAbsent(holder.getKey(), key -> createUnknownEntryFor(holder));
     }
 
     private static void createUnknownEntry(Registry<Enchantment> registry, ResourceKey<Enchantment> key) {
-        ENCHANTMENT_DATA.computeIfAbsent(key, k -> createUnknownEntryFor(registry.getHolder(k).orElseThrow()));
+        ModEnchantmentData.ENCHANTMENT_BRICKS.computeIfAbsent(key, k -> createUnknownEntryFor(registry.getHolder(k).orElseThrow()));
     }
 
     private static void populateUnknownEntries(HolderLookup.Provider provider) {

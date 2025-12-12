@@ -13,8 +13,7 @@ import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
-import team.lodestar.enchmod.core.listeners.*;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 
 import java.util.*;
 
@@ -26,11 +25,6 @@ public record EnchantmentCategory(ResourceLocation id, ResourceLocation texture,
     public static String createCategoryLangKey(String name) {
         return "enchmod.container.enchant.category." + name;
     }
-
-    public static final Codec<EnchantmentCategory> CODEC = ResourceLocation.CODEC.xmap(
-            EnchantmentCategoryDataReloadListener.CATEGORY_DATA::get,
-            EnchantmentCategory::id
-    );
 
     public static final Codec<EnchantmentCategory> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceLocation.CODEC.fieldOf("id").forGetter(EnchantmentCategory::id),
@@ -47,7 +41,7 @@ public record EnchantmentCategory(ResourceLocation id, ResourceLocation texture,
 
     public static ArrayList<EnchantmentCategory> getCategories(Enchantment enchantment) {
         var categories = new ArrayList<EnchantmentCategory>();
-        for (Map.Entry<ResourceLocation, EnchantmentCategory> entry : EnchantmentCategoryDataReloadListener.CATEGORY_DATA.entrySet()) {
+        for (Map.Entry<ResourceLocation, EnchantmentCategory> entry : ModEnchantmentData.ENCHANTMENT_CATEGORIES.entrySet()) {
             EnchantmentCategory category = entry.getValue();
             if (category == null) {
                 continue;

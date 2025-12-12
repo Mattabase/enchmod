@@ -79,23 +79,27 @@ public class ModEnchantmentKeys {
     //Melee Weapons
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
 
-    //Tridents & Bows & Crossbows
+    //Tridents & Bows
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
+
+    //Tridents & Bows & Crossbows
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
 
     //Bows
     public static final ResourceKey<Enchantment> HIPSTER = keyOf("hipster");
     public static final ResourceKey<Enchantment> BULLSEYE = keyOf("bullseye");
-    public static final ResourceKey<Enchantment> PULL_HOP = keyOf("pull_hop");
+    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
+    public static final ResourceKey<Enchantment> SPLINTERING = keyOf("splintering");
 
     //Crossbows
     public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
+    public static final ResourceKey<Enchantment> CHAIN_SHOT = keyOf("chain_shot");
 
     //Bows & Crossbows
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
+    public static final ResourceKey<Enchantment> PULL_HOP = keyOf("pull_hop");
     public static final ResourceKey<Enchantment> ACID_RAIN = keyOf("acid_rain");
     public static final ResourceKey<Enchantment> HEAVY_SHOT = keyOf("heavy_shot");
-    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
     public static final ResourceKey<Enchantment> BOMB_ARROWS = keyOf("bomb_arrows");
     public static final ResourceKey<Enchantment> BUBBLE_ARROWS = keyOf("bubble_arrows");
     public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");

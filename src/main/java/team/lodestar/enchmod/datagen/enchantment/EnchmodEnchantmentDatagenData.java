@@ -207,12 +207,13 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
 
 
-        //Tridents & Bows & Crossbows
+        //Tridents & Bows
         addEnchantmentKeys(ModEnchantmentKeys.GROWTH, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Projectile damage scales with distance.")
                 .subtext("Strike like a meteorite.")
-                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+                .validItems(ItemTags.BOW_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
+        //Tridents & Bows & Crossbows
         addEnchantmentKeys(ModEnchantmentKeys.RICOCHET, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Fired projectiles bounce.")
                 .subtext("Empowering bounces!")
@@ -223,13 +224,15 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Increases draw speed at the cost of accuracy and damage. Bows fire automatically.")
                 .subtext("Hip-Fire!")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.BULLSEYE, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Fired arrows grant a stacking increase to arrow damage upon successful impact. Missing undoes the effect.")
                 .subtext("Continuing Shot.")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
-        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOP, EnchantmentBrick.BrickShape.SMALL, 3)
-                .description("Jumping while holding a fully drawn bow enables a directional hop. Hit a target to recharge.")
-                .subtext("Hop while charging a bow!")
+
+        addEnchantmentKeys(ModEnchantmentKeys.EAGLES_EYE, EnchantmentBrick.BrickShape.SMALL, 5)
+                .description("Fired arrows have less gravity.")
+                .subtext("Your arrows feel lighter.")
                 .validItems(ItemTags.BOW_ENCHANTABLE);
 
         //Crossbows
@@ -252,11 +255,6 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.HEAVY_SHOT, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Fired arrows are significantly heavier and deal more damage. Reduces bow draw speed")
                 .subtext("Greater Weight, Greater Damage")
-                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
-
-        addEnchantmentKeys(ModEnchantmentKeys.EAGLES_EYE, EnchantmentBrick.BrickShape.SMALL, 5)
-                .description("Fired arrows have less gravity.")
-                .subtext("Your arrows feel lighter.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.BOMB_ARROWS, EnchantmentBrick.BrickShape.LARGE, 2)

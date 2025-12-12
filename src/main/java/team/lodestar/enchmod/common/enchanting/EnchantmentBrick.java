@@ -22,16 +22,15 @@ import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.ModUtils;
-import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
-import team.lodestar.enchmod.common.enchanting.modifier.OperationType;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 
 import java.util.*;
 
 public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape, ResourceLocation icon) {
 
     public static final Codec<Optional<EnchantmentBrick>> LOOKUP_CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT)).xmap(
-            d -> d.map(EnchantmentBrickDataReloadListener.ENCHANTMENT_DATA::get),
+            d -> d.map(ModEnchantmentData.ENCHANTMENT_BRICKS::get),
             d -> d.map(EnchantmentBrick::getKey));
 
     public static final Codec<List<Optional<EnchantmentBrick>>> LIST_LOOKUP_CODEC = LOOKUP_CODEC.listOf();

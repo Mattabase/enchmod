@@ -6,7 +6,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import team.lodestar.enchmod.common.enchanting.modifier.*;
 import team.lodestar.enchmod.common.enchanting.modifier.data.*;
-import team.lodestar.enchmod.core.listeners.*;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.systems.enchanting.*;
 
 import javax.annotation.*;
@@ -33,7 +33,7 @@ public class EnchantmentValueDisplayHelper {
     }
 
     public static float getItemBaseValue(EnchantmentModifierDataStack.Args dataStack, ItemStack stack, DataComponentType<?> component) {
-        var displayed = EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS.get(component);
+        var displayed = ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS.get(component);
         var display = displayed.findMatching(stack);
         float baseValue = display.baseValue();
 

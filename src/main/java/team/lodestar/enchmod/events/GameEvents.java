@@ -44,7 +44,9 @@ public class GameEvents {
     @SubscribeEvent
     public static void syncListeners(OnDatapackSyncEvent event) {
         event.getRelevantPlayers().forEach(p -> {
-            p.connection.send(new SyncReloadListenerDataPayload());
+            if (!p.connection.getConnection().isMemoryConnection()) {
+                p.connection.send(new SyncReloadListenerDataPayload());
+            }
         });
     }
 
