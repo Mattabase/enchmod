@@ -149,7 +149,7 @@ public class EnchmodEnchantmentDatagen {
                         new LodestoneSlotBasedEnchantmentAttributeEffect(
                                 EnchMod.path("enchantment.shrink.scale"),
                                 Attributes.SCALE,
-                                LevelBasedValue.perLevel(-0.05f),
+                                LevelBasedValue.perLevel(-0.12f),
                                 AttributeModifier.Operation.ADD_VALUE
                         )
                 )
@@ -565,6 +565,7 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.lookup(List.of(15f, 12f), LevelBasedValue.constant(10f)))
             );
         });
+
         //Ricochet
         register(context, ModEnchantmentKeys.RICOCHET, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
@@ -585,6 +586,26 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
 
+        });
+        //Pull-Hop
+        register(context, ModEnchantmentKeys.PULL_HOP, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new RechargePullHopEffect(LevelBasedValue.perLevel(1f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new RechargePullHopEffect(LevelBasedValue.perLevel(1f)),
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.PULL_HOP_VELOCITY.get(),
+                    new AddValue(LevelBasedValue.constant(1f))
+            );
         });
 
         //Bullseye
@@ -632,19 +653,7 @@ public class EnchmodEnchantmentDatagen {
                     new DealEffectBasedDamageEffect(ModMobEffectTypes.BULLSEYE, ModDamageTypeKeys.BULLSEYE, LevelBasedValue.constant(1f))
             );
         });
-        //Pull-Hop
-        register(context, ModEnchantmentKeys.PULL_HOP, EquipmentSlotGroup.HAND, b -> {
-            b.withEffect(
-                    ModEnchantmentComponents.ON_RANGED_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.ATTACKER,
-                    new RechargePullHopEffect(LevelBasedValue.perLevel(1f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.PULL_HOP_VELOCITY.get(),
-                    new AddValue(LevelBasedValue.constant(1f))
-            );
-        });
+
 
         //Nailing
         register(context, ModEnchantmentKeys.NAILING, EquipmentSlotGroup.HAND, b -> {

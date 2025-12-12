@@ -46,7 +46,7 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.FISHING_ENCHANTABLE);
 
         // Armor
-        addEnchantmentKeys(ModEnchantmentKeys.SHRINK, EnchantmentBrick.BrickShape.LARGE, 2)
+        addEnchantmentKeys(ModEnchantmentKeys.SHRINK, EnchantmentBrick.BrickShape.LARGE, 1)
                 .description("Shrink in scale.")
                 .subtext("You're tiny!")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
@@ -217,6 +217,10 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.RICOCHET, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Fired projectiles bounce.")
                 .subtext("Empowering bounces!")
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOP, EnchantmentBrick.BrickShape.SMALL, 3)
+                .description("Jumping while charging a ranged or thrown weapon enables a directional hop. Hit a target to recharge.")
+                .subtext("Hop while charging!")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE);
 
         //Bows

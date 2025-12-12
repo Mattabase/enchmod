@@ -131,6 +131,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
     public void addValueComponentModifierKeys() {
         //Value Effects
         addModifierKey("damage_protection", "Protection");
+        addModifierKey("damage_protection_protection", "Physical Damage Resistance");
+        addModifierKey("damage_protection_feather_falling", "Fall Damage Resistance");
+        addModifierKey("damage_protection_blast_protection", "Blast Damage Resistance");
+        addModifierKey("damage_protection_projectile_protection", "Projectile Damage Resistance");
         addModifierKey("damage", "Attack Damage");
         addModifierKey("ranged_damage", "Arrow Damage");
         addModifierKey("smash_damage_per_fallen_block", "Density Damage Gain");

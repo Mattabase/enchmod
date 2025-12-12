@@ -84,6 +84,7 @@ public class ModEnchantmentKeys {
 
     //Tridents & Bows & Crossbows
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
+    public static final ResourceKey<Enchantment> PULL_HOP = keyOf("pull_hop");
 
     //Bows
     public static final ResourceKey<Enchantment> HIPSTER = keyOf("hipster");
@@ -97,7 +98,6 @@ public class ModEnchantmentKeys {
 
     //Bows & Crossbows
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
-    public static final ResourceKey<Enchantment> PULL_HOP = keyOf("pull_hop");
     public static final ResourceKey<Enchantment> ACID_RAIN = keyOf("acid_rain");
     public static final ResourceKey<Enchantment> HEAVY_SHOT = keyOf("heavy_shot");
     public static final ResourceKey<Enchantment> BOMB_ARROWS = keyOf("bomb_arrows");
@@ -120,11 +120,8 @@ public class ModEnchantmentKeys {
         HolderGetter<Enchantment> enchantmentLookup = level.registryAccess().asGetterLookup().lookupOrThrow(Registries.ENCHANTMENT);
         return stack.getEnchantmentLevel(enchantmentLookup.getOrThrow(key));
     }
+
     public static boolean hasEnchantment(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
         return getEnchantmentLevel(level, key, stack) > 0;
-    }
-
-    public static record RegisteredEnchantment (ResourceKey<Enchantment> key, String description, String subtext) {
-
     }
 }
