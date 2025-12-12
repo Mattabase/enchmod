@@ -4,12 +4,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 

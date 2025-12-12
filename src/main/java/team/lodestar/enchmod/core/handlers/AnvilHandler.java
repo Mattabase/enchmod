@@ -5,7 +5,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
@@ -111,8 +111,8 @@ public class AnvilHandler {
         if (!pair.a.is(pair.b.getItem()) && !pair.b.is(Items.ENCHANTED_BOOK)) return false;
         if (!pair.b.has(ModDataComponents.ENCHANTMENT_BRICKS)) return false;
 
-        var bricksA = pair.a.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
-        var bricksB = pair.b.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        var bricksA = pair.a.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
+        var bricksB = pair.b.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
 
         Queue<EnchantmentBrick> bricksToFill = new LinkedList<>(bricksA.getEnchantmentBricks());
         int transfersRequired = bricksToFill.size() + 1;

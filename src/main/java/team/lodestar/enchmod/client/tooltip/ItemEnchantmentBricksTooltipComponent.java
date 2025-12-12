@@ -8,7 +8,7 @@ import org.jetbrains.annotations.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipEntries;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 
 public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipComponent {
 
@@ -19,11 +19,11 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
     private static final int NOTCH_SIZE = 4;
     private static final int NOTCH_PADDING = 1;
 
-    private final EnchantmentBrickDataComponent component;
+    private final WaywardItemEnchantmentsDataComponent component;
     private final EnchantmentTooltipConfig config;
     private final EnchantmentTooltipEntries tooltipEntries;
 
-    public ItemEnchantmentBricksTooltipComponent(EnchantmentBrickDataComponent component, EnchantmentTooltipConfig config) {
+    public ItemEnchantmentBricksTooltipComponent(WaywardItemEnchantmentsDataComponent component, EnchantmentTooltipConfig config) {
         this.component = component;
         this.config = config;
         this.tooltipEntries = new EnchantmentTooltipEntries(component, config);

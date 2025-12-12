@@ -24,7 +24,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.ModUtils;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpdateBricksPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
@@ -156,7 +156,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     private void upgradeButtonClicked(Player player) {
         ItemStack heldItem = getEnchantItemSlot().getItem();
-        EnchantmentBrickDataComponent component = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        WaywardItemEnchantmentsDataComponent component = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
         int unlockedSlots = component.getEnchantmentBeltCapacity();
         int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;

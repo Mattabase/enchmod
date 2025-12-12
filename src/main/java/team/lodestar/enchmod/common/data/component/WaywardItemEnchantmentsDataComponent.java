@@ -18,48 +18,48 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 import java.util.*;
 import java.util.function.*;
 
-public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, StoredEnchantmentBelt cursedEnchantments,
-                                            Object2IntOpenHashMap<Holder<Enchantment>> curses,
-                                            Object2IntOpenHashMap<Holder<Enchantment>> boons) implements TooltipProvider {
+public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchantments, StoredEnchantmentBelt cursedEnchantments,
+                                                   Object2IntOpenHashMap<Holder<Enchantment>> curses,
+                                                   Object2IntOpenHashMap<Holder<Enchantment>> boons) implements TooltipProvider {
 
     private static final Codec<Object2IntOpenHashMap<Holder<Enchantment>>> ENCHANTMENT_LIST_CODEC = Codec.unboundedMap(Enchantment.CODEC, ItemEnchantments.LEVEL_CODEC)
             .xmap(Object2IntOpenHashMap::new, Function.identity());
     public static final StreamCodec<RegistryFriendlyByteBuf, Object2IntOpenHashMap<Holder<Enchantment>>> STREAM_ENCHANTMENT_LIST_CODEC =
             ByteBufCodecs.map(Object2IntOpenHashMap::new, Enchantment.STREAM_CODEC, ByteBufCodecs.VAR_INT);
 
-    public static final Codec<EnchantmentBrickDataComponent> CODEC = RecordCodecBuilder.create(obj ->
+    public static final Codec<WaywardItemEnchantmentsDataComponent> CODEC = RecordCodecBuilder.create(obj ->
             obj.group(
-                    StoredEnchantmentBelt.CODEC.optionalFieldOf("enchantments", StoredEnchantmentBelt.EMPTY).forGetter(EnchantmentBrickDataComponent::enchantments),
-                    StoredEnchantmentBelt.CODEC.optionalFieldOf("cursedEnchantments", StoredEnchantmentBelt.EMPTY).forGetter(EnchantmentBrickDataComponent::cursedEnchantments),
-                    ENCHANTMENT_LIST_CODEC.optionalFieldOf("curses", new Object2IntOpenHashMap<>()).forGetter(EnchantmentBrickDataComponent::curses),
-                    ENCHANTMENT_LIST_CODEC.optionalFieldOf("boons", new Object2IntOpenHashMap<>()).forGetter(EnchantmentBrickDataComponent::boons)
-            ).apply(obj, EnchantmentBrickDataComponent::new));
+                    StoredEnchantmentBelt.CODEC.optionalFieldOf("enchantments", StoredEnchantmentBelt.EMPTY).forGetter(WaywardItemEnchantmentsDataComponent::enchantments),
+                    StoredEnchantmentBelt.CODEC.optionalFieldOf("cursedEnchantments", StoredEnchantmentBelt.EMPTY).forGetter(WaywardItemEnchantmentsDataComponent::cursedEnchantments),
+                    ENCHANTMENT_LIST_CODEC.optionalFieldOf("curses", new Object2IntOpenHashMap<>()).forGetter(WaywardItemEnchantmentsDataComponent::curses),
+                    ENCHANTMENT_LIST_CODEC.optionalFieldOf("boons", new Object2IntOpenHashMap<>()).forGetter(WaywardItemEnchantmentsDataComponent::boons)
+            ).apply(obj, WaywardItemEnchantmentsDataComponent::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentBrickDataComponent> STREAM_CODEC =
+    public static final StreamCodec<RegistryFriendlyByteBuf, WaywardItemEnchantmentsDataComponent> STREAM_CODEC =
             StreamCodec.composite(
-                    StoredEnchantmentBelt.STREAM_CODEC, EnchantmentBrickDataComponent::enchantments,
-                    StoredEnchantmentBelt.STREAM_CODEC, EnchantmentBrickDataComponent::cursedEnchantments,
-                    STREAM_ENCHANTMENT_LIST_CODEC, EnchantmentBrickDataComponent::curses,
-                    STREAM_ENCHANTMENT_LIST_CODEC, EnchantmentBrickDataComponent::boons,
-                    EnchantmentBrickDataComponent::new
+                    StoredEnchantmentBelt.STREAM_CODEC, WaywardItemEnchantmentsDataComponent::enchantments,
+                    StoredEnchantmentBelt.STREAM_CODEC, WaywardItemEnchantmentsDataComponent::cursedEnchantments,
+                    STREAM_ENCHANTMENT_LIST_CODEC, WaywardItemEnchantmentsDataComponent::curses,
+                    STREAM_ENCHANTMENT_LIST_CODEC, WaywardItemEnchantmentsDataComponent::boons,
+                    WaywardItemEnchantmentsDataComponent::new
             );
 
 
     public static final int MAX_SLOTS = 9;
-    public static final EnchantmentBrickDataComponent EMPTY = new EnchantmentBrickDataComponent();
+    public static final WaywardItemEnchantmentsDataComponent EMPTY = new WaywardItemEnchantmentsDataComponent();
 
-    public EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, StoredEnchantmentBelt cursedEnchantments) {
+    public WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchantments, StoredEnchantmentBelt cursedEnchantments) {
         this(enchantments, cursedEnchantments, new Object2IntOpenHashMap<>(), new Object2IntOpenHashMap<>());
     }
 
-    public EnchantmentBrickDataComponent() {
+    public WaywardItemEnchantmentsDataComponent() {
         this(StoredEnchantmentBelt.EMPTY, StoredEnchantmentBelt.EMPTY);
     }
 
     public static void redirectEnchanting(ItemStack stack, Holder<Enchantment> enchantment, int enchantmentLevel) {
         Optional<Holder<Enchantment>> conversion = EnchantmentConversion.tryFindAppropriateEnchantment(stack, enchantment);
         var appliedEnchantment = conversion.orElse(enchantment);
-        var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY);
+        var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
         component = component.forceAddBrick(stack, EnchantmentBrick.getEnchantmentBrick(appliedEnchantment), enchantmentLevel);
         stack.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
     }
@@ -145,16 +145,16 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
     }
 
 
-    public EnchantmentBrickDataComponent applyBoons(ItemStack stack) {
+    public WaywardItemEnchantmentsDataComponent applyBoons(ItemStack stack) {
         return applyBoons(stack, getEnchantmentBeltCapacity());
     }
 
-    public EnchantmentBrickDataComponent applyBoons(ItemStack stack, int magicLevel) {
+    public WaywardItemEnchantmentsDataComponent applyBoons(ItemStack stack, int magicLevel) {
         var boons = EnchantmentBoon.findValidBoons(stack, magicLevel);
         return applyBoons(boons);
     }
 
-    public EnchantmentBrickDataComponent applyBoons(ArrayList<EnchantmentBoon> addedBoons) {
+    public WaywardItemEnchantmentsDataComponent applyBoons(ArrayList<EnchantmentBoon> addedBoons) {
         if (addedBoons.isEmpty()) {
             return this;
         }
@@ -163,12 +163,12 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
         for (EnchantmentBoon addedBoon : addedBoons) {
             boons.addTo(addedBoon.enchantment(), 1);
         }
-        return new EnchantmentBrickDataComponent(enchantments, cursedEnchantments, curses, boons);
+        return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses, boons);
     }
 
-    public EnchantmentBrickDataComponent increaseEnchantmentCapacity(ItemStack stack, int amount) {
+    public WaywardItemEnchantmentsDataComponent increaseEnchantmentCapacity(ItemStack stack, int amount) {
         int capacity = getEnchantmentBeltCapacity();
-        var result = new EnchantmentBrickDataComponent(enchantments().increaseCapacity(amount), cursedEnchantments(), curses(), boons());
+        var result = new WaywardItemEnchantmentsDataComponent(enchantments().increaseCapacity(amount), cursedEnchantments(), curses(), boons());
         for (int i = 0; i < amount; i++) {
             result = result.applyBoons(stack, capacity + i + 1);
         }
@@ -181,8 +181,8 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
      *
      * @param brick The brick to add
      */
-    public EnchantmentBrickDataComponent forceAddBrick(ItemStack stack, EnchantmentBrick brick, int level) {
-        EnchantmentBrickDataComponent component = this;
+    public WaywardItemEnchantmentsDataComponent forceAddBrick(ItemStack stack, EnchantmentBrick brick, int level) {
+        WaywardItemEnchantmentsDataComponent component = this;
         int capacity = getEnchantmentBeltCapacity();
         int occupied = getOccupiedEnchantmentSlots();
         if (!brick.isCurse()) {
@@ -198,8 +198,8 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
         return component;
     }
 
-    public EnchantmentBrickDataComponent addBrick(EnchantmentBrick brick) {
-        EnchantmentBrickDataComponent result;
+    public WaywardItemEnchantmentsDataComponent addBrick(EnchantmentBrick brick) {
+        WaywardItemEnchantmentsDataComponent result;
         if (brick.isCurse()) {
             result = addCurse(brick);
         } else {
@@ -213,57 +213,57 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
                 //As a fallback, force it into the default belt :33333
                 enchantments = enchantments.addBrick(brick);
             }
-            result = new EnchantmentBrickDataComponent(enchantments, cursedEnchantments, curses(), boons());
+            result = new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses(), boons());
         }
         return result;
     }
 
-    public EnchantmentBrickDataComponent addBricks(Collection<EnchantmentBrick> brick, boolean cursed) {
-        EnchantmentBrickDataComponent result;
+    public WaywardItemEnchantmentsDataComponent addBricks(Collection<EnchantmentBrick> brick, boolean cursed) {
+        WaywardItemEnchantmentsDataComponent result;
         if (cursed) {
             var cursedEnchantments = cursedEnchantments().addBricks(brick);
-            result = new EnchantmentBrickDataComponent(enchantments(), cursedEnchantments, curses(), boons());
+            result = new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, curses(), boons());
         } else {
             var enchantments = enchantments().addBricks(brick);
-            result = new EnchantmentBrickDataComponent(enchantments, cursedEnchantments(), curses(), boons());
+            result = new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments(), curses(), boons());
         }
         return result;
     }
 
-    public EnchantmentBrickDataComponent wedgeBrick(EnchantmentBrick brick, boolean cursed, int slot) {
-        EnchantmentBrickDataComponent result;
+    public WaywardItemEnchantmentsDataComponent wedgeBrick(EnchantmentBrick brick, boolean cursed, int slot) {
+        WaywardItemEnchantmentsDataComponent result;
         if (cursed) {
             var cursedEnchantments = cursedEnchantments().wedgeBrick(brick, slot);
-            result = new EnchantmentBrickDataComponent(enchantments(), cursedEnchantments, curses(), boons());
+            result = new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, curses(), boons());
         } else {
             var enchantments = enchantments().wedgeBrick(brick, slot);
-            result = new EnchantmentBrickDataComponent(enchantments, cursedEnchantments(), curses(), boons());
+            result = new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments(), curses(), boons());
         }
         return result;
     }
 
-    public EnchantmentBrickDataComponent removeBrick(boolean cursed, int slot) {
-        EnchantmentBrickDataComponent result;
+    public WaywardItemEnchantmentsDataComponent removeBrick(boolean cursed, int slot) {
+        WaywardItemEnchantmentsDataComponent result;
         if (cursed) {
             var cursedEnchantments = cursedEnchantments().removeBrick(slot);
-            result = new EnchantmentBrickDataComponent(enchantments(), cursedEnchantments, curses(), boons());
+            result = new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, curses(), boons());
         } else {
             var enchantments = enchantments().removeBrick(slot);
-            result = new EnchantmentBrickDataComponent(enchantments, cursedEnchantments(), curses(), boons());
+            result = new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments(), curses(), boons());
         }
         return result;
     }
 
-    public EnchantmentBrickDataComponent addCurse(EnchantmentBrick curse) {
+    public WaywardItemEnchantmentsDataComponent addCurse(EnchantmentBrick curse) {
         var cursedEnchantments = cursedEnchantments();
         var curses = curses().clone();
         int addedCapacity = curse.shape().getWidthInSlots();
         cursedEnchantments = cursedEnchantments.increaseCapacity(addedCapacity);
         curses.addTo(curse.enchantment(), 1);
-        return new EnchantmentBrickDataComponent(enchantments(), cursedEnchantments, curses, boons());
+        return new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, curses, boons());
     }
 
-    public EnchantmentBrickDataComponent removeCurse(EnchantmentBrick curse) {
+    public WaywardItemEnchantmentsDataComponent removeCurse(EnchantmentBrick curse) {
         Holder<Enchantment> enchantment = curse.enchantment();
         if (!curses.containsKey(enchantment)) {
             throw new UnsupportedOperationException("Enchantment data does not actually contain curse: " + enchantment + " which is somehow in the process of being removed");
@@ -273,7 +273,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
         int removedCapacity = curse.shape().getWidthInSlots();
         cursedEnchantments = cursedEnchantments.decreaseCapacity(removedCapacity);
         curses.addTo(enchantment, -1);
-        return new EnchantmentBrickDataComponent(enchantments(), cursedEnchantments, curses, boons());
+        return new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, curses, boons());
     }
 
     /**
@@ -283,7 +283,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
      * @param level       The level which to stop at
      * @return The effectType with the specified enchantment reduced
      */
-    public EnchantmentBrickDataComponent limitEnchantment(Holder<Enchantment> enchantment, int level) {
+    public WaywardItemEnchantmentsDataComponent limitEnchantment(Holder<Enchantment> enchantment, int level) {
         var component = this;
 
         while (true) {
@@ -297,28 +297,28 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantments, 
         return component;
     }
 
-    public EnchantmentBrickDataComponent removeEnchantment(Holder<Enchantment> enchantment) {
+    public WaywardItemEnchantmentsDataComponent removeEnchantment(Holder<Enchantment> enchantment) {
         var enchantments = enchantments();
         int index = enchantments.getEnchantmentIndex(enchantment);
         if (index != -1) {
             enchantments = enchantments().removeBrick(index);
-            return new EnchantmentBrickDataComponent(enchantments, cursedEnchantments(), curses(), boons());
+            return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments(), curses(), boons());
         }
         var cursedEnchantments = cursedEnchantments();
         index = cursedEnchantments.getEnchantmentIndex(enchantment);
         if (index != -1) {
             cursedEnchantments = cursedEnchantments.removeBrick(index);
-            return new EnchantmentBrickDataComponent(enchantments, cursedEnchantments, curses(), boons());
+            return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses(), boons());
         }
         var boons = boons().clone();
         if (boons.containsKey(enchantment)) {
             boons.addTo(enchantment, -1);
         }
-        return new EnchantmentBrickDataComponent(enchantments, cursedEnchantments, curses(), boons);
+        return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses(), boons);
     }
 
-    public EnchantmentBrickDataComponent removeAllBricks() {
-        return new EnchantmentBrickDataComponent(enchantments().removeAllBricks(), cursedEnchantments().removeAllBricks(), curses(), boons());
+    public WaywardItemEnchantmentsDataComponent removeAllBricks() {
+        return new WaywardItemEnchantmentsDataComponent(enchantments().removeAllBricks(), cursedEnchantments().removeAllBricks(), curses(), boons());
     }
 
     @Override

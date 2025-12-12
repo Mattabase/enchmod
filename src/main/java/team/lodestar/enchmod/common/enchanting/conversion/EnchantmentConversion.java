@@ -6,11 +6,10 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.core.listeners.EnchantmentConversionDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -25,7 +24,7 @@ public record  EnchantmentConversion(List<Holder<Enchantment>> matchingEnchantme
     );
 
     public static Optional<Holder<Enchantment>> tryFindAppropriateEnchantment(ItemStack stack, Holder<Enchantment> original) {
-        EnchantmentBrickDataComponent component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        WaywardItemEnchantmentsDataComponent component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
         if (stack.supportsEnchantment(original)) {
             if (EnchantmentHelper.isEnchantmentCompatible(component.getAllEnchantments().keySet(), original)) {
                 return Optional.of(original);

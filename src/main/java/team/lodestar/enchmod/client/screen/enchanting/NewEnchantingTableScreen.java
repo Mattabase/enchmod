@@ -19,7 +19,7 @@ import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipRenderer;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
@@ -124,9 +124,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         boolean hasBook = item.is(LodestoneItemTags.ENCHANTMENT_HOLDER);
         var player = Minecraft.getInstance().player;
         boolean isCreative = player != null && player.isCreative();
-        var bricks = item.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        var bricks = item.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
         int capacity = bricks.enchantments().getCapacity();
-        boolean isMaxLevel = capacity >= EnchantmentBrickDataComponent.MAX_SLOTS;
+        boolean isMaxLevel = capacity >= WaywardItemEnchantmentsDataComponent.MAX_SLOTS;
 
         lapisSlot.setActive(hasItem);
 
@@ -228,9 +228,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int x = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 39;
         float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
-        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).getEnchantmentBeltCapacity();
+        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY).getEnchantmentBeltCapacity();
 
-        if (!menu.getEnchantItemSlot().hasItem() || slots >= EnchantmentBrickDataComponent.MAX_SLOTS) {
+        if (!menu.getEnchantItemSlot().hasItem() || slots >= WaywardItemEnchantmentsDataComponent.MAX_SLOTS) {
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);
             return;
         }

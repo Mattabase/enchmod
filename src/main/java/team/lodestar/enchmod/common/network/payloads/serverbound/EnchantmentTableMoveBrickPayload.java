@@ -115,7 +115,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
         if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
             if (player.containerMenu instanceof NewEnchantingTableMenu menu) {
                 ItemStack stack = menu.getEnchantItemSlot().getItem();
-                var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+                var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
                 //TODO
                 return switch (location) {
                     case BOOK -> accessor.enchmod$getBricks().get(slot).orElseThrow();
@@ -142,7 +142,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
 
     public void setBrickAtLocation(EnchantingTableAccessor accessor, NewEnchantingTableMenu menu, EnchantmentBrick brick, BrickLocation location, int slot) {
         ItemStack stack = menu.getEnchantItemSlot().getItem();
-        var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+        var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
 
         switch (location) {
             case BOOK -> {

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import team.lodestar.enchmod.Config;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
@@ -35,7 +35,7 @@ public class GrindstoneMenuMixin {
         private void getExperienceFromItem(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
             if (stack.has(ModDataComponents.ENCHANTMENT_BRICKS.get())) {
                 int xp = 0;
-                EnchantmentBrickDataComponent data = stack.get(ModDataComponents.ENCHANTMENT_BRICKS.get());
+                WaywardItemEnchantmentsDataComponent data = stack.get(ModDataComponents.ENCHANTMENT_BRICKS.get());
 
                 int upgradeXp = 0;
                 for (int i = 0; i < data.enchantments().getCapacity(); i++) {

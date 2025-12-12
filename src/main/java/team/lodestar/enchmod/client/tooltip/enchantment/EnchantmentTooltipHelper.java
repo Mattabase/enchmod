@@ -2,7 +2,6 @@ package team.lodestar.enchmod.client.tooltip.enchantment;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.locale.Language;
@@ -12,18 +11,15 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.common.enchanting.modifier.data.DisplayedEnchantmentValues;
 import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
-import team.lodestar.enchmod.common.enchanting.modifier.helper.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
-import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 import team.lodestar.lodestone.systems.enchanting.*;
 
@@ -151,7 +147,7 @@ public class EnchantmentTooltipHelper {
         var reduced = stack.copy();
         int reducedLevel = config.getLevelForComparison(level);
         var type = ModDataComponents.ENCHANTMENT_BRICKS;
-        var component = stack.getOrDefault(type, EnchantmentBrickDataComponent.EMPTY);
+        var component = stack.getOrDefault(type, WaywardItemEnchantmentsDataComponent.EMPTY);
         reduced.set(type, component.limitEnchantment(enchantment, reducedLevel));
         var args = dataStack.createMethodArgs(referencedStack, reduced, stack, enchantment);
         return getEnchantmentComparisonTooltip(args, -1);
