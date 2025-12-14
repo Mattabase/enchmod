@@ -5,6 +5,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,22 +15,24 @@ import static net.minecraft.data.PackOutput.Target.DATA_PACK;
 
 public abstract class AbstractEnchantmentValueDisplayDatagen implements DataProvider {
 
-    private final List<AbstractEnchantmentDisplayBuilder> builders = new ArrayList<>();
-    private final PackOutput packOutput;
-    private final String modId;
-    private final String displayType;
+    protected final List<AbstractEnchantmentDisplayBuilder> builders = new ArrayList<>();
+    protected final PackOutput packOutput;
+    protected final EnchmodLangDatagen langDatagen;
+    protected final String modId;
+    protected final String displayType;
 
-    public AbstractEnchantmentValueDisplayDatagen(PackOutput packOutput, String modId, String displayType) {
+    public AbstractEnchantmentValueDisplayDatagen(PackOutput packOutput, EnchmodLangDatagen langDatagen, String modId, String displayType) {
         this.packOutput = packOutput;
+        this.langDatagen = langDatagen;
         this.modId = modId;
         this.displayType = displayType;
+        addEntries();
     }
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         PackOutput.PathProvider pathProvider = packOutput.createPathProvider(DATA_PACK, "enchmod_data/value_display/" + displayType);
         List<CompletableFuture<?>> results = new ArrayList<>();
-        run();
         for (AbstractEnchantmentDisplayBuilder builder : builders) {
             var json = builder.build();
             var key = builder.id;
@@ -39,7 +42,7 @@ public abstract class AbstractEnchantmentValueDisplayDatagen implements DataProv
         return CompletableFuture.allOf(results.toArray(CompletableFuture[]::new));
     }
 
-    public abstract void run();
+    public abstract void addEntries();
 
     public void add(AbstractEnchantmentDisplayBuilder builder) {
         builders.add(builder);

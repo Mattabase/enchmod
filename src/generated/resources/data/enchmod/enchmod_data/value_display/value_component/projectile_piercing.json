@@ -1,4 +1,3 @@
 {
-  "component": "minecraft:projectile_piercing",
-  "display": []
+  "component": "minecraft:projectile_piercing"
 }

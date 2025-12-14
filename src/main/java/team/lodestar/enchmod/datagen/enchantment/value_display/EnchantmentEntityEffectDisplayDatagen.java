@@ -11,8 +11,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.enchantment.effects.*;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.value_display.DisplayTypes;
-import team.lodestar.enchmod.common.enchanting.value_display.OperationType;
+import team.lodestar.enchmod.common.enchanting.value_display.math.ComparisonType;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayedEntityEffect;
+import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
+import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 
 import java.util.ArrayList;
@@ -21,12 +23,12 @@ import java.util.function.Consumer;
 
 public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentValueDisplayDatagen {
 
-    public EnchantmentEntityEffectDisplayDatagen(PackOutput packOutput) {
-        this(packOutput, EnchMod.MODID);
+    public EnchantmentEntityEffectDisplayDatagen(PackOutput packOutput, EnchmodLangDatagen langDatagen) {
+        this(packOutput, langDatagen, EnchMod.MODID);
     }
 
-    public EnchantmentEntityEffectDisplayDatagen(PackOutput packOutput, String modId) {
-        super(packOutput, modId, "entity_effect");
+    public EnchantmentEntityEffectDisplayDatagen(PackOutput packOutput, EnchmodLangDatagen langDatagen, String modId) {
+        super(packOutput, langDatagen, modId, "entity_effect");
     }
 
     @Override
@@ -35,35 +37,36 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
     }
 
     @Override
-    public void run() {
+    public void addEntries() {
         //VANILLA
-
+        
         // Apply Mob Effect
         add(entityEffect(ApplyMobEffect.CODEC)
-                .valueReader(vr -> vr.name("enchmod:min_effect_duration").type(OperationType.ADD).base(0))
-                .valueReader(vr -> vr.name("enchmod:max_effect_duration").type(OperationType.ADD).base(0))
-                .valueReader(vr -> vr.name("enchmod:min_effect_amplifier").type(OperationType.ADD).base(0))
-                .valueReader(vr -> vr.name("enchmod:max_effect_amplifier").type(OperationType.ADD).base(0))
-                .condenser(c -> c.updatedName("enchmod:effect_duration").indices(0, 1).type("equal"))
-                .condenser(c -> c.updatedName("enchmod:effect_amplifier").indices(2, 3).type("equal"))
+                .valueReader(vr -> vr.name("enchmod:min_effect_duration"))
+                .valueReader(vr -> vr.name("enchmod:max_effect_duration"))
+                .valueReader(vr -> vr.name("enchmod:min_effect_amplifier"))
+                .valueReader(vr -> vr.name("enchmod:max_effect_amplifier"))
+                .condenser(c -> c.updatedName("enchmod:effect_duration").indices(0, 1).type(ComparisonType.EQUAL))
+                .condenser(c -> c.updatedName("enchmod:effect_amplifier").indices(2, 3).type(ComparisonType.EQUAL))
         );
         // Damage Entity
         add(entityEffect(DamageEntity.CODEC)
-                .valueReader(vr -> vr.name("enchmod:min_effect_damage").type(OperationType.ADD).base(0))
-                .valueReader(vr -> vr.name("enchmod:max_effect_damage").type(OperationType.ADD).base(0))
-                .condenser(c -> c.updatedName("enchmod:effect_damage").indices(0, 1).type("equal"))
+                .valueReader(vr -> vr.name("enchmod:min_effect_damage"))
+                .valueReader(vr -> vr.name("enchmod:max_effect_damage"))
+                .condenser(c -> c.updatedName("enchmod:effect_damage").indices(0, 1).type(ComparisonType.EQUAL))
         );
         // Ignite
         add(entityEffect(Ignite.CODEC)
-                .valueReader(vr -> vr.name("enchmod:ignite_duration").type(OperationType.ADD).base(0))
+                .valueReader(vr -> vr.name("enchmod:ignite_duration"))
         );
         // Explode
         add(entityEffect(ExplodeEffect.CODEC)
-                .valueReader(vr -> vr.name("enchmod:explosion_knockback").type(OperationType.ADD).base(0))
-                .valueReader(vr -> vr.name("enchmod:explosion_radius").type(OperationType.ADD).base(0))
+                .valueReader(vr -> vr.name("enchmod:explosion_knockback"))
+                .valueReader(vr -> vr.name("enchmod:explosion_radius"))
         );
-
-
+        
+        //MODDED
+        
         // Generic
         add(entityEffect(ModEnchantmentEffects.REPAIR_ITEM)
                 .valueReader(r -> r.name("enchmod:mending_interval"))
@@ -205,11 +208,11 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
     }
 
     public static EntityEffectDisplayBuilder entityEffect(Holder<MapCodec<? extends EnchantmentEntityEffect>> component) {
-        return new EntityEffectDisplayBuilder(component.value());
+        return entityEffect(component.value());
     }
 
     public static EntityEffectDisplayBuilder entityEffect(MapCodec<? extends EnchantmentEntityEffect> component) {
-        return new EntityEffectDisplayBuilder(component);
+        return entityEffect(DisplayedEntityEffect.getComponentId(component));
     }
 
     public static EntityEffectDisplayBuilder entityEffect(ResourceLocation component) {
@@ -219,10 +222,6 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
     public static final class EntityEffectDisplayBuilder extends AbstractEnchantmentDisplayBuilder {
         private final List<LevelBasedValueBuilder> valueReaders = new ArrayList<>();
         private final List<ArbitraryValueCondenserBuilder> condensers = new ArrayList<>();
-
-        public EntityEffectDisplayBuilder(MapCodec<? extends EnchantmentEntityEffect> component) {
-            super(DisplayTypes.DisplayedEntityEffect.getComponentId(component));
-        }
 
         public EntityEffectDisplayBuilder(ResourceLocation component) {
             super(component);
@@ -314,7 +313,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
     public static final class ArbitraryValueCondenserBuilder {
         private String updatedName;
         private List<Integer> indices = new ArrayList<>();
-        private String type = "equal";
+        private ComparisonType type = ComparisonType.EQUAL;
 
         public ArbitraryValueCondenserBuilder updatedName(String updatedName) {
             this.updatedName = updatedName;
@@ -326,7 +325,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
             return this;
         }
 
-        public ArbitraryValueCondenserBuilder type(String type) {
+        public ArbitraryValueCondenserBuilder type(ComparisonType type) {
             this.type = type;
             return this;
         }
@@ -339,7 +338,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 array.add(i);
             }
             json.add("indices", array);
-            json.addProperty("condition", type);
+            json.addProperty("condition", type.getSerializedName());
             return json;
         }
     }

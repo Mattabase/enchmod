@@ -44,8 +44,6 @@ public class ModEnchantmentComponents {
             entityEffect("on_block_broken");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT =
             entityEffect("on_shoot");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_LONG_SNEAK =
-            entityEffect("on_long_sneak");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_ATTACK =
             entityEffect("on_shield_attack");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_IMPACT =

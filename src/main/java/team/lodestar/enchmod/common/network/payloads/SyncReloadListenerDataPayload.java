@@ -12,7 +12,9 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
-import team.lodestar.enchmod.common.enchanting.value_display.DisplayTypes;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayedAttribute;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayedEntityEffect;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.systems.network.OneSidedPayloadData;
 
@@ -25,18 +27,18 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
                     EnchantmentBoon.LIST_STREAM_CODEC, p -> p.enchantmentBoons,
                     EnchantmentBrick.LIST_STREAM_CODEC, p -> p.enchantmentBricks,
                     EnchantmentCategory.LIST_STREAM_CODEC, p -> p.enchantmentCategories,
-                    DisplayTypes.DisplayedAttribute.LIST_STREAM_CODEC, p -> p.displayedAttributes,
-                    DisplayTypes.DisplayedValueComponent.LIST_STREAM_CODEC, p -> p.displayedValues,
-                    DisplayTypes.DisplayedEntityEffect.LIST_STREAM_CODEC, p -> p.displayedEffects,
+                    DisplayedAttribute.LIST_STREAM_CODEC, p -> p.displayedAttributes,
+                    DisplayedValueComponent.LIST_STREAM_CODEC, p -> p.displayedValues,
+                    DisplayedEntityEffect.LIST_STREAM_CODEC, p -> p.displayedEffects,
                     SyncReloadListenerDataPayload::new
             );
 
     private final List<EnchantmentBoon> enchantmentBoons;
     private final List<EnchantmentBrick> enchantmentBricks;
     private final List<EnchantmentCategory> enchantmentCategories;
-    private final List<DisplayTypes.DisplayedAttribute> displayedAttributes;
-    private final List<DisplayTypes.DisplayedValueComponent> displayedValues;
-    private final List<DisplayTypes.DisplayedEntityEffect> displayedEffects;
+    private final List<DisplayedAttribute> displayedAttributes;
+    private final List<DisplayedValueComponent> displayedValues;
+    private final List<DisplayedEntityEffect> displayedEffects;
 
     public SyncReloadListenerDataPayload() {
         this(ImmutableList.copyOf(ModEnchantmentData.ENCHANTMENT_BOONS.values()),
@@ -47,7 +49,7 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
                 ImmutableList.copyOf(ModEnchantmentData.DISPLAYED_ENTITY_EFFECTS.values()));
     }
 
-    public SyncReloadListenerDataPayload(List<EnchantmentBoon> enchantmentBoons, List<EnchantmentBrick> enchantmentBricks, List<EnchantmentCategory> enchantmentCategories, List<DisplayTypes.DisplayedAttribute> displayedAttributes, List<DisplayTypes.DisplayedValueComponent> displayedValues, List<DisplayTypes.DisplayedEntityEffect> displayedEffects) {
+    public SyncReloadListenerDataPayload(List<EnchantmentBoon> enchantmentBoons, List<EnchantmentBrick> enchantmentBricks, List<EnchantmentCategory> enchantmentCategories, List<DisplayedAttribute> displayedAttributes, List<DisplayedValueComponent> displayedValues, List<DisplayedEntityEffect> displayedEffects) {
         this.enchantmentBoons = enchantmentBoons;
         this.enchantmentBricks = enchantmentBricks;
         this.enchantmentCategories = enchantmentCategories;
@@ -101,17 +103,17 @@ public class SyncReloadListenerDataPayload extends OneSidedPayloadData {
         }
 
         clientAttributeDisplay.clear();
-        for (DisplayTypes.DisplayedAttribute displayedAttribute : displayedAttributes) {
+        for (DisplayedAttribute displayedAttribute : displayedAttributes) {
             clientAttributeDisplay.put(displayedAttribute.attribute(), displayedAttribute);
         }
 
         clientValueDisplay.clear();
-        for (DisplayTypes.DisplayedValueComponent displayedValue : displayedValues) {
+        for (DisplayedValueComponent displayedValue : displayedValues) {
             clientValueDisplay.put(displayedValue.valueComponent(), displayedValue);
         }
 
         clientEffectDisplay.clear();
-        for (DisplayTypes.DisplayedEntityEffect displayedEffect : displayedEffects) {
+        for (DisplayedEntityEffect displayedEffect : displayedEffects) {
             clientEffectDisplay.put(displayedEffect.entityEffect(), displayedEffect);
         }
     }

@@ -1,10 +1,16 @@
 package team.lodestar.enchmod.datagen;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
@@ -12,6 +18,7 @@ import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.*;
 import team.lodestar.wayward_attributes.registry.*;
 
@@ -127,38 +134,37 @@ public class EnchmodLangDatagen extends LanguageProvider {
     }
 
     public void addValueComponentModifierKeys() {
-        //Value Effects
-        addModifierKey("damage_protection", "Protection");
-        addModifierKey("damage_protection_protection", "Physical Damage Resistance");
-        addModifierKey("damage_protection_feather_falling", "Fall Damage Resistance");
-        addModifierKey("damage_protection_blast_protection", "Blast Damage Resistance");
-        addModifierKey("damage_protection_projectile_protection", "Projectile Damage Resistance");
-        addModifierKey("damage", "Attack Damage");
-        addModifierKey("ranged_damage", "Arrow Damage");
-        addModifierKey("smash_damage_per_fallen_block", "Density Damage Gain");
-        addModifierKey("knockback", "Knockback Strength");
-        addModifierKey("item_damage", "Durability");
-        addModifierKey("ammo_use", "Ammo Used");
-        addModifierKey("projectile_piercing", "Pierce");
-        addModifierKey("projectile_spread", "Spread");
-        addModifierKey("projectile_count", "Projectiles");
-        addModifierKey("trident_return_acceleration", "Trident Speed");
-        addModifierKey("fishing_time_reduction", "Fishing Speed");
-        addModifierKey("fishing_luck_bonus", "Fishing Luck");
-        addModifierKey("block_experience", "Experience Prospecting");
-        addModifierKey("mob_experience", "Experience Looting");
-        addModifierKey("repair_with_xp", "Mending");
-        addModifierKey("crossbow_charge_time", "Crossbow Draw Speed");
 
-        //Modded Value Effects
-        addModifierKey("enchmod:item_context_mob_experience", "Experience Looting");
+        addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, "Protection");
+        addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, Enchantments.PROTECTION, "Physical Damage Resistance");
+        addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, Enchantments.FEATHER_FALLING, "Fall Damage Resistance");
+        addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, Enchantments.BLAST_PROTECTION, "Blast Damage Resistance");
+        addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, Enchantments.PROJECTILE_PROTECTION, "Projectile Damage Resistance");
 
-        addModifierKey("enchmod:recoil_force", "Recoil Force");
-        addModifierKey("enchmod:bow_inaccuracy", "Deviation");
-        addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
-        addModifierKey("enchmod:twin_catch_chance", "Bonus Chance");
+        addModifierKey(EnchantmentEffectComponents.DAMAGE, "Attack Damage");
+        addModifierKey(EnchantmentEffectComponents.DAMAGE, "ranged_damage", "Arrow Damage");
 
-        //Compat Value Effects
+        addModifierKey(EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK, "Density Damage Gain");
+        addModifierKey(EnchantmentEffectComponents.KNOCKBACK, "Knockback Strength");
+        addModifierKey(EnchantmentEffectComponents.ITEM_DAMAGE, "Durability");
+        addModifierKey(EnchantmentEffectComponents.AMMO_USE, "Ammo Used");
+        addModifierKey(EnchantmentEffectComponents.PROJECTILE_PIERCING, "Pierce");
+        addModifierKey(EnchantmentEffectComponents.PROJECTILE_SPREAD, "Spread");
+        addModifierKey(EnchantmentEffectComponents.PROJECTILE_COUNT, "Projectiles");
+        addModifierKey(EnchantmentEffectComponents.TRIDENT_RETURN_ACCELERATION, "Trident Speed");
+        addModifierKey(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, "Fishing Speed");
+        addModifierKey(EnchantmentEffectComponents.FISHING_LUCK_BONUS, "Fishing Luck");
+        addModifierKey(EnchantmentEffectComponents.BLOCK_EXPERIENCE, "Experience Prospecting");
+        addModifierKey(EnchantmentEffectComponents.MOB_EXPERIENCE, "Experience Looting");
+        addModifierKey(EnchantmentEffectComponents.REPAIR_WITH_XP, "Mending");
+        addModifierKey(EnchantmentEffectComponents.CROSSBOW_CHARGE_TIME, "Crossbow Draw Speed");
+
+        addModifierKey(ModEnchantmentComponents.ITEM_CONTEXT_MOB_EXPERIENCE.get(), "Experience Looting");
+        addModifierKey(ModEnchantmentComponents.RECOIL_FORCE.get(), "Recoil Force");
+        addModifierKey(ModEnchantmentComponents.BOW_INACCURACY.get(), "Deviation");
+        addModifierKey(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), "Effect Cooldown");
+        addModifierKey(ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(), "Bonus Chance");
+
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
     }
 
@@ -277,13 +283,28 @@ public class EnchmodLangDatagen extends LanguageProvider {
         add(EnchantmentCategory.createCategoryLangKey(key), name);
     }
 
-    private void addModifierKey(Holder<Attribute> attribute, String name) {
-        add(EnchantmentTooltipHelper.createModifierLangKey(attribute), name + ": %2$s");
-        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createModifierLangKey(attribute)), name + ": %1$s >> %2$s");
+    public void addModifierKey(Holder<Attribute> attribute, String name) {
+        add(EnchantmentTooltipHelper.createValueDisplayLangKey(attribute), name + ": %2$s");
+        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createValueDisplayLangKey(attribute)), name + ": %1$s >> %2$s");
     }
-    private void addModifierKey(String key, String name) {
-        add(EnchantmentTooltipHelper.createModifierLangKey(key), name + ": %2$s");
-        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createModifierLangKey(key)), name + ": %1$s >> %2$s");
+
+    public void addModifierKey(DataComponentType<?> component, String name) {
+        add(EnchantmentTooltipHelper.createValueDisplayLangKey(component), name + ": %2$s");
+        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createValueDisplayLangKey(component)), name + ": %1$s >> %2$s");
+    }
+
+    public void addModifierKey(DataComponentType<?> component, ResourceKey<Enchantment> variant, String name) {
+        addModifierKey(component, variant.location().getPath(), name);
+    }
+
+    public void addModifierKey(DataComponentType<?> component, String variant, String name) {
+        add(EnchantmentTooltipHelper.createValueDisplayLangKey(component, variant), name + ": %2$s");
+        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createValueDisplayLangKey(component, variant)), name + ": %1$s >> %2$s");
+    }
+
+    public void addModifierKey(String key, String name) {
+        add(EnchantmentTooltipHelper.createValueDisplayLangKey(key), name + ": %2$s");
+        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createValueDisplayLangKey(key)), name + ": %1$s >> %2$s");
     }
 
     public String correctSoundName(String name) {

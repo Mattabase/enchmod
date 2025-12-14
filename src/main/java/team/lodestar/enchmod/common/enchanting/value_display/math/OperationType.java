@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.value_display;
+package team.lodestar.enchmod.common.enchanting.value_display.math;
 
 import it.unimi.dsi.fastutil.floats.FloatBinaryOperator;
 import net.minecraft.network.FriendlyByteBuf;

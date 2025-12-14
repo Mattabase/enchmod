@@ -15,25 +15,28 @@ import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.value_display.DisplayTypes;
-import team.lodestar.enchmod.common.enchanting.value_display.OperationType;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
+import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
 import team.lodestar.enchmod.common.enchanting.value_display.reader.EnchantmentValueEffectReader;
+import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
+import team.lodestar.lodestone.helpers.DataHelper;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantmentValueDisplayDatagen {
 
-    public EnchantmentValueComponentDisplayDatagen(PackOutput packOutput) {
-        this(packOutput, EnchMod.MODID);
+    public EnchantmentValueComponentDisplayDatagen(PackOutput packOutput, EnchmodLangDatagen langDatagen) {
+        this(packOutput, langDatagen, EnchMod.MODID);
     }
 
-    public EnchantmentValueComponentDisplayDatagen(PackOutput packOutput, String modId) {
-        super(packOutput, modId, "value_component");
+    public EnchantmentValueComponentDisplayDatagen(PackOutput packOutput, EnchmodLangDatagen langDatagen, String modId) {
+        super(packOutput, langDatagen, modId, "value_component");
     }
 
     @Override
@@ -42,7 +45,7 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
     }
 
     @Override
-    public void run() {
+    public void addEntries() {
         add(valueComponent(EnchantmentEffectComponents.DAMAGE_PROTECTION));
 
         add(valueComponent(EnchantmentEffectComponents.DAMAGE)
@@ -54,7 +57,6 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
                         .effectivelyAnAttribute(true)
                 )
                 .interpreter(interpreter -> interpreter
-                        .name("damage")
                         .baseAttribute(Attributes.ATTACK_DAMAGE)
                         .effectivelyAnAttribute(true)
                 )
@@ -108,7 +110,7 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
     }
 
     public static ValueComponentDisplayBuilder valueComponent(DataComponentType<?> component) {
-        return new ValueComponentDisplayBuilder(component);
+        return valueComponent(DisplayedValueComponent.getComponentId(component));
     }
 
     public static ValueComponentDisplayBuilder valueComponent(ResourceLocation component) {
@@ -118,15 +120,12 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
     public static final class ValueComponentDisplayBuilder extends AbstractEnchantmentDisplayBuilder {
         private final List<InterpreterBuilder> interpreters = new ArrayList<>();
 
-        private ValueComponentDisplayBuilder(DataComponentType<?> component) {
-            super(DisplayTypes.DisplayedValueComponent.getComponentId(component));
-        }
-
         private ValueComponentDisplayBuilder(ResourceLocation component) {
             super(component);
         }
 
-        public ValueComponentDisplayBuilder interpreter(java.util.function.Consumer<InterpreterBuilder> consumer) {
+
+        public ValueComponentDisplayBuilder interpreter(Consumer<InterpreterBuilder> consumer) {
             InterpreterBuilder builder = new InterpreterBuilder();
             consumer.accept(builder);
             interpreters.add(builder);
@@ -137,11 +136,14 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
         public JsonObject build() {
             JsonObject json = new JsonObject();
             json.addProperty("component", id.toString());
-            JsonArray display = new JsonArray();
-            for (InterpreterBuilder interpreter : interpreters) {
-                display.add(interpreter.build());
+
+            if (!interpreters.isEmpty()) {
+                JsonArray display = new JsonArray();
+                for (InterpreterBuilder interpreter : interpreters) {
+                    display.add(interpreter.build());
+                }
+                json.add("display", display);
             }
-            json.add("display", display);
             return json;
         }
     }
@@ -210,7 +212,7 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
                 json.addProperty("base_attribute", baseAttribute.getKey().location().toString());
             }
             if (baseComponent != null) {
-                json.addProperty("base_component", DisplayTypes.DisplayedValueComponent.getComponentId(baseComponent).toString());
+                json.addProperty("base_component", DisplayedValueComponent.getComponentId(baseComponent).toString());
             }
             if (postProcessor != null) {
                 JsonObject postProcessor = new JsonObject();

@@ -21,7 +21,7 @@ public class EnchantmentValueDisplayHelper {
     }
 
     @Nonnull
-    public static DisplayedEnchantmentValues getEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayTypes.DisplayedEntityEffect display) {
+    public static DisplayedEnchantmentValues getEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedEntityEffect display) {
         DisplayedEnchantmentValues interpretation = new DisplayedEnchantmentValues(new ArrayList<>());
         var filter = LodestoneEntityEnchantmentEffectFilter.byRegistry(display.entityEffect())
                 .withEnchantmentFilter(dataStack.getFilter())

@@ -7,8 +7,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.value_display.DisplayTypes;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 
 import java.util.Map;
@@ -32,7 +31,7 @@ public class EnchantmentValueComponentDisplayDataReloadListener extends SimpleJs
         for (int i = 0; i < objectIn.size(); i++) {
             var location = (ResourceLocation) objectIn.keySet().toArray()[i];
             var object = objectIn.get(location).getAsJsonObject();
-            var optional = DisplayTypes.DisplayedValueComponent.DIRECT_CODEC.parse(context, object).result();
+            var optional = DisplayedValueComponent.DIRECT_CODEC.parse(context, object).result();
             if (optional.isPresent()) {
                 var result = optional.get();
                 ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS.put(result.valueComponent(), result);

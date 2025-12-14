@@ -45,9 +45,9 @@ public class DataGenerators {
         var entityTypeTagDatagen = new EnchmodEntityTypeTagDatagen(output, registryProvider, helper);
 
         var enchantmentBrickDatagen = new EnchantmentBrickDatagen(output);
-        var enchantmentAttributeDisplayDatagen = new EnchantmentAttributeDisplayDatagen(output);
-        var enchantmentEntityEffectDisplayDatagen = new EnchantmentEntityEffectDisplayDatagen(output);
-        var enchantmentValueComponentDisplayDatagen = new EnchantmentValueComponentDisplayDatagen(output);
+        var enchantmentAttributeDisplayDatagen = new EnchantmentAttributeDisplayDatagen(output, langDatagen);
+        var enchantmentEntityEffectDisplayDatagen = new EnchantmentEntityEffectDisplayDatagen(output, langDatagen);
+        var enchantmentValueComponentDisplayDatagen = new EnchantmentValueComponentDisplayDatagen(output, langDatagen);
 
         generator.addProvider(includeServer, langDatagen);
         generator.addProvider(includeClient, soundDatagen);

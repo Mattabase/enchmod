@@ -9,8 +9,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
-import team.lodestar.enchmod.common.enchanting.value_display.*;
 import team.lodestar.enchmod.common.enchanting.value_display.data.*;
+import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
 
 import java.util.List;
 import java.util.Optional;
@@ -46,5 +46,4 @@ public record LevelBasedValueReader(String name, OperationType type, float base,
         }
         return new DisplayedEnchantmentValue(enchantment, name, startingValue, result);
     }
-
 }

@@ -13,8 +13,7 @@
     },
     {
       "base_attribute": "minecraft:generic.attack_damage",
-      "effectively_an_attribute": true,
-      "name": "damage"
+      "effectively_an_attribute": true
     }
   ]
 }

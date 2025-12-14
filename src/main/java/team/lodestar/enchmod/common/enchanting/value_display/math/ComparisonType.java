@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.common.enchanting.value_display;
+package team.lodestar.enchmod.common.enchanting.value_display.math;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

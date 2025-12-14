@@ -9,17 +9,19 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
 public class EnchantmentAttributeDisplayDatagen extends AbstractEnchantmentValueDisplayDatagen {
 
-    public EnchantmentAttributeDisplayDatagen(PackOutput packOutput) {
-        this(packOutput, EnchMod.MODID);
+    public EnchantmentAttributeDisplayDatagen(PackOutput packOutput, EnchmodLangDatagen langDatagen) {
+        this(packOutput, langDatagen, EnchMod.MODID);
     }
 
-    public EnchantmentAttributeDisplayDatagen(PackOutput packOutput, String modId) {
-        super(packOutput, modId, "attribute");
+    public EnchantmentAttributeDisplayDatagen(PackOutput packOutput, EnchmodLangDatagen langDatagen, String modId) {
+        super(packOutput, langDatagen, modId, "attribute");
+        addEntries();
     }
 
     @Override
@@ -28,7 +30,7 @@ public class EnchantmentAttributeDisplayDatagen extends AbstractEnchantmentValue
     }
 
     @Override
-    public void run() {
+    public void addEntries() {
         add(attribute(Attributes.ARMOR));
         add(attribute(Attributes.ARMOR_TOUGHNESS));
         add(attribute(Attributes.ATTACK_DAMAGE));

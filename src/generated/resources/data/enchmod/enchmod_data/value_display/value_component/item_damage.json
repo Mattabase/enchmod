@@ -1,4 +1,3 @@
 {
-  "component": "minecraft:item_damage",
-  "display": []
+  "component": "minecraft:item_damage"
 }
