@@ -131,7 +131,7 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
     }
 
     public Object2IntOpenHashMap<Holder<Enchantment>> getAllEnchantments(boolean includeBoons) {
-        Object2IntOpenHashMap<Holder<Enchantment>> result = curses.clone();
+        Object2IntOpenHashMap<Holder<Enchantment>> result = new Object2IntOpenHashMap<>(curses());
         for (EnchantmentBrick brick : enchantments.getEnchantmentBricks()) {
             result.addTo(brick.enchantment(), 1);
         }
@@ -158,7 +158,7 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
         if (addedBoons.isEmpty()) {
             return this;
         }
-        var boons = boons().clone();
+        var boons = new Object2IntOpenHashMap<>(boons());
 
         for (EnchantmentBoon addedBoon : addedBoons) {
             boons.addTo(addedBoon.enchantment(), 1);
@@ -256,7 +256,7 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
 
     public WaywardItemEnchantmentsDataComponent addCurse(EnchantmentBrick curse) {
         var cursedEnchantments = cursedEnchantments();
-        var curses = curses().clone();
+        var curses = new Object2IntOpenHashMap<>(curses());
         int addedCapacity = curse.shape().getWidthInSlots();
         cursedEnchantments = cursedEnchantments.increaseCapacity(addedCapacity);
         curses.addTo(curse.enchantment(), 1);
@@ -269,7 +269,7 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
             throw new UnsupportedOperationException("Enchantment data does not actually contain curse: " + enchantment + " which is somehow in the process of being removed");
         }
         var cursedEnchantments = cursedEnchantments();
-        var curses = curses().clone();
+        var curses = new Object2IntOpenHashMap<>(curses());
         int removedCapacity = curse.shape().getWidthInSlots();
         cursedEnchantments = cursedEnchantments.decreaseCapacity(removedCapacity);
         curses.addTo(enchantment, -1);
@@ -310,11 +310,17 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
             cursedEnchantments = cursedEnchantments.removeBrick(index);
             return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses(), boons());
         }
-        var boons = boons().clone();
+        var curses = new Object2IntOpenHashMap<>(curses());
+        if (curses.containsKey(enchantment)) {
+            curses.addTo(enchantment, -1);
+            return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses, boons());
+        }
+
+        var boons = new Object2IntOpenHashMap<>(boons());
         if (boons.containsKey(enchantment)) {
             boons.addTo(enchantment, -1);
         }
-        return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses(), boons);
+        return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments, curses, boons);
     }
 
     public WaywardItemEnchantmentsDataComponent removeAllBricks() {

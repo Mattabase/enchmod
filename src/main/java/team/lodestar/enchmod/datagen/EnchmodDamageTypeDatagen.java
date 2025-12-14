@@ -9,6 +9,7 @@ public class EnchmodDamageTypeDatagen {
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
         register(context, ModDamageTypeKeys.RAGE);
+        register(context, ModDamageTypeKeys.METEOR);
         register(context, ModDamageTypeKeys.BULLSEYE);
         register(context, ModDamageTypeKeys.WHIRLWIND);
         register(context, ModDamageTypeKeys.HEAD_STOMP);

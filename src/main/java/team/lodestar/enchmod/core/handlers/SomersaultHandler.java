@@ -62,8 +62,8 @@ public class SomersaultHandler {
                 var weapon = entity.getMainHandItem();
                 var effect = findEnchantmentEffect(weapon, byType(TriggerWhirlwindEffect.class));
                 float radius = effect.getValue(TriggerWhirlwindEffect::radius, 2f);
-                float power = effect.getValue(TriggerWhirlwindEffect::power, 1f);
-                WhirlwindHandler.triggerWhirlwind(serverLevel, weapon, entity, radius * 1.5f, power * 0.5f, true);
+                float damage = effect.getValue(TriggerWhirlwindEffect::damage, 1f);
+                WhirlwindHandler.triggerWhirlwind(serverLevel, weapon, entity, radius * 1.5f, damage * 0.5f, true);
             }
         }
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, data);

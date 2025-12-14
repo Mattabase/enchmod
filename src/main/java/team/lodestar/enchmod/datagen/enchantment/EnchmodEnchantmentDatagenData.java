@@ -170,6 +170,11 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Consecutive strikes are followed by a spin attack.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.SMOKE_BOMB, EnchantmentBrick.BrickShape.LARGE, 2)
+                .description("Kills cloak you in shadow for a brief duration.")
+                .subtext("The boast which sucks the air from the room.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
+        
         addEnchantmentKeys(ModEnchantmentKeys.SOMERSAULT, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Critical hits throw you upwards")
                 .subtext("Ale-hop!")
@@ -180,11 +185,6 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("A successful block empowers your next strike.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE)
                 .invalidItems(LodestoneItemTags.KNIFE_ENCHANTABLE);
-
-        addEnchantmentKeys(ModEnchantmentKeys.STYLISH_EXECUTIONER, EnchantmentBrick.BrickShape.LARGE, 2)
-                .description("Kills cloak you in shadow for a brief duration.")
-                .subtext("The boast which sucks the air from the room.")
-                .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
 
         //Swords & Tridents
         addEnchantmentKeys(ModEnchantmentKeys.FORWARD_STRIKE, EnchantmentBrick.BrickShape.MEDIUM, 3)

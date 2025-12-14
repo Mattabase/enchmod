@@ -193,15 +193,18 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:damage_per_stack_rage", "Rage Damage Bonus");
         addModifierKey("enchmod:damage_per_stack_stylish_executioner", "Cloaked Damage Bonus");
 
-        //Bubble Preservation
-        addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
-        addModifierKey("enchmod:bubble_speed", "Bubble Speed");
         //Bubbles
         addModifierKey("enchmod:bubble_count", "Bubbles");
         addModifierKey("enchmod:bubble_limit", "Bubble Limit");
+        addModifierKey("enchmod:bubble_speed", "Bubble Speed");
         addModifierKey("enchmod:bubble_damage", "Bubble Damage");
         addModifierKey("enchmod:bubble_lifetime", "Bubble Lifespan");
         addModifierKey("enchmod:bubble_interval", "Bubble Interval");
+
+        //Healing
+        addModifierKey("enchmod:healing_amount", "Health Recovered");
+        addModifierKey("enchmod:healing_interval", "Healing Interval");
+        addModifierKey("enchmod:healing_delay", "Healing Delay");
 
 
         //Gravity
@@ -245,11 +248,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_sprint_speed", "Marathon Sprint Speed");
         addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
         addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");
+        //Meteor
+        addModifierKey("enchmod:meteor_radius", "Impact Radius");
+        addModifierKey("enchmod:meteor_damage", "Impact Damage");
         //Wind Up
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
-        //Healing Aura
-        addModifierKey("enchmod:healing_amount", "Applied Healing");
-        addModifierKey("enchmod:healing_interval", "Healing Interval");
         //Shockwave
         addModifierKey("enchmod:shockwave_force", "Shockwave Force");
         addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");

@@ -12,11 +12,11 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.WhirlwindHandler;
 import team.lodestar.lodestone.systems.enchanting.*;
 
-public record TriggerWhirlwindEffect(LevelBasedValue radius, LevelBasedValue power) implements EnchantmentEntityEffect {
+public record TriggerWhirlwindEffect(LevelBasedValue radius, LevelBasedValue damage) implements EnchantmentEntityEffect {
 
     public static final MapCodec<TriggerWhirlwindEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             LevelBasedValue.CODEC.fieldOf("radius").forGetter(TriggerWhirlwindEffect::radius),
-            LevelBasedValue.CODEC.fieldOf("power").forGetter(TriggerWhirlwindEffect::power)
+            LevelBasedValue.CODEC.fieldOf("damage").forGetter(TriggerWhirlwindEffect::damage)
     ).apply(obj, TriggerWhirlwindEffect::new));
 
     @Override
@@ -24,7 +24,7 @@ public record TriggerWhirlwindEffect(LevelBasedValue radius, LevelBasedValue pow
         LivingEntity attacker = item.owner();
         if (attacker != null) {
             if (LodestoneEnchantmentEffectCommonsHelper.isChargedAttack(attacker)) {
-                WhirlwindHandler.tryTriggerWhirlwind(level, item.itemStack(), attacker, radius.calculate(enchantmentLevel), power.calculate(enchantmentLevel));
+                WhirlwindHandler.tryTriggerWhirlwind(level, item.itemStack(), attacker, radius.calculate(enchantmentLevel), damage.calculate(enchantmentLevel));
             }
         }
     }

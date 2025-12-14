@@ -1,15 +1,13 @@
 {
   "effect_type": "enchmod:trigger_counter",
-  "reader": {
-    "value_condensers": [],
-    "value_readers": [
-      {
-        "type": "multiply",
-        "base": 1.0,
-        "base_attribute": "minecraft:generic.attack_damage",
-        "name": "enchmod:counter_damage",
-        "self_comparison_only": true
-      }
-    ]
-  }
+  "value_condensers": [],
+  "value_readers": [
+    {
+      "type": "multiply",
+      "base": 1.0,
+      "base_attribute": "minecraft:generic.attack_damage",
+      "name": "enchmod:counter_damage",
+      "self_comparison_only": true
+    }
+  ]
 }

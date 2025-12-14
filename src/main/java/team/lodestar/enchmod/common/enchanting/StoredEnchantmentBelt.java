@@ -45,6 +45,18 @@ public class StoredEnchantmentBelt {
     }
 
     public List<EnchantmentBrick> getEnchantmentBricks() {
+        var result = new ArrayList<EnchantmentBrick>();
+        for (Optional<EnchantmentBrickStorage> optional : getStoredEnchantments()) {
+            if (optional.isPresent()) {
+                EnchantmentBrickStorage storage = optional.get();
+                if (storage.enchantmentBrick != null) {
+                    result.add(storage.enchantmentBrick);
+                }
+            }
+        }
+        if (true) {
+            return result;
+        }
         return getStoredEnchantments().stream()
                 .filter(Optional::isPresent)
                 .map(Optional::get)

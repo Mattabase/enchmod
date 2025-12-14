@@ -15,7 +15,7 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public class MarathonData {
 
-    private static final int MARATHON_FADEOUT = 10;
+    private static final int MARATHON_FADEOUT = 15;
     private static final ResourceLocation MARATHON_MODIFIER = EnchMod.path("marathon_acceleration");
 
     public static final Codec<MarathonData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
@@ -64,6 +64,9 @@ public class MarathonData {
     }
 
     public void decrementMarathon(LivingEntity entity) {
+        if (entity.onGround() && entity.isSprinting()) {
+            return;
+        }
         if (marathonPresence > 0) {
             marathonPresence--;
             if (marathonPresence == 0) {

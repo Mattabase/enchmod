@@ -1,33 +1,31 @@
 {
   "effect_type": "enchmod:tick_marathon",
-  "reader": {
-    "value_condensers": [],
-    "value_readers": [
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:warm_up_duration",
-        "self_comparison_only": true
-      },
-      {
-        "type": "multiply",
-        "base": 10.0,
-        "base_attribute": "minecraft:generic.movement_speed",
-        "name": "enchmod:marathon_sprint_speed",
-        "self_comparison_only": true
-      },
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:marathon_punt_damage",
-        "self_comparison_only": true
-      },
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:marathon_punt_force",
-        "self_comparison_only": true
-      }
-    ]
-  }
+  "value_condensers": [],
+  "value_readers": [
+    {
+      "type": "add",
+      "base": 0.0,
+      "name": "enchmod:warm_up_duration",
+      "self_comparison_only": true
+    },
+    {
+      "type": "multiply",
+      "base": 10.0,
+      "base_attribute": "minecraft:generic.movement_speed",
+      "name": "enchmod:marathon_sprint_speed",
+      "self_comparison_only": true
+    },
+    {
+      "type": "add",
+      "base": 0.0,
+      "name": "enchmod:marathon_punt_damage",
+      "self_comparison_only": true
+    },
+    {
+      "type": "add",
+      "base": 0.0,
+      "name": "enchmod:marathon_punt_force",
+      "self_comparison_only": true
+    }
+  ]
 }

@@ -40,7 +40,7 @@ public class WhirlwindHandler {
         SoundHelper.playSound(attacker, ModSoundEvents.WHIRLWIND.get(), 1f, pitch);
     }
 
-    public static void dealWhirlwindDamage(ServerLevel level, LivingEntity attacker, ItemStack weapon, float radius, float power, boolean hasForwardStrike, boolean isSomersault) {
+    public static void dealWhirlwindDamage(ServerLevel level, LivingEntity attacker, ItemStack weapon, float radius, float damage, boolean hasForwardStrike, boolean isSomersault) {
         var area = attacker.getBoundingBox().inflate(radius, 0.75f, radius);
         if (hasForwardStrike) {
             area = area.move(attacker.getLookAngle().scale(4f));
@@ -48,14 +48,14 @@ public class WhirlwindHandler {
         if (isSomersault) {
             area = area.inflate(0, radius, 0);
         }
-        float damage = LodestoneEnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * power;
+        float accurateDamage = LodestoneEnchantmentValueEffectHelper.getAccurateAttackDamage(attacker, weapon) * damage;
         for (Entity otherTarget : level.getEntities(attacker, area, t -> isValidTarget(attacker, t))) {
             if (otherTarget instanceof LivingEntity living && living.isDeadOrDying()) {
                 continue;
             }
             //TODO: implement line of sight checks
             var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.WHIRLWIND, attacker);
-            otherTarget.hurt(damageSource, damage);
+            otherTarget.hurt(damageSource, accurateDamage);
         }
     }
 

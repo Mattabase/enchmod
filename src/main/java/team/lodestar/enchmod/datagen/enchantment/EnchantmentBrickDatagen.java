@@ -25,7 +25,7 @@ public record EnchantmentBrickDatagen(PackOutput packOutput, String modId) imple
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData datum : EnchantmentDatagenDatabase.DATA.values()) {
             JsonObject json = datum.addBrickData(this);
             var key = datum.getKey();
-            key = ResourceLocation.fromNamespaceAndPath(modId, key.getPath());
+            key = ResourceLocation.fromNamespaceAndPath(modId, key.getNamespace() + "/" + key.getPath());
             results.add(DataProvider.saveStable(cache, json, pathProvider.json(key)));
         }
         return CompletableFuture.allOf(results.toArray(CompletableFuture[]::new));

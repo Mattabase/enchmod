@@ -11,8 +11,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.*;
+import net.minecraft.util.valueproviders.ConstantFloat;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,6 +24,7 @@ import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
@@ -476,6 +479,21 @@ public class EnchmodEnchantmentDatagen {
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.KNIFE_ENCHANTABLE))
             );
         });
+        //Smoke Bomb
+        register(context, ModEnchantmentKeys.SMOKE_BOMB, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_KILL.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new EnterStealthEffect(LevelBasedValue.perLevel(8f, 4f))
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new DealEffectBasedDamageEffect(ModMobEffectTypes.CLOAKED, ModDamageTypeKeys.SMOKE_BOMB, LevelBasedValue.constant(4f))
+            );
+        });
         //Somersault
         register(context, ModEnchantmentKeys.SOMERSAULT, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -500,21 +518,6 @@ public class EnchmodEnchantmentDatagen {
                     new ApplyCounterEffect(LevelBasedValue.constant(0.75f))
             );
         });
-        //Stylish Executioner
-        register(context, ModEnchantmentKeys.STYLISH_EXECUTIONER, EquipmentSlotGroup.MAINHAND, b -> {
-            b.withEffect(
-                    ModEnchantmentComponents.ON_KILL.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.ATTACKER,
-                    new EnterStealthEffect(LevelBasedValue.perLevel(8f, 4f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.VICTIM,
-                    new DealEffectBasedDamageEffect(ModMobEffectTypes.CLOAKED, ModDamageTypeKeys.SMOKE_BOMB, LevelBasedValue.constant(4f))
-            );
-        });
 
         //Forward Strike
         register(context, ModEnchantmentKeys.FORWARD_STRIKE, EquipmentSlotGroup.MAINHAND, b ->
@@ -537,7 +540,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentTarget.VICTIM,
                     new SpawnBubblesEffect(LevelBasedValue.perLevel(4f, 2f),
                             LevelBasedValue.constant(2f),
-                            LevelBasedValue.perLevel(4f)
+                            LevelBasedValue.perLevel(3f)
                     )
             );
         });
@@ -545,9 +548,9 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.BUBBLE_TRAIL, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new AddBubbleTrailToProjectileEffect(LevelBasedValue.constant(2.5f),
+                    new AddBubbleTrailToProjectileEffect(LevelBasedValue.perLevel(3f, -1f),
                             LevelBasedValue.constant(4f),
-                            LevelBasedValue.perLevel(4f),
+                            LevelBasedValue.perLevel(2f),
                             LevelBasedValue.constant(30f))
             );
         });
@@ -736,7 +739,7 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateBubbleArrowEffect(LevelBasedValue.perLevel(2f),
                             LevelBasedValue.constant(2f),
-                            LevelBasedValue.perLevel(8f, 4f))
+                            LevelBasedValue.perLevel(4f, 2f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
@@ -866,10 +869,12 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Max level set to 1, instantly provides all three levels of effectiveness
-        register(context, LOOTING, EquipmentSlotGroup.HAND, b -> {}
+        register(context, LOOTING, EquipmentSlotGroup.HAND, b -> {
+                }
         );
         //Max level set to 1, instantly provides all three levels of effectiveness
-        register(context, FORTUNE, EquipmentSlotGroup.HAND, b -> {}
+        register(context, FORTUNE, EquipmentSlotGroup.HAND, b -> {
+                }
         );
         //Max level set to 1, instantly provides all three levels of effectiveness
         register(context, LUCK_OF_THE_SEA, EquipmentSlotGroup.HAND, b -> b
@@ -941,7 +946,7 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
         });
-        //Max level halved, Effectiveness doubled
+        //Max level halved, Effectiveness increased
         register(context, PROJECTILE_PROTECTION, EquipmentSlotGroup.ARMOR, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.DAMAGE_PROTECTION,
@@ -1069,6 +1074,54 @@ public class EnchmodEnchantmentDatagen {
         register(context, LURE, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(EnchantmentEffectComponents.FISHING_TIME_REDUCTION, new AddValue(LevelBasedValue.perLevel(3.0f)))
         );
+
+        //Max level decreased, effect adjusted to compensate
+        register(context, LOYALTY, EquipmentSlotGroup.HAND, b ->
+                b.withEffect(EnchantmentEffectComponents.TRIDENT_RETURN_ACCELERATION, new AddValue(LevelBasedValue.perLevel(2F)))
+        );
+
+        //Max level decreased, effect adjusted to compensate, exclusivity removed
+        register(context, RIPTIDE, EquipmentSlotGroup.HAND, b -> {
+            b.withSpecialEffect(EnchantmentEffectComponents.TRIDENT_SPIN_ATTACK_STRENGTH, new AddValue(LevelBasedValue.perLevel(2F, 1f)));
+            b.withSpecialEffect(EnchantmentEffectComponents.TRIDENT_SOUND,
+                    List.of(SoundEvents.TRIDENT_RIPTIDE_1, SoundEvents.TRIDENT_RIPTIDE_2, SoundEvents.TRIDENT_RIPTIDE_3)
+            );
+        });
+
+        //Max level decreased, effect adjusted to compensate, exclusivity removed
+        register(context, CHANNELING, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    AllOf.entityEffects(
+                            new SummonEntityEffect(HolderSet.direct(EntityType.LIGHTNING_BOLT.builtInRegistryHolder()), false),
+                            new PlaySoundEffect(SoundEvents.TRIDENT_THUNDER, ConstantFloat.of(5.0F), ConstantFloat.of(1.0F))
+                    ),
+                    AllOfCondition.allOf(
+                            WeatherCheck.weather().setThundering(true),
+                            LootItemEntityPropertyCondition.hasProperties(
+                                    LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().located(LocationPredicate.Builder.location().setCanSeeSky(true))
+                            ),
+                            LootItemEntityPropertyCondition.hasProperties(
+                                    LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityType.TRIDENT)
+                            )
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.HIT_BLOCK,
+                    AllOf.entityEffects(
+                            new SummonEntityEffect(HolderSet.direct(EntityType.LIGHTNING_BOLT.builtInRegistryHolder()), false),
+                            new PlaySoundEffect(SoundEvents.TRIDENT_THUNDER, ConstantFloat.of(5.0F), ConstantFloat.of(1.0F))
+                    ),
+                    AllOfCondition.allOf(
+                            WeatherCheck.weather().setThundering(true),
+                            LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().of(EntityType.TRIDENT)),
+                            LocationCheck.checkLocation(LocationPredicate.Builder.location().setCanSeeSky(true)),
+                            LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.LIGHTNING_ROD)
+                    )
+            );
+        });
 
         //Max level set to 5, spread modifier reduced, now reduces draw speed slightly
         register(context, MULTISHOT, EquipmentSlotGroup.HAND, b -> {

@@ -1,26 +1,24 @@
 {
   "effect_type": "enchmod:tick_head_stomper",
-  "reader": {
-    "value_condensers": [],
-    "value_readers": [
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:base_stomp_damage",
-        "self_comparison_only": true
-      },
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:stomp_damage_per_fallen_block",
-        "self_comparison_only": true
-      },
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:stomp_knockback_force",
-        "self_comparison_only": true
-      }
-    ]
-  }
+  "value_condensers": [],
+  "value_readers": [
+    {
+      "type": "add",
+      "base": 0.0,
+      "name": "enchmod:base_stomp_damage",
+      "self_comparison_only": true
+    },
+    {
+      "type": "add",
+      "base": 0.0,
+      "name": "enchmod:stomp_damage_per_fallen_block",
+      "self_comparison_only": true
+    },
+    {
+      "type": "add",
+      "base": 0.0,
+      "name": "enchmod:stomp_knockback_force",
+      "self_comparison_only": true
+    }
+  ]
 }

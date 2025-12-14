@@ -1,14 +1,12 @@
 {
   "effect_type": "enchmod:recharge_pull_hop",
-  "reader": {
-    "value_condensers": [],
-    "value_readers": [
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:pull_hop_activations",
-        "self_comparison_only": true
-      }
-    ]
-  }
+  "value_condensers": [],
+  "value_readers": [
+    {
+      "type": "add",
+      "base": 0.0,
+      "name": "enchmod:pull_hop_activations",
+      "self_comparison_only": true
+    }
+  ]
 }

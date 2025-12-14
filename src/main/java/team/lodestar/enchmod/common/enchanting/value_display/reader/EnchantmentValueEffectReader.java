@@ -66,11 +66,8 @@ public record EnchantmentValueEffectReader(Optional<String> variant, Optional<Ta
     }
 
     public String getLangKey(DataComponentType<?> component) {
-        String valueDisplayLangKey = EnchantmentTooltipHelper.createValueDisplayLangKey(component);
-        if (variant.isPresent()) {
-            valueDisplayLangKey += "_" + variant.get();
-        }
-        return valueDisplayLangKey;
+        return variant.map(v -> EnchantmentTooltipHelper.createValueDisplayLangKey(component, v))
+                        .orElse(EnchantmentTooltipHelper.createValueDisplayLangKey(component));
     }
 
     public record ValuePostProcessor(Holder<Attribute> attribute, OperationType type) {

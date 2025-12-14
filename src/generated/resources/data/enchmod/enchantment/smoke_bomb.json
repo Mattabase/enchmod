@@ -1,7 +1,7 @@
 {
   "anvil_cost": 1,
   "description": {
-    "translate": "enchantment.enchmod.stylish_executioner"
+    "translate": "enchantment.enchmod.smoke_bomb"
   },
   "effects": {
     "enchmod:on_direct_hit": [
@@ -43,6 +43,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/stylish_executioner",
+  "supported_items": "#enchmod:enchantable/smoke_bomb",
   "weight": 1
 }

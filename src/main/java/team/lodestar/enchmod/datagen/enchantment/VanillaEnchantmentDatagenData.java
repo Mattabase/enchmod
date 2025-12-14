@@ -181,9 +181,9 @@ public class VanillaEnchantmentDatagenData {
                 .validItems(ItemTags.FISHING_ENCHANTABLE)
                 .addTreasureStatus();
 
-        addEnchantmentKeys(Enchantments.LOYALTY, EnchantmentBrick.BrickShape.LARGE, 3)
+        addEnchantmentKeys(Enchantments.LOYALTY, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Allows the trident to automatically return after being thrown.")
-                .subtext("Bound by chain.")
+                .subtext("Bound by oath.")
                 .validItems(ItemTags.TRIDENT_ENCHANTABLE);
 
         addEnchantmentKeys(Enchantments.IMPALING, EnchantmentBrick.BrickShape.SMALL, 5)
@@ -191,12 +191,12 @@ public class VanillaEnchantmentDatagenData {
                 .subtext("Creatures sub-aqueous begone.")
                 .validItems(ItemTags.TRIDENT_ENCHANTABLE);
 
-        addEnchantmentKeys(Enchantments.RIPTIDE, EnchantmentBrick.BrickShape.LARGE, 3)
+        addEnchantmentKeys(Enchantments.RIPTIDE, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Using the trident while in rain or water will launch the user forward.")
                 .subtext("Catch the rainbow.")
                 .validItems(ItemTags.TRIDENT_ENCHANTABLE);
 
-        addEnchantmentKeys(Enchantments.CHANNELING, EnchantmentBrick.BrickShape.MEDIUM, 3)
+        addEnchantmentKeys(Enchantments.CHANNELING, EnchantmentBrick.BrickShape.MEDIUM, 1)
                 .description("Allows the trident to summon lightning bolts during thunderstorms.")
                 .subtext("Feel the thunder.")
                 .validItems(ItemTags.TRIDENT_ENCHANTABLE);

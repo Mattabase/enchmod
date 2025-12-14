@@ -27,7 +27,7 @@ public class EnchantmentValueDisplayHelper {
                 .withEnchantmentFilter(dataStack.getFilter())
                 .withComparisonBroker(dataStack.getEnchantedStack());
         var effect = LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect(item, filter);
-        display.reader().getModifiers(dataStack, effect).ifPresent(interpretation::fuse);
+        display.getModifiers(dataStack, effect).ifPresent(interpretation::fuse);
         return interpretation;
     }
 

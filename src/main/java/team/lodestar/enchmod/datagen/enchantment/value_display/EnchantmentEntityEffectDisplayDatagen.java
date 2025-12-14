@@ -67,7 +67,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
         
         //MODDED
         
-        // Generic
+        //Generic
         add(entityEffect(ModEnchantmentEffects.REPAIR_ITEM)
                 .valueReader(r -> r.name("enchmod:mending_interval"))
                 .valueReader(r -> r.name("enchmod:mending_restoration"))
@@ -80,29 +80,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:damage_per_stack"))
         );
 
-        // Bubbles
-        add(entityEffect(ModEnchantmentEffects.SPAWN_BUBBLES)
-                .valueReader(r -> r.name("enchmod:bubble_count"))
-                .valueReader(r -> r.name("enchmod:bubble_damage"))
-                .valueReader(r -> r.name("enchmod:bubble_lifetime"))
-        );
-        add(entityEffect(ModEnchantmentEffects.ADD_BUBBLE_TRAIL)
-                .valueReader(r -> r.name("enchmod:bubble_interval"))
-                .valueReader(r -> r.name("enchmod:bubble_damage"))
-                .valueReader(r -> r.name("enchmod:bubble_lifetime"))
-                .valueReader(r -> r.name("enchmod:bubble_limit"))
-        );
-        add(entityEffect(ModEnchantmentEffects.PUT_ITEM_IN_BUBBLE)
-                .valueReader(r -> r.name("enchmod:bubble_duration"))
-                .valueReader(r -> r.name("enchmod:bubble_speed"))
-        );
-        add(entityEffect(ModEnchantmentEffects.CREATE_BUBBLE_ARROW)
-                .valueReader(r -> r.name("enchmod:bubble_count"))
-                .valueReader(r -> r.name("enchmod:bubble_damage"))
-                .valueReader(r -> r.name("enchmod:bubble_lifetime"))
-        );
-
-        // Ranged
+        //Projectile Modifiers
         add(entityEffect(ModEnchantmentEffects.MODIFY_PROJECTILE_GRAVITY)
                 .valueReader(r -> r.name("enchmod:projectile_gravity").type(OperationType.MULTIPLY).base(1))
         );
@@ -116,7 +94,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:growth_interval"))
         );
 
-        // Arrow Types
+        //Arrow Modifiers
         add(entityEffect(ModEnchantmentEffects.CREATE_BOMB_ARROW)
                 .valueReader(r -> r.name("enchmod:detonation_countdown"))
                 .valueReader(r -> r.name("enchmod:detonation_damage"))
@@ -133,7 +111,40 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:droplet_interval"))
         );
 
-        // Enchantment Specific
+        //Bubble Enchantments
+        add(entityEffect(ModEnchantmentEffects.SPAWN_BUBBLES)
+                .valueReader(r -> r.name("enchmod:bubble_count"))
+                .valueReader(r -> r.name("enchmod:bubble_damage"))
+                .valueReader(r -> r.name("enchmod:bubble_lifetime"))
+        );
+        add(entityEffect(ModEnchantmentEffects.ADD_BUBBLE_TRAIL)
+                .valueReader(r -> r.name("enchmod:bubble_interval"))
+                .valueReader(r -> r.name("enchmod:bubble_damage"))
+                .valueReader(r -> r.name("enchmod:bubble_lifetime"))
+                .valueReader(r -> r.name("enchmod:bubble_limit"))
+        );
+        add(entityEffect(ModEnchantmentEffects.PUT_ITEM_IN_BUBBLE)
+                .valueReader(r -> r.name("enchmod:bubble_lifetime"))
+                .valueReader(r -> r.name("enchmod:bubble_speed"))
+        );
+        add(entityEffect(ModEnchantmentEffects.CREATE_BUBBLE_ARROW)
+                .valueReader(r -> r.name("enchmod:bubble_count"))
+                .valueReader(r -> r.name("enchmod:bubble_damage"))
+                .valueReader(r -> r.name("enchmod:bubble_lifetime"))
+        );
+
+        //Healing Enchantments
+        add(entityEffect(ModEnchantmentEffects.TICK_MEDITATION)
+                .valueReader(r -> r.name("enchmod:healing_amount"))
+                .valueReader(r -> r.name("enchmod:healing_interval"))
+                .valueReader(r -> r.name("enchmod:healing_delay"))
+        );
+        add(entityEffect(ModEnchantmentEffects.TICK_HEALING_AURA)
+                .valueReader(r -> r.name("enchmod:healing_amount"))
+                .valueReader(r -> r.name("enchmod:healing_interval"))
+        );
+
+        //Enchantment Specific
         add(entityEffect(ModEnchantmentEffects.APPLY_COUNTER)
                 .valueReader(r -> r.name("enchmod:counter_timing"))
         );
@@ -167,12 +178,12 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:marathon_punt_damage"))
                 .valueReader(r -> r.name("enchmod:marathon_punt_force"))
         );
+        add(entityEffect(ModEnchantmentEffects.TRIGGER_METEOR)
+                .valueReader(r -> r.name("enchmod:meteor_radius"))
+                .valueReader(r -> r.name("enchmod:meteor_damage"))
+        );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_WIND_UP)
                 .valueReader(r -> r.name("enchmod:wind_up_duration"))
-        );
-        add(entityEffect(ModEnchantmentEffects.TICK_HEALING_AURA)
-                .valueReader(r -> r.name("enchmod:healing_amount"))
-                .valueReader(r -> r.name("enchmod:healing_interval"))
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_SHOCKWAVE)
                 .valueReader(r -> r.name("enchmod:shockwave_force"))
@@ -246,21 +257,18 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
             JsonObject json = new JsonObject();
             json.addProperty("effect_type", id.toString());
 
-            JsonObject readerJson = new JsonObject();
-
             JsonArray valueReaderArray = new JsonArray();
             for (LevelBasedValueBuilder reader : valueReaders) {
                 valueReaderArray.add(reader.build());
             }
-            readerJson.add("value_readers", valueReaderArray);
+            json.add("value_readers", valueReaderArray);
 
             JsonArray condenserArray = new JsonArray();
             for (ArbitraryValueCondenserBuilder condenser : condensers) {
                 condenserArray.add(condenser.build());
             }
-            readerJson.add("value_condensers", condenserArray);
+            json.add("value_condensers", condenserArray);
 
-            json.add("reader", readerJson);
             return json;
         }
     }

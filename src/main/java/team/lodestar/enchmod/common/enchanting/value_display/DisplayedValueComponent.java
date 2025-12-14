@@ -19,7 +19,7 @@ import java.util.Map;
 import static net.minecraft.core.registries.Registries.ENCHANTMENT_EFFECT_COMPONENT_TYPE;
 
 public record DisplayedValueComponent(DataComponentType<?> valueComponent,
-                                      List<EnchantmentValueEffectReader> interpreters) {
+                                      List<EnchantmentValueEffectReader> readers) {
 
     public static ResourceLocation getComponentId(DataComponentType<?> component) {
         for (Map.Entry<ResourceKey<DataComponentType<?>>, DataComponentType<?>> entry : BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE.entrySet()) {
@@ -32,31 +32,30 @@ public record DisplayedValueComponent(DataComponentType<?> valueComponent,
 
     public static final Codec<DisplayedValueComponent> DIRECT_CODEC = RecordCodecBuilder.create(inst -> inst.group(
             EnchantmentEffectComponents.COMPONENT_CODEC.fieldOf("component").forGetter(DisplayedValueComponent::valueComponent),
-            EnchantmentValueEffectReader.CODEC.listOf().fieldOf("interpreters").forGetter(DisplayedValueComponent::interpreters)
+            EnchantmentValueEffectReader.CODEC.listOf().optionalFieldOf("display", List.of()).forGetter(DisplayedValueComponent::readers)
     ).apply(inst, DisplayedValueComponent::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DisplayedValueComponent> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.registry(ENCHANTMENT_EFFECT_COMPONENT_TYPE), DisplayedValueComponent::valueComponent,
-                    EnchantmentValueEffectReader.LIST_STREAM_CODEC, DisplayedValueComponent::interpreters,
+                    EnchantmentValueEffectReader.LIST_STREAM_CODEC, DisplayedValueComponent::readers,
                     DisplayedValueComponent::new
             );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, List<DisplayedValueComponent>> LIST_STREAM_CODEC =
             STREAM_CODEC.apply(ByteBufCodecs.list());
 
-
     public EnchantmentValueEffectReader findMatching(ItemStack stack) {
-        if (interpreters.size() == 1) {
-            return interpreters.getFirst();
+        if (readers.size() == 1) {
+            return readers.getFirst();
         }
-        for (EnchantmentValueEffectReader interpreter : interpreters) {
-            if (interpreter.filter().isPresent()) {
-                if (stack.is(interpreter.filter().get())) {
-                    return interpreter;
+        for (EnchantmentValueEffectReader reader : readers) {
+            if (reader.filter().isPresent()) {
+                if (stack.is(reader.filter().get())) {
+                    return reader;
                 }
             } else {
-                return interpreter;
+                return reader;
             }
         }
         return EnchantmentValueEffectReader.DEFAULT;

@@ -9,7 +9,7 @@
         "affected": "attacker",
         "effect": {
           "type": "enchmod:trigger_whirlwind",
-          "power": {
+          "damage": {
             "type": "minecraft:linear",
             "base": 0.75,
             "per_level_above_first": 0.5
@@ -35,7 +35,7 @@
         "affected": "attacker",
         "effect": {
           "type": "enchmod:trigger_whirlwind",
-          "power": {
+          "damage": {
             "type": "minecraft:linear",
             "base": 0.75,
             "per_level_above_first": 0.5
