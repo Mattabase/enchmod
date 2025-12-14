@@ -108,6 +108,7 @@ public class GameEvents {
         PetrifyingGazeHandler.handleGaze(event);
         SomersaultHandler.handleSomersault(event);
         BubbleTrailHandler.tickBubbleTrail(event);
+        HeadStomperHandler.handleHeadStomper(event);
         BubbleArrowsHandler.tickBubbleArrows(event);
         VectorReadingHandler.handleDragonsDreamIndicator(event);
     }

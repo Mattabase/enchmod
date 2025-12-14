@@ -13,6 +13,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import team.lodestar.enchmod.common.data.attachment.HeadStomperData;
 import team.lodestar.enchmod.common.data.attachment.MarathonData;
 import team.lodestar.enchmod.common.data.attachment.StunEffectData;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
@@ -71,6 +72,10 @@ public record TickHeadStomperEffect(LevelBasedValue baseDamage, LevelBasedValue 
                     RandomHelper.randomBetween(rand, -0.4, 0.4)
             );
             living.setDeltaMovement(living.getDeltaMovement().add(randomKnockback));
+
+            if (living.hasData(ModAttachmentTypes.HEADSTOMPER_DATA))
+                living.removeData(ModAttachmentTypes.HEADSTOMPER_DATA);
+            living.setData(ModAttachmentTypes.HEADSTOMPER_DATA, new HeadStomperData(0.5f));
 
             jump = true;
         }
