@@ -189,6 +189,7 @@ public record EnchantmentBrickDataComponent(StoredEnchantmentBelt enchantmentBel
      */
     public EnchantmentBrickDataComponent forceAddBrick(ItemStack stack, EnchantmentBrick brick, int level) {
         EnchantmentBrickDataComponent component = this;
+        if (brick == null) return component;
         boolean isCurse = brick.isCurse();
         int capacity = isCurse ? cursedBelt().getCapacity() : enchantmentBelt().getCapacity();
         int occupied = isCurse ? component.getOccupiedCursedSlotCount() : component.getOccupiedEnchantmentSlotCount();

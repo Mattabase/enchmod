@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import team.lodestar.enchmod.common.data.attachment.HeadStomperData;
 import team.lodestar.enchmod.common.data.attachment.SomersaultData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
@@ -29,6 +30,11 @@ public class LivingEntityRendererMixin<T extends LivingEntity> {
             poseStack.mulPose(new Quaternionf().rotateAxis(angles.x, axis.toVector3f()));
             poseStack.mulPose(new Quaternionf().rotateY(angles.y));
             poseStack.translate(0, -entity.getBbHeight() * 0.5f, 0);
+        }
+        if (entity.hasData(ModAttachmentTypes.HEADSTOMPER_DATA)) {
+            HeadStomperData data = entity.getData(ModAttachmentTypes.HEADSTOMPER_DATA);
+            float squish = data.getSquish(partialTicks);
+            poseStack.scale(1f, squish , 1f);
         }
     }
 }

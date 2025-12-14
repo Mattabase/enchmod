@@ -90,6 +90,7 @@ public class GameEvents {
         MarathonData.decrementMarathon(event);
         PetrifyingGazeHandler.handleGaze(event);
         SomersaultHandler.handleSomersault(event);
+        HeadStomperHandler.handleHeadStomper(event);
         BubbleArrowsHandler.tickBubbleArrows(event);
         VectorReadingHandler.handleDragonsDreamIndicator(event);
     }

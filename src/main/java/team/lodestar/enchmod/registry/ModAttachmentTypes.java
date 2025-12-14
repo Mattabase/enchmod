@@ -8,6 +8,7 @@ import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.CommonProjectileData;
+import team.lodestar.enchmod.common.data.attachment.sync.HeadStomperDataSyncHandler;
 import team.lodestar.enchmod.common.data.attachment.sync.ProjectileDataSyncHandler;
 import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandler;
 
@@ -60,6 +61,11 @@ public class ModAttachmentTypes {
             "somersault_data", () -> AttachmentType.builder(SomersaultData::new)
                     .serialize(SomersaultData.CODEC)
                     .sync(new SomersaultDataSyncHandler()).build());
+
+    public static final Supplier<AttachmentType<HeadStomperData>> HEADSTOMPER_DATA = ATTACHMENT_TYPES.register(
+            "headstomper_data", () -> AttachmentType.builder(() -> new HeadStomperData())
+                    .serialize(HeadStomperData.CODEC)
+                    .sync(new HeadStomperDataSyncHandler()).build());
 
     public static final Supplier<AttachmentType<VectorReadingData>> VECTOR_READING_DATA = ATTACHMENT_TYPES.register(
             "vector_reading_data", () -> AttachmentType.builder(VectorReadingData::new)
