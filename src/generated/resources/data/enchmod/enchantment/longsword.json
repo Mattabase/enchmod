@@ -8,8 +8,8 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": 0.1,
-          "per_level_above_first": 0.1
+          "base": 0.2,
+          "per_level_above_first": 0.15
         },
         "attribute": "minecraft:player.entity_interaction_range",
         "id": "enchmod:enchantment.longsword",
@@ -18,8 +18,8 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": 0.25,
-          "per_level_above_first": 0.25
+          "base": 0.2,
+          "per_level_above_first": 0.2
         },
         "attribute": "wayward_attributes:sweeping_damage_radius",
         "id": "enchmod:enchantment.longsword",

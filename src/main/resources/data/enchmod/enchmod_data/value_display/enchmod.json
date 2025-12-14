@@ -14,14 +14,13 @@
   ],
   "displayed_value_components": [
     { "component": "enchmod:item_context_mob_experience", "base_value": 1 },
+
     { "component": "enchmod:recoil_force" },
-    { "component": "enchmod:bow_inaccuracy", "base_value": 1 },
-
+    { "component": "enchmod:pull_hop_velocity" },
     { "component": "enchmod:wind_up_cooldown" },
+    { "component": "enchmod:twin_catch_chance" },
 
-    { "component": "enchmod:head_stomper_base_damage" },
-    { "component": "enchmod:head_stomper_damage_per_fallen_block" },
-    { "component": "enchmod:head_stomper_knockback_force" }
+    { "component": "enchmod:bow_inaccuracy", "base_value": 1 }
   ],
   "displayed_entity_effects": [
     {
@@ -34,21 +33,6 @@
         },
         {
           "id" : "enchmod:mending_restoration",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
-      "effect_type" : "enchmod:put_item_in_bubble",
-      "value_readers" : [
-        {
-          "id" : "enchmod:bubble_duration",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:bubble_speed",
           "type" : "add",
           "base" : 0
         }
@@ -74,6 +58,86 @@
       "value_readers" : [
         {
           "id" : "enchmod:damage_per_stack",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:spawn_bubbles",
+      "value_readers" : [
+        {
+          "id" : "enchmod:bubble_count",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_lifetime",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:add_bubble_trail",
+      "value_readers" : [
+        {
+          "id" : "enchmod:bubble_interval",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_lifetime",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_limit",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:put_item_in_bubble",
+      "value_readers" : [
+        {
+          "id" : "enchmod:bubble_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_speed",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:create_bubble_arrow",
+      "value_readers" : [
+        {
+          "id" : "enchmod:bubble_count",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:bubble_lifetime",
           "type" : "add",
           "base" : 0
         }
@@ -134,26 +198,6 @@
         },
         {
           "id" : "enchmod:detonation_damage",
-          "type" : "add",
-          "base" : 0
-        }
-      ]
-    },
-    {
-      "effect_type" : "enchmod:create_bubble_arrow",
-      "value_readers" : [
-        {
-          "id" : "enchmod:bubble_count",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:bubble_damage",
-          "type" : "add",
-          "base" : 0
-        },
-        {
-          "id" : "enchmod:bubble_lifetime",
           "type" : "add",
           "base" : 0
         }
@@ -247,6 +291,31 @@
       ]
     },
     {
+      "effect_type" : "enchmod:tick_stealth",
+      "value_readers" : [
+        {
+          "id" : "enchmod:sneak_time",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:cloak_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:enter_stealth",
+      "value_readers" : [
+        {
+          "id" : "enchmod:cloak_duration",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:apply_stun",
       "value_readers" : [
         {
@@ -308,6 +377,21 @@
       ]
     },
     {
+      "effect_type" : "enchmod:tick_healing_aura",
+      "value_readers" : [
+        {
+          "id" : "enchmod:healing_amount",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:healing_interval",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
       "effect_type" : "enchmod:trigger_shockwave",
       "value_readers" : [
         {
@@ -323,25 +407,30 @@
       ]
     },
     {
-      "effect_type" : "enchmod:trigger_vector_reading",
+      "effect_type" : "enchmod:tick_head_stomper",
       "value_readers" : [
         {
-          "id" : "enchmod:vector_reading_damage",
+          "id" : "enchmod:base_stomp_damage",
           "type" : "add",
           "base" : 0
         },
         {
-          "id" : "enchmod:vector_reading_range",
+          "id" : "enchmod:stomp_damage_per_fallen_block",
           "type" : "add",
           "base" : 0
         },
         {
-          "id" : "enchmod:vector_reading_duration",
+          "id" : "enchmod:stomp_knockback_force",
           "type" : "add",
           "base" : 0
-        },
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:recharge_pull_hop",
+      "value_readers" : [
         {
-          "id" : "enchmod:vector_reading_cooldown",
+          "id" : "enchmod:pull_hop_activations",
           "type" : "add",
           "base" : 0
         }
@@ -377,6 +466,31 @@
         },
         {
           "id" : "enchmod:bash_cooldown",
+          "type" : "add",
+          "base" : 0
+        }
+      ]
+    },
+    {
+      "effect_type" : "enchmod:trigger_vector_reading",
+      "value_readers" : [
+        {
+          "id" : "enchmod:vector_reading_damage",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_reading_range",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_reading_duration",
+          "type" : "add",
+          "base" : 0
+        },
+        {
+          "id" : "enchmod:vector_reading_cooldown",
           "type" : "add",
           "base" : 0
         }

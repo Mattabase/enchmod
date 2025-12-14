@@ -9,42 +9,24 @@
         "affected": "victim",
         "effect": {
           "type": "enchmod:trigger_soul_eater",
-          "health": 4.0,
-          "hunger": 2.0
+          "health": {
+            "type": "minecraft:linear",
+            "base": 4.0,
+            "per_level_above_first": 1.0
+          },
+          "hunger": {
+            "type": "minecraft:linear",
+            "base": 2.0,
+            "per_level_above_first": 1.0
+          }
         },
         "enchanted": "attacker",
         "requirements": {
-          "condition": "minecraft:all_of",
-          "terms": [
-            {
-              "chance": {
-                "type": "minecraft:enchantment_level",
-                "amount": {
-                  "type": "minecraft:lookup",
-                  "fallback": {
-                    "type": "minecraft:linear",
-                    "base": 0.4,
-                    "per_level_above_first": 0.15
-                  },
-                  "values": [
-                    0.25,
-                    0.35,
-                    0.5,
-                    0.75,
-                    1.0
-                  ]
-                }
-              },
-              "condition": "minecraft:random_chance"
-            },
-            {
-              "condition": "minecraft:entity_properties",
-              "entity": "this",
-              "predicate": {
-                "type": "#enchmod:triggers_soul_eater"
-              }
-            }
-          ]
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "type": "#enchmod:triggers_soul_eater"
+          }
         }
       }
     ]

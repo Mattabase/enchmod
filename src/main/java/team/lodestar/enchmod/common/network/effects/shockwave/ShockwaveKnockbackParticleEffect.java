@@ -28,6 +28,7 @@ public class ShockwaveKnockbackParticleEffect extends WeaponParticleEffectType<W
         spawnShockwaveGust(level, random, positionData, colorData, extraData.getDirection());
     }
 
+    @OnlyIn(Dist.CLIENT)
     public static void spawnShockwaveGust(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, Vec3 direction) {
         var right = direction.cross(new Vec3(0, 1, 0)).normalize();
         var particleDirection = right.cross(direction).normalize();

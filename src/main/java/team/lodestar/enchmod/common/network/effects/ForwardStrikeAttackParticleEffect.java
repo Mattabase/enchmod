@@ -12,6 +12,7 @@ import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponPa
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
 import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 
 public class ForwardStrikeAttackParticleEffect extends WeaponParticleEffectType<WeaponParticleEffectData> {
@@ -25,6 +26,7 @@ public class ForwardStrikeAttackParticleEffect extends WeaponParticleEffectType<
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, WeaponParticleEffectData extraData) {
         var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.FORWARD_STRIKE, colorData);
         slash.getBuilder()
+                .setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
                 .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.75f)).build())
                 .setMotion(extraData.getDirection().scale(RandomHelper.randomBetween(random, 0.5f, 0.7f)))
                 .setBehavior(SparkParticleBehavior.sparkBehavior());

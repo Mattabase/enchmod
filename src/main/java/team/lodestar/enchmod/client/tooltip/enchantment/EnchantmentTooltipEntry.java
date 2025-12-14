@@ -27,6 +27,7 @@ public final class EnchantmentTooltipEntry {
     private Component enchantmentDescription;
     private List<Component> enchantmentModifiers;
     private Component enchantmentSubtext;
+    private List<Component> enchantmentTechnicalDetails;
     private List<EnchantmentCategory> categories;
 
     public EnchantmentTooltipEntry(EnchantmentTooltipConfig config, Holder<Enchantment> enchantment, int level, boolean visible) {
@@ -80,6 +81,13 @@ public final class EnchantmentTooltipEntry {
         return enchantmentSubtext;
     }
 
+    public List<Component> getEnchantmentTechnicalDetails(ItemStack stack) {
+        if (enchantmentTechnicalDetails == null) {
+            enchantmentTechnicalDetails = EnchantmentTooltipHelper.getEnchantmentTechnicalDetailsTooltip(stack, enchantment);
+        }
+        return enchantmentTechnicalDetails;
+    }
+
     public List<EnchantmentCategory> getCategories() {
         if (categories == null) {
             categories = EnchantmentCategory.getCategories(enchantment.value());
@@ -117,6 +125,12 @@ public final class EnchantmentTooltipEntry {
         }
         if (config.hasSubtext()) {
             acceptor.accept(Either.left(getEnchantmentSubtext()));
+        }
+        if (Minecraft.getInstance().options.advancedItemTooltips) {
+            var technicalDetails = getEnchantmentTechnicalDetails(stack);
+            for (Component info : technicalDetails) {
+                acceptor.accept(Either.left(info));
+            }
         }
     }
 

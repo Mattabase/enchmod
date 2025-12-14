@@ -1,0 +1,48 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.stylish_executioner"
+  },
+  "effects": {
+    "enchmod:on_direct_hit": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:deal_effect_based_damage",
+          "damageType": "enchmod:stylish_executioner",
+          "effect": "enchmod:cloaked",
+          "power": 4.0
+        },
+        "enchanted": "attacker"
+      }
+    ],
+    "enchmod:on_kill": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "enchmod:enter_stealth",
+          "cloakDuration": {
+            "type": "minecraft:linear",
+            "base": 8.0,
+            "per_level_above_first": 4.0
+          }
+        },
+        "enchanted": "attacker"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/stylish_executioner",
+  "weight": 1
+}

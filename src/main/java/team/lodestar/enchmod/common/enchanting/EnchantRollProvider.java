@@ -2,18 +2,11 @@ package team.lodestar.enchmod.common.enchanting;
 
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EnchantmentTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 import team.lodestar.enchmod.registry.ModDataComponents;
-import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.ArrayList;

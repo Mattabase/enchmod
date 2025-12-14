@@ -6,9 +6,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -17,7 +15,7 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public class MarathonData {
 
-    private static final int MARATHON_FADEOUT = 3;
+    private static final int MARATHON_FADEOUT = 10;
     private static final ResourceLocation MARATHON_MODIFIER = EnchMod.path("marathon_acceleration");
 
     public static final Codec<MarathonData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
@@ -45,7 +43,7 @@ public class MarathonData {
         this.marathonPresence = marathonPresence;
     }
 
-    public static MarathonData tickMarathon(LivingEntity entity, int limit, float speed) {
+    public static void tickMarathon(LivingEntity entity, int limit, float speed) {
         MarathonData data = entity.getData(ModAttachmentTypes.MARATHON_DATA);
         if (data.marathonLimit < limit) {
             data.marathonLimit = limit;
@@ -54,16 +52,13 @@ public class MarathonData {
             data.marathonSpeed = speed;
         }
         data.increment(entity, limit);
-        return data;
     }
 
     public static void decrementMarathon(EntityTickEvent event) {
         if (event.getEntity() instanceof LivingEntity entity) {
-            if (entity.level().getGameTime() % 5L == 0) {
-                if (entity.hasData(ModAttachmentTypes.MARATHON_DATA)) {
-                    MarathonData data = entity.getData(ModAttachmentTypes.MARATHON_DATA);
-                    data.decrementMarathon(entity);
-                }
+            if (entity.hasData(ModAttachmentTypes.MARATHON_DATA)) {
+                MarathonData data = entity.getData(ModAttachmentTypes.MARATHON_DATA);
+                data.decrementMarathon(entity);
             }
         }
     }
@@ -82,7 +77,11 @@ public class MarathonData {
             marathonStacks += 1;
             updateAttribute(entity);
         }
-        marathonPresence = MARATHON_FADEOUT;
+        if (marathonPresence < MARATHON_FADEOUT) {
+            if (entity.level().getGameTime() % 3L == 0) {
+                marathonPresence++;
+            }
+        }
     }
 
     public void reset(LivingEntity entity) {

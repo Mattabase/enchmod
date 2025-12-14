@@ -5,7 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.data.component.WindUpStatusDataComponent;
 
@@ -18,9 +18,11 @@ public class ModDataComponents {
             builder -> builder.persistent(ItemExperienceDataComponent.CODEC)
     );
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<EnchantmentBrickDataComponent>> ENCHANTMENT_BRICKS = DATA_COMPONENTS.registerComponentType(
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<WaywardItemEnchantmentsDataComponent>> ENCHANTMENT_BRICKS = DATA_COMPONENTS.registerComponentType(
             "enchantment_bricks",
-            builder -> builder.persistent(EnchantmentBrickDataComponent.CODEC)
+            builder -> builder.persistent(WaywardItemEnchantmentsDataComponent.CODEC)
+                    .networkSynchronized(WaywardItemEnchantmentsDataComponent.STREAM_CODEC)
+                    .cacheEncoding()
     );
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<WindUpStatusDataComponent>> WIND_UP_STATUS = DATA_COMPONENTS.registerComponentType(

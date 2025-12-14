@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.core.handlers.WindUpHandler;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
@@ -34,7 +33,7 @@ public abstract class ItemStackMixin {
      */
     @Overwrite
     public boolean isEnchanted() {
-        return getComponents().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), EnchantmentBrickDataComponent.EMPTY).hasEnchantments();
+        return getComponents().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY).hasEnchantments();
     }
 
     /**
@@ -44,7 +43,7 @@ public abstract class ItemStackMixin {
     @Overwrite
     public void enchant(Holder<Enchantment> enchantment, int level) {
         ItemStack stack = (ItemStack) ((Object)this);
-        EnchantmentBrickDataComponent.redirectEnchanting(stack, enchantment, level);
+        WaywardItemEnchantmentsDataComponent.redirectEnchanting(stack, enchantment, level);
     }
 
     /**

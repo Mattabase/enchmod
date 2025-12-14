@@ -43,11 +43,7 @@ public class ProjectileDataType {
         return type;
     }
 
-    public int asDuration() {
-        return Mth.floor(value * 20);
-    }
-
-    public int asInteger() {
+    public int floor() {
         return Mth.floor(value);
     }
 

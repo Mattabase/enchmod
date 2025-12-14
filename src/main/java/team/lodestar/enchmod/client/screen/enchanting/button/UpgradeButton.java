@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.network.chat.Component;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
@@ -32,10 +32,10 @@ public class UpgradeButton extends ImageButton {
         if (isHovered()) {
             var menu = screen.getMenu();
             var oldStack = menu.getEnchantItemSlot().getItem();
-            var component = oldStack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, EnchantmentBrickDataComponent.EMPTY);
+            var component = oldStack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
             var newStack = oldStack.copy();
-            newStack.set(ModDataComponents.ENCHANTMENT_BRICKS, component.increaseCapacity(oldStack, false, 1));
-            int capacity = component.getEnchantmentCapacity();
+            newStack.set(ModDataComponents.ENCHANTMENT_BRICKS, component.increaseEnchantmentCapacity(oldStack, 1));
+            int capacity = component.getEnchantmentBeltCapacity();
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(HEADER);
             EnchantmentModifierDataStack dataStack = new EnchantmentModifierDataStack();

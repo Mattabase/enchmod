@@ -8,6 +8,8 @@ import net.minecraft.network.codec.*;
 import net.minecraft.util.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.systems.easing.*;
 import team.lodestar.lodestone.systems.network.particle.*;
@@ -38,6 +40,7 @@ public class RicochetBounceParticleEffect extends NetworkedParticleEffectType<Ri
         return Optional.of(RicochetBounceParticleEffectData.STREAM_CODEC);
     }
 
+    @OnlyIn(Dist.CLIENT)
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, RicochetBounceParticleEffectData extraData) {
         Direction direction = extraData.direction();

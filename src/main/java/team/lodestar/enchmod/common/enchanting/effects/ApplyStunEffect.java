@@ -24,7 +24,6 @@ public record ApplyStunEffect(LevelBasedValue stunDuration) implements Enchantme
             LevelBasedValue.CODEC.fieldOf("stunDuration").forGetter(ApplyStunEffect::stunDuration)
     ).apply(obj, ApplyStunEffect::new));
 
-
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         LivingEntity attacker = item.owner();

@@ -34,4 +34,7 @@ public class ModParticleEffectTypes {
     public static final PetrifyingGazeParticleEffect PETRIFYING_PULSE = new PetrifyingGazeParticleEffect("petrifying_pulse");
     public static final ForwardStrikeAttackParticleEffect FORWARD_STRIKE = new ForwardStrikeAttackParticleEffect("forward_strike");
 
+    public static void init() {
+
+    }
 }

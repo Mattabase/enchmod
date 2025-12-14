@@ -46,7 +46,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
             add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
-        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA) {
+        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addLang(this);
         }
 
@@ -131,6 +131,10 @@ public class EnchmodLangDatagen extends LanguageProvider {
     public void addValueComponentModifierKeys() {
         //Value Effects
         addModifierKey("damage_protection", "Protection");
+        addModifierKey("damage_protection_protection", "Physical Damage Resistance");
+        addModifierKey("damage_protection_feather_falling", "Fall Damage Resistance");
+        addModifierKey("damage_protection_blast_protection", "Blast Damage Resistance");
+        addModifierKey("damage_protection_projectile_protection", "Projectile Damage Resistance");
         addModifierKey("damage", "Attack Damage");
         addModifierKey("ranged_damage", "Arrow Damage");
         addModifierKey("smash_damage_per_fallen_block", "Density Damage Gain");
@@ -150,12 +154,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         //Modded Value Effects
         addModifierKey("enchmod:item_context_mob_experience", "Experience Looting");
+
         addModifierKey("enchmod:recoil_force", "Recoil Force");
         addModifierKey("enchmod:bow_inaccuracy", "Deviation");
         addModifierKey("enchmod:wind_up_cooldown", "Effect Cooldown");
-        addModifierKey("enchmod:head_stomper_base_damage", "Stomp Damage");
-        addModifierKey("enchmod:head_stomper_damage_per_fallen_block", "Stomp Damage Gain");
-        addModifierKey("enchmod:head_stomper_knockback_force", "Stomp Knockback Force");
+        addModifierKey("enchmod:twin_catch_chance", "Bonus Chance");
 
         //Compat Value Effects
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
@@ -176,16 +179,26 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:ignite_duration", "Ignite Duration");
 
 
-        //Mending
+        //Repair Item
         addModifierKey("enchmod:mending_interval", "Mending Interval");
         addModifierKey("enchmod:mending_restoration", "Mended Durability");
-        //Bubble Preservation
-        addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
-        addModifierKey("enchmod:bubble_speed", "Bubble Speed");
         //Stacking Effect & Stacking Effect Damage
         addModifierKey("enchmod:stacking_effect_duration", "Effect Duration");
         addModifierKey("enchmod:stacking_effect_limit", "Effect Stack Limit");
         addModifierKey("enchmod:damage_per_stack", "Damage Per Stack");
+        addModifierKey("enchmod:damage_per_stack_rage", "Rage Damage Bonus");
+        addModifierKey("enchmod:damage_per_stack_stylish_executioner", "Cloaked Damage Bonus");
+
+        //Bubble Preservation
+        addModifierKey("enchmod:bubble_duration", "Bubble Lifespan");
+        addModifierKey("enchmod:bubble_speed", "Bubble Speed");
+        //Bubbles
+        addModifierKey("enchmod:bubble_count", "Bubbles");
+        addModifierKey("enchmod:bubble_limit", "Bubble Limit");
+        addModifierKey("enchmod:bubble_damage", "Bubble Damage");
+        addModifierKey("enchmod:bubble_lifetime", "Bubble Lifespan");
+        addModifierKey("enchmod:bubble_interval", "Bubble Interval");
+
 
         //Gravity
         addModifierKey("enchmod:projectile_gravity", "Projectile Gravity");
@@ -200,10 +213,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:growth_damage_gain", "Damage Gain");
         addModifierKey("enchmod:growth_limit", "Gain Limit");
         addModifierKey("enchmod:growth_interval", "Gain Interval");
-        //Bubble Arrows
-        addModifierKey("enchmod:bubble_count", "Bubbles");
-        addModifierKey("enchmod:bubble_damage", "Bubble Damage");
-        addModifierKey("enchmod:bubble_lifetime", "Bubble Lifespan");
         //Nailing
         addModifierKey("enchmod:carry_duration", "Carry Duration");
         addModifierKey("enchmod:pin_duration", "Pin Duration");
@@ -222,6 +231,9 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         //Stun
         addModifierKey("enchmod:stun_duration", "Stun Duration");
+        //Stealth
+        addModifierKey("enchmod:sneak_time", "Sneaking Duration");
+        addModifierKey("enchmod:cloak_duration", "Cloak Duration");
         //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
         //Marathon
@@ -230,14 +242,25 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
         addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");
         //Wind Up
-        addModifierKey("enchmod:wind_up_potency", "Effect Potency");
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
+        //Healing Aura
+        addModifierKey("enchmod:healing_amount", "Applied Healing");
+        addModifierKey("enchmod:healing_interval", "Healing Interval");
         //Shockwave
         addModifierKey("enchmod:shockwave_force", "Shockwave Force");
         addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");
+        //Head Stomper
+        addModifierKey("enchmod:base_stomp_damage", "Stomp Damage");
+        addModifierKey("enchmod:stomp_damage_per_fallen_block", "Stomp Damage Gain");
+        addModifierKey("enchmod:stomp_knockback_force", "Knockback Force");
+        //Pull Hop
+        addModifierKey("enchmod:pull_hop_activations", "Consecutive Hops");
+        addModifierKey("enchmod:pull_hop_velocity", "Hop Velocity");
+
         //Soul Eater
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");
+
         //Shield Bash
         addModifierKey("enchmod:bash_damage", "Bash Damage");
         addModifierKey("enchmod:bash_force", "Bash Force");

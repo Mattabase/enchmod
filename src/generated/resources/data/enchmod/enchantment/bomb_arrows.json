@@ -10,8 +10,8 @@
           "type": "minecraft:add",
           "value": {
             "type": "minecraft:linear",
-            "base": -4.0,
-            "per_level_above_first": -2.0
+            "base": -1.5,
+            "per_level_above_first": -1.0
           }
         },
         "requirements": {
@@ -27,15 +27,11 @@
       {
         "effect": {
           "type": "enchmod:create_bomb_arrow",
-          "bombCountdown": {
-            "type": "minecraft:linear",
-            "base": 3.0,
-            "per_level_above_first": 2.0
-          },
+          "bombCountdown": 3.0,
           "bombDamage": {
             "type": "minecraft:linear",
             "base": 6.0,
-            "per_level_above_first": 6.0
+            "per_level_above_first": 4.0
           }
         }
       }

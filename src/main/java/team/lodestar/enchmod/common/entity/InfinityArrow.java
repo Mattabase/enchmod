@@ -6,11 +6,12 @@ import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
+import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.registry.*;
 
 import javax.annotation.*;
 
-public class InfinityArrow extends AbstractArrow {
+public class InfinityArrow extends AbstractArrow implements InfinityHandler.IInfinityState {
 
     public InfinityArrow(EntityType<? extends InfinityArrow> entityType, Level level) {
         super(entityType, level);
@@ -38,5 +39,10 @@ public class InfinityArrow extends AbstractArrow {
     @Override
     protected ItemStack getDefaultPickupItem() {
         return ItemStack.EMPTY;
+    }
+
+    @Override
+    public boolean isInfinitySourced() {
+        return true;
     }
 }

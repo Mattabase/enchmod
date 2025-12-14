@@ -3,6 +3,7 @@ package team.lodestar.enchmod.common.network.payloads;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -29,7 +30,7 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
 
     public EnchantmentTableUpdateBricksPayload(FriendlyByteBuf buf) {
         this.pos = BlockPos.STREAM_CODEC.decode(buf);
-        this.bricks = EnchantmentBrick.STREAM_LIST_CODEC.decode(buf);
+        this.bricks = EnchantmentBrick.LIST_STREAM_LOOKUP_CODEC.decode(buf);
         this.scribbleSeed = buf.readInt();
     }
 
@@ -47,9 +48,9 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         BlockPos.STREAM_CODEC.encode(buf, pos);
-        EnchantmentBrick.STREAM_LIST_CODEC.encode(buf, bricks);
+        EnchantmentBrick.LIST_STREAM_LOOKUP_CODEC.encode(buf, bricks);
         buf.writeInt(scribbleSeed);
     }
 }

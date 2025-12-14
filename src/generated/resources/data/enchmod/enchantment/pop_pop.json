@@ -1,0 +1,42 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.pop_pop"
+  },
+  "effects": {
+    "enchmod:on_kill": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:spawn_bubbles",
+          "bubbleCount": {
+            "type": "minecraft:linear",
+            "base": 4.0,
+            "per_level_above_first": 2.0
+          },
+          "bubbleDamage": 2.0,
+          "bubbleDuration": {
+            "type": "minecraft:linear",
+            "base": 4.0,
+            "per_level_above_first": 4.0
+          }
+        },
+        "enchanted": "attacker"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/pop_pop",
+  "weight": 1
+}

@@ -8,6 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentBrickDatagen;
 import team.lodestar.enchmod.datagen.tag.*;
 
 import java.util.concurrent.CompletableFuture;
@@ -40,6 +41,8 @@ public class DataGenerators {
         var damageTypeTagDatagen = new EnchmodDamageTypeTagDatagen(output, registryProvider, helper);
         var entityTypeTagDatagen = new EnchmodEntityTypeTagDatagen(output, registryProvider, helper);
 
+        var enchantmentBrickDatagen = new EnchantmentBrickDatagen(output);
+
         generator.addProvider(includeServer, langDatagen);
         generator.addProvider(includeClient, soundDatagen);
         generator.addProvider(includeClient, itemModelsDatagen);
@@ -50,6 +53,8 @@ public class DataGenerators {
         generator.addProvider(includeServer, enchantmentTagDatagen);
         generator.addProvider(includeServer, damageTypeTagDatagen);
         generator.addProvider(includeServer, entityTypeTagDatagen);
+
+        generator.addProvider(includeServer, enchantmentBrickDatagen);
 
     }
 }

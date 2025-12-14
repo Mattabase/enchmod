@@ -24,8 +24,8 @@ public class AcidRainHandler {
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        int acidLimit = data.acidLimit.asInteger();
-        int acidDuration = data.acidDuration.asDuration();
+        int acidLimit = data.acidLimit.floor();
+        int acidDuration = data.acidDuration.floor();
         if (acidDuration <= 0 || acidLimit <= 0) return;
 
         int counter = data.acidRainCounter;

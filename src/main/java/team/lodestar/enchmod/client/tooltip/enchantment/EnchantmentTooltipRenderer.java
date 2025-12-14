@@ -19,10 +19,8 @@ import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
-import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
-import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
@@ -49,7 +47,7 @@ public class EnchantmentTooltipRenderer {
 
     @ApiStatus.Internal
     public static List<ClientTooltipComponent> addToTooltip(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements, List<ClientTooltipComponent> components, int mouseX, int screenWidth, Font font, RenderTooltipEvent.GatherComponents event) {
-        EnchantmentBrickDataComponent component = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
+        WaywardItemEnchantmentsDataComponent component = stack.get(ModDataComponents.ENCHANTMENT_BRICKS);
         if (component != null) {
             ArrayList<ClientTooltipComponent> toAdd = new ArrayList<>();
             var config = EnchantmentTooltipConfig.getCachedTooltipConfig();

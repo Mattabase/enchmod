@@ -2,7 +2,6 @@ package team.lodestar.enchmod.client.tooltip.enchantment;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.locale.Language;
@@ -14,13 +13,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponent;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
+import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
 import team.lodestar.enchmod.common.enchanting.modifier.data.DisplayedEnchantmentValues;
 import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
-import team.lodestar.enchmod.common.enchanting.modifier.helper.*;
 import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
+import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 import team.lodestar.lodestone.systems.enchanting.*;
 
 import java.text.DecimalFormat;
@@ -44,6 +45,7 @@ public class EnchantmentTooltipHelper {
         if (enchantmentLevel < 0) {
             return header;
         }
+        int maxLevel = enchantment.value().getMaxLevel();
         var leftNumeral = CommonComponents.space().append(Component.translatable("enchantment.level." + enchantmentLevel));
         if (!config.hasFancyName()) {
             return header.append(leftNumeral).withStyle(ChatFormatting.GRAY);
@@ -52,6 +54,9 @@ public class EnchantmentTooltipHelper {
         int maxEnchantmentLevel = enchantment.value().getMaxLevel();
         if (enchantmentLevel > maxEnchantmentLevel) {
             leftNumeral.withStyle(ChatFormatting.GOLD);
+        }
+        if (maxLevel == 1) {
+            return header.append(leftNumeral);
         }
         var separator = Component.literal("/").withStyle(ChatFormatting.DARK_GRAY);
         var rightColor = enchantmentLevel >= maxEnchantmentLevel ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY;
@@ -71,6 +76,31 @@ public class EnchantmentTooltipHelper {
         var id = enchantment.getKey().location();
         var key = "enchantment." + id.getNamespace() + "." + id.getPath();
         return Component.translatable(key + ".subtext").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY);
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    public static List<Component> getEnchantmentTechnicalDetailsTooltip(ItemStack stack, Holder<Enchantment> enchantment) {
+        var details = new ArrayList<Component>();
+        var equivalent = EnchantmentConversion.findEquivalentEnchantments(enchantment);
+        if (equivalent.isEmpty()) {
+            var id = enchantment.getKey().location();
+            details.add(Component.literal(id.toString()).withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            MutableComponent component = Component.literal("[").withStyle(ChatFormatting.DARK_GRAY);
+            for (int i = 0; i < equivalent.size(); i++) {
+                Holder<Enchantment> otherEnchantment = equivalent.get(i);
+                var id = otherEnchantment.getKey().location();
+                boolean isEncompassed = stack.is(LodestoneItemTags.ENCHANTMENT_HOLDER) || stack.supportsEnchantment(otherEnchantment);
+                var style = isEncompassed ? ChatFormatting.GRAY : ChatFormatting.DARK_GRAY;
+                component.append(Component.literal(id.toString()).withStyle(style));
+                if (i != equivalent.size() - 1) {
+                    component.append(Component.literal(" / ").withStyle(ChatFormatting.DARK_GRAY));
+                }
+            }
+            component.append(Component.literal("]").withStyle(ChatFormatting.DARK_GRAY));
+            details.add(component);
+        }
+        return details;
     }
 
     public static List<Component> createTooltip(List<Component> original, ItemStack stack) {
@@ -118,7 +148,7 @@ public class EnchantmentTooltipHelper {
         var reduced = stack.copy();
         int reducedLevel = config.getLevelForComparison(level);
         var type = ModDataComponents.ENCHANTMENT_BRICKS;
-        var component = stack.getOrDefault(type, EnchantmentBrickDataComponent.EMPTY);
+        var component = stack.getOrDefault(type, WaywardItemEnchantmentsDataComponent.EMPTY);
         reduced.set(type, component.limitEnchantment(enchantment, reducedLevel));
         var args = dataStack.createMethodArgs(referencedStack, reduced, stack, enchantment);
         return getEnchantmentComparisonTooltip(args, -1);
@@ -132,15 +162,15 @@ public class EnchantmentTooltipHelper {
     public static List<Component> getEnchantmentComparisonTooltip(EnchantmentModifierDataStack.Args dataStack, int capacity) {
         List<Component> tooltip = new ArrayList<>();
         if (capacity != -1) {
-            addModifierComponent(tooltip, MAGIC_CAPACITY, capacity, capacity + 1, true);
+            addModifierComponent(tooltip, dataStack, MAGIC_CAPACITY, capacity, capacity + 1, true);
         }
-        for (DisplayTypes.DisplayedAttribute display : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ATTRIBUTES.values()) {
+        for (DisplayTypes.DisplayedAttribute display : ModEnchantmentData.DISPLAYED_ATTRIBUTES.values()) {
             addAttributeModifierComponent(tooltip, dataStack, display);
         }
-        for (DisplayTypes.DisplayedValueComponent display : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_VALUE_COMPONENTS.values()) {
+        for (DisplayTypes.DisplayedValueComponent display : ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS.values()) {
             addValueModifierComponent(tooltip, dataStack, display);
         }
-        for (DisplayTypes.DisplayedEntityEffect display : EnchantmentModifierDisplayDataReloadListener.DISPLAYED_ENTITY_EFFECTS.values()) {
+        for (DisplayTypes.DisplayedEntityEffect display : ModEnchantmentData.DISPLAYED_ENTITY_EFFECTS.values()) {
             addEntityModifierComponent(tooltip, dataStack, display);
         }
         return tooltip;
@@ -167,7 +197,7 @@ public class EnchantmentTooltipHelper {
             dataStack.setNewBaseValue(attribute, newValue);
             String key = createModifierLangKey(data.attribute());
             boolean isComparison = oldValue != 0;
-            addModifierComponent(tooltip, key, actualOldValue, actualNewValue, isComparison);
+            addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
         }
     }
 
@@ -183,7 +213,7 @@ public class EnchantmentTooltipHelper {
         if (actualOldValue != actualNewValue) {
             var key = display.name().map(EnchantmentModifierDisplayDataReloadListener::createModifierLangKey).orElse(createModifierLangKey(component));
             boolean isComparison = oldValue != 0;
-            addModifierComponent(tooltip, key, actualOldValue, actualNewValue, isComparison);
+            addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
             dataStack.setNewBaseValue(component, newValue);
             if (display.effectivelyAnAttribute()) {
                 var optional = display.baseAttribute();
@@ -207,20 +237,27 @@ public class EnchantmentTooltipHelper {
                 String id = enchantmentValue.id();
                 String key = createModifierLangKey(id);
                 boolean isComparison = oldValue != 0;
-                addModifierComponent(tooltip, key, oldValue, newValue, isComparison);
+                addModifierComponent(tooltip, dataStack, key, oldValue, newValue, isComparison);
                 dataStack.setNewBaseValue(id, newValue);
             }
         }
     }
 
-    public static void addModifierComponent(Collection<Component> tooltip, String key, float oldValue, float newValue, boolean isComparison) {
+    public static void addModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, String key, float oldValue, float newValue, boolean isComparison) {
+        var language = Language.getInstance();
+        var filter = dataStack.getFilter();
         var componentKey = key;
+        if (filter != null) {
+            var enchantmentSpecific = key + "_" + filter.getKey().location().getPath();
+            if (language.has(enchantmentSpecific)) {
+                componentKey = enchantmentSpecific;
+            }
+        }
         if (isComparison) {
             componentKey = EnchantmentModifierDisplayDataReloadListener.comparison(key);
         }
         var left = Component.literal(FORMAT.format(oldValue)).withStyle(ChatFormatting.GRAY);
         var right = Component.literal(FORMAT.format(newValue)).withStyle(ChatFormatting.GRAY);
-        Language language = Language.getInstance();
         MutableComponent component = Component.literal("┇ ").withStyle(ChatFormatting.DARK_GRAY);
         if (language.has(key)) {
             component.append(Component.translatable(componentKey, left, right).withStyle(ChatFormatting.DARK_GRAY));

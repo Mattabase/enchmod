@@ -1,0 +1,39 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.meditation"
+  },
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "enchmod:tick_meditation",
+          "healingAmount": 1.0,
+          "healingDelay": {
+            "type": "minecraft:lookup",
+            "fallback": 3.0,
+            "values": [
+              5.0,
+              4.0
+            ]
+          },
+          "healingInterval": 0.2
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "armor"
+  ],
+  "supported_items": "#enchmod:enchantable/meditation",
+  "weight": 1
+}

@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
@@ -87,7 +86,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void enchmod$saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         pTag.put("items", enchmod$items.serializeNBT(pRegistries));
-        pTag.put("bricks", EnchantmentBrick.LIST_CODEC.encodeStart(NbtOps.INSTANCE, enchmod$getBricks()).getOrThrow());
+        pTag.put("bricks", EnchantmentBrick.LIST_LOOKUP_CODEC.encodeStart(NbtOps.INSTANCE, enchmod$getBricks()).getOrThrow());
         pTag.put("info", EnchantmentTableInfo.CODEC.encodeStart(NbtOps.INSTANCE, enchmod$info).getOrThrow());
         pTag.putInt("scribbleSeed", enchmod$scribbleSeed);
     }
@@ -95,7 +94,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void enchmod$loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         enchmod$items.deserializeNBT(pRegistries, pTag.getCompound("items"));
-        enchmod$bricks = EnchantmentBrick.LIST_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
+        enchmod$bricks = EnchantmentBrick.LIST_LOOKUP_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
         enchmod$info = EnchantmentTableInfo.CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("info")).result().orElse(EnchantmentTableInfo.DEFAULT);
         enchmod$scribbleSeed = pTag.getInt("scribbleSeed");
     }

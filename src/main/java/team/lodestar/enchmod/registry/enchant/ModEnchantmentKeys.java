@@ -23,8 +23,12 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 
+    //Fishing Rod
+    public static final ResourceKey<Enchantment> TWIN_CATCH = keyOf("twin_catch");
+
     //Armor
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
+    public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
 
     //Helmet
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
@@ -32,10 +36,11 @@ public class ModEnchantmentKeys {
 
     //Chestplate
     public static final ResourceKey<Enchantment> REACH = keyOf("reach");
-    public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
+    public static final ResourceKey<Enchantment> HEALING_AURA = keyOf("healing_aura");
 
     //Leggings
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
+    public static final ResourceKey<Enchantment> MEDITATION = keyOf("meditation");
 
     //Boots
     public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");
@@ -45,8 +50,8 @@ public class ModEnchantmentKeys {
     //Shields
     public static final ResourceKey<Enchantment> TAUNT = keyOf("taunt");
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
-    public static final ResourceKey<Enchantment> VECTOR_READING = keyOf("vector_reading");
     public static final ResourceKey<Enchantment> SHIELD_BASH = keyOf("shield_bash");
+    public static final ResourceKey<Enchantment> VECTOR_READING = keyOf("vector_reading");
 
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
@@ -62,31 +67,39 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> WHIRLWIND = keyOf("whirlwind");
     public static final ResourceKey<Enchantment> SOMERSAULT = keyOf("somersault");
     public static final ResourceKey<Enchantment> COUNTER_ATTACK = keyOf("counter_attack");
+    public static final ResourceKey<Enchantment> STYLISH_EXECUTIONER = keyOf("stylish_executioner");
 
     //Swords & Tridents
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
 
     //Tridents
+    public static final ResourceKey<Enchantment> POP_POP = keyOf("pop_pop");
+    public static final ResourceKey<Enchantment> BUBBLE_TRAIL = keyOf("bubble_trail");
 
     //Melee Weapons
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
 
-    //Tridents & Bows & Crossbows
+    //Tridents & Bows
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
+
+    //Tridents & Bows & Crossbows
     public static final ResourceKey<Enchantment> RICOCHET = keyOf("ricochet");
+    public static final ResourceKey<Enchantment> PULL_HOP = keyOf("pull_hop");
 
     //Bows
     public static final ResourceKey<Enchantment> HIPSTER = keyOf("hipster");
     public static final ResourceKey<Enchantment> BULLSEYE = keyOf("bullseye");
+    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
+    public static final ResourceKey<Enchantment> SPLINTERING = keyOf("splintering");
 
     //Crossbows
     public static final ResourceKey<Enchantment> NAILING = keyOf("nailing");
+    public static final ResourceKey<Enchantment> CHAIN_SHOT = keyOf("chain_shot");
 
     //Bows & Crossbows
     public static final ResourceKey<Enchantment> RECOIL = keyOf("recoil");
     public static final ResourceKey<Enchantment> ACID_RAIN = keyOf("acid_rain");
     public static final ResourceKey<Enchantment> HEAVY_SHOT = keyOf("heavy_shot");
-    public static final ResourceKey<Enchantment> EAGLES_EYE = keyOf("eagles_eye");
     public static final ResourceKey<Enchantment> BOMB_ARROWS = keyOf("bomb_arrows");
     public static final ResourceKey<Enchantment> BUBBLE_ARROWS = keyOf("bubble_arrows");
     public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
@@ -107,11 +120,8 @@ public class ModEnchantmentKeys {
         HolderGetter<Enchantment> enchantmentLookup = level.registryAccess().asGetterLookup().lookupOrThrow(Registries.ENCHANTMENT);
         return stack.getEnchantmentLevel(enchantmentLookup.getOrThrow(key));
     }
+
     public static boolean hasEnchantment(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
         return getEnchantmentLevel(level, key, stack) > 0;
-    }
-
-    public static record RegisteredEnchantment (ResourceKey<Enchantment> key, String description, String subtext) {
-
     }
 }

@@ -49,6 +49,10 @@ public class ModAttachmentTypes {
             "suplex_data", () -> AttachmentType.builder(SuplexData::new)
                     .serialize(SuplexData.CODEC).build());
 
+    public static final Supplier<AttachmentType<PullHopData>> PULL_HOP_DATA = ATTACHMENT_TYPES.register(
+            "pull_hop_data", () -> AttachmentType.builder(() -> new PullHopData())
+                    .serialize(PullHopData.CODEC).sync(PullHopData.STREAM_CODEC).build());
+
     public static final Supplier<AttachmentType<OverdrawData>> OVERDRAW_DATA = ATTACHMENT_TYPES.register(
             "overdraw_data", () -> AttachmentType.builder(() -> new OverdrawData())
                     .serialize(OverdrawData.CODEC).build());
@@ -56,6 +60,10 @@ public class ModAttachmentTypes {
     public static final Supplier<AttachmentType<MarathonData>> MARATHON_DATA = ATTACHMENT_TYPES.register(
             "marathon_data", () -> AttachmentType.builder(MarathonData::new)
                     .serialize(MarathonData.CODEC).build());
+
+    public static final Supplier<AttachmentType<MeditationData>> MEDITATION_DATA = ATTACHMENT_TYPES.register(
+            "meditation_data", () -> AttachmentType.builder(() -> new MeditationData())
+                    .serialize(MeditationData.CODEC).build());
 
     public static final Supplier<AttachmentType<SomersaultData>> SOMERSAULT_DATA = ATTACHMENT_TYPES.register(
             "somersault_data", () -> AttachmentType.builder(SomersaultData::new)
@@ -71,4 +79,8 @@ public class ModAttachmentTypes {
             "vector_reading_data", () -> AttachmentType.builder(VectorReadingData::new)
                     .serialize(VectorReadingData.CODEC)
                     .sync(VectorReadingData.STREAM_CODEC).build());
+
+    public static final Supplier<AttachmentType<ProlongedSneakData>> PROLONGED_SNEAK_DATA = ATTACHMENT_TYPES.register(
+            "prolonged_sneak_data", () -> AttachmentType.builder(() -> new ProlongedSneakData())
+                    .serialize(ProlongedSneakData.CODEC).build());
 }

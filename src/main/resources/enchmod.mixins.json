@@ -12,6 +12,7 @@
     "EnchantmentMixin",
     "EnchantmentTableBlockEntityMixin",
     "EntityFlagsPredicateMixin",
+    "FishingHookMixin",
     "GrindstoneMenuMixin",
     "GrindstoneMenuMixin$GrindstoneMenuSlotMixin",
     "ItemEnchantmentsMixin",
@@ -29,6 +30,7 @@
   "client": [
     "client.ArrowRendererMixin",
     "client.ClientHooksMixin",
+    "client.HumanoidArmorLayerMixin",
     "client.ItemEntityRendererMixin",
     "client.LivingEntityRendererMixin",
     "client.MinecraftMixin",

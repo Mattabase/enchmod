@@ -1,0 +1,5 @@
+{
+  "enchantment": "minecraft:knockback",
+  "shape": "medium",
+  "texture": "enchmod:enchant/knockback"
+}

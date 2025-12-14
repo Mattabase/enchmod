@@ -1,5 +1,9 @@
 {
   "values": [
-    "#minecraft:enchantable/sword"
+    "#minecraft:enchantable/sword",
+    {
+      "id": "#malum:enchantable/scythe",
+      "required": false
+    }
   ]
 }

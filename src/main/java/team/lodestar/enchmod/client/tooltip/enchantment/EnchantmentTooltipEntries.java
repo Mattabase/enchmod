@@ -1,30 +1,26 @@
 package team.lodestar.enchmod.client.tooltip.enchantment;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
-import team.lodestar.enchmod.common.data.component.EnchantmentBrickDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 
 import java.util.*;
 
 public class EnchantmentTooltipEntries {
     private final List<EnchantmentTooltipEntry> tooltipEntries;
 
-    public EnchantmentTooltipEntries(EnchantmentBrickDataComponent component, EnchantmentTooltipConfig config) {
+    public EnchantmentTooltipEntries(WaywardItemEnchantmentsDataComponent component, EnchantmentTooltipConfig config) {
         List<EnchantmentTooltipEntry> tooltipEntries = new ArrayList<>();
         var enchantments = component.getAllEnchantments();
         var visibleEnchantments = component.getVisibleEnchantments();

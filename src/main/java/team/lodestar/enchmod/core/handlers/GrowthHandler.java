@@ -3,13 +3,10 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
@@ -39,12 +36,12 @@ public class GrowthHandler {
             var currentPos = projectile.position();
             double movedDistance = currentPos.distanceTo(lastPos);
             data.growthDistance += movedDistance;
-            double threshold = (counter + 0.75f) * growthInterval;
+            double threshold = (counter + 0.5f) * growthInterval;
             if (data.growthDistance > threshold) {
                 float pitch = 1 + counter / (float) growthLimit;
                 level.playSound(null, projectile, ModSoundEvents.GROWTH.get(), projectile.getSoundSource(),
                         3.0f, pitch);
-                Color color = InfinityHandler.isInfinityArrow(projectile) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
+                Color color = InfinityHandler.isInfinityProjectile(projectile) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
                 ModParticleEffectTypes.GROWTH.createEffect(projectile.position())
                         .customData(new GrowthParticleEffect.GrowthParticleEffectData(projectile.getDeltaMovement().normalize()))
                         .color(color)

@@ -34,6 +34,6 @@ public class EnchantmentTableConfirmMoveBrickPayload extends OneSidedPayloadData
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
     }
 }
