@@ -9,7 +9,7 @@
         "affected": "victim",
         "effect": {
           "type": "enchmod:deal_effect_based_damage",
-          "damageType": "enchmod:stylish_executioner",
+          "damageType": "enchmod:smoke_bomb",
           "effect": "enchmod:cloaked",
           "power": 4.0
         },

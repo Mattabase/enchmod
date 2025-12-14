@@ -11,7 +11,7 @@ import team.lodestar.enchmod.EnchMod;
 
 public class ModSoundEvents {
 
-    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, EnchMod.MOD_ID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, EnchMod.MODID);
 
     public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_OPEN = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_opened")));
     public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_REROLL = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantments_rerolled")));

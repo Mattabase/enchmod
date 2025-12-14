@@ -144,6 +144,10 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
 
         // Maces
+        addEnchantmentKeys(ModEnchantmentKeys.METEOR, EnchantmentBrick.BrickShape.LARGE, 2)
+                .description("Slam attack enables a powerful offensive explosion.")
+                .subtext("Kinetic impact.")
+                .validItems(ItemTags.MACE_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Increases attack speed at the cost of damage.")
                 .subtext("Fudging the numbers.")

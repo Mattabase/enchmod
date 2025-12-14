@@ -12,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 public class EnchmodBlockTagDatagen extends BlockTagsProvider {
 
     public EnchmodBlockTagDatagen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-        super(output, lookupProvider, EnchMod.MOD_ID, existingFileHelper);
+        super(output, lookupProvider, EnchMod.MODID, existingFileHelper);
     }
 
     @Override

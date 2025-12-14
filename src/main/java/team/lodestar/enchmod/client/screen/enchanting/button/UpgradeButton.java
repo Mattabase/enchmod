@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
-import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
+import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.ArrayList;

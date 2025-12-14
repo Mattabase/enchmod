@@ -1,0 +1,224 @@
+package team.lodestar.enchmod.datagen.enchantment.value_display;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.ConditionalEffect;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
+import org.jetbrains.annotations.NotNull;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayTypes;
+import team.lodestar.enchmod.common.enchanting.value_display.OperationType;
+import team.lodestar.enchmod.common.enchanting.value_display.reader.EnchantmentValueEffectReader;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
+import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
+import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantmentValueDisplayDatagen {
+
+    public EnchantmentValueComponentDisplayDatagen(PackOutput packOutput) {
+        this(packOutput, EnchMod.MODID);
+    }
+
+    public EnchantmentValueComponentDisplayDatagen(PackOutput packOutput, String modId) {
+        super(packOutput, modId, "value_component");
+    }
+
+    @Override
+    public @NotNull String getName() {
+        return "Enchantment Value Component Displays";
+    }
+
+    @Override
+    public void run() {
+        add(valueComponent(EnchantmentEffectComponents.DAMAGE_PROTECTION));
+
+        add(valueComponent(EnchantmentEffectComponents.DAMAGE)
+                .interpreter(interpreter -> interpreter
+                        .name("ranged_damage")
+                        .filter(LodestoneItemTags.RANGED_ENCHANTABLE)
+                        .baseAttribute(WaywardAttributeTypes.ARROW_DAMAGE)
+                        .postProcessor(WaywardAttributeTypes.ARROW_VELOCITY, OperationType.MULTIPLY)
+                        .effectivelyAnAttribute(true)
+                )
+                .interpreter(interpreter -> interpreter
+                        .name("damage")
+                        .baseAttribute(Attributes.ATTACK_DAMAGE)
+                        .effectivelyAnAttribute(true)
+                )
+        );
+
+        add(valueComponent(EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK));
+        add(valueComponent(EnchantmentEffectComponents.KNOCKBACK)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+        add(valueComponent(EnchantmentEffectComponents.ITEM_DAMAGE));
+        add(valueComponent(EnchantmentEffectComponents.AMMO_USE));
+        add(valueComponent(EnchantmentEffectComponents.PROJECTILE_PIERCING));
+        add(valueComponent(EnchantmentEffectComponents.PROJECTILE_SPREAD)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+        add(valueComponent(EnchantmentEffectComponents.PROJECTILE_COUNT)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+        add(valueComponent(EnchantmentEffectComponents.TRIDENT_RETURN_ACCELERATION));
+        add(valueComponent(EnchantmentEffectComponents.FISHING_TIME_REDUCTION));
+        add(valueComponent(EnchantmentEffectComponents.FISHING_LUCK_BONUS));
+        add(valueComponent(EnchantmentEffectComponents.BLOCK_EXPERIENCE)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+        add(valueComponent(EnchantmentEffectComponents.MOB_EXPERIENCE)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+        add(valueComponent(EnchantmentEffectComponents.REPAIR_WITH_XP));
+        add(valueComponent(EnchantmentEffectComponents.CROSSBOW_CHARGE_TIME)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+
+        add(valueComponent(ResourceLocation.parse("farmersdelight:backstabbing"))
+                .interpreter(interpreter -> interpreter.baseComponent(EnchantmentEffectComponents.DAMAGE))
+        );
+
+        add(valueComponent(ModEnchantmentComponents.ITEM_CONTEXT_MOB_EXPERIENCE)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+        add(valueComponent(ModEnchantmentComponents.RECOIL_FORCE));
+        add(valueComponent(ModEnchantmentComponents.PULL_HOP_VELOCITY));
+        add(valueComponent(ModEnchantmentComponents.WIND_UP_COOLDOWN));
+        add(valueComponent(ModEnchantmentComponents.TWIN_CATCH_CHANCE));
+        add(valueComponent(ModEnchantmentComponents.BOW_INACCURACY)
+                .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+    }
+
+    private ValueComponentDisplayBuilder valueComponent(Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> component) {
+        return valueComponent(component.get());
+    }
+
+    public static ValueComponentDisplayBuilder valueComponent(DataComponentType<?> component) {
+        return new ValueComponentDisplayBuilder(component);
+    }
+
+    public static ValueComponentDisplayBuilder valueComponent(ResourceLocation component) {
+        return new ValueComponentDisplayBuilder(component);
+    }
+
+    public static final class ValueComponentDisplayBuilder extends AbstractEnchantmentDisplayBuilder {
+        private final List<InterpreterBuilder> interpreters = new ArrayList<>();
+
+        private ValueComponentDisplayBuilder(DataComponentType<?> component) {
+            super(DisplayTypes.DisplayedValueComponent.getComponentId(component));
+        }
+
+        private ValueComponentDisplayBuilder(ResourceLocation component) {
+            super(component);
+        }
+
+        public ValueComponentDisplayBuilder interpreter(java.util.function.Consumer<InterpreterBuilder> consumer) {
+            InterpreterBuilder builder = new InterpreterBuilder();
+            consumer.accept(builder);
+            interpreters.add(builder);
+            return this;
+        }
+
+        @Override
+        public JsonObject build() {
+            JsonObject json = new JsonObject();
+            json.addProperty("component", id.toString());
+            JsonArray display = new JsonArray();
+            for (InterpreterBuilder interpreter : interpreters) {
+                display.add(interpreter.build());
+            }
+            json.add("display", display);
+            return json;
+        }
+    }
+
+    public static final class InterpreterBuilder {
+        private String name;
+        private TagKey<Item> filter;
+        private Holder<Attribute> baseAttribute;
+        private DataComponentType<?> baseComponent;
+        private EnchantmentValueEffectReader.ValuePostProcessor postProcessor;
+        private boolean effectivelyAnAttribute;
+        private float baseValue;
+
+        public InterpreterBuilder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        public InterpreterBuilder filter(TagKey<Item> filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        public InterpreterBuilder baseAttribute(Holder<Attribute> baseAttribute) {
+            this.baseAttribute = baseAttribute;
+            return this;
+        }
+
+        public InterpreterBuilder baseComponent(DataComponentType<?> baseComponent) {
+            this.baseComponent = baseComponent;
+            return this;
+        }
+
+        public InterpreterBuilder postProcessor(Holder<Attribute> attribute, OperationType type) {
+            this.postProcessor = new EnchantmentValueEffectReader.ValuePostProcessor(attribute, type);
+            return this;
+        }
+
+        public InterpreterBuilder effectivelyAnAttribute(boolean value) {
+            this.effectivelyAnAttribute = value;
+            return this;
+        }
+
+        public InterpreterBuilder baseValue(float value) {
+            this.baseValue = value;
+            return this;
+        }
+
+        JsonObject build() {
+            JsonObject json = new JsonObject();
+
+            if (baseValue != 0) {
+                json.addProperty("base_value", baseValue);
+            }
+            if (effectivelyAnAttribute) {
+                json.addProperty("effectively_an_attribute", true);
+            }
+
+            if (name != null) {
+                json.addProperty("name", name);
+            }
+            if (filter != null) {
+                json.addProperty("filter", filter.location().toString());
+            }
+            if (baseAttribute != null) {
+                json.addProperty("base_attribute", baseAttribute.getKey().location().toString());
+            }
+            if (baseComponent != null) {
+                json.addProperty("base_component", DisplayTypes.DisplayedValueComponent.getComponentId(baseComponent).toString());
+            }
+            if (postProcessor != null) {
+                JsonObject postProcessor = new JsonObject();
+                postProcessor.addProperty("attribute", this.postProcessor.attribute().getKey().location().toString());
+                postProcessor.addProperty("type", this.postProcessor.type().getSerializedName());
+                json.add("post_processor", postProcessor);
+            }
+            return json;
+        }
+    }
+}

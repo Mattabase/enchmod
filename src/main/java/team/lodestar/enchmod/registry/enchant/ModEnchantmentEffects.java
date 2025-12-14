@@ -26,8 +26,8 @@ import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwind
 import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
 
 public class ModEnchantmentEffects {
-    public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MOD_ID);
-    public static final DeferredRegister<MapCodec<? extends EnchantmentLocationBasedEffect>> LOCATION_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_LOCATION_BASED_EFFECT_TYPE, EnchMod.MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MODID);
+    public static final DeferredRegister<MapCodec<? extends EnchantmentLocationBasedEffect>> LOCATION_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_LOCATION_BASED_EFFECT_TYPE, EnchMod.MODID);
 
     //Generic
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DROP_ARROW = registerEntityEffect("drop_arrow", DropArrowEffect.CODEC);
@@ -70,6 +70,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MARATHON = registerEntityEffect("tick_marathon", TickMarathonEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MEDITATION = registerEntityEffect("tick_meditation", TickMeditationEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WIND_UP = registerEntityEffect("trigger_wind_up", TriggerWindUpEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_METEOR = registerEntityEffect("trigger_meteor", TriggerMeteorSlamEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_HEALING_AURA = registerEntityEffect("tick_healing_aura", TickHealingAuraEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHOCKWAVE = registerEntityEffect("trigger_shockwave", TriggerShockwaveEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_HEAD_STOMPER = registerEntityEffect("tick_head_stomper", TickHeadStomperEffect.CODEC);

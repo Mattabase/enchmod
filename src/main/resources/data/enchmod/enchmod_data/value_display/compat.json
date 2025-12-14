@@ -1,9 +1,0 @@
-{
-  "displayed_attributes": [
-  ],
-  "displayed_value_components": [
-    { "component": "farmersdelight:backstabbing", "base_component": "damage" }
-  ],
-  "displayed_entity_effects": [
-  ]
-}

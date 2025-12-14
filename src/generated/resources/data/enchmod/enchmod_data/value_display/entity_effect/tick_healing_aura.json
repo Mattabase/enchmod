@@ -1,0 +1,20 @@
+{
+  "effect_type": "enchmod:tick_healing_aura",
+  "reader": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:healing_amount",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:healing_interval",
+        "self_comparison_only": true
+      }
+    ]
+  }
+}

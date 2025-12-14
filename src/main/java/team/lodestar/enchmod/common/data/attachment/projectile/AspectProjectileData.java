@@ -9,19 +9,14 @@ import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import team.lodestar.enchmod.common.data.attachment.AbstractProjectileData;
 import team.lodestar.enchmod.common.data.attachment.ProjectileDataType;
+import team.lodestar.enchmod.core.handlers.aspect.AspectUtils;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Supplier;
 
 public class AspectProjectileData extends AbstractProjectileData {
-
-    public static final Color FIRE_ASPECT = new Color(255, 163, 44);
-    public static final Color FROST_ASPECT = new Color(98, 180, 255);
-    public static final Color FLUX_ASPECT = new Color(135, 255, 167);
 
     public static final Codec<AspectProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             ProjectileDataType.CODEC.listOf().fieldOf("data").forGetter(c -> c.dataTypes),
@@ -53,19 +48,6 @@ public class AspectProjectileData extends AbstractProjectileData {
         this.hasFireAspect = hasFireAspect;
         this.hasFrostAspect = hasFrostAspect;
         this.hasFluxAspect = hasFluxAspect;
-    }
-
-    public static Optional<Color> getAspectColor(Entity entity) {
-        return Optional.ofNullable(getAspectColor(entity, null));
-    }
-
-    public static Color getAspectColor(Entity entity, @Nullable Color fallback) {
-        var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
-        boolean hasAspect = aspectData.hasAnyAspect();
-        if (hasAspect) {
-            return aspectData.getAspectColor();
-        }
-        return fallback;
     }
 
     public static void copyOver(Entity from, Entity to, float factor) {
@@ -102,13 +84,13 @@ public class AspectProjectileData extends AbstractProjectileData {
     //TODO: Implement proper color blending between aspects & rainbow color with all 3
     public Color getAspectColor() {
         if (hasFireAspect()) {
-            return FIRE_ASPECT;
+            return AspectUtils.FIRE_ASPECT;
         }
         if (hasFrostAspect()) {
-            return FROST_ASPECT;
+            return AspectUtils.FROST_ASPECT;
         }
         if (hasFluxAspect()) {
-            return FLUX_ASPECT;
+            return AspectUtils.FLUX_ASPECT;
         }
         throw new UnsupportedOperationException("Aspect Color requested when no aspect is present");
     }

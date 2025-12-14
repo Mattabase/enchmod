@@ -1,0 +1,8 @@
+{
+  "component": "farmersdelight:backstabbing",
+  "display": [
+    {
+      "base_component": "minecraft:damage"
+    }
+  ]
+}

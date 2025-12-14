@@ -1,0 +1,8 @@
+{
+  "component": "minecraft:mob_experience",
+  "display": [
+    {
+      "base_value": 1.0
+    }
+  ]
+}

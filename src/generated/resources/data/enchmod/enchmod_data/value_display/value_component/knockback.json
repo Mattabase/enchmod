@@ -1,0 +1,8 @@
+{
+  "component": "minecraft:knockback",
+  "display": [
+    {
+      "base_value": 1.0
+    }
+  ]
+}

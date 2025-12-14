@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Either;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -15,10 +16,9 @@ import team.lodestar.enchmod.client.tooltip.ItemEnchantmentBricksTooltipComponen
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
-import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
-import team.lodestar.enchmod.common.enchanting.modifier.data.DisplayedEnchantmentValues;
-import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
-import team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayTypes;
+import team.lodestar.enchmod.common.enchanting.value_display.data.DisplayedEnchantmentValues;
+import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
@@ -27,12 +27,12 @@ import team.lodestar.lodestone.systems.enchanting.*;
 import java.text.DecimalFormat;
 import java.util.*;
 
-import static team.lodestar.enchmod.common.enchanting.modifier.helper.EnchantmentValueDisplayHelper.*;
-import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.createModifierLangKey;
+import static team.lodestar.enchmod.common.enchanting.value_display.helper.EnchantmentValueDisplayHelper.*;
+import static team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper.createModifierLangKey;
 
 public class EnchantmentTooltipHelper {
 
-    public static final String MAGIC_CAPACITY = EnchantmentModifierDisplayDataReloadListener.createModifierLangKey("magic_capacity");
+    public static final String MAGIC_CAPACITY = createModifierLangKey("magic_capacity");
 
     private static final DecimalFormat FORMAT = new DecimalFormat("0.##");
 
@@ -211,7 +211,7 @@ public class EnchantmentTooltipHelper {
         var actualOldValue = display.applyPostProcessor(dataStack, oldValue);
         var actualNewValue = display.applyPostProcessor(dataStack, newValue);
         if (actualOldValue != actualNewValue) {
-            var key = display.name().map(EnchantmentModifierDisplayDataReloadListener::createModifierLangKey).orElse(createModifierLangKey(component));
+            var key = display.name().map(EnchantmentTooltipHelper::createModifierLangKey).orElse(createModifierLangKey(component));
             boolean isComparison = oldValue != 0;
             addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
             dataStack.setNewBaseValue(component, newValue);
@@ -254,7 +254,7 @@ public class EnchantmentTooltipHelper {
             }
         }
         if (isComparison) {
-            componentKey = EnchantmentModifierDisplayDataReloadListener.comparison(key);
+            componentKey = comparison(key);
         }
         var left = Component.literal(FORMAT.format(oldValue)).withStyle(ChatFormatting.GRAY);
         var right = Component.literal(FORMAT.format(newValue)).withStyle(ChatFormatting.GRAY);
@@ -279,5 +279,21 @@ public class EnchantmentTooltipHelper {
             }
         }
         tooltip.add(component);
+    }
+
+    public static String createModifierLangKey(Holder<Attribute> attribute) {
+        return createModifierLangKey(attribute.getKey().location().toString());
+    }
+
+    public static String createModifierLangKey(DataComponentType<?> component) {
+        return createModifierLangKey(DisplayTypes.DisplayedValueComponent.getComponentId(component).toString());
+    }
+
+    public static String createModifierLangKey(String name) {
+        return "enchmod.container.enchant.modifier." + name;
+    }
+
+    public static String comparison(String key) {
+        return key + ".comparison";
     }
 }

@@ -1,0 +1,49 @@
+{
+  "effect_type": "minecraft:apply_mob_effect",
+  "reader": {
+    "value_condensers": [
+      {
+        "condition": "equal",
+        "indices": [
+          0,
+          1
+        ],
+        "updated_name": "enchmod:effect_duration"
+      },
+      {
+        "condition": "equal",
+        "indices": [
+          2,
+          3
+        ],
+        "updated_name": "enchmod:effect_amplifier"
+      }
+    ],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:min_effect_duration",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:max_effect_duration",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:min_effect_amplifier",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:max_effect_amplifier",
+        "self_comparison_only": true
+      }
+    ]
+  }
+}

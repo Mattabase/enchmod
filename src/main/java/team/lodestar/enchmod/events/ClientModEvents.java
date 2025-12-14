@@ -12,7 +12,7 @@ import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.systems.rendering.LodestoneRenderSystem;
 import team.lodestar.lodestone.systems.rendering.renderpass.RenderPassHandler;
 
-@EventBusSubscriber(modid = EnchMod.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = EnchMod.MODID, value = Dist.CLIENT)
 public class ClientModEvents {
 
     @SubscribeEvent

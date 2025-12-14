@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = EnchMod.MOD_ID)
+@EventBusSubscriber(modid = EnchMod.MODID)
 public class Config
 {
 

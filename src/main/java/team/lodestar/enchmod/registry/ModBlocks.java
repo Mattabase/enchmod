@@ -13,7 +13,7 @@ import team.lodestar.lodestone.systems.block.LodestoneBlockProperties;
 
 public class ModBlocks {
 
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, EnchMod.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, EnchMod.MODID);
 
     public static LodestoneBlockProperties ACID_PUDDLE() {
         return new LodestoneBlockProperties()

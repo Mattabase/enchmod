@@ -17,8 +17,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.client.particle.effects.SoftAndWetBubbleParticles;
-import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
+import team.lodestar.enchmod.core.handlers.aspect.AspectUtils;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
@@ -205,7 +205,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         if (isExplosive()) {
             color = ColorHelper.colorLerp(Easing.LINEAR, 0.5f, color, EXPLOSION_COLOR);
         }
-        return AspectProjectileData.getAspectColor(this, color);
+        return AspectUtils.getAspectColor(this, color);
     }
 
     public void hurtNearbyEntities(ServerLevel level) {

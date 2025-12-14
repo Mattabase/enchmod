@@ -16,11 +16,10 @@
             "fallback": {
               "type": "minecraft:linear",
               "base": 1.2,
-              "per_level_above_first": 0.4
+              "per_level_above_first": 0.8
             },
             "values": [
               1.2,
-              1.6,
               2.0
             ]
           },
@@ -55,7 +54,7 @@
     "base": 20,
     "per_level_above_first": 10
   },
-  "max_level": 3,
+  "max_level": 2,
   "min_cost": {
     "base": 5,
     "per_level_above_first": 10

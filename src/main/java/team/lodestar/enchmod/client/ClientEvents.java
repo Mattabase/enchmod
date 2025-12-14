@@ -8,7 +8,7 @@ import team.lodestar.enchmod.EnchMod;
 
 public class ClientEvents {
 
-    @EventBusSubscriber(modid = EnchMod.MOD_ID, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = EnchMod.MODID, value = Dist.CLIENT)
     public static class GameEvents {
 
 

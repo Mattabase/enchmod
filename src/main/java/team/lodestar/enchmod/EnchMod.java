@@ -11,10 +11,10 @@ import org.slf4j.Logger;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.*;
 
-@Mod(EnchMod.MOD_ID)
+@Mod(EnchMod.MODID)
 public class EnchMod
 {
-    public static final String MOD_ID = "enchmod";
+    public static final String MODID = "enchmod";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public EnchMod(IEventBus modEventBus) {
@@ -41,6 +41,6 @@ public class EnchMod
     }
 
     public static ResourceLocation path(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }

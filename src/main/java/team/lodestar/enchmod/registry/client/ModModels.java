@@ -12,7 +12,7 @@ import team.lodestar.lodestone.systems.model.geo.BedrockGeometryModel;
 import java.util.ArrayList;
 import java.util.List;
 
-@EventBusSubscriber(modid = EnchMod.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = EnchMod.MODID, value = Dist.CLIENT)
 public class ModModels {
     public static List<IRenderableModel> MODELS = new ArrayList<>();
 

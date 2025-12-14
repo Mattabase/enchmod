@@ -1,15 +1,9 @@
 package team.lodestar.enchmod.events;
 
-import io.netty.buffer.Unpooled;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.util.FriendlyByteBufUtil;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -20,23 +14,19 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.connection.ConnectionType;
-import net.neoforged.neoforge.network.payload.SyncAttachmentsPayload;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.MarathonData;
 import team.lodestar.enchmod.common.effect.CloakedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
-import team.lodestar.enchmod.common.network.payloads.EnchantmentTableConfirmMoveBrickPayload;
 import team.lodestar.enchmod.common.network.payloads.SyncReloadListenerDataPayload;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentLookupHandler;
 import team.lodestar.enchmod.core.listeners.*;
-
-import java.util.List;
-import java.util.stream.Stream;
+import team.lodestar.enchmod.core.listeners.value_display.EnchantmentAttributeDisplayDataReloadListener;
+import team.lodestar.enchmod.core.listeners.value_display.EnchantmentEntityEffectDisplayDataReloadListener;
+import team.lodestar.enchmod.core.listeners.value_display.EnchantmentValueComponentDisplayDataReloadListener;
+import team.lodestar.wayward_attributes.AttributeDisplay;
 
 @EventBusSubscriber()
 public class GameEvents {
@@ -56,7 +46,9 @@ public class GameEvents {
         EnchantmentBrickDataReloadListener.register(event);
         EnchantmentCategoryDataReloadListener.register(event);
         EnchantmentConversionDataReloadListener.register(event);
-        EnchantmentModifierDisplayDataReloadListener.register(event);
+        EnchantmentAttributeDisplayDataReloadListener.register(event);
+        EnchantmentEntityEffectDisplayDataReloadListener.register(event);
+        EnchantmentValueComponentDisplayDataReloadListener.register(event);
     }
 
     @SubscribeEvent

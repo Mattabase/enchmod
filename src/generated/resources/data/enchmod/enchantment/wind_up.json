@@ -30,7 +30,7 @@
           "type": "enchmod:trigger_wind_up",
           "duration": {
             "type": "minecraft:linear",
-            "base": 2.0,
+            "base": 3.0,
             "per_level_above_first": 0.5
           },
           "wind_up_type": "enchmod:weapon_wind_up"
@@ -50,7 +50,7 @@
           "type": "enchmod:trigger_wind_up",
           "duration": {
             "type": "minecraft:linear",
-            "base": 2.0,
+            "base": 3.0,
             "per_level_above_first": 0.5
           },
           "wind_up_type": "enchmod:ranged_wind_up"
@@ -67,11 +67,7 @@
       {
         "effect": {
           "type": "minecraft:add",
-          "value": {
-            "type": "minecraft:linear",
-            "base": 10.0,
-            "per_level_above_first": -0.5
-          }
+          "value": 20.0
         }
       }
     ]

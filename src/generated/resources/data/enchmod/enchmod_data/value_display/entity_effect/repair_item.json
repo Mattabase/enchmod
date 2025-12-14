@@ -1,0 +1,20 @@
+{
+  "effect_type": "enchmod:repair_item",
+  "reader": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:mending_interval",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:mending_restoration",
+        "self_comparison_only": true
+      }
+    ]
+  }
+}

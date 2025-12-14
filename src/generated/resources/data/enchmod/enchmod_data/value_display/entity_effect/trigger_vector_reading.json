@@ -1,0 +1,32 @@
+{
+  "effect_type": "enchmod:trigger_vector_reading",
+  "reader": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:vector_reading_damage",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:vector_reading_range",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:vector_reading_duration",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:vector_reading_cooldown",
+        "self_comparison_only": true
+      }
+    ]
+  }
+}

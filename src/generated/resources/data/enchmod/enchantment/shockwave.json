@@ -16,8 +16,8 @@
           },
           "launch": {
             "type": "minecraft:linear",
-            "base": 0.4,
-            "per_level_above_first": 0.3
+            "base": 0.6,
+            "per_level_above_first": 0.4
           }
         },
         "enchanted": "attacker"

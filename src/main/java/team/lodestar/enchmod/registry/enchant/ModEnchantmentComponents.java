@@ -2,7 +2,6 @@ package team.lodestar.enchmod.registry.enchant;
 
 import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
-import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.neoforged.neoforge.registries.*;
@@ -13,7 +12,7 @@ import java.util.*;
 import java.util.function.Supplier;
 
 public class ModEnchantmentComponents {
-    public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MOD_ID);
+    public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MODID);
 
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ITEM_CONTEXT_POST_ATTACK =
             targetedEffect("item_context_post_attack");

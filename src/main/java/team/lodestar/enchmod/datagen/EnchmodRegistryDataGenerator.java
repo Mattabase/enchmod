@@ -20,6 +20,6 @@ public class EnchmodRegistryDataGenerator extends DatapackBuiltinEntriesProvider
             .add(Registries.DAMAGE_TYPE, EnchmodDamageTypeDatagen::bootstrap);
 
     public EnchmodRegistryDataGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, RegistryPatchGenerator.createLookup(registries, BUILDER), Set.of("minecraft", EnchMod.MOD_ID, LodestoneLib.LODESTONE));
+        super(output, RegistryPatchGenerator.createLookup(registries, BUILDER), Set.of("minecraft", EnchMod.MODID, LodestoneLib.LODESTONE));
     }
 }

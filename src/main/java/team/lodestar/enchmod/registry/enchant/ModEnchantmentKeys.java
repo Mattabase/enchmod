@@ -59,6 +59,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> SKULL_BREAKER = keyOf("skull_breaker");
 
     //Maces
+    public static final ResourceKey<Enchantment> METEOR = keyOf("meteor");
     public static final ResourceKey<Enchantment> LIGHT_ALLOY = keyOf("light_alloy");
 
     //Swords

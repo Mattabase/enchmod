@@ -3,7 +3,6 @@ package team.lodestar.enchmod.registry;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.network.payloads.*;
 import team.lodestar.enchmod.common.network.payloads.crit.CounterCritParticleDataPayload;
@@ -12,10 +11,10 @@ import team.lodestar.enchmod.common.network.payloads.serverbound.AttackWhileUsin
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 import team.lodestar.lodestone.registry.common.LodestoneNetworkPayloads;
 
-@EventBusSubscriber(modid = EnchMod.MOD_ID)
+@EventBusSubscriber(modid = EnchMod.MODID)
 public class ModPayloads {
 
-    public static LodestoneNetworkPayloads.LodestonePayloadRegistryHelper ENCHMOD_CHANNEL = new LodestoneNetworkPayloads.LodestonePayloadRegistryHelper(EnchMod.MOD_ID);
+    public static LodestoneNetworkPayloads.LodestonePayloadRegistryHelper ENCHMOD_CHANNEL = new LodestoneNetworkPayloads.LodestonePayloadRegistryHelper(EnchMod.MODID);
 
     @SubscribeEvent
     public static void registerNetworkStuff(RegisterPayloadHandlersEvent event) {

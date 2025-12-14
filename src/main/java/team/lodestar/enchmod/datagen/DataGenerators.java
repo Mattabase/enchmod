@@ -9,11 +9,14 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentBrickDatagen;
+import team.lodestar.enchmod.datagen.enchantment.value_display.EnchantmentAttributeDisplayDatagen;
+import team.lodestar.enchmod.datagen.enchantment.value_display.EnchantmentEntityEffectDisplayDatagen;
+import team.lodestar.enchmod.datagen.enchantment.value_display.EnchantmentValueComponentDisplayDatagen;
 import team.lodestar.enchmod.datagen.tag.*;
 
 import java.util.concurrent.CompletableFuture;
 
-@EventBusSubscriber(modid = EnchMod.MOD_ID)
+@EventBusSubscriber(modid = EnchMod.MODID)
 public class DataGenerators {
 
     @SubscribeEvent
@@ -42,6 +45,9 @@ public class DataGenerators {
         var entityTypeTagDatagen = new EnchmodEntityTypeTagDatagen(output, registryProvider, helper);
 
         var enchantmentBrickDatagen = new EnchantmentBrickDatagen(output);
+        var enchantmentAttributeDisplayDatagen = new EnchantmentAttributeDisplayDatagen(output);
+        var enchantmentEntityEffectDisplayDatagen = new EnchantmentEntityEffectDisplayDatagen(output);
+        var enchantmentValueComponentDisplayDatagen = new EnchantmentValueComponentDisplayDatagen(output);
 
         generator.addProvider(includeServer, langDatagen);
         generator.addProvider(includeClient, soundDatagen);
@@ -55,6 +61,9 @@ public class DataGenerators {
         generator.addProvider(includeServer, entityTypeTagDatagen);
 
         generator.addProvider(includeServer, enchantmentBrickDatagen);
+        generator.addProvider(includeServer, enchantmentAttributeDisplayDatagen);
+        generator.addProvider(includeServer, enchantmentEntityEffectDisplayDatagen);
+        generator.addProvider(includeServer, enchantmentValueComponentDisplayDatagen);
 
     }
 }

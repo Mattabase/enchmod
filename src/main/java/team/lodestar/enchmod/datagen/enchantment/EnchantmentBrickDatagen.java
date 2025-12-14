@@ -2,7 +2,6 @@ package team.lodestar.enchmod.datagen.enchantment;
 
 import com.google.gson.JsonObject;
 import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +16,7 @@ import static net.minecraft.data.PackOutput.Target.DATA_PACK;
 public record EnchantmentBrickDatagen(PackOutput packOutput, String modId) implements DataProvider {
 
     public EnchantmentBrickDatagen(PackOutput packOutput) {
-        this(packOutput, EnchMod.MOD_ID);
+        this(packOutput, EnchMod.MODID);
     }
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
@@ -25,7 +24,9 @@ public record EnchantmentBrickDatagen(PackOutput packOutput, String modId) imple
         List<CompletableFuture<?>> results = new ArrayList<>();
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData datum : EnchantmentDatagenDatabase.DATA.values()) {
             JsonObject json = datum.addBrickData(this);
-            results.add(DataProvider.saveStable(cache, json, pathProvider.json(datum.getKey())));
+            var key = datum.getKey();
+            key = ResourceLocation.fromNamespaceAndPath(modId, key.getPath());
+            results.add(DataProvider.saveStable(cache, json, pathProvider.json(key)));
         }
         return CompletableFuture.allOf(results.toArray(CompletableFuture[]::new));
     }

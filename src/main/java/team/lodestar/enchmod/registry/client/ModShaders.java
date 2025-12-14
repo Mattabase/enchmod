@@ -9,9 +9,9 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.lodestone.systems.rendering.shader.LodestoneShaderRegistry;
 import team.lodestar.lodestone.systems.rendering.shader.ShaderHolder;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = EnchMod.MOD_ID)
+@EventBusSubscriber(value = Dist.CLIENT, modid = EnchMod.MODID)
 public class ModShaders {
-    public static final LodestoneShaderRegistry SHADERS = new LodestoneShaderRegistry(EnchMod.MOD_ID);
+    public static final LodestoneShaderRegistry SHADERS = new LodestoneShaderRegistry(EnchMod.MODID);
 
     public static ShaderHolder CAMERA_OFFSET_TEXTURE = SHADERS.register("camera_displacement_texture", DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
     public static ShaderHolder ORTHO_BOOK = SHADERS.register("book/book", DefaultVertexFormat.POSITION_TEX);

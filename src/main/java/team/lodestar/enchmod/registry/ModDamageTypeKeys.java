@@ -8,14 +8,15 @@ import team.lodestar.enchmod.EnchMod;
 public class ModDamageTypeKeys {
 
     public static final ResourceKey<DamageType> RAGE = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("rage"));
+    public static final ResourceKey<DamageType> METEOR = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("meteor"));
     public static final ResourceKey<DamageType> BULLSEYE = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bullseye"));
     public static final ResourceKey<DamageType> WHIRLWIND = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("whirlwind"));
     public static final ResourceKey<DamageType> HEAD_STOMP = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("head_stomp"));
+    public static final ResourceKey<DamageType> SMOKE_BOMB = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("smoke_bomb"));
     public static final ResourceKey<DamageType> SHIELD_BASH = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("shield_bash"));
     public static final ResourceKey<DamageType> MARATHON_PUNT = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("marathon_punt"));
     public static final ResourceKey<DamageType> DRAGONS_DREAM = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("dragons_dream"));
     public static final ResourceKey<DamageType> COUNTER_ATTACK = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("counter_attack"));
-    public static final ResourceKey<DamageType> STYLISH_EXECUTIONER = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("stylish_executioner"));
 
     public static final ResourceKey<DamageType> SOFT_AND_WET_POP = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bubble_impact"));
     public static final ResourceKey<DamageType> SOFT_AND_WET_EXPLOSION = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bubble_explosion"));

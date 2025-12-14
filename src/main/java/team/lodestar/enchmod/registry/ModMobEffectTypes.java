@@ -13,7 +13,7 @@ import team.lodestar.enchmod.common.effect.windup.MeleeWindUpEffect;
 
 public class ModMobEffectTypes {
 
-    public static final DeferredRegister<MobEffect> EFFECT_TYPES = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, EnchMod.MOD_ID);
+    public static final DeferredRegister<MobEffect> EFFECT_TYPES = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, EnchMod.MODID);
 
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECT_TYPES.register("stunned", StunnedEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> DAZED = EFFECT_TYPES.register("dazed", DazedEffect::new);

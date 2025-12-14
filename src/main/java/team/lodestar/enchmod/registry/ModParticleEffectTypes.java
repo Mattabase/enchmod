@@ -26,6 +26,7 @@ public class ModParticleEffectTypes {
     public static final MarathonPuntParticleEffect MARATHON_PUNT = new MarathonPuntParticleEffect("marathon_punt");
 
     public static final GrowthParticleEffect GROWTH = new GrowthParticleEffect("growth");
+    public static final MeteorParticleEffect METEOR = new MeteorParticleEffect("meteor");
     public static final WhirlwindParticleEffect WHIRLWIND = new WhirlwindParticleEffect("whirlwind");
     public static final ThornsRetaliationParticleEffect THORN = new ThornsRetaliationParticleEffect("thorn");
     public static final RecoilPulseParticleEffect RECOIL_PULSE = new RecoilPulseParticleEffect("recoil_pulse");

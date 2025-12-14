@@ -1,0 +1,8 @@
+{
+  "component": "enchmod:item_context_mob_experience",
+  "display": [
+    {
+      "base_value": 1.0
+    }
+  ]
+}

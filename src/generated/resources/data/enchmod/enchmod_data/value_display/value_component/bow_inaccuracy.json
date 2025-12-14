@@ -1,0 +1,8 @@
+{
+  "component": "enchmod:bow_inaccuracy",
+  "display": [
+    {
+      "base_value": 1.0
+    }
+  ]
+}

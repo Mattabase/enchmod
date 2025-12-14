@@ -1,0 +1,4 @@
+{
+  "attribute": "minecraft:player.sweeping_damage_ratio",
+  "base_attribute": "minecraft:generic.attack_damage"
+}

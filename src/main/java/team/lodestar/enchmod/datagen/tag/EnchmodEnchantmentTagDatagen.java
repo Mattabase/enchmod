@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 public class EnchmodEnchantmentTagDatagen extends EnchantmentTagsProvider {
 
     public EnchmodEnchantmentTagDatagen(PackOutput pOutput, CompletableFuture<Provider> pProvider, ExistingFileHelper existingFileHelper) {
-        super(pOutput, pProvider, EnchMod.MOD_ID, existingFileHelper);
+        super(pOutput, pProvider, EnchMod.MODID, existingFileHelper);
     }
 
     @SuppressWarnings("unchecked")

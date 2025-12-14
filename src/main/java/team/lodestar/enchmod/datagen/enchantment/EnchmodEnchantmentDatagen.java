@@ -101,26 +101,26 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.WIND_UP, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     ModEnchantmentComponents.WIND_UP_COOLDOWN.get(),
-                    new AddValue(LevelBasedValue.perLevel(10.0f, -0.5f))
+                    new AddValue(LevelBasedValue.constant(20.0f))
             );
             //Melee Weapons
             b.withEffect(
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP, LevelBasedValue.perLevel(2, 0.5f)),
+                    new TriggerWindUpEffect(ModMobEffectTypes.WEAPON_WIND_UP, LevelBasedValue.perLevel(3f, 0.5f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.MELEE_ENCHANTABLE))
             );
             //Tools
             b.withEffect(
                     ModEnchantmentComponents.ON_BLOCK_BROKEN.get(),
-                    new TriggerWindUpEffect(ModMobEffectTypes.TOOL_WIND_UP, LevelBasedValue.perLevel(2, 1.5f)),
+                    new TriggerWindUpEffect(ModMobEffectTypes.TOOL_WIND_UP, LevelBasedValue.perLevel(2f, 1.5f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.MINING_ENCHANTABLE))
             );
             //Ranged Weapons
             b.withEffect(
                     ModEnchantmentComponents.ON_SHOOT.get(),
-                    new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP, LevelBasedValue.perLevel(2, 0.5f)),
+                    new TriggerWindUpEffect(ModMobEffectTypes.RANGED_WIND_UP, LevelBasedValue.perLevel(3f, 0.5f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE))
             );
         });
@@ -341,7 +341,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.5f, 0.25f), LevelBasedValue.perLevel(0.4f, 0.3f))
+                    new TriggerShockwaveEffect(LevelBasedValue.perLevel(0.5f, 0.25f), LevelBasedValue.perLevel(0.6f, 0.4f))
             );
         });
         //Skull Breaker
@@ -354,6 +354,21 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
+        //Meteor
+        register(context, ModEnchantmentKeys.METEOR, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.VICTIM,
+                        new TriggerMeteorSlamEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(6f, 2f)),
+                        LootItemEntityPropertyCondition.hasProperties(
+                                LootContext.EntityTarget.DIRECT_ATTACKER,
+                                EntityPredicate.Builder.entity()
+                                        .flags(EntityFlagsPredicate.Builder.flags().setIsFlying(false))
+                                        .moving(MovementPredicate.fallDistance(MinMaxBounds.Doubles.atLeast(1.5)))
+                        )
+                )
+        );
         //Light Alloy
         register(context, ModEnchantmentKeys.LIGHT_ALLOY, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
@@ -497,7 +512,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new DealEffectBasedDamageEffect(ModMobEffectTypes.CLOAKED, ModDamageTypeKeys.STYLISH_EXECUTIONER, LevelBasedValue.constant(4f))
+                    new DealEffectBasedDamageEffect(ModMobEffectTypes.CLOAKED, ModDamageTypeKeys.SMOKE_BOMB, LevelBasedValue.constant(4f))
             );
         });
 
@@ -693,7 +708,7 @@ public class EnchmodEnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(0.5f)),
+                    new AddValue(LevelBasedValue.perLevel(1f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
@@ -1106,23 +1121,23 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
 
-        //Max level set to 3 down from 5, originally each level gave 50% extra duration per block, not the first gives 100% while the latter two grant 75%
+        //Max level set to 2 down from 5, originally each level gave 50% extra duration per block, now the first gives 150% while the latter grants 100%
         register(context, DENSITY, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.SMASH_DAMAGE_PER_FALLEN_BLOCK,
-                        new AddValue(LevelBasedValue.perLevel(1.0f, 0.75f))
+                        new AddValue(LevelBasedValue.perLevel(1.5f, 1f))
                 )
         );
 
-        //Max level set to 3 down from 4, 20% Armor Piercing per level instead of 15%
+        //Max level set to 2 down from 4, 25% Armor Piercing per level instead of 15%
         register(context, BREACH, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.ARMOR_EFFECTIVENESS,
-                        new AddValue(LevelBasedValue.perLevel(-0.2f))
+                        new AddValue(LevelBasedValue.perLevel(-0.25f))
                 )
         );
 
-        //Effectiveness slightly lowered, similar to how it was before mojang buffed the hell out of it.
+        //Effectiveness slightly lowered, max level set down to 2, similar to how it was before mojang buffed the hell out of it.
         register(context, WIND_BURST, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         EnchantmentEffectComponents.POST_ATTACK,
@@ -1131,7 +1146,7 @@ public class EnchmodEnchantmentDatagen {
                         new ExplodeEffect(
                                 false,
                                 Optional.empty(),
-                                Optional.of(LevelBasedValue.lookup(List.of(1.2f, 1.6f, 2f), LevelBasedValue.perLevel(1.2f, 0.4f))),
+                                Optional.of(LevelBasedValue.lookup(List.of(1.2f, 2f), LevelBasedValue.perLevel(1.2f, 0.8f))),
                                 blocks.get(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()),
                                 Vec3.ZERO,
                                 LevelBasedValue.constant(3.5f),

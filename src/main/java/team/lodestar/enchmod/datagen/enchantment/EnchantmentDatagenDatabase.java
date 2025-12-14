@@ -177,7 +177,7 @@ public class EnchantmentDatagenDatabase {
                     }
                     return;
                 }
-                if (k.location().getNamespace().equals(EnchMod.MOD_ID)) {
+                if (k.location().getNamespace().equals(EnchMod.MODID)) {
                     datagen.enchantmentTag(EnchantmentTags.NON_TREASURE).add(k);
                 }
             });

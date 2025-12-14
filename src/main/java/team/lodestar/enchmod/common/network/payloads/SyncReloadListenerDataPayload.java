@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
-import team.lodestar.enchmod.common.enchanting.modifier.DisplayTypes;
+import team.lodestar.enchmod.common.enchanting.value_display.DisplayTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.systems.network.OneSidedPayloadData;
 

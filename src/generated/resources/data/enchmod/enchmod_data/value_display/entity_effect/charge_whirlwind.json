@@ -1,0 +1,14 @@
+{
+  "effect_type": "enchmod:charge_whirlwind",
+  "reader": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:whirlwind_threshold",
+        "self_comparison_only": true
+      }
+    ]
+  }
+}

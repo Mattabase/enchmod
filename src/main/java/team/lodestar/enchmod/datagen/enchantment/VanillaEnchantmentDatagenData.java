@@ -216,17 +216,17 @@ public class VanillaEnchantmentDatagenData {
                 .subtext("Going through.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
-        addEnchantmentKeys(Enchantments.DENSITY, EnchantmentBrick.BrickShape.MEDIUM, 3)
+        addEnchantmentKeys(Enchantments.DENSITY, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Increases attack damage based on your fall distance.")
                 .subtext("Exponential recoil.")
                 .validItems(ItemTags.MACE_ENCHANTABLE);
 
-        addEnchantmentKeys(Enchantments.BREACH, EnchantmentBrick.BrickShape.MEDIUM, 3)
+        addEnchantmentKeys(Enchantments.BREACH, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Increases the effectiveness of attacks against armored targets.")
                 .subtext("Shatter defences.")
                 .validItems(ItemTags.MACE_ENCHANTABLE);
 
-        addEnchantmentKeys(Enchantments.WIND_BURST, EnchantmentBrick.BrickShape.MEDIUM, 3)
+        addEnchantmentKeys(Enchantments.WIND_BURST, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Smash attacks will launch the user back into the air.")
                 .subtext("Lift-off!")
                 .validItems(ItemTags.MACE_ENCHANTABLE);

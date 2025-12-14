@@ -8,7 +8,7 @@ import team.lodestar.lodestone.systems.datagen.providers.LodestoneItemModelProvi
 public class EnchmodItemModelDatagen extends LodestoneItemModelProvider {
 
     public EnchmodItemModelDatagen(PackOutput output, ExistingFileHelper existingFileHelper) {
-        super(output, EnchMod.MOD_ID, existingFileHelper);
+        super(output, EnchMod.MODID, existingFileHelper);
     }
 
     @Override

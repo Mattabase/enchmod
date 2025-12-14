@@ -19,7 +19,7 @@ import team.lodestar.enchmod.common.entity.RippedSoul;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 
 public class ModEntityTypes {
-    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, EnchMod.MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, EnchMod.MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<InfinityArrow>> INFINITY_ARROW = register("infinity_arrow",
             EntityType.Builder.<InfinityArrow>of(InfinityArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));

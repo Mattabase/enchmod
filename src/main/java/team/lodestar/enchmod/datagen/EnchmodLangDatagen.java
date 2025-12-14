@@ -17,12 +17,10 @@ import team.lodestar.wayward_attributes.registry.*;
 
 import java.util.*;
 
-import static team.lodestar.enchmod.core.listeners.EnchantmentModifierDisplayDataReloadListener.*;
-
 public class EnchmodLangDatagen extends LanguageProvider {
 
     public EnchmodLangDatagen(PackOutput gen) {
-        super(gen, EnchMod.MOD_ID, "en_us");
+        super(gen, EnchMod.MODID, "en_us");
     }
 
     @Override
@@ -33,17 +31,17 @@ public class EnchmodLangDatagen extends LanguageProvider {
         sounds.forEach(s -> {
             String name = correctSoundName(s.getId().getPath()).replaceAll("_", " ");
             name = name.substring(0, 1).toUpperCase() + name.substring(1);
-            add(EnchMod.MOD_ID + ".subtitle." + s.getId().getPath(), name);
+            add(EnchMod.MODID + ".subtitle." + s.getId().getPath(), name);
         });
 
         effects.forEach(e -> {
             var name = DataHelper.toTitleCase(makeProperEnglish(e.getId().getPath()), "_");
-            add("effect." + EnchMod.MOD_ID + "." + e.getId().getPath(), name);
+            add("effect." + EnchMod.MODID + "." + e.getId().getPath(), name);
         });
 
         attributes.forEach(a -> {
             String name = DataHelper.toTitleCase(a.getId().getPath(), "_");
-            add("attribute.name." + EnchMod.MOD_ID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
+            add("attribute.name." + EnchMod.MODID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
@@ -52,7 +50,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         add(UpgradeButton.UPGRADE, "Channel experience into your gear to enhance it:");
         add(EnchantmentTooltipHelper.MAGIC_CAPACITY, "Magic Capacity: %2$s");
-        add(comparison(EnchantmentTooltipHelper.MAGIC_CAPACITY), "Magic Capacity: %1$s >> %2$s");
+        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.MAGIC_CAPACITY), "Magic Capacity: %1$s >> %2$s");
 
         addCategoryNames();
         addAttributeModifierKeys();
@@ -280,12 +278,12 @@ public class EnchmodLangDatagen extends LanguageProvider {
     }
 
     private void addModifierKey(Holder<Attribute> attribute, String name) {
-        add(createModifierLangKey(attribute), name + ": %2$s");
-        add(comparison(createModifierLangKey(attribute)), name + ": %1$s >> %2$s");
+        add(EnchantmentTooltipHelper.createModifierLangKey(attribute), name + ": %2$s");
+        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createModifierLangKey(attribute)), name + ": %1$s >> %2$s");
     }
     private void addModifierKey(String key, String name) {
-        add(createModifierLangKey(key), name + ": %2$s");
-        add(comparison(createModifierLangKey(key)), name + ": %1$s >> %2$s");
+        add(EnchantmentTooltipHelper.createModifierLangKey(key), name + ": %2$s");
+        add(EnchantmentTooltipHelper.comparison(EnchantmentTooltipHelper.createModifierLangKey(key)), name + ": %1$s >> %2$s");
     }
 
     public String correctSoundName(String name) {

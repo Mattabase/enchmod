@@ -71,7 +71,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
     public static EnchantmentBrick getEnchantmentNetworkedBrick(Registry<Enchantment> registry, int id) {
         Enchantment enchantment = registry.byId(id);
         if (enchantment == null) {
-            throw new NoSuchElementException("Enchantment with numeral network id: \"" + id + "\" does not exist. This is most likely a networking error");
+            throw new NoSuchElementException("Enchantment with numeral network name: \"" + id + "\" does not exist. This is most likely a networking error");
         }
         return getEnchantmentBrick(registry, registry.getResourceKey(enchantment).orElseThrow());
     }

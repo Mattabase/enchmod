@@ -1,0 +1,55 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.meteor"
+  },
+  "effects": {
+    "enchmod:on_direct_hit": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:trigger_meteor",
+          "damage": {
+            "type": "minecraft:linear",
+            "base": 6.0,
+            "per_level_above_first": 2.0
+          },
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 2.0,
+            "per_level_above_first": 1.0
+          }
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "direct_attacker",
+          "predicate": {
+            "flags": {
+              "is_flying": false
+            },
+            "movement": {
+              "fall_distance": {
+                "min": 1.5
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/meteor",
+  "weight": 1
+}

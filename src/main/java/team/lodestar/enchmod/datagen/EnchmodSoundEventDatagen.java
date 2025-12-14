@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
 
     public EnchmodSoundEventDatagen(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
-        super(packOutput, EnchMod.MOD_ID, existingFileHelper);
+        super(packOutput, EnchMod.MODID, existingFileHelper);
     }
 
     @Override
@@ -93,6 +93,6 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
     }
 
     public String enchmodSubtitle(ResourceLocation id) {
-        return EnchMod.MOD_ID + ".subtitle." + id.getPath();
+        return EnchMod.MODID + ".subtitle." + id.getPath();
     }
 }

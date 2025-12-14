@@ -14,7 +14,7 @@ import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandl
 import java.util.function.Supplier;
 
 public class ModAttachmentTypes {
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, EnchMod.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, EnchMod.MODID);
 
     public static final Supplier<AttachmentType<CommonProjectileData>> COMMON_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
             "common_projectile_data", () -> AttachmentType.builder(CommonProjectileData::new)

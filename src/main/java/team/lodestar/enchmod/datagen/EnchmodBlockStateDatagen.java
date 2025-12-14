@@ -4,7 +4,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.block.AcidPuddleBlock;
@@ -23,7 +22,7 @@ import java.util.function.Supplier;
 public class EnchmodBlockStateDatagen extends LodestoneBlockStateProvider {
 
     public EnchmodBlockStateDatagen(PackOutput output, ExistingFileHelper exFileHelper, LodestoneItemModelProvider itemModelProvider) {
-        super(output, EnchMod.MOD_ID, exFileHelper, itemModelProvider);
+        super(output, EnchMod.MODID, exFileHelper, itemModelProvider);
     }
 
     @Nonnull

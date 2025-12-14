@@ -11,7 +11,7 @@ import team.lodestar.enchmod.common.data.component.WindUpStatusDataComponent;
 
 public class ModDataComponents {
 
-    public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, EnchMod.MOD_ID);
+    public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, EnchMod.MODID);
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemExperienceDataComponent>> ITEM_EXPERIENCE = DATA_COMPONENTS.registerComponentType(
             "experience",

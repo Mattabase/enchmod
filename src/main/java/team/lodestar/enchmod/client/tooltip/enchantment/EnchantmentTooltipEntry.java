@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipConfig;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
-import team.lodestar.enchmod.common.enchanting.modifier.data.EnchantmentModifierDataStack;
+import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
 
 import java.util.ArrayList;
 import java.util.List;

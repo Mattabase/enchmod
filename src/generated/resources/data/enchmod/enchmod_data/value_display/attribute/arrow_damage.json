@@ -1,0 +1,4 @@
+{
+  "attribute": "wayward_attributes:arrow_damage",
+  "base_attribute": "wayward_attributes:arrow_velocity"
+}

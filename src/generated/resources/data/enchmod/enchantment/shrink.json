@@ -8,8 +8,8 @@
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": -0.05,
-          "per_level_above_first": -0.05
+          "base": -0.12,
+          "per_level_above_first": -0.12
         },
         "attribute": "minecraft:generic.scale",
         "id": "enchmod:enchantment.shrink.scale",
@@ -21,7 +21,7 @@
     "base": 20,
     "per_level_above_first": 10
   },
-  "max_level": 2,
+  "max_level": 1,
   "min_cost": {
     "base": 5,
     "per_level_above_first": 10

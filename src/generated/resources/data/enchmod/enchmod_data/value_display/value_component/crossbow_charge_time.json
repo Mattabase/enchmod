@@ -1,0 +1,8 @@
+{
+  "component": "minecraft:crossbow_charge_time",
+  "display": [
+    {
+      "base_value": 1.0
+    }
+  ]
+}
