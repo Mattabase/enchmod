@@ -25,6 +25,7 @@
     "ServerEntityMixin",
     "ServerPlayerMixin",
     "ThrownTridentMixin",
+    "ZombieMixin",
     "server.EnchantCommandMixin"
   ],
   "client": [

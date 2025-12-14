@@ -652,9 +652,10 @@ public class EnchmodEnchantmentDatagen {
             );
             b.withEffect(
                     ModEnchantmentComponents.BOW_INACCURACY.get(),
-                    new MultiplyValue(LevelBasedValue.perLevel(1.5f, 0.5f))
+                    new MultiplyValue(LevelBasedValue.perLevel(1.5f, 0.75f))
             );
         });
+
         //Bullseye
         register(context, ModEnchantmentKeys.BULLSEYE, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
@@ -1088,7 +1089,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
-        //Max level decreased, effect adjusted to compensate, exclusivity removed
+        //Exclusivity removed
         register(context, CHANNELING, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
@@ -1123,7 +1124,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
-        //Max level set to 5, spread modifier reduced, now reduces draw speed slightly
+        //Max level set to 3, spread modifier reduced, now reduces draw speed slightly
         register(context, MULTISHOT, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_COUNT, new AddValue(LevelBasedValue.perLevel(2.0f)));
             b.withEffect(EnchantmentEffectComponents.PROJECTILE_SPREAD, new AddValue(LevelBasedValue.perLevel(5.0f)));
