@@ -39,12 +39,8 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
     private static final EntityDataAccessor<Boolean> DATA_IS_INFINITY = SynchedEntityData.defineId(
             SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
     );
-    private static final EntityDataAccessor<Boolean> DATA_IS_EXPLOSIVE = SynchedEntityData.defineId(
-            SoftAndWetBubble.class, EntityDataSerializers.BOOLEAN
-    );
 
     public static final Color BUBBLE_COLOR = new Color(33, 181, 255);
-    public static final Color EXPLOSION_COLOR = new Color(255, 119, 137);
 
     private UUID ownerUUID;
     private Entity cachedOwner;
@@ -60,7 +56,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         super(entityType, level);
     }
 
-    public SoftAndWetBubble(Level level, Vec3 pos, Vec3 velocity, @Nullable Entity owner, float speed, float damage, int lifetime, int spawnDelay, boolean isInfinity, boolean isExplosive) {
+    public SoftAndWetBubble(Level level, Vec3 pos, Vec3 velocity, @Nullable Entity owner, float speed, float damage, int lifetime, int spawnDelay, boolean isInfinity) {
         this(ModEntityTypes.SOFT_AND_WET_BUBBLE.get(), level);
         this.setPos(pos);
         this.setDeltaMovement(velocity);
@@ -71,7 +67,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
 
         setSpawnDelay(spawnDelay);
         setInfinity(isInfinity);
-        setExplosive(isExplosive);
     }
 
     @Override
@@ -95,14 +90,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         getEntityData().set(DATA_IS_INFINITY, infinity);
     }
 
-    public boolean isExplosive() {
-        return getEntityData().get(DATA_IS_EXPLOSIVE);
-    }
-
-    public void setExplosive(boolean explosive) {
-        getEntityData().set(DATA_IS_EXPLOSIVE, explosive);
-    }
-
     public int getAge() {
         return age;
     }
@@ -111,14 +98,12 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_SPAWN_DELAY, 0);
         builder.define(DATA_IS_INFINITY, false);
-        builder.define(DATA_IS_EXPLOSIVE, false);
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
         setSpawnDelay(compound.getInt("spawnDelay"));
         setInfinity(compound.getBoolean("isInfinity"));
-        setExplosive(compound.getBoolean("isExplosive"));
 
         ownerUUID = compound.getUUID("owner");
         speed = compound.getFloat("speed");
@@ -131,7 +116,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
     protected void addAdditionalSaveData(@NotNull CompoundTag compound) {
         compound.putInt("spawnDelay", getSpawnDelay());
         compound.putBoolean("isInfinity", isInfinity());
-        compound.putBoolean("isExplosive", isExplosive());
         if (ownerUUID != null) {
             compound.putUUID("owner", ownerUUID);
         }
@@ -188,9 +172,8 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
 
     public void pop(ServerLevel level) {
         var bubblePos = position().add(0, getBbHeight() / 2f, 0);
-        var sound = isExplosive() ? ModSoundEvents.SOFT_AND_WET_EXPLODE : ModSoundEvents.SOFT_AND_WET_POP;
         hurtNearbyEntities(level);
-        SoundHelper.playSound(this, sound.get(), 0.8f, RandomHelper.randomBetween(random, 0.8f, 1.2f));
+        SoundHelper.playSound(this, ModSoundEvents.SOFT_AND_WET_POP.get(), 0.8f, RandomHelper.randomBetween(random, 0.8f, 1.2f));
         ModParticleEffectTypes.SOFT_AND_WET_POP.createEffect(bubblePos)
                 .color(getBubbleColor())
                 .spawn(level);
@@ -202,9 +185,6 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         if (isInfinity()) {
             color = InfinityHandler.INFINITY_COLOR;
         }
-        if (isExplosive()) {
-            color = ColorHelper.colorLerp(Easing.LINEAR, 0.5f, color, EXPLOSION_COLOR);
-        }
         return AspectUtils.getAspectColor(this, color);
     }
 
@@ -213,8 +193,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, aabb,
                 target -> isValidTarget(level, target));
         var owner = getOwner();
-        var damageType = isExplosive() ? ModDamageTypeKeys.SOFT_AND_WET_EXPLOSION : ModDamageTypeKeys.SOFT_AND_WET_POP;
-        var source = DamageTypeHelper.create(level, damageType, this, owner);
+        var source = DamageTypeHelper.create(level, ModDamageTypeKeys.SOFT_AND_WET_POP, this, owner);
         for (LivingEntity target : targets) {
             var cached = target.getDeltaMovement();
             target.invulnerableTime = 0;

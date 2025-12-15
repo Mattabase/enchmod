@@ -53,10 +53,14 @@ public class BombArrowLayer<T extends LivingEntity, M extends AgeableListModel<T
         for (EntityType<?> entityType : event.getEntityTypes()) {
             EntityRenderer<?> renderer = event.getRenderer(entityType);
             if (renderer instanceof LivingEntityRenderer livingEntityRenderer) {
-                BombArrowLayer<?, ?> layer = new BombArrowLayer<>(event.getContext(), livingEntityRenderer);
-                livingEntityRenderer.addLayer(layer);
+                addLayer(event.getContext(), livingEntityRenderer);
             }
         }
+    }
+
+    public static <T extends LivingEntity, M extends AgeableListModel<T>> void addLayer(EntityRendererProvider.Context context, LivingEntityRenderer<T, M> renderer) {
+        BombArrowLayer<T, M> layer = new BombArrowLayer<>(context, renderer);
+        renderer.addLayer(layer);
     }
 
     @SuppressWarnings("NullableProblems")

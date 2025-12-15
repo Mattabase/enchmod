@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.*;
-import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effect.*;
@@ -76,9 +75,6 @@ public class EnchmodEnchantmentDatagen {
     }
 
     public static void newEnchantments(BootstrapContext<Enchantment> context) {
-        HolderGetter<Item> items = context.lookup(Registries.ITEM);
-        HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
-        HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
         //Frost Aspect
@@ -758,12 +754,12 @@ public class EnchmodEnchantmentDatagen {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateBombArrowEffect(LevelBasedValue.constant(3),
-                            LevelBasedValue.perLevel(4f, 3f),
-                            LevelBasedValue.constant(1f))
+                            LevelBasedValue.perLevel(6f, 2f),
+                            LevelBasedValue.perLevel(0.75f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.constant(-1f)),
+                    new AddValue(LevelBasedValue.constant(-2f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )

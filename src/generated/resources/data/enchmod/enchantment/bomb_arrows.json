@@ -8,7 +8,7 @@
       {
         "effect": {
           "type": "minecraft:add",
-          "value": -1.0
+          "value": -2.0
         },
         "requirements": {
           "condition": "minecraft:entity_properties",
@@ -26,10 +26,14 @@
           "detonationCountdown": 3.0,
           "detonationDamage": {
             "type": "minecraft:linear",
-            "base": 4.0,
-            "per_level_above_first": 3.0
+            "base": 6.0,
+            "per_level_above_first": 2.0
           },
-          "detonationRadius": 1.0
+          "detonationRadius": {
+            "type": "minecraft:linear",
+            "base": 0.75,
+            "per_level_above_first": 0.75
+          }
         }
       }
     ]

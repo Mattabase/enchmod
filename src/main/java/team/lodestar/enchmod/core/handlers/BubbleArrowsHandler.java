@@ -58,7 +58,7 @@ public class BubbleArrowsHandler {
     public static class BubbleSpawner {
         public Entity owner;
         public Entity aspectBearer;
-        public boolean isInfinity, isExplosive;
+        public boolean isInfinity;
         public int delay = -1;
         public boolean addUpwardsVelocity = true;
 
@@ -90,11 +90,6 @@ public class BubbleArrowsHandler {
             return this;
         }
 
-        public BubbleSpawner setExplosive(boolean explosive) {
-            isExplosive = explosive;
-            return this;
-        }
-
         public BubbleSpawner setDelay(int delay) {
             this.delay = delay;
             return this;
@@ -110,7 +105,7 @@ public class BubbleArrowsHandler {
             var spawnDelay = delay > 0 ? delay : RandomHelper.randomBetween(level.getRandom(), 2, 8);
             int lifetime = Mth.floor(bubbleLifetime * RandomHelper.randomBetween(level.getRandom(), 0.8f, 1.2f));
             var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, owner,
-                    speed, bubbleDamage, lifetime, spawnDelay, isInfinity, isExplosive);
+                    speed, bubbleDamage, lifetime, spawnDelay, isInfinity);
             if (aspectBearer != null) {
                 AspectProjectileData.copyOver(aspectBearer, bubble, 0.5f);
             }
