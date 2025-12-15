@@ -277,12 +277,12 @@ public class EnchmodEnchantmentDatagen {
         //Head Stomper
         register(context, ModEnchantmentKeys.HEAD_STOMPER, EquipmentSlotGroup.FEET, b -> {
             b.withEffect(
-                EnchantmentEffectComponents.TICK,
-                new TickHeadStomperEffect(
-                        LevelBasedValue.perLevel(4.0f, 3f),
-                        LevelBasedValue.perLevel(1.0f, 0.5f),
-                        LevelBasedValue.perLevel(0.75f, 0.25f)
-                )
+                    EnchantmentEffectComponents.TICK,
+                    new TickHeadStomperEffect(
+                            LevelBasedValue.perLevel(4.0f, 3f),
+                            LevelBasedValue.perLevel(1.0f, 0.5f),
+                            LevelBasedValue.perLevel(0.75f, 0.25f)
+                    )
             );
         });
 
@@ -356,7 +356,16 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_CRITICAL_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new ApplyStunEffect(LevelBasedValue.perLevel(0.6f, 0.4f))
+                    new ApplyStunEffect(LevelBasedValue.perLevel(0.4f, 0.6f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.skull_breaker"),
+                            Attributes.ATTACK_SPEED,
+                            LevelBasedValue.perLevel(-0.1f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
             );
         });
 
@@ -738,7 +747,7 @@ public class EnchmodEnchantmentDatagen {
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(-0.5f)),
+                    new AddValue(LevelBasedValue.perLevel(-1f, -0.5f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
@@ -748,16 +757,19 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.BOMB_ARROWS, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateBombArrowEffect(LevelBasedValue.constant(3), LevelBasedValue.perLevel(6f, 4f))
+                    new CreateBombArrowEffect(LevelBasedValue.constant(3),
+                            LevelBasedValue.perLevel(4f, 3f),
+                            LevelBasedValue.constant(1f))
             );
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE,
-                    new AddValue(LevelBasedValue.perLevel(-1.5f, -1f)),
+                    new AddValue(LevelBasedValue.constant(-1f)),
                     LootItemEntityPropertyCondition.hasProperties(
                             LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().of(EntityTypeTags.ARROWS).build()
                     )
             );
         });
+
         //Arrow Preservation
         register(context, ModEnchantmentKeys.ARROW_PRESERVATION, EquipmentSlotGroup.HAND, b ->
                 b.withEffect(
@@ -968,7 +980,7 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
-        //Max level increased by one, Chance changed from 15% per level to a flat 40%, with an added 10% per level
+        //Max level increased by one, removed chance condition
         //Damage originally 1-5, now 1-2 per level
         register(context, THORNS, EquipmentSlotGroup.CHEST, b ->
                 b.withEffect(
@@ -978,10 +990,8 @@ public class EnchmodEnchantmentDatagen {
                         AllOf.entityEffects(
                                 new DamageEntity(LevelBasedValue.perLevel(1.0f), LevelBasedValue.perLevel(2.0f), damageTypes.getOrThrow(DamageTypes.THORNS))
                         ),
-                        AllOfCondition.allOf(
-                                LootItemRandomChanceCondition.randomChance(EnchantmentLevelProvider.forEnchantmentLevel(LevelBasedValue.perLevel(0.4f, 0.1f))),
-                                DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)))
-                        )
+                        DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE)))
+
                 )
         );
 

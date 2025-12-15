@@ -77,8 +77,7 @@ public class VectorReadingHandler {
         }
     }
 
-    public static void handleDragonsDreamIndicator(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof LivingEntity entity)) return;
+    public static void handleDragonsDreamIndicator(LivingEntity entity) {
         if (!entity.hasData(ModAttachmentTypes.VECTOR_READING_DATA)) return;
 
         if (!entity.hasEffect(ModMobEffectTypes.DRAGONS_DREAM)) {

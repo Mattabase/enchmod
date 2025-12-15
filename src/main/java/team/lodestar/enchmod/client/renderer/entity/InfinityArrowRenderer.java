@@ -1,8 +1,7 @@
-package team.lodestar.enchmod.client.renderer;
+package team.lodestar.enchmod.client.renderer.entity;
 
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.*;
-import net.minecraft.world.entity.projectile.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.entity.*;
 

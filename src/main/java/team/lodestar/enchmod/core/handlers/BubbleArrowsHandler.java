@@ -16,9 +16,7 @@ import team.lodestar.lodestone.helpers.RandomHelper;
 
 public class BubbleArrowsHandler {
 
-    public static void tickBubbleArrows(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof AbstractArrow arrow)) return;
-        if (!(arrow.level() instanceof ServerLevel level)) return;
+    public static void tickBubbleArrows(ServerLevel level, AbstractArrow arrow) {
         if (!arrow.inGround) return;
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 

@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.renderer;
+package team.lodestar.enchmod.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -11,15 +11,12 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.Resource;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.renderer.layer.BombArrowLayer;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-
-import java.util.ArrayList;
 
 public class CustomArrowRenderer {
 
@@ -44,12 +41,13 @@ public class CustomArrowRenderer {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static boolean render(ArrowRenderer original, AbstractArrow entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         ArrowProjectileData data = entity.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        if (!data.isHeavy && !data.isNailing && !data.isSplintering && !data.isBubble && !data.isAcid && !data.isBomb) {
+        var visualData = data.visualData;
+        if (!visualData.isHeavy && !visualData.isNailing && !visualData.isSplintering && !visualData.isBubble && !visualData.isAcid && !visualData.isBomb) {
             return false;
         }
 
         var texture = original.getTextureLocation(entity);
-        var type = getPermutation(data.isHeavy, data.isNailing, data.isSplintering);
+        var type = getPermutation(visualData.isHeavy, visualData.isNailing, visualData.isSplintering);
         float arrowLength = type.length;
         float arrowWidth = type.width;
         float fletchingSize = type.fletchingSize;
@@ -72,10 +70,13 @@ public class CustomArrowRenderer {
             //Use the regular texture as a failsafe
             texture = original.getTextureLocation(entity);
         }
-        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
+        var vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
         renderArrow(entity, poseStack, vertexConsumer, packedLight, partialTicks, arrowLength, arrowWidth, fletchingSize);
-        if (data.isBubble) {
+        if (visualData.isBubble) {
             SoftAndWetBubbleRenderer.renderBubble(original.entityRenderDispatcher, poseStack, entity, 0.35f);
+        }
+        if (visualData.isBomb) {
+            BombArrowLayer.renderBomb(original.entityRenderDispatcher, poseStack, entity, 0.3f);
         }
         return true;
     }

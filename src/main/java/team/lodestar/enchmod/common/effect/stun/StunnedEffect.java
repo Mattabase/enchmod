@@ -24,15 +24,11 @@ public class StunnedEffect extends MobEffect {
         addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE, id, -0.5f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
-    public static void tickStun(EntityTickEvent.Post event) {
-        if (event.getEntity().level() instanceof ServerLevel) {
-            if (event.getEntity() instanceof LivingEntity entity) {
-                if (entity.hasData(ModAttachmentTypes.STUN_EFFECT_DATA)) {
-                    StunEffectData data = entity.getData(ModAttachmentTypes.STUN_EFFECT_DATA);
-                    if (data.tickStun(entity)) {
-                        entity.removeData(ModAttachmentTypes.STUN_EFFECT_DATA);
-                    }
-                }
+    public static void tickStun(LivingEntity entity) {
+        if (entity.hasData(ModAttachmentTypes.STUN_EFFECT_DATA)) {
+            StunEffectData data = entity.getData(ModAttachmentTypes.STUN_EFFECT_DATA);
+            if (data.tickStun(entity)) {
+                entity.removeData(ModAttachmentTypes.STUN_EFFECT_DATA);
             }
         }
     }

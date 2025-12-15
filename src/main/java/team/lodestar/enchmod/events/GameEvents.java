@@ -1,5 +1,10 @@
 package team.lodestar.enchmod.events;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -14,6 +19,8 @@ import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.registries.ModifyRegistriesEvent;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.MarathonData;
 import team.lodestar.enchmod.common.effect.CloakedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
@@ -26,10 +33,15 @@ import team.lodestar.enchmod.core.listeners.*;
 import team.lodestar.enchmod.core.listeners.value_display.EnchantmentAttributeDisplayDataReloadListener;
 import team.lodestar.enchmod.core.listeners.value_display.EnchantmentEntityEffectDisplayDataReloadListener;
 import team.lodestar.enchmod.core.listeners.value_display.EnchantmentValueComponentDisplayDataReloadListener;
-import team.lodestar.wayward_attributes.AttributeDisplay;
+import team.lodestar.enchmod.registry.ModRegistryChanges;
 
-@EventBusSubscriber()
+@EventBusSubscriber(modid = EnchMod.MODID)
 public class GameEvents {
+
+    @SubscribeEvent
+    public static void modifyRegistries(ModifyRegistriesEvent event) {
+        ModRegistryChanges.modifyRegistries(event);
+    }
 
     @SubscribeEvent
     public static void syncListeners(OnDatapackSyncEvent event) {
@@ -100,17 +112,30 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void entityTick(EntityTickEvent.Post event) {
-        StunnedEffect.tickStun(event);
-        GrowthHandler.countGrowth(event);
-        SuplexHandler.handleSuplex(event);
-        AcidRainHandler.countAcidRain(event);
-        MarathonData.decrementMarathon(event);
-        PetrifyingGazeHandler.handleGaze(event);
-        SomersaultHandler.handleSomersault(event);
-        BubbleTrailHandler.tickBubbleTrail(event);
-        HeadStomperHandler.handleHeadStomper(event);
-        BubbleArrowsHandler.tickBubbleArrows(event);
-        VectorReadingHandler.handleDragonsDreamIndicator(event);
+        Entity entity = event.getEntity();
+        if (entity instanceof LivingEntity living) {
+            StunnedEffect.tickStun(living);
+            MarathonData.tickMarathon(living);
+            SuplexHandler.handleSuplex(living);
+            HeadStomperHandler.updateSquish(living);
+            SomersaultHandler.handleSomersault(living);
+            VectorReadingHandler.handleDragonsDreamIndicator(living);
+        }
+        if (entity.level() instanceof ServerLevel serverLevel) {
+            if (entity instanceof LivingEntity living) {
+                PetrifyingGazeHandler.handleGaze(serverLevel, living);
+                BombArrowsHandler.tickBombAttachments(serverLevel, living);
+            }
+            if (entity instanceof Projectile projectile) {
+                GrowthHandler.countGrowth(serverLevel, projectile);
+                BubbleTrailHandler.tickBubbleTrail(serverLevel, projectile);
+            }
+            if (entity instanceof AbstractArrow arrow) {
+                AcidRainHandler.countAcidRain(serverLevel, arrow);
+                BombArrowsHandler.tickBombArrows(serverLevel, arrow);
+                BubbleArrowsHandler.tickBubbleArrows(serverLevel, arrow);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -127,11 +152,12 @@ public class GameEvents {
 
     @SubscribeEvent
     public static void livingDamage(LivingDamageEvent.Post event) {
+        CloakedEffect.removeCloak(event);
         ThornsHandler.spawnParticle(event);
         FireAspectHandler.triggerFireAspect(event);
+        BombArrowsHandler.applyBombAttachment(event);
         EnchantmentComponentHandler.handleArrowDamage(event);
         VectorReadingHandler.handleDragonsDreamDamage(event);
-        CloakedEffect.removeCloak(event);
     }
 
     @SubscribeEvent

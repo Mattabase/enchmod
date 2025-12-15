@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.client.renderer;
+package team.lodestar.enchmod.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;

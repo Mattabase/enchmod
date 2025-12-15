@@ -40,8 +40,7 @@ public class SomersaultHandler {
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, new SomersaultData(spinSpeed, whirlwind));
     }
 
-    public static void handleSomersault(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof LivingEntity entity)) return;
+    public static void handleSomersault(LivingEntity entity) {
         if (!entity.hasData(ModAttachmentTypes.SOMERSAULT_DATA)) return;
         SomersaultData data = entity.getData(ModAttachmentTypes.SOMERSAULT_DATA);
         if (data.isGrounded() || entity.onGround() || entity.onClimbable() || entity.isInWater() || entity.isPassenger()) {
@@ -50,10 +49,7 @@ public class SomersaultHandler {
                 return;
             }
         }
-        if (entity.level().isClientSide) {
-            data.updateAngle(entity.onGround());
-        }
-        else if (entity.level() instanceof ServerLevel serverLevel) {
+        if (entity.level() instanceof ServerLevel serverLevel) {
             if (data.whirlwindActive() && data.incrementWhirlwindTime() && !data.isGrounded()) {
                 var weapon = entity.getMainHandItem();
                 var effect = findEnchantmentEffect(weapon, byType(TriggerWhirlwindEffect.class));
@@ -61,6 +57,9 @@ public class SomersaultHandler {
                 float damage = effect.getValue(TriggerWhirlwindEffect::damage, 1f);
                 WhirlwindHandler.triggerWhirlwind(serverLevel, weapon, entity, radius * 1.5f, damage * 0.5f, true);
             }
+        }
+        else {
+            data.updateAngle(entity.onGround());
         }
         entity.setData(ModAttachmentTypes.SOMERSAULT_DATA, data);
     }

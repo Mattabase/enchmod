@@ -3,9 +3,12 @@ package team.lodestar.enchmod.core.handlers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.SuplexData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
+
+import java.util.UUID;
 
 public class SuplexHandler {
 
@@ -30,13 +33,13 @@ public class SuplexHandler {
         target.setData(ModAttachmentTypes.SUPLEX_DATA, data);
     }
 
-    public static void handleSuplex(EntityTickEvent event) {
-        if (!(event.getEntity() instanceof LivingEntity entity)) return;
-        if (!(entity.level() instanceof ServerLevel level)) return;
+    public static void handleSuplex(LivingEntity entity) {
         if (!entity.hasData(ModAttachmentTypes.SUPLEX_DATA)) return;
 
         var data = entity.getData(ModAttachmentTypes.SUPLEX_DATA);
-        var attacker = level.getEntity(data.getAttacker());
+        var level = entity.level();
+        var uuid = data.getAttacker();
+        var attacker = level instanceof ServerLevel serverLevel ? serverLevel.getEntity(uuid) : level.getPlayerByUUID(uuid);
         if (attacker != null && attacker.isAlive()) {
             data.interpolateDirection(attacker.getLookAngle());
         }

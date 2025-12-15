@@ -8,6 +8,7 @@ import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.CommonProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.VisualArrowProjectileData;
 import team.lodestar.enchmod.common.data.attachment.sync.HeadStomperDataSyncHandler;
 import team.lodestar.enchmod.common.data.attachment.sync.ProjectileDataSyncHandler;
 import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandler;
@@ -27,10 +28,16 @@ public class ModAttachmentTypes {
                     .serialize(ArrowProjectileData.CODEC)
                     .sync(new ProjectileDataSyncHandler<>(ArrowProjectileData.STREAM_CODEC)).build());
 
+
     public static final Supplier<AttachmentType<AspectProjectileData>> ASPECT_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
             "aspect_projectile_data", () -> AttachmentType.builder(AspectProjectileData::new)
                     .serialize(AspectProjectileData.CODEC)
                     .sync(new ProjectileDataSyncHandler<>(AspectProjectileData.STREAM_CODEC)).build());
+
+    public static final Supplier<AttachmentType<BombArrowBombAttachmentData>> BOMB_ATTACHMENT_DATA = ATTACHMENT_TYPES.register(
+            "bomb_attachment_data", () -> AttachmentType.builder(b -> new BombArrowBombAttachmentData())
+                    .serialize(BombArrowBombAttachmentData.CODEC)
+                    .sync(BombArrowBombAttachmentData.STREAM_CODEC).build());
 
     public static final Supplier<AttachmentType<BubbleItemData>> BUBBLE_ITEM_DATA = ATTACHMENT_TYPES.register(
             "bubble_item_data", () -> AttachmentType.builder(BubbleItemData::new)

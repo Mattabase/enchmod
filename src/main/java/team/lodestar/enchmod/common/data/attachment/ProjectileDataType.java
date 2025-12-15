@@ -64,6 +64,10 @@ public class ProjectileDataType {
         this.isDirty = true;
     }
 
+    public void clear() {
+        this.value = 0;
+    }
+
     public boolean isDirty() {
         return isDirty;
     }

@@ -31,6 +31,7 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> RICOCHET_BOUNCE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("arrow_bounces")));
     public static final DeferredHolder<SoundEvent, SoundEvent> STEALTH_CLOAKING = register(SoundEvent.createVariableRangeEvent(EnchMod.path("stealth_activates")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_EATER_CONSUME = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_exhumed")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> BOMB_ARROW_DETONATION = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bomb_arrow_detonation")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_LIGHT_PUNT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("light_marathon_punt")));
     public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_LIGHT_IMPACT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("light_marathon_impact")));

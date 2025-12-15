@@ -18,9 +18,7 @@ public class GrowthHandler {
 
     public static final Color GROWTH_COLOR = new Color(0, 186, 2);
 
-    public static void countGrowth(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof Projectile projectile)) return;
-        if (!(projectile.level() instanceof ServerLevel level)) return;
+    public static void countGrowth(ServerLevel level, Projectile projectile) {
         if (projectile instanceof AbstractArrow arrow && arrow.inGround) return;
         if (!projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) return;
 

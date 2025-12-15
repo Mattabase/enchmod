@@ -11,11 +11,23 @@
           "type": "enchmod:apply_stun",
           "stunDuration": {
             "type": "minecraft:linear",
-            "base": 0.6,
-            "per_level_above_first": 0.4
+            "base": 0.4,
+            "per_level_above_first": 0.6
           }
         },
         "enchanted": "attacker"
+      }
+    ],
+    "minecraft:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": -0.1,
+          "per_level_above_first": -0.1
+        },
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "enchmod:enchantment.skull_breaker",
+        "operation": "add_value"
       }
     ]
   },

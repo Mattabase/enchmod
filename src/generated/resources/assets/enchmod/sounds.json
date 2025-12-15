@@ -35,6 +35,27 @@
     ],
     "subtitle": "enchmod.subtitle.blast_protection_retaliates"
   },
+  "bomb_arrow_detonation": {
+    "sounds": [
+      {
+        "name": "random/explode1",
+        "pitch": 1.75
+      },
+      {
+        "name": "random/explode2",
+        "pitch": 1.75
+      },
+      {
+        "name": "random/explode3",
+        "pitch": 1.75
+      },
+      {
+        "name": "random/explode4",
+        "pitch": 1.75
+      }
+    ],
+    "subtitle": "enchmod.subtitle.bomb_arrow_detonation"
+  },
   "bubble_pops": {
     "sounds": [
       "enchmod:enchant/bubble_arrows/pop1",

@@ -17,9 +17,7 @@ public class AcidRainHandler {
 
     public static final Color ACID_COLOR = new Color(55, 232, 74);
 
-    public static void countAcidRain(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof AbstractArrow arrow)) return;
-        if (!(arrow.level() instanceof ServerLevel level)) return;
+    public static void countAcidRain(ServerLevel level, AbstractArrow arrow) {
         if (arrow.inGround) return;
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
@@ -49,7 +47,7 @@ public class AcidRainHandler {
                     int z = Mth.floor(lerp.z);
                     if (data.checkAcid(x, z)) {
                         float y = (float) lerp.y;
-                        var acid = spawnAcidDroplet(arrow, acidDuration, x, y, z, invisible);
+                        var acid = spawnAcidDroplet(level, arrow, acidDuration, x, y, z, invisible);
                         if (invisible) {
                             continue;
                         }
@@ -61,8 +59,7 @@ public class AcidRainHandler {
         }
     }
 
-    public static AcidDroplet spawnAcidDroplet(Entity entity, int acidLifetime, int acidX, float acidY, int acidZ, boolean invisible) {
-        var level = entity.level();
+    public static AcidDroplet spawnAcidDroplet(ServerLevel level, Entity entity, int acidLifetime, int acidX, float acidY, int acidZ, boolean invisible) {
         var position = new Vec3(entity.getX(), acidY, entity.getZ());
         var droplet = new AcidDroplet(level, position, acidLifetime, acidX, acidZ);
         droplet.setInvisible(invisible);

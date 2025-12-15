@@ -29,6 +29,7 @@
     "server.EnchantCommandMixin"
   ],
   "client": [
+    "client.AgeableListModelMixin",
     "client.ArrowRendererMixin",
     "client.ClientHooksMixin",
     "client.HumanoidArmorLayerMixin",

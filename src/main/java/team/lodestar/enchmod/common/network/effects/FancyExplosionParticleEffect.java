@@ -50,7 +50,7 @@ public class FancyExplosionParticleEffect extends NetworkedParticleEffectType<Fa
         float radius = extraData.radius;
         var cameraPosition = Minecraft.getInstance().cameraEntity.position();
         var pos = positionData.getAsVector();
-        int density = Mth.floor(radius*1.5f);
+        int density = Mth.ceil(radius);
         for (int i = 0; i < 16; i++) {
             for (int j = 0; j < density; j++) {
                 double x = pos.x + (random.nextDouble() - random.nextDouble()) * radius;

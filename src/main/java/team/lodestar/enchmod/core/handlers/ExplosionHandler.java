@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 public class ExplosionHandler {
 
-    public static void triggerSimplifiedExplosion(ServerLevel level, @Nullable LivingEntity explosionOwner, DamageSource damageSource, Vec3 explosionCenter, float damage, float radius, boolean spawnParticles) {
+    public static void triggerSimplifiedExplosion(ServerLevel level, @Nullable Entity explosionOwner, DamageSource damageSource, Vec3 explosionCenter, float damage, float radius, boolean spawnParticles) {
         var explosion = new Explosion(
                 level, explosionOwner, damageSource, new SimpleExplosionDamageCalculator(damage),
                 explosionCenter.x, explosionCenter.y, explosionCenter.z, radius, false,

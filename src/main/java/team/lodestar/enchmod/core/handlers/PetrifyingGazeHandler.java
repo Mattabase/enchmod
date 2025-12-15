@@ -25,27 +25,22 @@ import java.util.List;
 
 public class PetrifyingGazeHandler {
 
-    public static void handleGaze(EntityTickEvent event) {
-        var entity = event.getEntity();
-        if (entity.level() instanceof ServerLevel level) {
-            if (entity instanceof LivingEntity theLooker) {
-                double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
-                if (gaze > 0.1f) {
-                    float distance = 10;
-                    if (theLooker.getUseItem().is(Items.SPYGLASS))
-                        distance *= 10;
-                    var hitResult = raycastForEntity(level, theLooker, distance, true);
-                    if (hitResult instanceof EntityHitResult entityHit) {
-                        if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
-                            int amplifier = Mth.floor(gaze * 4 - 1);
-                            int duration = Mth.floor(gaze * 20);
-                            boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
-                            if (!hasEffect || level.getGameTime() % 24L == 0) {
-                                spawnParticle(level, theLooker, target, gaze, hasEffect);
-                            }
-                            target.addEffect(new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier));
-                        }
+    public static void handleGaze(ServerLevel level, LivingEntity theLooker) {
+        double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
+        if (gaze > 0.1f) {
+            float distance = 10;
+            if (theLooker.getUseItem().is(Items.SPYGLASS))
+                distance *= 10;
+            var hitResult = raycastForEntity(level, theLooker, distance, true);
+            if (hitResult instanceof EntityHitResult entityHit) {
+                if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
+                    int amplifier = Mth.floor(gaze * 4 - 1);
+                    int duration = Mth.floor(gaze * 20);
+                    boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
+                    if (!hasEffect || level.getGameTime() % 24L == 0) {
+                        spawnParticle(level, theLooker, target, gaze, hasEffect);
                     }
+                    target.addEffect(new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier));
                 }
             }
         }

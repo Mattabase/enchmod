@@ -16,9 +16,7 @@ import java.awt.*;
 
 public class BubbleTrailHandler {
 
-    public static void tickBubbleTrail(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof Projectile projectile)) return;
-        if (!(projectile.level() instanceof ServerLevel level)) return;
+    public static void tickBubbleTrail(ServerLevel level, Projectile projectile) {
         if (projectile instanceof AbstractArrow arrow && arrow.inGround) return;
         if (!projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) return;
 
