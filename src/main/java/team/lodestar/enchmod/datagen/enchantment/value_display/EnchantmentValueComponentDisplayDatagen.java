@@ -89,19 +89,23 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
                 .interpreter(interpreter -> interpreter.baseValue(1))
         );
 
-        add(valueComponent(ResourceLocation.parse("farmersdelight:backstabbing"))
-                .interpreter(interpreter -> interpreter.baseComponent(EnchantmentEffectComponents.DAMAGE))
-        );
-
         add(valueComponent(ModEnchantmentComponents.ITEM_CONTEXT_MOB_EXPERIENCE)
                 .interpreter(interpreter -> interpreter.baseValue(1))
         );
+        add(valueComponent(ModEnchantmentComponents.FIRE_PROTECTION_IGNITE_DURATION));
+        add(valueComponent(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_RADIUS));
+        add(valueComponent(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_DAMAGE));
+
         add(valueComponent(ModEnchantmentComponents.RECOIL_FORCE));
         add(valueComponent(ModEnchantmentComponents.PULL_HOP_VELOCITY));
         add(valueComponent(ModEnchantmentComponents.WIND_UP_COOLDOWN));
         add(valueComponent(ModEnchantmentComponents.TWIN_CATCH_CHANCE));
         add(valueComponent(ModEnchantmentComponents.BOW_INACCURACY)
                 .interpreter(interpreter -> interpreter.baseValue(1))
+        );
+
+        add(valueComponent(ResourceLocation.parse("farmersdelight:backstabbing"))
+                .interpreter(interpreter -> interpreter.baseComponent(EnchantmentEffectComponents.DAMAGE))
         );
     }
 

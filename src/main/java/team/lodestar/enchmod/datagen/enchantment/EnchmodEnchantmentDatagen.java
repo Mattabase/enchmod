@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.*;
+import net.minecraft.util.Unit;
 import net.minecraft.util.valueproviders.ConstantFloat;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -30,23 +31,25 @@ import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.EnchantmentLevelProvider;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.effects.*;
-import team.lodestar.enchmod.common.enchanting.effects.cloaked.EnterStealthEffect;
-import team.lodestar.enchmod.common.enchanting.effects.cloaked.TickStealthEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.AddBubbleTrailToProjectileEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
-import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
-import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.generic.ApplyStackingEffect;
-import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.ModifyProjectileGravityEffect;
-import team.lodestar.enchmod.common.enchanting.effects.generic.RepairItemEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.AddRicochetToProjectileEffect;
-import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
-import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
-import team.lodestar.enchmod.common.enchanting.values.ExponentialValue;
+import team.lodestar.enchmod.common.enchanting.effect.*;
+import team.lodestar.enchmod.common.enchanting.effect.cloaked.EnterStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effect.cloaked.TickStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddBubbleTrailToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddGrowthToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.arrow.*;
+import team.lodestar.enchmod.common.enchanting.effect.counter_attack.ApplyCounterEffect;
+import team.lodestar.enchmod.common.enchanting.effect.counter_attack.TriggerCounterDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effect.generic.ApplyStackingEffect;
+import team.lodestar.enchmod.common.enchanting.effect.DealEffectBasedDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effect.TriggerVectorReadingEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.ModifyProjectileGravityEffect;
+import team.lodestar.enchmod.common.enchanting.effect.generic.RepairItemEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddRicochetToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.protection.BlastProtectionRetaliate;
+import team.lodestar.enchmod.common.enchanting.effect.protection.FireProtectionIgnite;
+import team.lodestar.enchmod.common.enchanting.effect.whirlwind.ChargeWhirlwindEffect;
+import team.lodestar.enchmod.common.enchanting.effect.whirlwind.TriggerWhirlwindEffect;
+import team.lodestar.enchmod.common.enchanting.value.ExponentialValue;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
@@ -383,15 +386,6 @@ public class EnchmodEnchantmentDatagen {
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );
-            b.withEffect(
-                    EnchantmentEffectComponents.ATTRIBUTES,
-                    new EnchantmentAttributeEffect(
-                            EnchMod.path("enchantment.light_alloy"),
-                            Attributes.ATTACK_DAMAGE,
-                            LevelBasedValue.perLevel(-0.1f),
-                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                    )
-            );
         });
 
         //Cutthroat
@@ -468,14 +462,14 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(0.75f, 0.5f)),
+                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(2f), LevelBasedValue.perLevel(0.75f, 0.5f)),
                     InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.KNIFE_ENCHANTABLE)))
             );
             b.withEffect(
                     ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(1f), LevelBasedValue.perLevel(0.75f, 0.5f)),
+                    new TriggerWhirlwindEffect(LevelBasedValue.perLevel(1.5f), LevelBasedValue.perLevel(0.75f, 0.5f)),
                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.KNIFE_ENCHANTABLE))
             );
         });
@@ -852,22 +846,24 @@ public class EnchmodEnchantmentDatagen {
         );
 
         //Can now go on tridents and axes
-        register(context, FIRE_ASPECT, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.POST_ATTACK,
-                        EnchantmentTarget.ATTACKER,
-                        EnchantmentTarget.VICTIM,
-                        new Ignite(LevelBasedValue.perLevel(4f)),
-                        DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_FIRE_ASPECT)))
-                )
-        );
-        register(context, FLAME, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                        new CreateBurningArrowEffect(
-                                LevelBasedValue.perLevel(4f))
-                )
-        );
+        register(context, FIRE_ASPECT, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withSpecialEffect(ModEnchantmentComponents.PREVENT_ZOMBIE_FIRE_SPREAD.get(), Unit.INSTANCE);
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new Ignite(LevelBasedValue.perLevel(4f)),
+                    DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_FIRE_ASPECT)))
+            );
+        });
+        register(context, FLAME, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withSpecialEffect(ModEnchantmentComponents.PREVENT_ZOMBIE_FIRE_SPREAD.get(), Unit.INSTANCE);
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new CreateBurningArrowEffect(
+                            LevelBasedValue.perLevel(4f))
+            );
+        });
 
         //Max level set to 1, instantly provides all three levels of effectiveness
         register(context, LOOTING, EquipmentSlotGroup.HAND, b -> {
@@ -893,41 +889,44 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
         //Max level halved, Effectiveness doubled, Ignites Direct Attackers
-        register(context, FIRE_PROTECTION, EquipmentSlotGroup.ARMOR, b -> b
-                .withEffect(
-                        EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                        new AddValue(LevelBasedValue.perLevel(4.0f)),
-                        AllOfCondition.allOf(
-                                DamageSourceCondition.hasDamageSource(
-                                        DamageSourcePredicate.Builder.damageType()
-                                                .tag(TagPredicate.is(DamageTypeTags.IS_FIRE))
-                                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
-                                )
-                        )
-                )
-                .withEffect(
-                        EnchantmentEffectComponents.POST_ATTACK,
-                        EnchantmentTarget.VICTIM,
-                        EnchantmentTarget.DAMAGING_ENTITY,
-                        new Ignite(LevelBasedValue.perLevel(1.5f)),
-                        AllOfCondition.allOf(
-                                DamageSourceCondition.hasDamageSource(
-                                        DamageSourcePredicate.Builder.damageType()
-                                                .tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
-                                )
-                        )
-                )
-                .withEffect(
-                        EnchantmentEffectComponents.ATTRIBUTES,
-                        new EnchantmentAttributeEffect(
-                                ResourceLocation.withDefaultNamespace("enchantment.fire_protection"),
-                                Attributes.BURNING_TIME,
-                                LevelBasedValue.perLevel(-0.2f),
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                        )
-                ));
-        //Max level halved, Effectiveness doubled
+        register(context, FIRE_PROTECTION, EquipmentSlotGroup.ARMOR, b -> {
+            b.withSpecialEffect(ModEnchantmentComponents.PREVENT_ZOMBIE_FIRE_SPREAD.get(), Unit.INSTANCE);
+            b.withEffect(ModEnchantmentComponents.FIRE_PROTECTION_IGNITE_DURATION.get(), new AddValue(LevelBasedValue.perLevel(1.5f, 1f)));
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE_PROTECTION,
+                    new AddValue(LevelBasedValue.perLevel(4.0f)),
+                    DamageSourceCondition.hasDamageSource(
+                            DamageSourcePredicate.Builder.damageType()
+                                    .tag(TagPredicate.is(DamageTypeTags.IS_FIRE))
+                                    .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                    )
+            );
+
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.VICTIM,
+                    EnchantmentTarget.DAMAGING_ENTITY,
+                    new FireProtectionIgnite(),
+                    DamageSourceCondition.hasDamageSource(
+                            DamageSourcePredicate.Builder.damageType()
+                                    .tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
+                    )
+
+            );
+            addSlotBoundAttributes(b,
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.fire_protection"),
+                            Attributes.BURNING_TIME,
+                            LevelBasedValue.perLevel(-0.2f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                    )
+            );
+        });
+
+        //Max level halved, Effectiveness doubled, Triggers Retaliatory Explosions
         register(context, BLAST_PROTECTION, EquipmentSlotGroup.ARMOR, b -> {
+            b.withEffect(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_RADIUS.get(), new AddValue(LevelBasedValue.perLevel(0.25f)));
+            b.withEffect(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_DAMAGE.get(), new AddValue(LevelBasedValue.perLevel(2f, 1f)));
             b.withEffect(
                     EnchantmentEffectComponents.DAMAGE_PROTECTION,
                     new AddValue(LevelBasedValue.perLevel(4.0f)),
@@ -938,9 +937,18 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
             b.withEffect(
-                    EnchantmentEffectComponents.ATTRIBUTES,
-                    new EnchantmentAttributeEffect(
-                            ResourceLocation.withDefaultNamespace("enchantment.blast_protection"),
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.VICTIM,
+                    EnchantmentTarget.DAMAGING_ENTITY,
+                    new BlastProtectionRetaliate(),
+                    DamageSourceCondition.hasDamageSource(
+                            DamageSourcePredicate.Builder.damageType()
+                                    .tag(TagPredicate.is(ModTags.DamageTypeTags.IS_CONTACT_DAMAGE))
+                    )
+            );
+            addSlotBoundAttributes(b,
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.blast_protection"),
                             Attributes.EXPLOSION_KNOCKBACK_RESISTANCE,
                             LevelBasedValue.perLevel(0.3f),
                             AttributeModifier.Operation.ADD_VALUE

@@ -63,8 +63,7 @@ public class WindUpHandler {
             return false;
         }
         float boostCooldown = createEffectActivator(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), level)
-                .setItemContext(stack)
-                .countValue(stack, entity);
+                .setItemContext().countValue(stack, entity);
         if (boostCooldown > 0) {
             float cooldownTime = boostCooldown * 20;
             long timeSinceItemUsage = level.getGameTime() - data.mostRecentItemUsage();
@@ -89,8 +88,7 @@ public class WindUpHandler {
 
     public static boolean hasWindUpData(ServerLevel level, Entity entity, ItemStack stack) {
         float boostCooldown = createEffectActivator(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), level)
-                .setItemContext(stack)
-                .countValue(stack, entity);
+                .setItemContext().countValue(stack, entity);
         return boostCooldown > 0;
     }
 }

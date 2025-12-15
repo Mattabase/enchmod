@@ -13,20 +13,27 @@ import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReading
 
 public class ModParticleEffectTypes {
 
+    //Explosion
+    public static final FancyExplosionParticleEffect FANCY_EXPLOSION = new FancyExplosionParticleEffect("fancy_explosion");
+
+
+    //Shockwave
     public static final ShockwaveKnockbackParticleEffect SHOCKWAVE_KNOCKBACK = new ShockwaveKnockbackParticleEffect("shockwave_knockback");
     public static final RadialShockwaveKnockbackParticleEffect RADIAL_SHOCKWAVE_KNOCKBACK = new RadialShockwaveKnockbackParticleEffect("radial_shockwave_knockback");
 
+    //Marathon
+    public static final MarathonPuntParticleEffect MARATHON_PUNT = new MarathonPuntParticleEffect("marathon_punt");
+    public static final MarathonPrimerParticleEffect MARATHON_PRIMER = new MarathonPrimerParticleEffect("marathon_primer");
+
+
     public static final ShieldBashParticleEffect SHIELD_BASH = new ShieldBashParticleEffect("shield_bash");
 
+    //Get rid of this honestly
     public static final VectorReadingRadialParticleEffect VECTOR_READING_RADIAL = new VectorReadingRadialParticleEffect("vector_reading_radial");
     public static final VectorReadingDamageParticleEffect VECTOR_READING_DAMAGE = new VectorReadingDamageParticleEffect("vector_reading_damage");
     public static final VectorReadingDisplayParticleEffect VECTOR_READING_DISPLAY = new VectorReadingDisplayParticleEffect("vector_reading_display");
 
-    public static final MarathonPrimerParticleEffect MARATHON_PRIMER = new MarathonPrimerParticleEffect("marathon_primer");
-    public static final MarathonPuntParticleEffect MARATHON_PUNT = new MarathonPuntParticleEffect("marathon_punt");
-
     public static final GrowthParticleEffect GROWTH = new GrowthParticleEffect("growth");
-    public static final MeteorParticleEffect METEOR = new MeteorParticleEffect("meteor");
     public static final WhirlwindParticleEffect WHIRLWIND = new WhirlwindParticleEffect("whirlwind");
     public static final ThornsRetaliationParticleEffect THORN = new ThornsRetaliationParticleEffect("thorn");
     public static final RecoilPulseParticleEffect RECOIL_PULSE = new RecoilPulseParticleEffect("recoil_pulse");

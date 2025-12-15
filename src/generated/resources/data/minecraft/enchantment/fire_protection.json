@@ -4,7 +4,20 @@
     "translate": "enchantment.minecraft.fire_protection"
   },
   "effects": {
-    "minecraft:attributes": [
+    "enchmod:fire_protection_ignite_duration": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.5,
+            "per_level_above_first": 1.0
+          }
+        }
+      }
+    ],
+    "enchmod:prevent_zombie_fire_spread": {},
+    "lodestone:slot_bound_attributes": [
       {
         "amount": {
           "type": "minecraft:linear",
@@ -12,7 +25,7 @@
           "per_level_above_first": -0.2
         },
         "attribute": "minecraft:generic.burning_time",
-        "id": "minecraft:enchantment.fire_protection",
+        "id": "enchmod:enchantment.fire_protection",
         "operation": "add_multiplied_base"
       }
     ],
@@ -27,24 +40,19 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:all_of",
-          "terms": [
-            {
-              "condition": "minecraft:damage_source_properties",
-              "predicate": {
-                "tags": [
-                  {
-                    "expected": true,
-                    "id": "minecraft:is_fire"
-                  },
-                  {
-                    "expected": false,
-                    "id": "minecraft:bypasses_invulnerability"
-                  }
-                ]
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "minecraft:is_fire"
+              },
+              {
+                "expected": false,
+                "id": "minecraft:bypasses_invulnerability"
               }
-            }
-          ]
+            ]
+          }
         }
       }
     ],
@@ -52,29 +60,19 @@
       {
         "affected": "damaging_entity",
         "effect": {
-          "type": "minecraft:ignite",
-          "duration": {
-            "type": "minecraft:linear",
-            "base": 1.5,
-            "per_level_above_first": 1.5
-          }
+          "type": "enchmod:fire_protection_ignite"
         },
         "enchanted": "victim",
         "requirements": {
-          "condition": "minecraft:all_of",
-          "terms": [
-            {
-              "condition": "minecraft:damage_source_properties",
-              "predicate": {
-                "tags": [
-                  {
-                    "expected": true,
-                    "id": "enchmod:is_contact_damage"
-                  }
-                ]
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "enchmod:is_contact_damage"
               }
-            }
-          ]
+            ]
+          }
         }
       }
     ]

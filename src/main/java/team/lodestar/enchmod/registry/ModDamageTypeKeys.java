@@ -17,6 +17,7 @@ public class ModDamageTypeKeys {
     public static final ResourceKey<DamageType> MARATHON_PUNT = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("marathon_punt"));
     public static final ResourceKey<DamageType> DRAGONS_DREAM = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("dragons_dream"));
     public static final ResourceKey<DamageType> COUNTER_ATTACK = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("counter_attack"));
+    public static final ResourceKey<DamageType> BLAST_PROTECTION_RETALIATION = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("blast_protection_retaliation"));
 
     public static final ResourceKey<DamageType> SOFT_AND_WET_POP = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bubble_impact"));
     public static final ResourceKey<DamageType> SOFT_AND_WET_EXPLOSION = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bubble_explosion"));

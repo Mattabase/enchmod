@@ -1,21 +1,15 @@
 package team.lodestar.enchmod.core.handlers;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import team.lodestar.enchmod.client.particle.effects.MotionLineParticleEffects;
 import team.lodestar.enchmod.common.data.attachment.PullHopData;
-import team.lodestar.enchmod.common.enchanting.effects.RechargePullHopEffect;
+import team.lodestar.enchmod.common.enchanting.effect.RechargePullHopEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;

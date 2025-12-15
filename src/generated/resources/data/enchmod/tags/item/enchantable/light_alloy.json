@@ -1,10 +1,5 @@
 {
   "values": [
-    "#minecraft:enchantable/mace",
-    {
-      "id": "#malum:enchantable/scythe",
-      "required": false
-    },
-    "#lodestone:enchantable/knife"
+    "#minecraft:enchantable/mace"
   ]
 }

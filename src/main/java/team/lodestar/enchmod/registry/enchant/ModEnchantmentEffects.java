@@ -8,22 +8,24 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentLocationBasedEffe
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.effects.*;
-import team.lodestar.enchmod.common.enchanting.effects.cloaked.EnterStealthEffect;
-import team.lodestar.enchmod.common.enchanting.effects.cloaked.TickStealthEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.AddBubbleTrailToProjectileEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.AddGrowthToProjectileEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.arrow.*;
-import team.lodestar.enchmod.common.enchanting.effects.counter_attack.ApplyCounterEffect;
-import team.lodestar.enchmod.common.enchanting.effects.counter_attack.TriggerCounterDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.generic.ApplyStackingEffect;
-import team.lodestar.enchmod.common.enchanting.effects.DealEffectBasedDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effects.TriggerVectorReadingEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.ModifyProjectileGravityEffect;
-import team.lodestar.enchmod.common.enchanting.effects.generic.RepairItemEffect;
-import team.lodestar.enchmod.common.enchanting.effects.projectile.AddRicochetToProjectileEffect;
-import team.lodestar.enchmod.common.enchanting.effects.whirlwind.ChargeWhirlwindEffect;
-import team.lodestar.enchmod.common.enchanting.effects.whirlwind.TriggerWhirlwindEffect;
+import team.lodestar.enchmod.common.enchanting.effect.*;
+import team.lodestar.enchmod.common.enchanting.effect.cloaked.EnterStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effect.cloaked.TickStealthEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddBubbleTrailToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddGrowthToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.arrow.*;
+import team.lodestar.enchmod.common.enchanting.effect.counter_attack.ApplyCounterEffect;
+import team.lodestar.enchmod.common.enchanting.effect.counter_attack.TriggerCounterDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effect.generic.ApplyStackingEffect;
+import team.lodestar.enchmod.common.enchanting.effect.DealEffectBasedDamageEffect;
+import team.lodestar.enchmod.common.enchanting.effect.TriggerVectorReadingEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.ModifyProjectileGravityEffect;
+import team.lodestar.enchmod.common.enchanting.effect.generic.RepairItemEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddRicochetToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.protection.BlastProtectionRetaliate;
+import team.lodestar.enchmod.common.enchanting.effect.protection.FireProtectionIgnite;
+import team.lodestar.enchmod.common.enchanting.effect.whirlwind.ChargeWhirlwindEffect;
+import team.lodestar.enchmod.common.enchanting.effect.whirlwind.TriggerWhirlwindEffect;
 
 public class ModEnchantmentEffects {
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENTITY_EFFECTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE, EnchMod.MODID);
@@ -34,6 +36,11 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> REPAIR_ITEM = registerEntityEffect("repair_item", RepairItemEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STACKING_EFFECT = registerEntityEffect("apply_stacking_effect", ApplyStackingEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> DEAL_EFFECT_BASED_DAMAGE = registerEntityEffect("deal_effect_based_damage", DealEffectBasedDamageEffect.CODEC);
+
+    //Protections
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> FIRE_PROTECTION_IGNITE = registerEntityEffect("fire_protection_ignite", FireProtectionIgnite.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> BLAST_PROTECTION_RETALIATE = registerEntityEffect("blast_protection_retaliate", BlastProtectionRetaliate.CODEC);
+
 
     //Projectile Modifiers
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> MODIFY_PROJECTILE_GRAVITY = registerEntityEffect("modify_projectile_gravity", ModifyProjectileGravityEffect.CODEC);

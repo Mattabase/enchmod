@@ -4,7 +4,31 @@
     "translate": "enchantment.minecraft.blast_protection"
   },
   "effects": {
-    "minecraft:attributes": [
+    "enchmod:blast_protection_explosion_damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 2.0,
+            "per_level_above_first": 1.0
+          }
+        }
+      }
+    ],
+    "enchmod:blast_protection_explosion_radius": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 0.25,
+            "per_level_above_first": 0.25
+          }
+        }
+      }
+    ],
+    "lodestone:slot_bound_attributes": [
       {
         "amount": {
           "type": "minecraft:linear",
@@ -12,7 +36,7 @@
           "per_level_above_first": 0.3
         },
         "attribute": "minecraft:generic.explosion_knockback_resistance",
-        "id": "minecraft:enchantment.blast_protection",
+        "id": "enchmod:enchantment.blast_protection",
         "operation": "add_value"
       }
     ],
@@ -37,6 +61,26 @@
               {
                 "expected": false,
                 "id": "minecraft:bypasses_invulnerability"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "minecraft:post_attack": [
+      {
+        "affected": "damaging_entity",
+        "effect": {
+          "type": "enchmod:blast_protection_retaliate"
+        },
+        "enchanted": "victim",
+        "requirements": {
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "enchmod:is_contact_damage"
               }
             ]
           }

@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.VectorReadingData;
-import team.lodestar.enchmod.common.enchanting.effects.*;
+import team.lodestar.enchmod.common.enchanting.effect.*;
 import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingDisplayParticleEffect;
 import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingRadialParticleEffect;
 import team.lodestar.enchmod.registry.*;

@@ -14,6 +14,27 @@
     ],
     "subtitle": "enchmod.subtitle.arrow_bounces"
   },
+  "blast_protection_retaliates": {
+    "sounds": [
+      {
+        "name": "random/explode1",
+        "pitch": 1.5
+      },
+      {
+        "name": "random/explode2",
+        "pitch": 1.5
+      },
+      {
+        "name": "random/explode3",
+        "pitch": 1.5
+      },
+      {
+        "name": "random/explode4",
+        "pitch": 1.5
+      }
+    ],
+    "subtitle": "enchmod.subtitle.blast_protection_retaliates"
+  },
   "bubble_pops": {
     "sounds": [
       "enchmod:enchant/bubble_arrows/pop1",
@@ -115,6 +136,27 @@
       "enchmod:enchant/marathon/punt_light3"
     ],
     "subtitle": "enchmod.subtitle.light_marathon_punt"
+  },
+  "meteor_slam": {
+    "sounds": [
+      {
+        "name": "random/explode1",
+        "pitch": 0.75
+      },
+      {
+        "name": "random/explode2",
+        "pitch": 0.75
+      },
+      {
+        "name": "random/explode3",
+        "pitch": 0.75
+      },
+      {
+        "name": "random/explode4",
+        "pitch": 0.75
+      }
+    ],
+    "subtitle": "enchmod.subtitle.meteor_slam"
   },
   "shield_bash": {
     "sounds": [

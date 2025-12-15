@@ -6,7 +6,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.enchanting.values.*;
+import team.lodestar.enchmod.common.enchanting.value.*;
 
 public class ModLevelBasedValues {
 

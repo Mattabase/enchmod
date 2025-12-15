@@ -13,11 +13,12 @@ public class EnchmodDamageTypeDatagen {
         register(context, ModDamageTypeKeys.BULLSEYE);
         register(context, ModDamageTypeKeys.WHIRLWIND);
         register(context, ModDamageTypeKeys.HEAD_STOMP);
+        register(context, ModDamageTypeKeys.SMOKE_BOMB);
         register(context, ModDamageTypeKeys.SHIELD_BASH);
         register(context, ModDamageTypeKeys.MARATHON_PUNT);
         register(context, ModDamageTypeKeys.DRAGONS_DREAM);
         register(context, ModDamageTypeKeys.COUNTER_ATTACK);
-        register(context, ModDamageTypeKeys.SMOKE_BOMB);
+        register(context, ModDamageTypeKeys.BLAST_PROTECTION_RETALIATION);
 
         register(context, ModDamageTypeKeys.SOFT_AND_WET_POP);
         register(context, ModDamageTypeKeys.SOFT_AND_WET_EXPLOSION);

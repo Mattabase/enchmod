@@ -31,8 +31,7 @@ public class FishingLootHandler {
 
     public static Collection<ItemStack> triggerTwinCatch(ServerLevel level, Player player, ItemStack rod, LootParams params, LootTable lootTable) {
         float twinCatchValue = createEffectActivator(ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(), level)
-                .setItemContext(rod)
-                .countValue(rod, player);
+                .setItemContext().countValue(rod, player);
         if (twinCatchValue > 0) {
             return lootTable.getRandomItems(params);
         }

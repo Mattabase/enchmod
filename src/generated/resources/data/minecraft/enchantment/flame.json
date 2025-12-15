@@ -4,6 +4,7 @@
     "translate": "enchantment.minecraft.flame"
   },
   "effects": {
+    "enchmod:prevent_zombie_fire_spread": {},
     "minecraft:projectile_spawned": [
       {
         "effect": {

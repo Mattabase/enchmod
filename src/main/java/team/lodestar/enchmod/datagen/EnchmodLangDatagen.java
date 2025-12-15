@@ -160,6 +160,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey(EnchantmentEffectComponents.CROSSBOW_CHARGE_TIME, "Crossbow Draw Speed");
 
         addModifierKey(ModEnchantmentComponents.ITEM_CONTEXT_MOB_EXPERIENCE.get(), "Experience Looting");
+
+        addModifierKey(ModEnchantmentComponents.FIRE_PROTECTION_IGNITE_DURATION.get(), "Ignite Duration");
+        addModifierKey(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_RADIUS.get(), "Retaliatory Explosion Radius");
+        addModifierKey(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_DAMAGE.get(), "Retaliatory Explosion Damage");
+
         addModifierKey(ModEnchantmentComponents.RECOIL_FORCE.get(), "Recoil Force");
         addModifierKey(ModEnchantmentComponents.BOW_INACCURACY.get(), "Deviation");
         addModifierKey(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), "Effect Cooldown");

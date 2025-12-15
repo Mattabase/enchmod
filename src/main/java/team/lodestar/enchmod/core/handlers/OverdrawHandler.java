@@ -31,8 +31,7 @@ public class OverdrawHandler {
                     var data = entity.getData(ModAttachmentTypes.OVERDRAW_DATA);
                     data.increment(drawSpeed);
 
-                    var activator = createEffectActivator(ModEnchantmentComponents.BOW_AUTOFIRE_DELAY.get(), level)
-                            .setItemContext(stack);
+                    var activator = createEffectActivator(ModEnchantmentComponents.BOW_AUTOFIRE_DELAY.get(), level).setItemContext();
                     if (activator.hasEffect(stack, entity)) {
                         float delay = activator.countValue(stack, entity);
                         int delayTicks = Mth.floor(delay * 20);
@@ -49,7 +48,6 @@ public class OverdrawHandler {
     //TODO: Move this to Wayward Attributes or lodestone
     public static float modifyInaccuracy(float original, ServerLevel level, LivingEntity shooter, ItemStack stack) {
         return createEffectActivator(ModEnchantmentComponents.BOW_INACCURACY.get(), level)
-                .setItemContext(stack)
-                .modifyValue(stack, shooter, original);
+                .setItemContext().modifyValue(stack, shooter, original);
     }
 }

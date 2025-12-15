@@ -19,10 +19,14 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_CLOSE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_closed")));
     public static final DeferredHolder<SoundEvent, SoundEvent> NO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_denies_service")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLAST_PROTECTION_RETALIATION = register(SoundEvent.createVariableRangeEvent(EnchMod.path("blast_protection_retaliates")));
+
+
     public static final DeferredHolder<SoundEvent, SoundEvent> GROWTH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("growth")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SHOCKWAVE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("shockwave")));
     public static final DeferredHolder<SoundEvent, SoundEvent> WHIRLWIND = register(SoundEvent.createVariableRangeEvent(EnchMod.path("whirlwind")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SHIELD_BASH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("shield_bash")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> METEOR_SLAM = register(SoundEvent.createVariableRangeEvent(EnchMod.path("meteor_slam")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SKULL_BREAKER = register(SoundEvent.createVariableRangeEvent(EnchMod.path("skull_breaker")));
     public static final DeferredHolder<SoundEvent, SoundEvent> RICOCHET_BOUNCE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("arrow_bounces")));
     public static final DeferredHolder<SoundEvent, SoundEvent> STEALTH_CLOAKING = register(SoundEvent.createVariableRangeEvent(EnchMod.path("stealth_activates")));

@@ -149,9 +149,9 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Kinetic impact.")
                 .validItems(ItemTags.MACE_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY, EnchantmentBrick.BrickShape.SMALL, 5)
-                .description("Increases attack speed at the cost of damage.")
+                .description("Increases attack speed.")
                 .subtext("Fudging the numbers.")
-                .validItems(ItemTags.MACE_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
+                .validItems(ItemTags.MACE_ENCHANTABLE);
 
         // Swords
         addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT, EnchantmentBrick.BrickShape.SMALL, 5)
@@ -174,7 +174,7 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Kills cloak you in shadow for a brief duration.")
                 .subtext("The boast which sucks the air from the room.")
                 .validItems(ItemTags.SWORD_ENCHANTABLE, ModTags.ItemTags.SCYTHE_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
-        
+
         addEnchantmentKeys(ModEnchantmentKeys.SOMERSAULT, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Critical hits throw you upwards")
                 .subtext("Ale-hop!")

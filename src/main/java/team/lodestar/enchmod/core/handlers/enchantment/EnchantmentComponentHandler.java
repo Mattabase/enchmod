@@ -61,7 +61,7 @@ public class EnchantmentComponentHandler {
         if (breaker.level() instanceof ServerLevel level) {
             ItemStack tool = breaker.getMainHandItem();
             createEffectActivator(ModEnchantmentComponents.ON_BLOCK_BROKEN.get(), level)
-                    .setEntityContext(level, breaker, tool)
+                    .setEntityContext(level, breaker)
                     .triggerEntityEffects(tool, breaker);
         }
     }
@@ -71,7 +71,7 @@ public class EnchantmentComponentHandler {
             var bow = event.getBow();
             var entity = event.getEntity();
             createEffectActivator(ModEnchantmentComponents.ON_SHOOT.get(), level)
-                    .setEntityContext(level, entity, bow)
+                    .setEntityContext(level, entity)
                     .triggerEntityEffects(bow, entity);
         }
     }
@@ -97,7 +97,7 @@ public class EnchantmentComponentHandler {
                 return;
             }
             createTargetedEffectActivator(ModEnchantmentComponents.ON_KILL.get(), level)
-                    .setDamageContext(level, target, damageSource, weapon)
+                    .setDamageContext(level, target, damageSource)
                     .triggerEntityEffects(weapon, attacker, target);
         }
     }
@@ -123,8 +123,7 @@ public class EnchantmentComponentHandler {
                             onCrit(level, attacker, target, source, weapon);
                         }
                         createTargetedEffectActivator(ModEnchantmentComponents.ON_RANGED_HIT.get(), level)
-                                .setDamageContext(level, target, source, weapon)
-                                .triggerEntityEffects(weapon, attacker, target);
+                                .setDamageContext(level, target, source).triggerEntityEffects(weapon, attacker, target);
                     }
                 }
             }
@@ -134,7 +133,7 @@ public class EnchantmentComponentHandler {
     public static void handleDirectHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
         if (attacker.level() instanceof ServerLevel level) {
             createTargetedEffectActivator(ModEnchantmentComponents.ON_DIRECT_HIT.get(), level)
-                    .setDamageContext(level, target, damageSource, weapon)
+                    .setDamageContext(level, target, damageSource)
                     .triggerEntityEffects(weapon, attacker, target);
         }
     }
@@ -159,12 +158,12 @@ public class EnchantmentComponentHandler {
         var otherHand = hand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         var otherItem = target.getItemInHand(otherHand);
         createTargetedEffectActivator(ModEnchantmentComponents.ON_SHIELD_BLOCK.get(), level)
-                .setDamageContext(level, target, source, shield)
+                .setDamageContext(level, target, source)
                 .triggerEntityEffects(shield, target, target);
 
         if (!otherItem.is(LodestoneItemTags.SHIELD_ENCHANTABLE)) {
             createTargetedEffectActivator(ModEnchantmentComponents.ON_SHIELD_BLOCK.get(), level)
-                    .setDamageContext(level, target, source, otherItem)
+                    .setDamageContext(level, target, source)
                     .triggerEntityEffects(otherItem, target, target);
 
         }
@@ -180,27 +179,27 @@ public class EnchantmentComponentHandler {
 
     public static void onDropSpawn(ServerLevel level, ItemEntity itemEntity, LivingEntity owner, ItemStack tool) {
         createEffectActivator(ModEnchantmentComponents.ON_DROP_SPAWNED.get(), level)
-                .setEntityContext(level, itemEntity, tool)
+                .setEntityContext(level, itemEntity)
                 .triggerEntityEffects(tool, owner, itemEntity);
     }
 
     public static void onShieldAttack(ServerLevel level, Player player) {
         var shield = player.getUseItem();
         createEffectActivator(ModEnchantmentComponents.ON_SHIELD_ATTACK.get(), level)
-                .setEntityContext(level, player, shield)
+                .setEntityContext(level, player)
                 .triggerEntityEffects(shield, player);
     }
 
     public static void onCrit(ServerLevel level, LivingEntity attacker, Entity target, DamageSource source, ItemStack weapon) {
         createTargetedEffectActivator(ModEnchantmentComponents.ON_CRITICAL_HIT.get(), level)
-                .setDamageContext(level, target, source, weapon)
+                .setDamageContext(level, target, source)
                 .triggerEntityEffects(weapon, attacker, target);
     }
 
     public static void onBlockImpact(ServerLevel level, Projectile projectile, ItemStack rangedWeapon) {
         if (projectile.getOwner() instanceof LivingEntity owner) {
             createEffectActivator(ModEnchantmentComponents.ON_BLOCK_IMPACT.get(), level)
-                    .setEntityContext(level, projectile, rangedWeapon)
+                    .setEntityContext(level, projectile)
                     .triggerEntityEffects(rangedWeapon, owner, projectile);
         }
     }
@@ -208,7 +207,7 @@ public class EnchantmentComponentHandler {
     public static void onProjectileSpawned(ServerLevel level, EnchantedItemInUse item, Entity entity) {
         var rangedWeapon = entity instanceof ThrownTrident trident ? trident.getWeaponItem() : item.itemStack();
         createEffectActivator(ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(), level)
-                .setEntityContext(level, entity, rangedWeapon)
+                .setEntityContext(level, entity)
                 .triggerEntityEffects(rangedWeapon, item.owner(), entity);
     }
 
@@ -216,7 +215,7 @@ public class EnchantmentComponentHandler {
         var weapon = item.itemStack();
         var enchanted = item.owner();
         createTargetedEffectActivator(ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(), level)
-                .setDamageContext(level, target, source, weapon)
+                .setDamageContext(level, target, source)
                 .triggerEntityEffects(weapon, enchanted, target);
     }
 

@@ -2,6 +2,7 @@ package team.lodestar.enchmod.registry.enchant;
 
 import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.neoforged.neoforge.registries.*;
@@ -9,6 +10,7 @@ import team.lodestar.enchmod.*;
 import team.lodestar.lodestone.registry.common.*;
 
 import java.util.*;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class ModEnchantmentComponents {
@@ -18,10 +20,15 @@ public class ModEnchantmentComponents {
             targetedEffect("item_context_post_attack");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ITEM_CONTEXT_PROJECTILE_SPAWNED =
             entityEffect("item_context_projectile_spawned");
-
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> ITEM_CONTEXT_MOB_EXPERIENCE =
             valueEffect("item_context_mob_experience");
 
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> FIRE_PROTECTION_IGNITE_DURATION =
+            valueEffect("fire_protection_ignite_duration");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> BLAST_PROTECTION_EXPLOSION_RADIUS =
+            valueEffect("blast_protection_explosion_radius");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> BLAST_PROTECTION_EXPLOSION_DAMAGE =
+            valueEffect("blast_protection_explosion_damage");
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");
@@ -60,6 +67,8 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_BLOCK =
             targetedEffect("on_shield_block");
 
+    public static final Supplier<DataComponentType<Unit>> PREVENT_ZOMBIE_FIRE_SPREAD = special("prevent_zombie_fire_spread", wa -> wa.persistent(Unit.CODEC));
+
     private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> valueEffect(String name) {
         return LodestoneEnchantmentComponents.valueEffect(ENCHANTMENT_COMPONENTS, name);
     }
@@ -70,5 +79,10 @@ public class ModEnchantmentComponents {
 
     private static Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> targetedEffect(String name) {
         return LodestoneEnchantmentComponents.targetedEffect(ENCHANTMENT_COMPONENTS, name);
+    }
+
+    //TODO: Move this to lodestone
+    public static <T> Supplier<DataComponentType<T>> special(String name, Function<DataComponentType.Builder<T>, DataComponentType.Builder<T>> modifier) {
+        return ENCHANTMENT_COMPONENTS.register(name, () -> modifier.apply(DataComponentType.builder()).build());
     }
 }

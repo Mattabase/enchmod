@@ -16,8 +16,8 @@
           },
           "radius": {
             "type": "minecraft:linear",
-            "base": 2.0,
-            "per_level_above_first": 1.0
+            "base": 3.0,
+            "per_level_above_first": 2.0
           }
         },
         "enchanted": "attacker",
@@ -42,8 +42,8 @@
           },
           "radius": {
             "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 1.0
+            "base": 3.0,
+            "per_level_above_first": 3.0
           }
         },
         "enchanted": "attacker",

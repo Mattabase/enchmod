@@ -14,16 +14,6 @@
         "attribute": "minecraft:generic.attack_speed",
         "id": "enchmod:enchantment.light_alloy",
         "operation": "add_multiplied_total"
-      },
-      {
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.1,
-          "per_level_above_first": -0.1
-        },
-        "attribute": "minecraft:generic.attack_damage",
-        "id": "enchmod:enchantment.light_alloy",
-        "operation": "add_multiplied_total"
       }
     ]
   },

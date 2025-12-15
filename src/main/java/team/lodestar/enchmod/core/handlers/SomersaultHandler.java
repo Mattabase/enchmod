@@ -10,13 +10,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.SomersaultData;
-import team.lodestar.enchmod.common.enchanting.effects.whirlwind.*;
+import team.lodestar.enchmod.common.enchanting.effect.whirlwind.*;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
-import team.lodestar.lodestone.systems.enchanting.*;
-
-import java.util.*;
 
 import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.isChargedAttack;
 import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
