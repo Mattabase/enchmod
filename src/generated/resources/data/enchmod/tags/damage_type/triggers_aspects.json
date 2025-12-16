@@ -1,6 +1,7 @@
 {
   "values": [
     "#minecraft:is_player_attack",
+    "#c:can_trigger_magic_damage",
     "enchmod:meteor",
     "enchmod:whirlwind",
     "minecraft:mob_attack",

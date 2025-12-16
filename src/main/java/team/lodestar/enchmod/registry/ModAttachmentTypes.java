@@ -8,9 +8,7 @@ import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.CommonProjectileData;
-import team.lodestar.enchmod.common.data.attachment.projectile.VisualArrowProjectileData;
 import team.lodestar.enchmod.common.data.attachment.sync.HeadStomperDataSyncHandler;
-import team.lodestar.enchmod.common.data.attachment.sync.ProjectileDataSyncHandler;
 import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandler;
 
 import java.util.function.Supplier;
@@ -21,18 +19,18 @@ public class ModAttachmentTypes {
     public static final Supplier<AttachmentType<CommonProjectileData>> COMMON_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
             "common_projectile_data", () -> AttachmentType.builder(CommonProjectileData::new)
                     .serialize(CommonProjectileData.CODEC)
-                    .sync(new ProjectileDataSyncHandler<>(CommonProjectileData.STREAM_CODEC)).build());
+                    .sync(CommonProjectileData.STREAM_CODEC).build());
 
     public static final Supplier<AttachmentType<ArrowProjectileData>> ARROW_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
             "arrow_projectile_data", () -> AttachmentType.builder(ArrowProjectileData::new)
                     .serialize(ArrowProjectileData.CODEC)
-                    .sync(new ProjectileDataSyncHandler<>(ArrowProjectileData.STREAM_CODEC)).build());
+                    .sync(ArrowProjectileData.STREAM_CODEC).build());
 
 
     public static final Supplier<AttachmentType<AspectProjectileData>> ASPECT_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
-            "aspect_projectile_data", () -> AttachmentType.builder(AspectProjectileData::new)
+            "aspect_projectile_data", () -> AttachmentType.builder(b -> new AspectProjectileData())
                     .serialize(AspectProjectileData.CODEC)
-                    .sync(new ProjectileDataSyncHandler<>(AspectProjectileData.STREAM_CODEC)).build());
+                    .sync(AspectProjectileData.STREAM_CODEC).build());
 
     public static final Supplier<AttachmentType<BombArrowBombAttachmentData>> BOMB_ATTACHMENT_DATA = ATTACHMENT_TYPES.register(
             "bomb_attachment_data", () -> AttachmentType.builder(b -> new BombArrowBombAttachmentData())

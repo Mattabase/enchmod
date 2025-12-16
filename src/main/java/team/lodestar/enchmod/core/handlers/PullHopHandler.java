@@ -26,7 +26,6 @@ import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParti
 import java.awt.*;
 
 import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.byRegistry;
 import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
 
 public class PullHopHandler {

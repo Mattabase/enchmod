@@ -5,6 +5,9 @@ import net.minecraft.world.effect.*;
 import net.neoforged.neoforge.registries.*;
 import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.common.effect.*;
+import team.lodestar.enchmod.common.effect.aspect.EnflamedEffect;
+import team.lodestar.enchmod.common.effect.aspect.EnfluxedEffect;
+import team.lodestar.enchmod.common.effect.aspect.EnfrostedEffect;
 import team.lodestar.enchmod.common.effect.stun.DazedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.effect.windup.RangedWindUpEffect;
@@ -17,6 +20,11 @@ public class ModMobEffectTypes {
 
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECT_TYPES.register("stunned", StunnedEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> DAZED = EFFECT_TYPES.register("dazed", DazedEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> ENFLAMED = EFFECT_TYPES.register("enflamed", EnflamedEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> ENFROSTED = EFFECT_TYPES.register("enfrosted", EnfrostedEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> ENFLUXED = EFFECT_TYPES.register("enfluxed", EnfluxedEffect::new);
+
 
     public static final DeferredHolder<MobEffect, MobEffect> RAGE = EFFECT_TYPES.register("rage", RageEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> SMITE = EFFECT_TYPES.register("smite", SmiteEffect::new);

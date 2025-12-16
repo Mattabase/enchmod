@@ -5,84 +5,52 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import team.lodestar.enchmod.common.data.attachment.AbstractProjectileData;
-import team.lodestar.enchmod.common.data.attachment.ProjectileDataType;
+import net.minecraft.util.Mth;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.BubbleTrailProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.GrowthProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.RicochetProjectileData;
 
-import java.util.List;
+import java.util.Optional;
 
-public class CommonProjectileData extends AbstractProjectileData {
+public class CommonProjectileData {
     public static final Codec<CommonProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
-            ProjectileDataType.CODEC.listOf().fieldOf("data").forGetter(c -> c.dataTypes),
-            Codec.DOUBLE.fieldOf("growthDistance").forGetter(c -> c.growthDistance),
-            Codec.INT.fieldOf("growthCounter").forGetter(c -> c.growthCounter),
-            Codec.DOUBLE.fieldOf("bubbleTrailDistance").forGetter(c -> c.bubbleTrailDistance),
-            Codec.INT.fieldOf("bubbleTrailCounter").forGetter(c -> c.bubbleTrailCounter),
-            Codec.INT.fieldOf("ricochetCounter").forGetter(c -> c.ricochetCounter)
+            GrowthProjectileData.CODEC.optionalFieldOf("growthData").forGetter(c -> Optional.ofNullable(c.growthData)),
+            BubbleTrailProjectileData.CODEC.optionalFieldOf("bubbleTrailData").forGetter(c -> Optional.ofNullable(c.bubbleTrailData)),
+            RicochetProjectileData.CODEC.optionalFieldOf("ricochetData").forGetter(c -> Optional.ofNullable(c.ricochetData)),
+            Codec.FLOAT.fieldOf("gravity").forGetter(c -> c.gravity)
             ).apply(obj, CommonProjectileData::new));
 
     public static final StreamCodec<ByteBuf, CommonProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
-    public ProjectileDataType gravity = addDataType("gravity", 1.0f);
+    public GrowthProjectileData growthData;
+    public BubbleTrailProjectileData bubbleTrailData;
+    public RicochetProjectileData ricochetData;
 
-    public ProjectileDataType growthDamageGain = addDataType("growthDamageGain", 0.0f);
-    public ProjectileDataType growthGainInterval = addDataType("growthGainInterval", 0.0f);
-    public ProjectileDataType growthGainLimit = addDataType("growthGainLimit", 0.0f);
-
-    public ProjectileDataType bubbleTrailInterval = addDataType("bubbleTrailInterval", 0.0f);
-    public ProjectileDataType bubbleTrailBubbleDamage = addDataType("bubbleTrailBubbleDamage", 0.0f);
-    public ProjectileDataType bubbleTrailBubbleDuration = addDataType("bubbleTrailBubbleDuration", 0.0f);
-    public ProjectileDataType bubbleTrailBubbleLimit = addDataType("bubbleTrailBubbleLimit", 0.0f);
-
-    public ProjectileDataType ricochetDamageGain = addDataType("ricochetDamageGain", 0.0f);
-    public ProjectileDataType ricochetLimit = addDataType("ricochetLimit", 0.0f);
-
-    public double growthDistance;
-    public int growthCounter;
-
-    public double bubbleTrailDistance;
-    public int bubbleTrailCounter;
-
-    public int ricochetCounter;
+    public float gravity = 1.0f;
 
     public CommonProjectileData() {
     }
 
-    public CommonProjectileData(List<ProjectileDataType> dataTypes,
-                                double growthDistance, int growthCounter,
-                                double bubbleTrailDistance, int bubbleTrailCounter,
-                                int ricochetCounter) {
-        super(dataTypes);
-        this.growthDistance = growthDistance;
-        this.growthCounter = growthCounter;
-        this.bubbleTrailDistance = bubbleTrailDistance;
-        this.bubbleTrailCounter = bubbleTrailCounter;
-        this.ricochetCounter = ricochetCounter;
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public CommonProjectileData(Optional<GrowthProjectileData> growthData,
+                                Optional<BubbleTrailProjectileData> bubbleTrailData,
+                                Optional<RicochetProjectileData> ricochetData,
+                                float gravity) {
+        this.growthData = growthData.orElse(null);
+        this.bubbleTrailData = bubbleTrailData.orElse(null);
+        this.ricochetData = ricochetData.orElse(null);
+        this.gravity = gravity;
     }
 
-    public void setBubbleTrail(float bubbleTrailInterval, float bubbleTrailBubbleDamage, float bubbleTrailBubbleDuration, int bubbleTrailBubbleLimit) {
-        this.bubbleTrailInterval.setValue(bubbleTrailInterval);
-        this.bubbleTrailBubbleDamage.setValue(bubbleTrailBubbleDamage);
-        this.bubbleTrailBubbleDuration.setDuration(bubbleTrailBubbleDuration);
-        this.bubbleTrailBubbleLimit.setValue(bubbleTrailBubbleLimit);
+    public void setGrowth(float damage, float interval, float limit) {
+        this.growthData = new GrowthProjectileData(damage, interval, Mth.floor(limit));
     }
 
-    public void increaseGrowthCounter() {
-        growthCounter++;
+    public void setBubbleTrail(float damage, float interval, float lifetime, float limit) {
+        this.bubbleTrailData = new BubbleTrailProjectileData(damage, interval, Mth.floor(lifetime*20), Mth.floor(limit));
     }
 
-    public void increaseBubbleTrailCounter() {
-        bubbleTrailCounter++;
-    }
-
-    public void incrementRicochetCounter() {
-        ricochetCounter++;
-    }
-
-    public boolean canRicochet() {
-        return ricochetCounter < (int) ricochetLimit.getValue();
-    }
-
-    public float getRicochetFactor() {
-        return (float) ricochetCounter / ricochetLimit.getValue();
+    public void setRicochet(float damage, float limit) {
+        this.ricochetData = new RicochetProjectileData(damage, Mth.floor(limit));
     }
 }

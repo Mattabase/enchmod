@@ -10,9 +10,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
-import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
@@ -20,7 +18,6 @@ import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
 import team.lodestar.enchmod.common.enchanting.value_display.reader.EnchantmentValueEffectReader;
 import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-import team.lodestar.lodestone.helpers.DataHelper;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
@@ -96,6 +93,17 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
         add(valueComponent(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_RADIUS));
         add(valueComponent(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_DAMAGE));
 
+        add(valueComponent(ModEnchantmentComponents.DEFINE_FIRE_ASPECT)
+                .valueReader(r -> r.name("enchmod:fire_effect_duration")));
+        add(valueComponent(ModEnchantmentComponents.DEFINE_FROST_ASPECT)
+                .valueReader(r -> r.name("enchmod:frost_effect_duration"))
+                .valueReader(r -> r.name("enchmod:frost_statue_damage"))
+                .valueReader(r -> r.name("enchmod:frost_statue_duration")));
+        add(valueComponent(ModEnchantmentComponents.DEFINE_FLUX_ASPECT)
+                .valueReader(r -> r.name("enchmod:flux_effect_duration"))
+                .valueReader(r -> r.name("enchmod:flux_effect_damage"))
+                .valueReader(r -> r.name("enchmod:flux_effect_chain_radius")));
+
         add(valueComponent(ModEnchantmentComponents.RECOIL_FORCE));
         add(valueComponent(ModEnchantmentComponents.PULL_HOP_VELOCITY));
         add(valueComponent(ModEnchantmentComponents.WIND_UP_COOLDOWN));
@@ -109,11 +117,11 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
         );
     }
 
-    private ValueComponentDisplayBuilder valueComponent(Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> component) {
+    private <T> ValueComponentDisplayBuilder valueComponent(Supplier<DataComponentType<T>> component) {
         return valueComponent(component.get());
     }
 
-    public static ValueComponentDisplayBuilder valueComponent(DataComponentType<?> component) {
+    public static <T> ValueComponentDisplayBuilder valueComponent(DataComponentType<T> component) {
         return valueComponent(DisplayedValueComponent.getComponentId(component));
     }
 
@@ -123,6 +131,8 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
 
     public static final class ValueComponentDisplayBuilder extends AbstractEnchantmentDisplayBuilder {
         private final List<InterpreterBuilder> interpreters = new ArrayList<>();
+        private final List<LevelBasedValueBuilder> valueReaders = new ArrayList<>();
+        private final List<ArbitraryValueCondenserBuilder> condensers = new ArrayList<>();
 
         private ValueComponentDisplayBuilder(ResourceLocation component) {
             super(component);
@@ -136,18 +146,50 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
             return this;
         }
 
+
+        public ValueComponentDisplayBuilder valueReader(Consumer<LevelBasedValueBuilder> consumer) {
+            LevelBasedValueBuilder builder = new LevelBasedValueBuilder();
+            consumer.accept(builder);
+            valueReaders.add(builder);
+            return this;
+        }
+
+        public ValueComponentDisplayBuilder condenser(Consumer<ArbitraryValueCondenserBuilder> consumer) {
+            ArbitraryValueCondenserBuilder builder = new ArbitraryValueCondenserBuilder();
+            consumer.accept(builder);
+            condensers.add(builder);
+            return this;
+        }
+
         @Override
         public JsonObject build() {
             JsonObject json = new JsonObject();
             json.addProperty("component", id.toString());
 
+            if (!interpreters.isEmpty() && !valueReaders.isEmpty()) {
+                throw new UnsupportedOperationException("Value Component Display cannot utilize both simpleDisplay and complexDisplay at once");
+            }
             if (!interpreters.isEmpty()) {
                 JsonArray display = new JsonArray();
                 for (InterpreterBuilder interpreter : interpreters) {
                     display.add(interpreter.build());
                 }
-                json.add("display", display);
+                json.add("simpleDisplay", display);
             }
+            else if (!valueReaders.isEmpty()) {
+                JsonArray valueReaderArray = new JsonArray();
+                for (LevelBasedValueBuilder reader : valueReaders) {
+                    valueReaderArray.add(reader.build());
+                }
+                json.add("value_readers", valueReaderArray);
+
+                JsonArray condenserArray = new JsonArray();
+                for (ArbitraryValueCondenserBuilder condenser : condensers) {
+                    condenserArray.add(condenser.build());
+                }
+                json.add("value_condensers", condenserArray);
+            }
+
             return json;
         }
     }

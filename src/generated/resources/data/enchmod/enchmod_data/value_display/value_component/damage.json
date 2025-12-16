@@ -1,6 +1,6 @@
 {
   "component": "minecraft:damage",
-  "display": [
+  "simpleDisplay": [
     {
       "base_attribute": "wayward_attributes:arrow_damage",
       "effectively_an_attribute": true,

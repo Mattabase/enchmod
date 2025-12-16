@@ -4,17 +4,19 @@
     "translate": "enchantment.minecraft.fire_aspect"
   },
   "effects": {
+    "enchmod:define_fire_aspect": {
+      "igniteDuration": {
+        "type": "minecraft:linear",
+        "base": 4.0,
+        "per_level_above_first": 4.0
+      }
+    },
     "enchmod:prevent_zombie_fire_spread": {},
     "minecraft:post_attack": [
       {
         "affected": "victim",
         "effect": {
-          "type": "minecraft:ignite",
-          "duration": {
-            "type": "minecraft:linear",
-            "base": 4.0,
-            "per_level_above_first": 4.0
-          }
+          "type": "enchmod:trigger_fire_aspect"
         },
         "enchanted": "attacker",
         "requirements": {
@@ -23,7 +25,7 @@
             "tags": [
               {
                 "expected": true,
-                "id": "enchmod:triggers_fire_aspect"
+                "id": "enchmod:triggers_aspects"
               }
             ]
           }

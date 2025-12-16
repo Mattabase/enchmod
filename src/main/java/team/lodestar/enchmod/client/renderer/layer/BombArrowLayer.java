@@ -38,8 +38,11 @@ import java.util.Optional;
 @OnlyIn(Dist.CLIENT)
 public class BombArrowLayer<T extends LivingEntity, M extends AgeableListModel<T>> extends RenderLayer<T, M> {
 
-    private static final RenderTypeToken BOMB = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb_arrow.png"));
-    private static final RenderTypeToken INFINITY_BOMB = RenderTypeToken.createToken(EnchMod.path("textures/entity/infinity_bomb_arrow.png"));
+    private static final RenderTypeToken DEFAULT = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb/default.png"));
+    private static final RenderTypeToken FIRE = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb/fire.png"));
+    private static final RenderTypeToken FROST = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb/frost.png"));
+    private static final RenderTypeToken FLUX = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb/flux.png"));
+    private static final RenderTypeToken INFINITY = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb/infinity.png"));
 
 
     private final EntityRenderDispatcher dispatcher;
@@ -119,30 +122,21 @@ public class BombArrowLayer<T extends LivingEntity, M extends AgeableListModel<T
     }
 
     public static void renderBomb(EntityRenderDispatcher renderer, PoseStack poseStack, Entity entity, float scale) {
-        boolean isInfinity = entity instanceof InfinityHandler.IInfinityState state && state.isInfinitySourced();
-        var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
-        boolean hasAspect = aspectData.hasAnyAspect();
         var builder = VFXBuilders.createWorld().setLightLevel(entity.blockPosition());
         poseStack.pushPose();
         poseStack.mulPose(renderer.cameraOrientation());
-        var texture = BOMB;
-        if (hasAspect) {
-            builder.setColor(aspectData.getAspectColor());
-        }
-        else if (isInfinity) {
-            texture = INFINITY_BOMB;
-        }
-        var bubble = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(texture);
-        builder.setRenderType(bubble).renderQuad(poseStack, scale);
-        if (hasAspect) {
-            var additive = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(texture);
-            builder
-                    .setLight(RenderHelper.FULL_BRIGHT)
-                    .setRenderType(additive)
-                    .setAlpha(0.25f)
-                    .renderQuad(poseStack, scale);
-        }
+        var token = getBombToken(entity);
+        var bomb = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(token);
+        builder.setRenderType(bomb).renderQuad(poseStack, scale);
         poseStack.popPose();
+    }
+
+    public static RenderTypeToken getBombToken(Entity entity) {
+        boolean isInfinity = entity instanceof InfinityHandler.IInfinityState state && state.isInfinitySourced();
+        var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
+        var token = isInfinity ? INFINITY : DEFAULT;
+        token = aspectData.pickAspectedThing(FIRE, FROST, FLUX, token);
+        return token;
     }
 
     public Optional<ModelPart> getRandomModelPart(RandomSource randomSource) {

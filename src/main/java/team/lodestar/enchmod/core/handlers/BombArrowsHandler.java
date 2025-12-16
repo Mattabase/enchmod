@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.BombArrowData;
 import team.lodestar.enchmod.common.network.effects.FancyExplosionParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
@@ -24,15 +25,12 @@ public class BombArrowsHandler {
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        if (data.bombTimer == -1) {
+        BombArrowData bombData = data.bombData;
+        if (bombData == null) {
             return;
         }
-        int bombCountdown = data.bombDetonationCountdown.floor();
-        float bombDetonationDamage = data.bombDetonationDamage.getValue();
-        float bombDetonationRadius = data.bombDetonationRadius.getValue();
-        data.bombTimer++;
-        if (data.bombTimer == bombCountdown) {
-            detonate(level, arrow.getOwner(), arrow.position(), bombDetonationDamage, bombDetonationRadius);
+        if (bombData.bombTimer++ == bombData.delay) {
+            detonate(level, arrow.getOwner(), arrow.position(), bombData);
             data.removeBomb();
             arrow.syncData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         }
@@ -49,8 +47,8 @@ public class BombArrowsHandler {
         }
         boolean needsUpdate = data.tickBombAttachments(b -> {
             Entity attacker = level.getEntity(b.getAttacker());
-            Vec3 explosionPosition = stuckTarget.position().add(0, stuckTarget.getBbHeight()/2, 0).add(b.getAttachmentDirection().scale(-0.25f));
-            detonate(level, attacker, explosionPosition, b.getDamage(), b.getRadius());
+            Vec3 explosionPosition = stuckTarget.position().add(0, stuckTarget.getBbHeight() / 2, 0).add(b.getAttachmentDirection().scale(-0.25f));
+            detonate(level, attacker, explosionPosition, b.getBombData());
         });
         if (needsUpdate) {
             stuckTarget.syncData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
@@ -67,14 +65,14 @@ public class BombArrowsHandler {
                 return;
             }
             var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-            int bombCountdown = data.bombDetonationCountdown.floor();
-            float bombDetonationDamage = data.bombDetonationDamage.getValue();
-            float bombDetonationRadius = data.bombDetonationRadius.getValue();
-            if (bombCountdown <= 0 || bombDetonationDamage <= 0 || bombDetonationRadius <= 0) {
+
+            BombArrowData bombData = data.bombData;
+            if (bombData == null) {
                 return;
             }
-            var bombData = target.getData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
-            bombData.addBombAttachment(arrow, target, bombCountdown, bombDetonationDamage, bombDetonationRadius);
+
+            var attachmentData = target.getData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
+            attachmentData.addBombAttachment(arrow, target, bombData);
             target.syncData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
 
             data.removeBomb();
@@ -90,14 +88,14 @@ public class BombArrowsHandler {
         return false;
     }
 
-    public static void detonate(ServerLevel level, Entity owner, Vec3 position, float damage, float radius) {
+    public static void detonate(ServerLevel level, Entity owner, Vec3 position, BombArrowData data) {
         var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.BLAST_PROTECTION_RETALIATION, owner);
-        ExplosionHandler.triggerSimplifiedExplosion(level, owner, damageSource, position, damage, radius, false);
+        ExplosionHandler.triggerSimplifiedExplosion(level, owner, damageSource, position, data.damage, data.radius, false);
         SoundHelper.playSound(owner, ModSoundEvents.BOMB_ARROW_DETONATION.get(), owner.getSoundSource(), 1.0f, 1.0f);
 
         ModParticleEffectTypes.FANCY_EXPLOSION
                 .createEffect(position)
-                .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(radius))
+                .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(data.radius))
                 .color(ColorParticleData.createGrayParticleColor(level.random))
                 .spawn(level);
     }

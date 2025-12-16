@@ -4,16 +4,18 @@
     "translate": "enchantment.minecraft.flame"
   },
   "effects": {
+    "enchmod:define_fire_aspect": {
+      "igniteDuration": {
+        "type": "minecraft:linear",
+        "base": 4.0,
+        "per_level_above_first": 4.0
+      }
+    },
     "enchmod:prevent_zombie_fire_spread": {},
     "minecraft:projectile_spawned": [
       {
         "effect": {
-          "type": "enchmod:create_burning_arrow",
-          "igniteDuration": {
-            "type": "minecraft:linear",
-            "base": 4.0,
-            "per_level_above_first": 4.0
-          }
+          "type": "enchmod:add_fire_aspect_to_projectile"
         }
       }
     ]

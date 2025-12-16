@@ -1,6 +1,6 @@
 {
   "component": "minecraft:projectile_count",
-  "display": [
+  "simpleDisplay": [
     {
       "base_value": 1.0
     }

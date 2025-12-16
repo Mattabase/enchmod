@@ -6,7 +6,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.enchantment.effects.*;
 import org.jetbrains.annotations.NotNull;
@@ -102,9 +101,6 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
         add(entityEffect(ModEnchantmentEffects.CREATE_NAILING_ARROW)
                 .valueReader(r -> r.name("enchmod:carry_duration"))
                 .valueReader(r -> r.name("enchmod:pin_duration"))
-        );
-        add(entityEffect(ModEnchantmentEffects.CREATE_BURNING_ARROW)
-                .valueReader(r -> r.name("enchmod:ignite_duration"))
         );
         add(entityEffect(ModEnchantmentEffects.CREATE_ACID_RAIN_ARROW)
                 .valueReader(r -> r.name("enchmod:droplet_limit"))
@@ -273,81 +269,4 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
         }
     }
 
-    public static final class LevelBasedValueBuilder {
-        private String name;
-        private OperationType type = OperationType.ADD;
-        private float base;
-        private boolean selfComparisonOnly = true;
-        private Holder<Attribute> baseAttribute;
-
-        public LevelBasedValueBuilder name(String name) {
-            this.name = name;
-            return this;
-        }
-
-        public LevelBasedValueBuilder type(OperationType type) {
-            this.type = type;
-            return this;
-        }
-
-        public LevelBasedValueBuilder base(float base) {
-            this.base = base;
-            return this;
-        }
-
-        public LevelBasedValueBuilder selfComparisonOnly(boolean selfComparisonOnly) {
-            this.selfComparisonOnly = selfComparisonOnly;
-            return this;
-        }
-
-        public LevelBasedValueBuilder baseAttribute(Holder<Attribute> baseAttribute) {
-            this.baseAttribute = baseAttribute;
-            return this;
-        }
-
-        public JsonObject build() {
-            JsonObject json = new JsonObject();
-            json.addProperty("name", name);
-            json.addProperty("type", type.getSerializedName());
-            json.addProperty("base", base);
-            json.addProperty("self_comparison_only", selfComparisonOnly);
-            if (baseAttribute != null) {
-                json.addProperty("base_attribute", baseAttribute.getKey().location().toString());
-            }
-            return json;
-        }
-    }
-
-    public static final class ArbitraryValueCondenserBuilder {
-        private String updatedName;
-        private List<Integer> indices = new ArrayList<>();
-        private ComparisonType type = ComparisonType.EQUAL;
-
-        public ArbitraryValueCondenserBuilder updatedName(String updatedName) {
-            this.updatedName = updatedName;
-            return this;
-        }
-
-        public ArbitraryValueCondenserBuilder indices(int first, int second) {
-            this.indices = List.of(first, second);
-            return this;
-        }
-
-        public ArbitraryValueCondenserBuilder type(ComparisonType type) {
-            this.type = type;
-            return this;
-        }
-
-        public JsonObject build() {
-            JsonObject json = new JsonObject();
-            json.addProperty("updated_name", updatedName);
-            JsonArray array = new JsonArray();
-            for (int i : indices) {
-                array.add(i);
-            }
-            json.add("indices", array);
-            json.addProperty("condition", type.getSerializedName());
-            return json;
-        }
-    }
 }

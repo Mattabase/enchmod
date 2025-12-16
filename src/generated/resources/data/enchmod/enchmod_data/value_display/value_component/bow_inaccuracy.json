@@ -1,6 +1,6 @@
 {
   "component": "enchmod:bow_inaccuracy",
-  "display": [
+  "simpleDisplay": [
     {
       "base_value": 1.0
     }

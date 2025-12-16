@@ -71,7 +71,7 @@ public class SomersaultHandler {
         //Slightly less strict attack strength scale requirement,
         // !onGround !onClimbable !inWater !isPassenger !isSprinting checks replaced with a check for somersault data
         if (ModEnchantmentKeys.hasEnchantment(attacker.level(), ModEnchantmentKeys.SOMERSAULT, weaponItem)) {
-            boolean canCrit = isChargedAttack(attacker, 0.75f)
+            boolean canCrit = isChargedAttack(attacker, 0.5f)
                     && attacker.hasData(ModAttachmentTypes.SOMERSAULT_DATA)
                     && !attacker.hasEffect(MobEffects.BLINDNESS)
                     && target instanceof LivingEntity;

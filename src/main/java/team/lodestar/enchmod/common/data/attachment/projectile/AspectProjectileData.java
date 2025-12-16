@@ -5,49 +5,44 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import team.lodestar.enchmod.common.data.attachment.AbstractProjectileData;
-import team.lodestar.enchmod.common.data.attachment.ProjectileDataType;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FireAspectData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FluxAspectData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FrostAspectData;
 import team.lodestar.enchmod.core.handlers.aspect.AspectUtils;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 import java.awt.*;
-import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
-public class AspectProjectileData extends AbstractProjectileData {
+public class AspectProjectileData {
 
     public static final Codec<AspectProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
-            ProjectileDataType.CODEC.listOf().fieldOf("data").forGetter(c -> c.dataTypes),
-            Codec.BOOL.fieldOf("hasFireAspect").forGetter(c -> c.hasFireAspect),
-            Codec.BOOL.fieldOf("hasFrostAspect").forGetter(c -> c.hasFrostAspect),
-            Codec.BOOL.fieldOf("hasFluxAspect").forGetter(c -> c.hasFluxAspect)
+            FireAspectData.CODEC.optionalFieldOf("fireAspectData").forGetter(c -> Optional.ofNullable(c.fireAspectData)),
+            FrostAspectData.CODEC.optionalFieldOf("frostAspectData").forGetter(c -> Optional.ofNullable(c.frostAspectData)),
+            FluxAspectData.CODEC.optionalFieldOf("fluxAspectData").forGetter(c -> Optional.ofNullable(c.fluxAspectData))
     ).apply(obj, AspectProjectileData::new));
 
     public static final StreamCodec<ByteBuf, AspectProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
-    protected boolean hasFireAspect, hasFrostAspect, hasFluxAspect;
-
-    public ProjectileDataType igniteDuration = addDataType("igniteDuration", 0.0f);
-
-//    public ProjectileDataType frostSlowDuration = addDataType("frostSlowDuration", 0.0f);
-//    public ProjectileDataType frostStatueDuration = addDataType("frostStatueDuration", 0.0f);
-//    public ProjectileDataType frostStatueDamage = addDataType("frostStatueDamage", 0.0f);
-
-//    public ProjectileDataType fluxEffectDuration = addDataType("fluxEffectDuration", 0.0f);
-//    public ProjectileDataType fluxEffectRadius = addDataType("fluxEffectRadius", 0.0f);
-//    public ProjectileDataType fluxEffectDamage = addDataType("fluxEffectDamage", 0.0f);
+    public FireAspectData fireAspectData;
+    public FrostAspectData frostAspectData;
+    public FluxAspectData fluxAspectData;
 
     public AspectProjectileData() {
 
     }
 
-    public AspectProjectileData(List<ProjectileDataType> dataTypes, boolean hasFireAspect, boolean hasFrostAspect, boolean hasFluxAspect) {
-        super(dataTypes);
-        this.hasFireAspect = hasFireAspect;
-        this.hasFrostAspect = hasFrostAspect;
-        this.hasFluxAspect = hasFluxAspect;
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public AspectProjectileData(Optional<FireAspectData> fireAspectData,
+                                Optional<FrostAspectData> frostAspectData,
+                                Optional<FluxAspectData> fluxAspectData) {
+        this.fireAspectData = fireAspectData.orElse(null);
+        this.frostAspectData = frostAspectData.orElse(null);
+        this.fluxAspectData = fluxAspectData.orElse(null);
     }
 
     public static void copyOver(Entity from, Entity to, float factor) {
@@ -59,51 +54,45 @@ public class AspectProjectileData extends AbstractProjectileData {
     }
 
     public AspectProjectileData copy(float factor) {
-        return new AspectProjectileData(
-                dataTypes.stream().map(ProjectileDataType::new).peek(c -> c.multiplyValue(factor)).toList(),
-                hasFireAspect, hasFrostAspect, hasFluxAspect);
-    }
-
-    public void addFireAspect(float duration) {
-        this.hasFireAspect = true;
-        igniteDuration.setValue(duration);
-    }
-
-    public void addFrostAspect() {
-        this.hasFrostAspect = true;
-    }
-
-    public void addFluxAspect() {
-        this.hasFluxAspect = true;
-    }
-
-    public boolean hasAnyAspect() {
-        return hasFireAspect() || hasFrostAspect() || hasFluxAspect();
-    }
-
-    //TODO: Implement proper color blending between aspects & rainbow color with all 3
-    public Color getAspectColor() {
-        if (hasFireAspect()) {
-            return AspectUtils.FIRE_ASPECT;
+        AspectProjectileData newData = new AspectProjectileData();
+        if (fireAspectData != null) {
+            newData.fireAspectData = fireAspectData.copy(factor);
         }
-        if (hasFrostAspect()) {
-            return AspectUtils.FROST_ASPECT;
+        if (frostAspectData != null) {
+            newData.frostAspectData = frostAspectData.copy(factor);
         }
-        if (hasFluxAspect()) {
-            return AspectUtils.FLUX_ASPECT;
+        if (fluxAspectData != null) {
+            newData.fluxAspectData = fluxAspectData.copy(factor);
         }
-        throw new UnsupportedOperationException("Aspect Color requested when no aspect is present");
+        return newData;
     }
 
-    public boolean hasFireAspect() {
-        return hasFireAspect;
+    public void addFireAspect(FireAspectData data) {
+        this.fireAspectData = data;
     }
 
-    public boolean hasFrostAspect() {
-        return hasFrostAspect;
+    public void addFrostAspect(FrostAspectData data) {
+        this.frostAspectData = data;
     }
 
-    public boolean hasFluxAspect() {
-        return hasFluxAspect;
+    public void addFluxAspect(FluxAspectData data) {
+        this.fluxAspectData = data;
+    }
+
+    public Color pickAspectedColor(Color fallback) {
+        return pickAspectedThing(AspectUtils.FIRE_ASPECT, AspectUtils.FROST_ASPECT, AspectUtils.FLUX_ASPECT, fallback);
+    }
+
+    public <T> T pickAspectedThing(T fire, T frost, T flux, T fallback) {
+        if (fireAspectData != null) {
+            return fire;
+        }
+        if (frostAspectData != null) {
+            return frost;
+        }
+        if (fluxAspectData != null) {
+            return flux;
+        }
+        return fallback;
     }
 }

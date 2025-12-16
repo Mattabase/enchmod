@@ -7,7 +7,6 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
@@ -20,21 +19,24 @@ public class BubbleArrowsHandler {
         if (!arrow.inGround) return;
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
-        trySpawnBubble(level, arrow, false);
+        trySpawnBubble(level, arrow, false, true);
     }
 
-    public static void trySpawnBubble(ServerLevel level, AbstractArrow arrow, boolean forceSpawn) {
+    public static void trySpawnBubble(ServerLevel level, AbstractArrow arrow, boolean forceSpawn, boolean reduceStock) {
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        float bubbleDamage = data.bubbleDamage.getValue();
-        int bubbleCount = data.bubbleCount.floor();
-        int bubbleLifetime = data.bubbleDuration.floor();
-        if (bubbleDamage <= 0 || bubbleCount <= 0 || bubbleLifetime <= 0) return;
+        var bubbleData = data.bubbleData;
+        if (bubbleData == null) {
+            return;
+        }
+        float bubbleDamage = bubbleData.damage;
+        int bubbleLifetime = bubbleData.lifetime;
 
-        int counter = data.bubbleCounter;
-        if (counter < bubbleCount) {
-            if (forceSpawn || data.bubbleTimer++ >= 4) {
-                data.bubbleTimer = 0;
-                data.incrementBubbleCounter();
+        if (bubbleData.spawnedBubbles < bubbleData.count) {
+            if (forceSpawn || bubbleData.bubbleTimer++ >= 4) {
+                bubbleData.bubbleTimer = 0;
+                if (reduceStock) {
+                    bubbleData.spawnedBubbles++;
+                }
                 spawnBubble(level, arrow, bubbleDamage, bubbleLifetime);
             }
         }

@@ -7,6 +7,9 @@ import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.neoforged.neoforge.registries.*;
 import team.lodestar.enchmod.*;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFireAspectEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFluxAspectEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFrostAspectEffect;
 import team.lodestar.lodestone.registry.common.*;
 
 import java.util.*;
@@ -29,6 +32,10 @@ public class ModEnchantmentComponents {
             valueEffect("blast_protection_explosion_radius");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> BLAST_PROTECTION_EXPLOSION_DAMAGE =
             valueEffect("blast_protection_explosion_damage");
+
+    public static final Supplier<DataComponentType<DefineFireAspectEffect>> DEFINE_FIRE_ASPECT = special("define_fire_aspect", wa -> wa.persistent(DefineFireAspectEffect.CODEC));
+    public static final Supplier<DataComponentType<DefineFrostAspectEffect>> DEFINE_FROST_ASPECT = special("define_frost_aspect", wa -> wa.persistent(DefineFrostAspectEffect.CODEC));
+    public static final Supplier<DataComponentType<DefineFluxAspectEffect>> DEFINE_FLUX_ASPECT = special("define_flux_aspect", wa -> wa.persistent(DefineFluxAspectEffect.CODEC));
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");

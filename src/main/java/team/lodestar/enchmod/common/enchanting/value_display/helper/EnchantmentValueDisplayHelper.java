@@ -21,32 +21,39 @@ public class EnchantmentValueDisplayHelper {
     }
 
     @Nonnull
-    public static DisplayedEnchantmentValues getEntityComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedEntityEffect display) {
-        DisplayedEnchantmentValues interpretation = new DisplayedEnchantmentValues(new ArrayList<>());
+    public static ArrayList<DisplayedEnchantmentValue> getValueComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedValueComponent display) {
+        var effect = LodestoneEnchantmentDataHelper.findSpecialComponent(item, display.valueComponent());
+        return display.complexDisplay().orElseThrow().getModifiers(dataStack, effect);
+    }
+
+    @Nonnull
+    public static ArrayList<DisplayedEnchantmentValue> getEntityEffectInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedEntityEffect display) {
         var filter = LodestoneEntityEnchantmentEffectFilter.byRegistry(display.entityEffect())
                 .withEnchantmentFilter(dataStack.getFilter())
                 .withComparisonBroker(dataStack.getEnchantedStack());
         var effect = LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect(item, filter);
-        display.getModifiers(dataStack, effect).ifPresent(interpretation::fuse);
-        return interpretation;
+        return display.display().getModifiers(dataStack, effect);
     }
 
     public static float getItemBaseValue(EnchantmentModifierDataStack.Args dataStack, ItemStack stack, DataComponentType<?> component) {
         var displayed = ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS.get(component);
-        var display = displayed.findMatching(stack);
-        float baseValue = display.baseValue();
+        var display = displayed.getDisplay(stack, dataStack, component);
 
-        var baseAttribute = display.baseAttribute();
-        if (baseAttribute.isPresent()) {
-            return dataStack.getBaseValueOrDefault(baseAttribute.get());
-        }
-        var baseComponent = display.baseComponent();
-        if (baseComponent.isPresent()) {
-            return dataStack.getBaseValueOrDefault(baseComponent.get());
-        }
-        if (component.equals(EnchantmentEffectComponents.ITEM_DAMAGE)) {
-            baseValue = stack.getMaxDamage();
-        }
-        return baseValue;
+        return display.left().map(v -> {
+            float baseValue = v.baseValue();
+
+            var baseAttribute = v.baseAttribute();
+            if (baseAttribute.isPresent()) {
+                return dataStack.getBaseValueOrDefault(baseAttribute.get());
+            }
+            var baseComponent = v.baseComponent();
+            if (baseComponent.isPresent()) {
+                return dataStack.getBaseValueOrDefault(baseComponent.get());
+            }
+            if (component.equals(EnchantmentEffectComponents.ITEM_DAMAGE)) {
+                baseValue = stack.getMaxDamage();
+            }
+            return baseValue;
+        }).orElse(0f);
     }
 }

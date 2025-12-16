@@ -27,6 +27,8 @@ import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.common.network.payloads.SyncReloadListenerDataPayload;
 import team.lodestar.enchmod.core.handlers.*;
 import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
+import team.lodestar.enchmod.core.handlers.aspect.FluxAspectHandler;
+import team.lodestar.enchmod.core.handlers.aspect.FrostAspectHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentLookupHandler;
 import team.lodestar.enchmod.core.listeners.*;
@@ -155,6 +157,8 @@ public class GameEvents {
         CloakedEffect.removeCloak(event);
         ThornsHandler.spawnParticle(event);
         FireAspectHandler.triggerFireAspect(event);
+        FrostAspectHandler.triggerFrostAspect(event);
+        FluxAspectHandler.triggerFluxAspect(event);
         BombArrowsHandler.applyBombAttachment(event);
         EnchantmentComponentHandler.handleArrowDamage(event);
         VectorReadingHandler.handleDragonsDreamDamage(event);

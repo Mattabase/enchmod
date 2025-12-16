@@ -1,6 +1,9 @@
 package team.lodestar.enchmod.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.particles.*;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
@@ -34,11 +37,13 @@ public class AbstractArrowMixin {
         return particleData;
     }
 
-    @ModifyArg(method = "onHitEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;igniteForSeconds(F)V"))
-    private float enchmod$replaceBurnDuration(float seconds) {
+    @WrapOperation(method = "onHitEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;igniteForSeconds(F)V"))
+    private void enchmod$redirectAppliedBurnDuration(Entity target, float seconds, Operation<Void> original) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
-        float enchantmentBurn = FireAspectHandler.getBurnDuration(arrow);
-        return enchantmentBurn > 0 ? enchantmentBurn : seconds;
+        if (FireAspectHandler.triggerFireAspect(arrow, target)) {
+            return;
+        }
+        original.call(target, seconds);
     }
 
     @ModifyArg(method = "onHitEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setArrowCount(I)V"))

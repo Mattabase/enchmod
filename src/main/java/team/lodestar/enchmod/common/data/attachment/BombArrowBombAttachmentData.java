@@ -3,7 +3,6 @@ package team.lodestar.enchmod.common.data.attachment;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.Holder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -14,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.data.attachment.projectile.VisualArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.BombArrowData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 import java.util.ArrayList;
@@ -47,13 +47,13 @@ public class BombArrowBombAttachmentData {
         return bombAttachments.isEmpty();
     }
 
-    public void addBombAttachment(AbstractArrow arrow, LivingEntity target, int countdown, float damage, float radius) {
+    public void addBombAttachment(AbstractArrow arrow, LivingEntity target, BombArrowData bombData) {
         var targetCenter = target.position().add(0, target.getBbHeight()/2, 0);
         var arrowCenter = arrow.position().add(0, arrow.getBbHeight()/2, 0);
         var direction = targetCenter.subtract(arrowCenter).normalize();
         Entity owner = arrow.getOwner();
         VisualArrowProjectileData visualData = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA).visualData;
-        bombAttachments.add(new BombAttachment(arrow.getType(), visualData.copy(), direction, owner != null ? owner.getUUID() : null, countdown, damage, radius));
+        bombAttachments.add(new BombAttachment(arrow.getType(), bombData, visualData.copy(), direction, owner != null ? owner.getUUID() : null));
     }
 
     public boolean tickBombAttachments(Consumer<BombAttachment> detonator) {
@@ -75,46 +75,36 @@ public class BombArrowBombAttachmentData {
 
         public static final Codec<BombAttachment> CODEC = RecordCodecBuilder.create(obj -> obj.group(
                 BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("arrowType").forGetter(c -> c.arrowType),
-                VisualArrowProjectileData.CODEC.optionalFieldOf("visualData", new VisualArrowProjectileData()).forGetter(c -> c.visualData),
+                BombArrowData.CODEC.fieldOf("bombData").forGetter(c -> c.bombData),
+                VisualArrowProjectileData.CODEC.fieldOf("visualData").forGetter(c -> c.visualData),
                 Vec3.CODEC.fieldOf("attachmentDirection").forGetter(c -> c.attachmentDirection),
-                UUIDUtil.CODEC.fieldOf("attacker").forGetter(c -> c.attacker),
-                Codec.INT.fieldOf("countdown").forGetter(c -> c.countdown),
-                Codec.FLOAT.fieldOf("damage").forGetter(c -> c.damage),
-                Codec.FLOAT.fieldOf("radius").forGetter(c -> c.radius),
-                Codec.INT.optionalFieldOf("timer", 0).forGetter(c -> c.timer)
+                UUIDUtil.CODEC.fieldOf("attacker").forGetter(c -> c.attacker)
         ).apply(obj, BombAttachment::new));
 
         private final EntityType<?> arrowType;
+        private final BombArrowData bombData;
         private final VisualArrowProjectileData visualData;
         private final Vec3 attachmentDirection;
         private final UUID attacker;
-        private final int countdown;
-        private final float damage;
-        private final float radius;
-        private int timer;
 
-        public BombAttachment(EntityType<?> arrowType, VisualArrowProjectileData visualData, Vec3 attachmentDirection, UUID attacker, int countdown, float damage, float radius, int timer) {
+        public BombAttachment(EntityType<?> arrowType, BombArrowData bombData, VisualArrowProjectileData visualData, Vec3 attachmentDirection, UUID attacker) {
             this.arrowType = arrowType;
+            this.bombData = bombData;
             this.visualData = visualData;
             this.attachmentDirection = attachmentDirection;
             this.attacker = attacker;
-            this.countdown = countdown;
-            this.damage = damage;
-            this.radius = radius;
-            this.timer = timer;
-        }
-
-        public BombAttachment(EntityType<?> arrowType, VisualArrowProjectileData visualData, Vec3 attachmentDirection, UUID attacker, int countdown, float damage, float radius) {
-            this(arrowType, visualData, attachmentDirection, attacker, countdown, damage, radius, 0);
         }
 
         public boolean tick() {
-            timer++;
-            return timer >= countdown;
+            return bombData.bombTimer++ >= bombData.delay;
         }
 
         public EntityType<?> getArrowType() {
             return arrowType;
+        }
+
+        public BombArrowData getBombData() {
+            return bombData;
         }
 
         public VisualArrowProjectileData getVisualData() {
@@ -127,14 +117,6 @@ public class BombArrowBombAttachmentData {
 
         public UUID getAttacker() {
             return attacker;
-        }
-
-        public float getDamage() {
-            return damage;
-        }
-
-        public float getRadius() {
-            return radius;
         }
     }
 }

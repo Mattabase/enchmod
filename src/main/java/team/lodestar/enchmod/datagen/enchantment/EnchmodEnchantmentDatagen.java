@@ -33,17 +33,15 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effect.*;
 import team.lodestar.enchmod.common.enchanting.effect.cloaked.EnterStealthEffect;
 import team.lodestar.enchmod.common.enchanting.effect.cloaked.TickStealthEffect;
-import team.lodestar.enchmod.common.enchanting.effect.projectile.AddBubbleTrailToProjectileEffect;
-import team.lodestar.enchmod.common.enchanting.effect.projectile.AddGrowthToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.*;
 import team.lodestar.enchmod.common.enchanting.effect.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effect.counter_attack.ApplyCounterEffect;
 import team.lodestar.enchmod.common.enchanting.effect.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effect.generic.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effect.DealEffectBasedDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effect.TriggerVectorReadingEffect;
-import team.lodestar.enchmod.common.enchanting.effect.projectile.ModifyProjectileGravityEffect;
 import team.lodestar.enchmod.common.enchanting.effect.generic.RepairItemEffect;
-import team.lodestar.enchmod.common.enchanting.effect.projectile.AddRicochetToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.*;
 import team.lodestar.enchmod.common.enchanting.effect.protection.BlastProtectionRetaliate;
 import team.lodestar.enchmod.common.enchanting.effect.protection.FireProtectionIgnite;
 import team.lodestar.enchmod.common.enchanting.effect.whirlwind.ChargeWhirlwindEffect;
@@ -79,11 +77,47 @@ public class EnchmodEnchantmentDatagen {
 
         //Frost Aspect
         register(context, ModEnchantmentKeys.FROST_ASPECT, EquipmentSlotGroup.MAINHAND, b -> {
-
+            b.withSpecialEffect(ModEnchantmentComponents.DEFINE_FROST_ASPECT.get(), new DefineFrostAspectEffect(
+                    LevelBasedValue.perLevel(6f, 4f),
+                    LevelBasedValue.perLevel(4f, 2f),
+                    LevelBasedValue.perLevel(8f, 4f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new AddFrostAspectToProjectileEffect()
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new TriggerFrostAspectEffect(),
+                    AllOfCondition.allOf(
+                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE))),
+                            DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_ASPECTS)))
+                    )
+            );
         });
         //Flux Aspect
         register(context, ModEnchantmentKeys.FLUX_ASPECT, EquipmentSlotGroup.MAINHAND, b -> {
-
+            b.withSpecialEffect(ModEnchantmentComponents.DEFINE_FLUX_ASPECT.get(), new DefineFluxAspectEffect(
+                    LevelBasedValue.perLevel(6f),
+                    LevelBasedValue.perLevel(2f, 1f),
+                    LevelBasedValue.perLevel(4f))
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new AddFluxAspectToProjectileEffect()
+            );
+            b.withEffect(
+                    ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new TriggerFluxAspectEffect(),
+                    AllOfCondition.allOf(
+                            InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(LodestoneItemTags.RANGED_ENCHANTABLE))),
+                            DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_ASPECTS)))
+                    )
+            );
         });
 
         //Insight
@@ -856,20 +890,25 @@ public class EnchmodEnchantmentDatagen {
         //Can now go on tridents and axes
         register(context, FIRE_ASPECT, EquipmentSlotGroup.MAINHAND, b -> {
             b.withSpecialEffect(ModEnchantmentComponents.PREVENT_ZOMBIE_FIRE_SPREAD.get(), Unit.INSTANCE);
+            b.withSpecialEffect(ModEnchantmentComponents.DEFINE_FIRE_ASPECT.get(), new DefineFireAspectEffect(
+                    LevelBasedValue.perLevel(4f)
+            ));
             b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,
-                    new Ignite(LevelBasedValue.perLevel(4f)),
-                    DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_FIRE_ASPECT)))
+                    new TriggerFireAspectEffect(),
+                    DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(ModTags.DamageTypeTags.TRIGGERS_ASPECTS)))
             );
         });
         register(context, FLAME, EquipmentSlotGroup.MAINHAND, b -> {
             b.withSpecialEffect(ModEnchantmentComponents.PREVENT_ZOMBIE_FIRE_SPREAD.get(), Unit.INSTANCE);
+            b.withSpecialEffect(ModEnchantmentComponents.DEFINE_FIRE_ASPECT.get(), new DefineFireAspectEffect(
+                    LevelBasedValue.perLevel(4f)
+            ));
             b.withEffect(
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
-                    new CreateBurningArrowEffect(
-                            LevelBasedValue.perLevel(4f))
+                    new AddFireAspectToProjectileEffect()
             );
         });
 

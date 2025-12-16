@@ -30,8 +30,8 @@ public class EnchmodDamageTypeTagDatagen extends DamageTypeTagsProvider {
         tag(LodestoneDamageTypeTags.CAN_TRIGGER_MAGIC)
                 .add(ModDamageTypeKeys.WHIRLWIND);
 
-        tag(ModTags.DamageTypeTags.TRIGGERS_FIRE_ASPECT)
-                .addTag(DamageTypeTags.IS_PLAYER_ATTACK)
+        tag(ModTags.DamageTypeTags.TRIGGERS_ASPECTS)
+                .addTags(DamageTypeTags.IS_PLAYER_ATTACK, LodestoneDamageTypeTags.CAN_TRIGGER_MAGIC)
                 .add(ModDamageTypeKeys.METEOR, ModDamageTypeKeys.WHIRLWIND)
                 .add(DamageTypes.MOB_ATTACK, DamageTypes.MOB_ATTACK_NO_AGGRO);
 

@@ -134,7 +134,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
     }
 
     public void addValueComponentModifierKeys() {
-
         addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, "Protection");
         addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, Enchantments.PROTECTION, "Physical Damage Resistance");
         addModifierKey(EnchantmentEffectComponents.DAMAGE_PROTECTION, Enchantments.FEATHER_FALLING, "Fall Damage Resistance");
@@ -164,6 +163,14 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey(ModEnchantmentComponents.FIRE_PROTECTION_IGNITE_DURATION.get(), "Ignite Duration");
         addModifierKey(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_RADIUS.get(), "Retaliatory Explosion Radius");
         addModifierKey(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_DAMAGE.get(), "Retaliatory Explosion Damage");
+
+        addModifierKey("enchmod:fire_effect_duration", "Ignite Duration");
+        addModifierKey("enchmod:frost_effect_duration", "Frost Duration");
+        addModifierKey("enchmod:frost_statue_damage", "Frost Statue Damage");
+        addModifierKey("enchmod:frost_statue_duration", "Frost Statue Duration");
+        addModifierKey("enchmod:flux_effect_duration", "Flux Duration");
+        addModifierKey("enchmod:flux_effect_damage", "Chain Damage");
+        addModifierKey("enchmod:flux_effect_chain_radius", "Chain Radius");
 
         addModifierKey(ModEnchantmentComponents.RECOIL_FORCE.get(), "Recoil Force");
         addModifierKey(ModEnchantmentComponents.BOW_INACCURACY.get(), "Deviation");
@@ -196,6 +203,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:stacking_effect_limit", "Effect Stack Limit");
         addModifierKey("enchmod:damage_per_stack", "Damage Per Stack");
         addModifierKey("enchmod:damage_per_stack_rage", "Rage Damage Bonus");
+        addModifierKey("enchmod:damage_per_stack_bullseye", "Bullseye Damage Bonus");
         addModifierKey("enchmod:damage_per_stack_stylish_executioner", "Cloaked Damage Bonus");
 
         //Bubbles

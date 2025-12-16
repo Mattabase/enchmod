@@ -8,12 +8,12 @@
       {
         "effect": {
           "type": "enchmod:add_ricochet_to_projectile",
-          "amount": {
+          "damage": {
             "type": "minecraft:linear",
             "base": 1.0,
             "per_level_above_first": 2.0
           },
-          "duration": {
+          "limit": {
             "type": "minecraft:linear",
             "base": 2.0,
             "per_level_above_first": 0.5
@@ -43,12 +43,12 @@
       {
         "effect": {
           "type": "enchmod:add_ricochet_to_projectile",
-          "amount": {
+          "damage": {
             "type": "minecraft:linear",
             "base": 1.0,
             "per_level_above_first": 2.0
           },
-          "duration": {
+          "limit": {
             "type": "minecraft:linear",
             "base": 4.0,
             "per_level_above_first": 2.0

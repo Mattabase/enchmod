@@ -1,12 +1,11 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.GrowthProjectileData;
 import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
@@ -23,20 +22,19 @@ public class GrowthHandler {
         if (!projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) return;
 
         var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
-        float growthDamage = data.growthDamageGain.getValue();
-        float growthInterval = data.growthGainInterval.getValue();
-        int growthLimit = Mth.floor(data.growthGainLimit.getValue());
-        if (growthDamage <= 0 || growthLimit <= 0 || growthInterval <= 0) return;
-
-        int counter = data.growthCounter;
-        if (counter < growthLimit) {
+        GrowthProjectileData growthData = data.growthData;
+        if (growthData == null) {
+            return;
+        }
+        int counter = growthData.growthStacks;
+        if (counter < growthData.limit) {
             var lastPos = new Vec3(projectile.xOld, projectile.yOld, projectile.zOld);
             var currentPos = projectile.position();
             double movedDistance = currentPos.distanceTo(lastPos);
-            data.growthDistance += movedDistance;
-            double threshold = (counter + 0.5f) * growthInterval;
-            if (data.growthDistance > threshold) {
-                float pitch = 1 + counter / (float) growthLimit;
+            growthData.coveredDistance += movedDistance;
+            double threshold = (counter + 0.5f) * growthData.interval;
+            if (growthData.coveredDistance > threshold) {
+                float pitch = 1 + counter / (float) growthData.limit;
                 level.playSound(null, projectile, ModSoundEvents.GROWTH.get(), projectile.getSoundSource(),
                         3.0f, pitch);
                 Color color = InfinityHandler.isInfinityProjectile(projectile) ? InfinityHandler.INFINITY_COLOR : GrowthHandler.GROWTH_COLOR;
@@ -44,23 +42,24 @@ public class GrowthHandler {
                         .customData(new GrowthParticleEffect.GrowthParticleEffectData(projectile.getDeltaMovement().normalize()))
                         .color(color)
                         .spawn(level);
-                data.increaseGrowthCounter();
+                growthData.growthStacks++;
             }
         }
     }
 
     public static void handleGrowthDamage(LivingDamageEvent.Pre event) {
-        if (!(event.getSource().getDirectEntity() instanceof Projectile arrow)) return;
-        if (!arrow.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) return;
+        if (!(event.getSource().getDirectEntity() instanceof Projectile projectile)) return;
+        if (!projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) return;
 
-        var data = arrow.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
-        float growthDamage = data.growthDamageGain.getValue();
-        if (growthDamage <= 0) return;
-
-        int growth = data.growthCounter;
-        if (growth > 0) {
+        var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
+        var growthData = data.growthData;
+        if (growthData == null) {
+            return;
+        }
+        int growthStacks = growthData.growthStacks;
+        if (growthStacks > 0) {
             float baseDamage = event.getNewDamage();
-            float damage = baseDamage + growth * growthDamage;
+            float damage = baseDamage + growthStacks * growthData.damage;
             event.setNewDamage(damage);
         }
     }

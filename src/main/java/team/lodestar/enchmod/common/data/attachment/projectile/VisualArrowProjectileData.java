@@ -5,14 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.phys.Vec2;
-import team.lodestar.enchmod.common.data.attachment.AbstractProjectileData;
-import team.lodestar.enchmod.common.data.attachment.ProjectileDataType;
-
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 public class VisualArrowProjectileData {
     public static final Codec<VisualArrowProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
@@ -74,6 +66,7 @@ public class VisualArrowProjectileData {
         isBomb = true;
         this.bombDetonationTimestamp = bombDetonationTimestamp;
     }
+
     public void removeBomb() {
         isBomb = false;
         this.bombDetonationTimestamp = 0;

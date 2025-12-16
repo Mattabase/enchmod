@@ -21,7 +21,7 @@ public record ModifyProjectileGravityEffect(LevelBasedValue multiplier) implemen
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof Projectile projectile) {
             var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
-            data.gravity.multiplyValue(multiplier.calculate(enchantmentLevel));
+            data.gravity *= multiplier.calculate(enchantmentLevel);
             projectile.syncData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
         }
     }

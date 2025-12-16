@@ -1,18 +1,15 @@
 package team.lodestar.enchmod.registry;
 
 import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.neoforged.neoforge.common.Tags;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
@@ -73,7 +70,9 @@ public class ModTags {
     public static class DamageTypeTags {
 
         public static final TagKey<DamageType> IS_CONTACT_DAMAGE = tag("is_contact_damage");
-        public static final TagKey<DamageType> TRIGGERS_FIRE_ASPECT = tag("triggers_fire_aspect");
+
+        public static final TagKey<DamageType> TRIGGERS_ASPECTS = tag("triggers_aspects");
+
         public static final TagKey<DamageType> TRIGGERS_VECTOR_READING = tag("triggers_vector_reading");
 
         public static TagKey<DamageType> tag(String path) {

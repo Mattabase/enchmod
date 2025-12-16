@@ -3,6 +3,66 @@
   "description": {
     "translate": "enchantment.enchmod.frost_aspect"
   },
+  "effects": {
+    "enchmod:define_frost_aspect": {
+      "effectDuration": {
+        "type": "minecraft:linear",
+        "base": 6.0,
+        "per_level_above_first": 4.0
+      },
+      "statueDamage": {
+        "type": "minecraft:linear",
+        "base": 4.0,
+        "per_level_above_first": 2.0
+      },
+      "statueDuration": {
+        "type": "minecraft:linear",
+        "base": 8.0,
+        "per_level_above_first": 4.0
+      }
+    },
+    "enchmod:item_context_post_attack": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:trigger_frost_aspect"
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "#lodestone:enchantable/ranged"
+                }
+              }
+            },
+            {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "expected": true,
+                    "id": "enchmod:triggers_aspects"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "minecraft:projectile_spawned": [
+      {
+        "effect": {
+          "type": "enchmod:add_frost_aspect_to_projectile"
+        }
+      }
+    ]
+  },
   "max_cost": {
     "base": 20,
     "per_level_above_first": 10

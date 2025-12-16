@@ -5,7 +5,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import team.lodestar.enchmod.common.entity.AcidDroplet;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
@@ -22,21 +21,19 @@ public class AcidRainHandler {
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
         var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        int acidLimit = data.acidLimit.floor();
-        int acidDuration = data.acidDuration.floor();
-        if (acidDuration <= 0 || acidLimit <= 0) return;
+        var acidData = data.acidData;
+        if (acidData == null) {
+            return;
+        }
 
-        int counter = data.acidRainCounter;
-        if (counter < acidLimit) {
+        if (acidData.spawnedDroplets < acidData.limit) {
             var lastPos = new Vec3(arrow.xOld, arrow.yOld, arrow.zOld);
             var currentPos = arrow.position();
             double movedDistance = currentPos.distanceTo(lastPos);
-            data.acidRainDistance += movedDistance;
+            acidData.coveredDistance += movedDistance;
 
-            if (data.acidRainDistance > 2f) {
-                if (data.acidRainDistance > counter + 2f) {
-                    data.increaseAcidRainCounter();
-                }
+            if (acidData.coveredDistance > acidData.spawnedDroplets + 2f) {
+                acidData.spawnedDroplets++;
                 var start = lastPos.subtract(arrow.getDeltaMovement());
                 var end = currentPos.add(arrow.getDeltaMovement());
                 boolean invisible = false;
@@ -45,9 +42,9 @@ public class AcidRainHandler {
                     var lerp = start.lerp(end, delta);
                     int x = Mth.floor(lerp.x);
                     int z = Mth.floor(lerp.z);
-                    if (data.checkAcid(x, z)) {
+                    if (acidData.checkAcid(x, z)) {
                         float y = (float) lerp.y;
-                        var acid = spawnAcidDroplet(level, arrow, acidDuration, x, y, z, invisible);
+                        var acid = spawnAcidDroplet(level, arrow, acidData.duration, x, y, z, invisible);
                         if (invisible) {
                             continue;
                         }

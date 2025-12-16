@@ -19,9 +19,8 @@ import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedAttribute;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedEntityEffect;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
-import team.lodestar.enchmod.common.enchanting.value_display.data.DisplayedEnchantmentValues;
+import team.lodestar.enchmod.common.enchanting.value_display.data.DisplayedEnchantmentValue;
 import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
-import team.lodestar.enchmod.datagen.enchantment.value_display.EnchantmentValueComponentDisplayDatagen;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
@@ -136,7 +135,8 @@ public class EnchantmentTooltipHelper {
             if (entry.getLevel() > 0) {
                 if (!entry.isVisible()) {
                     //A bit ugly, we don't want to add the tooltip if it's not visible, but we still need it to update the data stack as if it was shown
-                    entry.addToTooltip(dataStack, e -> {}, stack);
+                    entry.addToTooltip(dataStack, e -> {
+                    }, stack);
                     continue;
                 }
                 entry.addToTooltip(dataStack, tooltip::add, stack);
@@ -206,31 +206,45 @@ public class EnchantmentTooltipHelper {
     public static void addValueModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayedValueComponent data) {
         var oldStack = dataStack.getOldStack();
         var newStack = dataStack.getNewStack();
+        var enchantedStack = dataStack.getEnchantedStack();
         var component = data.valueComponent();
         float oldValue = getValueComponentValue(dataStack, oldStack, component);
         float newValue = getValueComponentValue(dataStack, newStack, component);
-        var display = data.findMatching(dataStack.getEnchantedStack());
-        var actualOldValue = display.applyPostProcessor(dataStack, oldValue);
-        var actualNewValue = display.applyPostProcessor(dataStack, newValue);
-        if (actualOldValue != actualNewValue) {
-            var key = display.getLangKey(component);
-            boolean isComparison = oldValue != 0;
-            addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
-            dataStack.setNewBaseValue(component, newValue);
-            if (display.effectivelyAnAttribute()) {
-                var optional = display.baseAttribute();
-                if (optional.isPresent()) {
-                    Holder<Attribute> baseAttribute = optional.get();
-                    dataStack.setNewBaseValue(baseAttribute, newValue);
+        var effect = LodestoneEnchantmentDataHelper.findSpecialComponent(enchantedStack, component);
+        var display = data.getDisplay(enchantedStack, dataStack, effect);
+        display.ifLeft(reader -> {
+            var actualOldValue = reader.applyPostProcessor(dataStack, oldValue);
+            var actualNewValue = reader.applyPostProcessor(dataStack, newValue);
+            if (actualOldValue != actualNewValue) {
+                var key = reader.getLangKey(component);
+                boolean isComparison = oldValue != 0;
+                addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
+                dataStack.setNewBaseValue(component, newValue);
+                if (reader.effectivelyAnAttribute()) {
+                    var optional = reader.baseAttribute();
+                    if (optional.isPresent()) {
+                        Holder<Attribute> baseAttribute = optional.get();
+                        dataStack.setNewBaseValue(baseAttribute, newValue);
+                    }
                 }
             }
-        }
+        });
+        display.ifRight(values -> addEntityModifierComponent(tooltip, dataStack, data));
     }
 
-    public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayedEntityEffect data) {
-        DisplayedEnchantmentValues oldValues = getEntityComponentInterpretation(dataStack, dataStack.getOldStack(), data);
-        DisplayedEnchantmentValues newValues = getEntityComponentInterpretation(dataStack, dataStack.getNewStack(), data);
+    public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayedValueComponent component) {
+        ArrayList<DisplayedEnchantmentValue> oldValues = getValueComponentInterpretation(dataStack, dataStack.getOldStack(), component);
+        ArrayList<DisplayedEnchantmentValue> newValues = getValueComponentInterpretation(dataStack, dataStack.getNewStack(), component);
+        addComplexModifierComponent(tooltip, dataStack, oldValues, newValues);
+    }
 
+    public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayedEntityEffect effect) {
+        ArrayList<DisplayedEnchantmentValue> oldValues = getEntityEffectInterpretation(dataStack, dataStack.getOldStack(), effect);
+        ArrayList<DisplayedEnchantmentValue> newValues = getEntityEffectInterpretation(dataStack, dataStack.getNewStack(), effect);
+        addComplexModifierComponent(tooltip, dataStack, oldValues, newValues);
+    }
+
+    public static void addComplexModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, ArrayList<DisplayedEnchantmentValue> oldValues, ArrayList<DisplayedEnchantmentValue> newValues) {
         for (int i = 0; i < newValues.size(); i++) {
             var enchantmentValue = newValues.get(i);
             float oldValue = oldValues.size() > i ? oldValues.get(i).value() : enchantmentValue.baseValue();
@@ -244,6 +258,7 @@ public class EnchantmentTooltipHelper {
             }
         }
     }
+
 
     @SuppressWarnings("DataFlowIssue")
     public static void addModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, String key, float oldValue, float newValue, boolean isComparison) {

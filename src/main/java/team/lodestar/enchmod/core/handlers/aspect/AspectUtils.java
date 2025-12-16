@@ -17,17 +17,9 @@ public class AspectUtils {
     public static final Color FROST_ASPECT = new Color(98, 180, 255);
     public static final Color FLUX_ASPECT = new Color(135, 255, 167);
 
-    public static Optional<Color> getAspectColor(Entity entity) {
-        return Optional.ofNullable(getAspectColor(entity, null));
-    }
-
-    public static Color getAspectColor(Entity entity, @Nullable Color fallback) {
+    public static Color getAspectColor(Entity entity, Color fallback) {
         var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
-        boolean hasAspect = aspectData.hasAnyAspect();
-        if (hasAspect) {
-            return aspectData.getAspectColor();
-        }
-        return fallback;
+        return aspectData.pickAspectedColor(fallback);
     }
 
     public static Optional<Color> getAspectColor(Level level, ItemStack stack) {

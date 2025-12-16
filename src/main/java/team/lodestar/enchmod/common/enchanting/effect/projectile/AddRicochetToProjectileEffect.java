@@ -11,19 +11,20 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record AddRicochetToProjectileEffect(LevelBasedValue amount, LevelBasedValue damage) implements EnchantmentEntityEffect {
+public record AddRicochetToProjectileEffect(LevelBasedValue damage, LevelBasedValue limit) implements EnchantmentEntityEffect {
 
     public static final MapCodec<AddRicochetToProjectileEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("amount").forGetter(AddRicochetToProjectileEffect::amount),
-            LevelBasedValue.CODEC.fieldOf("duration").forGetter(AddRicochetToProjectileEffect::damage)
+            LevelBasedValue.CODEC.fieldOf("damage").forGetter(AddRicochetToProjectileEffect::damage),
+            LevelBasedValue.CODEC.fieldOf("limit").forGetter(AddRicochetToProjectileEffect::limit)
     ).apply(obj, AddRicochetToProjectileEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof Projectile projectile) {
             var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
-            data.ricochetLimit.setValue(amount.calculate(enchantmentLevel));
-            data.ricochetDamageGain.setValue(damage.calculate(enchantmentLevel));
+            float damage = damage().calculate(enchantmentLevel);
+            float limit = limit().calculate(enchantmentLevel);
+            data.setRicochet(damage, limit);
             projectile.syncData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
         }
     }

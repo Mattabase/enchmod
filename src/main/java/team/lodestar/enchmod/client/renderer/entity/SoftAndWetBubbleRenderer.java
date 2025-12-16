@@ -11,16 +11,17 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.lodestone.helpers.RenderHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 
 public class SoftAndWetBubbleRenderer extends EntityRenderer<SoftAndWetBubble> {
 
-    private static final RenderTypeToken BUBBLE = RenderTypeToken.createToken(EnchMod.path("textures/entity/soft_and_wet_bubble.png"));
-    private static final RenderTypeToken ASPECTED_BUBBLE = RenderTypeToken.createToken(EnchMod.path("textures/entity/soft_and_wet_bubble_aspect.png"));
-    private static final RenderTypeToken INFINITY_BUBBLE = RenderTypeToken.createToken(EnchMod.path("textures/entity/soft_and_wet_bubble_infinity.png"));
+    private static final RenderTypeToken DEFAULT = RenderTypeToken.createToken(EnchMod.path("textures/entity/bubble/default.png"));
+    private static final RenderTypeToken FIRE = RenderTypeToken.createToken(EnchMod.path("textures/entity/bubble/fire.png"));
+    private static final RenderTypeToken FROST = RenderTypeToken.createToken(EnchMod.path("textures/entity/bubble/frost.png"));
+    private static final RenderTypeToken FLUX = RenderTypeToken.createToken(EnchMod.path("textures/entity/bubble/flux.png"));
+    private static final RenderTypeToken INFINITY = RenderTypeToken.createToken(EnchMod.path("textures/entity/bubble/infinity.png"));
 
     public SoftAndWetBubbleRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -28,7 +29,7 @@ public class SoftAndWetBubbleRenderer extends EntityRenderer<SoftAndWetBubble> {
 
     @Override
     public ResourceLocation getTextureLocation(SoftAndWetBubble entity) {
-        return BUBBLE.getTexture();
+        return getBubbleToken(entity).getTexture();
     }
 
     @Override
@@ -45,31 +46,22 @@ public class SoftAndWetBubbleRenderer extends EntityRenderer<SoftAndWetBubble> {
     }
 
     public static void renderBubble(EntityRenderDispatcher renderer, PoseStack poseStack, Entity entity, float scale) {
-        boolean isInfinity = entity instanceof InfinityHandler.IInfinityState state && state.isInfinitySourced();
-        var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
-        boolean hasAspect = aspectData.hasAnyAspect();
-        var builder = VFXBuilders.createWorld().setLightLevel(entity.blockPosition());
         poseStack.pushPose();
         poseStack.mulPose(renderer.cameraOrientation());
-        var texture = BUBBLE;
-        if (hasAspect) {
-            texture = ASPECTED_BUBBLE;
-            builder.setColor(aspectData.getAspectColor());
-        }
-        else if (isInfinity) {
-            texture = INFINITY_BUBBLE;
-        }
-        var bubble = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(texture);
-        builder.setRenderType(bubble).renderQuad(poseStack, scale);
-        if (hasAspect) {
-            var additive = LodestoneRenderTypes.ADDITIVE_TEXTURE.apply(texture);
-            builder
-                    .setRenderType(additive)
-                    .setAlpha(0.75f)
-                    .setLight(RenderHelper.FULL_BRIGHT)
-                    .renderQuad(poseStack, scale - 0.005f)
-                    .renderQuad(poseStack, scale + 0.005f);
-        }
+        var token = getBubbleToken(entity);
+        var bubble = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(token);
+        VFXBuilders.createWorld()
+                .setLightLevel(entity.blockPosition())
+                .setRenderType(bubble)
+                .renderQuad(poseStack, scale);
         poseStack.popPose();
+    }
+
+    public static RenderTypeToken getBubbleToken(Entity entity) {
+        boolean isInfinity = entity instanceof InfinityHandler.IInfinityState state && state.isInfinitySourced();
+        var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
+        var token = isInfinity ? INFINITY : DEFAULT;
+        token = aspectData.pickAspectedThing(FIRE, FROST, FLUX, token);
+        return token;
     }
 }

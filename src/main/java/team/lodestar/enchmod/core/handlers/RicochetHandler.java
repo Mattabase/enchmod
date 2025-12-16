@@ -16,6 +16,7 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.helpers.SoundHelper;
 
 import java.awt.*;
 
@@ -27,9 +28,13 @@ public class RicochetHandler {
         var level = projectile.level();
         if (projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) {
             var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
-
+            var ricochetData = data.ricochetData;
+            if (ricochetData == null) {
+                return;
+            }
             HitResult hitResult = getHitResult(projectile);
-            while (data.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
+            while (ricochetData.canRicochet() && hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHitResult) {
+                ricochetData.bounces++;
                 if (projectile instanceof AbstractArrow arrow) {
                     EnchantmentComponentHandler.handleBlockImpact(arrow, arrow.firedFromWeapon);
                 }
@@ -46,8 +51,6 @@ public class RicochetHandler {
                     vel = new Vec3(vel.x, vel.y, -vel.z);
                 }
 
-                data.incrementRicochetCounter();
-
 
                 Vec3 loc = blockHitResult.getLocation();
                 double push = 0.01;
@@ -61,10 +64,10 @@ public class RicochetHandler {
 
                 if (level instanceof ServerLevel serverLevel) {
                     if (projectile instanceof AbstractArrow arrow) {
-                        BubbleArrowsHandler.trySpawnBubble(serverLevel, arrow, true);
+                        BubbleArrowsHandler.trySpawnBubble(serverLevel, arrow, true, false);
                     }
-                    serverLevel.playSound(null, projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), projectile.getSoundSource(),
-                            1.5F, RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + data.getRicochetFactor());
+                    float pitch = RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + ricochetData.bounces / (float)ricochetData.limit;
+                    SoundHelper.playSound(projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), 1.5f, pitch);
                     var color = InfinityHandler.isInfinityProjectile(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(newPos)
                             .customData(new RicochetBounceParticleEffect.RicochetBounceParticleEffectData(dir))
@@ -83,20 +86,21 @@ public class RicochetHandler {
         }
     }
 
-
     private static HitResult getHitResult(Projectile projectile) {
         return projectile.level().clip(new ClipContext(projectile.position(), projectile.position().add(projectile.getDeltaMovement()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
     }
-
 
     //TODO: Convert this into an enchantment effect
     public static void handleRicochetDamage(LivingDamageEvent.Pre event) {
         if (event.getSource().getDirectEntity() instanceof Projectile projectile) {
             if (projectile.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) {
                 var data = projectile.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
-                int ricochets = data.ricochetCounter;
-                if (ricochets > 0) {
-                    event.setNewDamage(event.getNewDamage() + ricochets * data.ricochetDamageGain.getValue());
+                var ricochetData = data.ricochetData;
+                if (ricochetData == null) {
+                    return;
+                }
+                if (ricochetData.bounces > 0) {
+                    event.setNewDamage(event.getNewDamage() + ricochetData.bounces * ricochetData.damage);
                 }
             }
         }
