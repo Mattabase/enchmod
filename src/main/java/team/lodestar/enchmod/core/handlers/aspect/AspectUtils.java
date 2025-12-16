@@ -1,15 +1,16 @@
 package team.lodestar.enchmod.core.handlers.aspect;
 
+import com.mojang.datafixers.util.Either;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.Level;
+import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.lodestone.systems.easing.Easing;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import javax.annotation.Nullable;
 import java.awt.*;
-import java.util.Optional;
+import java.util.function.Supplier;
 
 public class AspectUtils {
 
@@ -17,27 +18,45 @@ public class AspectUtils {
     public static final Color FROST_ASPECT = new Color(98, 180, 255);
     public static final Color FLUX_ASPECT = new Color(135, 255, 167);
 
-    public static Color getAspectColor(Entity entity, Color fallback) {
+    public static ColorParticleData getAspectColorData(Either<Entity, ItemStack> aspectBearer, Supplier<ColorParticleData> fallback) {
+        return aspectBearer.map(e -> getAspectColorData(e, fallback), s -> getAspectColorData(s, fallback));
+    }
+
+    public static ColorParticleData getAspectColorData(@Nullable ItemStack stack, Supplier<ColorParticleData> fallback) {
+        if (stack == null) {
+            return fallback.get();
+        }
+        var aspectData = new EnchantedAspectData(stack);
+        Color color = aspectData.pickAspectedColor(null);
+        if (color == null) {
+            return fallback.get();
+        }
+        return ColorParticleData.create(color, color.darker()).setEasing(Easing.SINE_IN_OUT).build();
+    }
+
+    public static ColorParticleData getAspectColorData(Entity entity, Supplier<ColorParticleData> fallback) {
         var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
-        return aspectData.pickAspectedColor(fallback);
+        Color color = aspectData.pickAspectedColor(null);
+        if (color == null) {
+            return fallback.get();
+        }
+        return ColorParticleData.create(color, color.darker()).setEasing(Easing.SINE_IN_OUT).build();
     }
 
-    public static Optional<Color> getAspectColor(Level level, ItemStack stack) {
-        return Optional.ofNullable(getAspectColor(level, stack, null));
+    public static Color getAspectColor(Either<Entity, ItemStack> aspectBearer, Supplier<Color> fallback) {
+        return aspectBearer.map(e -> getAspectColor(e, fallback), s -> getAspectColor(s, fallback));
     }
 
-    public static Color getAspectColor(Level level, ItemStack stack, @Nullable Color fallback) {
-        //TODO: Turn all of these into enchantment value/enum effects
-        if (ModEnchantmentKeys.hasEnchantment(level, Enchantments.FIRE_ASPECT, stack) ||
-                ModEnchantmentKeys.hasEnchantment(level, Enchantments.FLAME, stack)) {
-            return FIRE_ASPECT;
+    public static Color getAspectColor(@Nullable ItemStack stack, Supplier<Color> fallback) {
+        if (stack == null) {
+            return fallback.get();
         }
-        if (ModEnchantmentKeys.hasEnchantment(level, ModEnchantmentKeys.FROST_ASPECT, stack)) {
-            return FROST_ASPECT;
-        }
-        if (ModEnchantmentKeys.hasEnchantment(level, ModEnchantmentKeys.FLUX_ASPECT, stack)) {
-            return FLUX_ASPECT;
-        }
-        return fallback;
+        var aspectData = new EnchantedAspectData(stack);
+        return aspectData.pickAspectedColor(fallback.get());
+    }
+
+    public static Color getAspectColor(Entity entity, Supplier<Color> fallback) {
+        var aspectData = entity.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA);
+        return aspectData.pickAspectedColor(fallback.get());
     }
 }

@@ -1,14 +1,13 @@
 package team.lodestar.enchmod.common.data.attachment.projectile;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.attachment.AttachmentType;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FireAspectData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FluxAspectData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FrostAspectData;
@@ -17,41 +16,44 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 import java.awt.*;
 import java.util.Optional;
-import java.util.function.Supplier;
 
-public class AspectProjectileData {
+public class EnchantedAspectData {
 
-    public static final Codec<AspectProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
+    public static final Codec<EnchantedAspectData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             FireAspectData.CODEC.optionalFieldOf("fireAspectData").forGetter(c -> Optional.ofNullable(c.fireAspectData)),
             FrostAspectData.CODEC.optionalFieldOf("frostAspectData").forGetter(c -> Optional.ofNullable(c.frostAspectData)),
             FluxAspectData.CODEC.optionalFieldOf("fluxAspectData").forGetter(c -> Optional.ofNullable(c.fluxAspectData))
-    ).apply(obj, AspectProjectileData::new));
+    ).apply(obj, EnchantedAspectData::new));
 
-    public static final StreamCodec<ByteBuf, AspectProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, EnchantedAspectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     public FireAspectData fireAspectData;
     public FrostAspectData frostAspectData;
     public FluxAspectData fluxAspectData;
 
-    public AspectProjectileData() {
+    public EnchantedAspectData() {
 
     }
 
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    public AspectProjectileData(Optional<FireAspectData> fireAspectData,
-                                Optional<FrostAspectData> frostAspectData,
-                                Optional<FluxAspectData> fluxAspectData) {
+    public EnchantedAspectData(Optional<FireAspectData> fireAspectData,
+                               Optional<FrostAspectData> frostAspectData,
+                               Optional<FluxAspectData> fluxAspectData) {
         this.fireAspectData = fireAspectData.orElse(null);
         this.frostAspectData = frostAspectData.orElse(null);
         this.fluxAspectData = fluxAspectData.orElse(null);
     }
 
-    public AspectProjectileData(ItemStack stack) {
+    public EnchantedAspectData(ItemStack stack) {
         this(FireAspectData.find(stack), FrostAspectData.find(stack), FluxAspectData.find(stack));
     }
 
-    public AspectProjectileData copy(float factor) {
-        AspectProjectileData newData = new AspectProjectileData();
+    public static EnchantedAspectData fromAspectBearer(Either<Entity, ItemStack> aspectBearer) {
+        return aspectBearer.map(e -> e.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA), EnchantedAspectData::new);
+    }
+
+    public EnchantedAspectData copy(float factor) {
+        EnchantedAspectData newData = new EnchantedAspectData();
         if (fireAspectData != null) {
             newData.fireAspectData = fireAspectData.copy(factor);
         }
@@ -64,6 +66,18 @@ public class AspectProjectileData {
         return newData;
     }
 
+    public void apply(Entity target) {
+        if (fireAspectData != null) {
+            fireAspectData.apply(target);
+        }
+        if (frostAspectData != null) {
+            frostAspectData.apply(target);
+        }
+        if (fluxAspectData != null) {
+            fluxAspectData.apply(target);
+        }
+    }
+
     public void addFireAspect(FireAspectData data) {
         this.fireAspectData = data;
     }
@@ -74,6 +88,10 @@ public class AspectProjectileData {
 
     public void addFluxAspect(FluxAspectData data) {
         this.fluxAspectData = data;
+    }
+
+    public Optional<Color> pickAspectedColor() {
+        return Optional.ofNullable(pickAspectedColor(null));
     }
 
     public Color pickAspectedColor(Color fallback) {

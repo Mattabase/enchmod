@@ -34,26 +34,18 @@ public record TriggerMeteorSlamEffect(LevelBasedValue radius, LevelBasedValue da
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
-        LivingEntity attacker = item.owner();
+        var attacker = item.owner();
         if (attacker != null) {
             var explosionCenter = entity.position().add(0, entity.getBbHeight() / 2, 0);
-            var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.METEOR, attacker);
             float radius = radius().calculate(enchantmentLevel);
             float damage = damage().calculate(enchantmentLevel);
-            ExplosionHandler.triggerSimplifiedExplosion(level, attacker, damageSource, explosionCenter, damage, radius, false);
+            var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.METEOR, attacker);
 
-
-            Optional<Color> aspectColor = AspectUtils.getAspectColor(level, item.itemStack());
-            var effect = ModParticleEffectTypes.FANCY_EXPLOSION
-                    .createEffect(explosionCenter)
-                    .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(radius));
-            if (aspectColor.isPresent()) {
-                effect.color(aspectColor.get());
-            } else {
-                effect.color(ColorParticleData.createGrayParticleColor(level.random));
-            }
+            ExplosionHandler.createExplosion()
+                    .setAspectBearer(item.itemStack())
+                    .setOwner(attacker)
+                    .spawnExplosion(level, damageSource, explosionCenter, damage, radius);
             SoundHelper.playSound(attacker, ModSoundEvents.METEOR_SLAM.get(), attacker.getSoundSource(), 1.0f, 1.0f);
-            effect.spawn(level);
         }
     }
 

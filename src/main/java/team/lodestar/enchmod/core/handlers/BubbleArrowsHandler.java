@@ -8,8 +8,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
-import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FireAspectData;
+import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
@@ -112,17 +111,14 @@ public class BubbleArrowsHandler {
         }
 
         public void spawnBubble(ServerLevel level, Vec3 bubblePosition, Vec3 bubbleVelocity, float bubbleDamage, float bubbleLifetime) {
+            var aspectData = aspectBearer != null ? EnchantedAspectData.fromAspectBearer(aspectBearer) : null;
             float speed = RandomHelper.randomBetween(level.getRandom(), 1.5f, 3f);
             var spawnDelay = delay > 0 ? delay : RandomHelper.randomBetween(level.getRandom(), 2, 8);
             int lifetime = Mth.floor(bubbleLifetime * RandomHelper.randomBetween(level.getRandom(), 0.8f, 1.2f));
             var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, owner,
                     speed, bubbleDamage, lifetime, spawnDelay, isInfinity);
-            if (aspectBearer != null) {
-                Optional<AspectProjectileData> aspectData = aspectBearer.map(
-                        entity -> entity.getExistingData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA),
-                        item -> Optional.of(new AspectProjectileData(item))
-                );
-                aspectData.ifPresent(data -> bubble.setData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA, data.copy(0.5f)));
+            if (aspectData != null) {
+                bubble.setData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA, aspectData.copy(0.5f));
             }
             if (addUpwardsVelocity) {
                 bubble.setDeltaMovement(

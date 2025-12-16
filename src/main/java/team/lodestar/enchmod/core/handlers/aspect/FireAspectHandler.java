@@ -4,7 +4,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 public class FireAspectHandler {
@@ -19,7 +19,7 @@ public class FireAspectHandler {
     }
 
     public static boolean triggerFireAspect(Entity source, Entity target) {
-        AspectProjectileData data = source.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA.get());
+        EnchantedAspectData data = source.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA.get());
         if (data.fireAspectData == null) {
             return false;
         }

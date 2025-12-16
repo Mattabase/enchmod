@@ -8,13 +8,13 @@ import net.minecraft.network.codec.StreamCodec;
 
 public class VisualArrowProjectileData {
     public static final Codec<VisualArrowProjectileData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
-            Codec.BOOL.fieldOf("isHeavy").forGetter(c -> c.isHeavy),
-            Codec.BOOL.fieldOf("isNailing").forGetter(c -> c.isNailing),
-            Codec.BOOL.fieldOf("isSplintering").forGetter(c -> c.isSplintering),
-            Codec.BOOL.fieldOf("isBubble").forGetter(c -> c.isBubble),
-            Codec.BOOL.fieldOf("isAcid").forGetter(c -> c.isAcid),
-            Codec.BOOL.fieldOf("isBomb").forGetter(c -> c.isBomb),
-            Codec.LONG.fieldOf("bombDetonationTimestamp").forGetter(c -> c.bombDetonationTimestamp)
+            Codec.BOOL.optionalFieldOf("isHeavy", false).forGetter(c -> c.isHeavy),
+            Codec.BOOL.optionalFieldOf("isNailing", false).forGetter(c -> c.isNailing),
+            Codec.BOOL.optionalFieldOf("isSplintering", false).forGetter(c -> c.isSplintering),
+            Codec.BOOL.optionalFieldOf("isBubble", false).forGetter(c -> c.isBubble),
+            Codec.BOOL.optionalFieldOf("isAcid", false).forGetter(c -> c.isAcid),
+            Codec.BOOL.optionalFieldOf("isBomb", false).forGetter(c -> c.isBomb),
+            Codec.LONG.optionalFieldOf("bombDetonationTimestamp", 0L).forGetter(c -> c.bombDetonationTimestamp)
     ).apply(obj, VisualArrowProjectileData::new));
 
     public static final StreamCodec<ByteBuf, VisualArrowProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);

@@ -181,8 +181,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
     }
 
     public Color getBubbleColor() {
-        var color = isInfinity() ? InfinityHandler.INFINITY_COLOR : BUBBLE_COLOR;
-        return AspectUtils.getAspectColor(this, color);
+        return AspectUtils.getAspectColor(this, () -> isInfinity() ? InfinityHandler.INFINITY_COLOR : BUBBLE_COLOR);
     }
 
     public void hurtNearbyEntities(ServerLevel level) {

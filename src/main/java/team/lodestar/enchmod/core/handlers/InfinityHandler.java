@@ -11,6 +11,9 @@ import net.minecraft.world.level.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.registry.enchant.*;
+import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.systems.easing.Easing;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;
 import java.util.*;
@@ -64,6 +67,16 @@ public class InfinityHandler {
         if (isInfinity) {
             event.setNewDamage(event.getNewDamage() * 0.9f);
         }
+    }
+
+    public static ColorParticleData createInfinityParticleColor(RandomSource random) {
+        return createInfinityParticleColor(random, 0.6f, 1f);
+    }
+
+    public static ColorParticleData createInfinityParticleColor(RandomSource random, float min, float max) {
+        float brightness = RandomHelper.randomBetween(random, min, max);
+        Color color = new Color(INFINITY_COLOR.getRed() * brightness, INFINITY_COLOR.getGreen() * brightness, INFINITY_COLOR.getBlue() * brightness);
+        return ColorParticleData.create(color, color.darker()).setEasing(Easing.SINE_IN_OUT).build();
     }
 
     public interface IInfinityState {

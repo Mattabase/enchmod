@@ -37,14 +37,11 @@ public record BlastProtectionRetaliate() implements EnchantmentEntityEffect {
                 float radius = 0.5f + createEffectActivator(ModEnchantmentComponents.BLAST_PROTECTION_EXPLOSION_RADIUS.get(), level)
                         .setEntityContext(level, entity)
                         .countValue(owner);
-                ExplosionHandler.triggerSimplifiedExplosion(level, owner, damageSource, explosionCenter, damage, radius, false);
-                SoundHelper.playSound(owner, ModSoundEvents.METEOR_SLAM.get(), owner.getSoundSource(), 1.0f, 1.0f);
 
-                ModParticleEffectTypes.FANCY_EXPLOSION
-                        .createEffect(explosionCenter)
-                        .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(radius))
-                        .color(ColorParticleData.createGrayParticleColor(level.random))
-                        .spawn(level);
+                ExplosionHandler.createExplosion()
+                        .setOwner(owner)
+                        .spawnExplosion(level, damageSource, explosionCenter, damage, radius);
+                SoundHelper.playSound(owner, ModSoundEvents.BLAST_PROTECTION_RETALIATION.get(), owner.getSoundSource(), 1.0f, 1.0f);
             }
         }
     }

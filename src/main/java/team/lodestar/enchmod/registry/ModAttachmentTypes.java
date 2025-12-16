@@ -6,7 +6,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
-import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.common.data.attachment.projectile.CommonProjectileData;
 import team.lodestar.enchmod.common.data.attachment.sync.HeadStomperDataSyncHandler;
 import team.lodestar.enchmod.common.data.attachment.sync.SomersaultDataSyncHandler;
@@ -27,10 +27,10 @@ public class ModAttachmentTypes {
                     .sync(ArrowProjectileData.STREAM_CODEC).build());
 
 
-    public static final Supplier<AttachmentType<AspectProjectileData>> ASPECT_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
-            "aspect_projectile_data", () -> AttachmentType.builder(b -> new AspectProjectileData())
-                    .serialize(AspectProjectileData.CODEC)
-                    .sync(AspectProjectileData.STREAM_CODEC).build());
+    public static final Supplier<AttachmentType<EnchantedAspectData>> ASPECT_PROJECTILE_DATA = ATTACHMENT_TYPES.register(
+            "aspect_projectile_data", () -> AttachmentType.builder(b -> new EnchantedAspectData())
+                    .serialize(EnchantedAspectData.CODEC)
+                    .sync(EnchantedAspectData.STREAM_CODEC).build());
 
     public static final Supplier<AttachmentType<BombArrowBombAttachmentData>> BOMB_ATTACHMENT_DATA = ATTACHMENT_TYPES.register(
             "bomb_attachment_data", () -> AttachmentType.builder(b -> new BombArrowBombAttachmentData())

@@ -75,6 +75,7 @@ public class BombArrowBombAttachmentData {
 
         public static final Codec<BombAttachment> CODEC = RecordCodecBuilder.create(obj -> obj.group(
                 BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("arrowType").forGetter(c -> c.arrowType),
+
                 BombArrowData.CODEC.fieldOf("bombData").forGetter(c -> c.bombData),
                 VisualArrowProjectileData.CODEC.fieldOf("visualData").forGetter(c -> c.visualData),
                 Vec3.CODEC.fieldOf("attachmentDirection").forGetter(c -> c.attachmentDirection),

@@ -17,7 +17,7 @@ public class CommonProjectileData {
             GrowthProjectileData.CODEC.optionalFieldOf("growthData").forGetter(c -> Optional.ofNullable(c.growthData)),
             BubbleTrailProjectileData.CODEC.optionalFieldOf("bubbleTrailData").forGetter(c -> Optional.ofNullable(c.bubbleTrailData)),
             RicochetProjectileData.CODEC.optionalFieldOf("ricochetData").forGetter(c -> Optional.ofNullable(c.ricochetData)),
-            Codec.FLOAT.fieldOf("gravity").forGetter(c -> c.gravity)
+            Codec.FLOAT.optionalFieldOf("gravity", 1f).forGetter(c -> c.gravity)
             ).apply(obj, CommonProjectileData::new));
 
     public static final StreamCodec<ByteBuf, CommonProjectileData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);

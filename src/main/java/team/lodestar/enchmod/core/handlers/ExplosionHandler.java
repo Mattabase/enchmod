@@ -1,44 +1,119 @@
 package team.lodestar.enchmod.core.handlers;
 
+import com.mojang.datafixers.util.Either;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
+import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
+import team.lodestar.enchmod.common.network.effects.FancyExplosionParticleEffect;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import javax.annotation.Nullable;
 
 public class ExplosionHandler {
 
-    public static void triggerSimplifiedExplosion(ServerLevel level, @Nullable Entity explosionOwner, DamageSource damageSource, Vec3 explosionCenter, float damage, float radius, boolean spawnParticles) {
-        var explosion = new Explosion(
-                level, explosionOwner, damageSource, new SimpleExplosionDamageCalculator(damage),
-                explosionCenter.x, explosionCenter.y, explosionCenter.z, radius, false,
-                Explosion.BlockInteraction.KEEP,
-                ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE
-        );
-        if (net.neoforged.neoforge.event.EventHooks.onExplosionStart(level, explosion)) {
-            return;
-        }
-
-        explosion.explode();
-        explosion.finalizeExplosion(spawnParticles);
+    public static ExplosionSpawner createExplosion() {
+        return new ExplosionSpawner();
     }
 
+    public static class ExplosionSpawner {
+        public Entity owner;
+        public Either<Entity, ItemStack> aspectBearer;
+        public boolean isInfinity;
+        public boolean spawnParticles = true;
 
-    public static class SimpleExplosionDamageCalculator extends ExplosionDamageCalculator {
+        public ExplosionSpawner setOwner(Entity owner) {
+            this.owner = owner;
+            return this;
+        }
+
+        public ExplosionSpawner setAspectBearer(Entity aspectBearer) {
+            this.aspectBearer = Either.left(aspectBearer);
+            return this;
+        }
+
+        public ExplosionSpawner setAspectBearer(ItemStack aspectBearer) {
+            this.aspectBearer = Either.right(aspectBearer);
+            return this;
+        }
+
+        public ExplosionSpawner figureOutInfinity(ServerLevel level, ItemStack stack) {
+            if (ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.INFINITY, stack) > 0) {
+                return setInfinity(true);
+            }
+            return this;
+        }
+
+        public ExplosionSpawner figureOutInfinity(Entity entity) {
+            if (entity instanceof InfinityHandler.IInfinityState infinity) {
+                return setInfinity(infinity.isInfinitySourced());
+            }
+            return this;
+        }
+
+        public ExplosionSpawner setInfinity(boolean infinity) {
+            isInfinity = infinity;
+            return this;
+        }
+
+        public ExplosionSpawner disableParticles() {
+            spawnParticles = false;
+            return this;
+        }
+
+        public void spawnExplosion(ServerLevel level, DamageSource damageSource, Vec3 explosionCenter, float damage, float radius) {
+            var aspectData = aspectBearer != null ? EnchantedAspectData.fromAspectBearer(aspectBearer) : null;
+            var explosion = new Explosion(
+                    level, owner, damageSource, new AspectedExplosionDamageCalculator(aspectData, damage),
+                    explosionCenter.x, explosionCenter.y, explosionCenter.z, radius, false,
+                    Explosion.BlockInteraction.KEEP,
+                    ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE
+            );
+            if (EventHooks.onExplosionStart(level, explosion)) {
+                return;
+            }
+
+            explosion.explode();
+            explosion.finalizeExplosion(false);
+            var effect = ModParticleEffectTypes.FANCY_EXPLOSION
+                    .createEffect(explosionCenter)
+                    .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(radius));
+            var color = isInfinity ? InfinityHandler.createInfinityParticleColor(level.random) : ColorParticleData.createGrayParticleColor(level.random);
+            if (aspectData != null) {
+                aspectData.pickAspectedColor().ifPresent(effect::color);
+            }
+            else {
+                effect.color(color);
+            }
+            effect.spawn(level);
+        }
+    }
+
+    public static class AspectedExplosionDamageCalculator extends ExplosionDamageCalculator {
+        @Nullable
+        public final EnchantedAspectData enchantedAspectData;
         public final float damage;
 
-        public SimpleExplosionDamageCalculator(float damage) {
+        public AspectedExplosionDamageCalculator(@Nullable EnchantedAspectData enchantedAspectData, float damage) {
+            this.enchantedAspectData = enchantedAspectData;
             this.damage = damage;
         }
 
         @Override
         public float getEntityDamageAmount(Explosion explosion, Entity entity) {
+            if (enchantedAspectData != null) {
+                enchantedAspectData.apply(entity);
+            }
             return damage;
         }
     }
