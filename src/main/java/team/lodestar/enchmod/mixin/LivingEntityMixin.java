@@ -12,8 +12,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import team.lodestar.enchmod.common.effect.CloakedEffect;
+import team.lodestar.enchmod.common.effect.aspect.EnfrostedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 
 import java.util.Stack;
@@ -32,11 +34,22 @@ public abstract class LivingEntityMixin {
         }
     }
 
-    @ModifyConstant(method = "hurt", constant = @Constant(floatValue = 10.0F, ordinal = 0))
-    private float injected(float constant) {
-        return damageContainers.peek().getPostAttackInvulnerabilityTicks() / 2f;
+    @Inject(method = "removeFrost", at = @At("HEAD"))
+    private void enchmod$removeEnfrostedFrost(CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        EnfrostedEffect.removeFrostedModifiers(entity);
     }
 
+    @Inject(method = "tryAddFrost", at = @At("HEAD"))
+    private void enchmod$addEnfrostedFrost(CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        EnfrostedEffect.addFrostedModifiers(entity);
+    }
+
+    @ModifyConstant(method = "hurt", constant = @Constant(floatValue = 10.0F, ordinal = 0))
+    private float enchmod$applyDynamicInvulnerabilityTicks(float constant) {
+        return damageContainers.peek().getPostAttackInvulnerabilityTicks() / 2f;
+    }
 
     @WrapOperation(method = "updateInvisibilityStatus", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/core/Holder;)Z"))
     private boolean enchmod$updateInvisibilityStatus(LivingEntity instance, Holder<MobEffect> effect, Operation<Boolean> original) {

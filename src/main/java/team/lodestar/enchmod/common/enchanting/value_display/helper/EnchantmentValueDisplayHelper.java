@@ -20,24 +20,9 @@ public class EnchantmentValueDisplayHelper {
         return LodestoneEnchantmentValueEffectHelper.getComponentValue(item, dataStack.getEnchantedStack(), filter, componentType, baseValue);
     }
 
-    @Nonnull
-    public static ArrayList<DisplayedEnchantmentValue> getValueComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedValueComponent display) {
-        var effect = LodestoneEnchantmentDataHelper.findSpecialComponent(item, display.valueComponent());
-        return display.complexDisplay().orElseThrow().getModifiers(dataStack, effect);
-    }
-
-    @Nonnull
-    public static ArrayList<DisplayedEnchantmentValue> getEntityEffectInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedEntityEffect display) {
-        var filter = LodestoneEntityEnchantmentEffectFilter.byRegistry(display.entityEffect())
-                .withEnchantmentFilter(dataStack.getFilter())
-                .withComparisonBroker(dataStack.getEnchantedStack());
-        var effect = LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect(item, filter);
-        return display.display().getModifiers(dataStack, effect);
-    }
-
     public static float getItemBaseValue(EnchantmentModifierDataStack.Args dataStack, ItemStack stack, DataComponentType<?> component) {
         var displayed = ModEnchantmentData.DISPLAYED_VALUE_COMPONENTS.get(component);
-        var display = displayed.getDisplay(stack, dataStack, component);
+        var display = displayed.getDisplay(stack);
 
         return display.left().map(v -> {
             float baseValue = v.baseValue();

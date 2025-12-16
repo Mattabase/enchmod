@@ -7,6 +7,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FireAspectData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FluxAspectData;
@@ -45,12 +46,8 @@ public class AspectProjectileData {
         this.fluxAspectData = fluxAspectData.orElse(null);
     }
 
-    public static void copyOver(Entity from, Entity to, float factor) {
-        Supplier<AttachmentType<AspectProjectileData>> type = ModAttachmentTypes.ASPECT_PROJECTILE_DATA;
-        if (from.hasData(type)) {
-            AspectProjectileData data = from.getData(type);
-            to.setData(type, data.copy(factor));
-        }
+    public AspectProjectileData(ItemStack stack) {
+        this(FireAspectData.find(stack), FrostAspectData.find(stack), FluxAspectData.find(stack));
     }
 
     public AspectProjectileData copy(float factor) {

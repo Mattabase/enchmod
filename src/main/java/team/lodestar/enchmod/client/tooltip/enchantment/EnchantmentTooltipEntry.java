@@ -83,7 +83,7 @@ public final class EnchantmentTooltipEntry {
 
     public List<Component> getEnchantmentTechnicalDetails(ItemStack stack) {
         if (enchantmentTechnicalDetails == null) {
-            enchantmentTechnicalDetails = EnchantmentTooltipHelper.getEnchantmentTechnicalDetailsTooltip(stack, enchantment);
+            enchantmentTechnicalDetails = EnchantmentTooltipHelper.getEnchantmentTechnicalDetailsTooltip(stack, config, enchantment);
         }
         return enchantmentTechnicalDetails;
     }

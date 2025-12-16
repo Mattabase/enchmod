@@ -170,26 +170,29 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
                 throw new UnsupportedOperationException("Value Component Display cannot utilize both simpleDisplay and complexDisplay at once");
             }
             if (!interpreters.isEmpty()) {
-                JsonArray display = new JsonArray();
+                JsonArray simple = new JsonArray();
                 for (InterpreterBuilder interpreter : interpreters) {
-                    display.add(interpreter.build());
+                    simple.add(interpreter.build());
                 }
-                json.add("simpleDisplay", display);
+                json.add("simple_display", simple);
             }
             else if (!valueReaders.isEmpty()) {
+                JsonObject complex = new JsonObject();
+
                 JsonArray valueReaderArray = new JsonArray();
                 for (LevelBasedValueBuilder reader : valueReaders) {
                     valueReaderArray.add(reader.build());
                 }
-                json.add("value_readers", valueReaderArray);
+                complex.add("value_readers", valueReaderArray);
 
                 JsonArray condenserArray = new JsonArray();
                 for (ArbitraryValueCondenserBuilder condenser : condensers) {
                     condenserArray.add(condenser.build());
                 }
-                json.add("value_condensers", condenserArray);
-            }
+                complex.add("value_condensers", condenserArray);
 
+                json.add("complex_display", complex);
+            }
             return json;
         }
     }

@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.common.enchanting.value_display.data.DisplayedEnchantmentValue;
 import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
@@ -12,7 +13,10 @@ import team.lodestar.enchmod.common.enchanting.value_display.reader.EnchantmentE
 import team.lodestar.enchmod.common.enchanting.value_display.reader.LevelBasedValueReader;
 import team.lodestar.lodestone.systems.enchanting.LocatedEnchantmentEffect;
 import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentDataHelper;
+import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper;
+import team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter;
 
+import javax.annotation.Nonnull;
 import java.util.*;
 
 public record DisplayedLevelBasedValues(List<LevelBasedValueReader> valueReaders, List<EnchantmentEntityEffectValueCondenser> condensers) {
@@ -28,6 +32,21 @@ public record DisplayedLevelBasedValues(List<LevelBasedValueReader> valueReaders
                     EnchantmentEntityEffectValueCondenser.LIST_STREAM_CODEC, DisplayedLevelBasedValues::condensers,
                     DisplayedLevelBasedValues::new
             );
+
+    @Nonnull
+    public ArrayList<DisplayedEnchantmentValue> getValueComponentInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedValueComponent data) {
+        var effect = LodestoneEnchantmentDataHelper.findSpecialComponent(item, data.valueComponent());
+        return getModifiers(dataStack, effect);
+    }
+
+    @Nonnull
+    public ArrayList<DisplayedEnchantmentValue> getEntityEffectInterpretation(EnchantmentModifierDataStack.Args dataStack, ItemStack item, DisplayedEntityEffect data) {
+        var filter = LodestoneEntityEnchantmentEffectFilter.byRegistry(data.entityEffect())
+                .withEnchantmentFilter(dataStack.getFilter())
+                .withComparisonBroker(dataStack.getEnchantedStack());
+        var effect = LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect(item, filter);
+        return getModifiers(dataStack, effect);
+    }
 
 
     public ArrayList<DisplayedEnchantmentValue> getModifiers(EnchantmentModifierDataStack.Args dataStack, LocatedEnchantmentEffect<?> effect) {

@@ -1,6 +1,6 @@
 {
   "component": "enchmod:item_context_mob_experience",
-  "simpleDisplay": [
+  "simple_display": [
     {
       "base_value": 1.0
     }

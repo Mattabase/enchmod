@@ -894,6 +894,10 @@ public class EnchmodEnchantmentDatagen {
                     LevelBasedValue.perLevel(4f)
             ));
             b.withEffect(
+                    EnchantmentEffectComponents.PROJECTILE_SPAWNED,
+                    new AddFireAspectToProjectileEffect()
+            );
+            b.withEffect(
                     EnchantmentEffectComponents.POST_ATTACK,
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.VICTIM,

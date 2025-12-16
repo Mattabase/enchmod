@@ -1,18 +1,20 @@
 {
-  "effect_type": "enchmod:add_ricochet_to_projectile",
-  "value_condensers": [],
-  "value_readers": [
-    {
-      "type": "add",
-      "base": 0.0,
-      "name": "enchmod:ricochet_count",
-      "self_comparison_only": true
-    },
-    {
-      "type": "add",
-      "base": 0.0,
-      "name": "enchmod:ricochet_damage_gain",
-      "self_comparison_only": true
-    }
-  ]
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:ricochet_count",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:ricochet_damage_gain",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:add_ricochet_to_projectile"
 }

@@ -38,7 +38,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
     @Override
     public void addEntries() {
         //VANILLA
-        
+
         // Apply Mob Effect
         add(entityEffect(ApplyMobEffect.CODEC)
                 .valueReader(vr -> vr.name("enchmod:min_effect_duration"))
@@ -63,9 +63,9 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(vr -> vr.name("enchmod:explosion_knockback"))
                 .valueReader(vr -> vr.name("enchmod:explosion_radius"))
         );
-        
+
         //MODDED
-        
+
         //Generic
         add(entityEffect(ModEnchantmentEffects.REPAIR_ITEM)
                 .valueReader(r -> r.name("enchmod:mending_interval"))
@@ -253,20 +253,20 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
             JsonObject json = new JsonObject();
             json.addProperty("effect_type", id.toString());
 
+            JsonObject display = new JsonObject();
             JsonArray valueReaderArray = new JsonArray();
             for (LevelBasedValueBuilder reader : valueReaders) {
                 valueReaderArray.add(reader.build());
             }
-            json.add("value_readers", valueReaderArray);
+            display.add("value_readers", valueReaderArray);
 
             JsonArray condenserArray = new JsonArray();
             for (ArbitraryValueCondenserBuilder condenser : condensers) {
                 condenserArray.add(condenser.build());
             }
-            json.add("value_condensers", condenserArray);
-
+            display.add("value_condensers", condenserArray);
+            json.add("display", display);
             return json;
         }
     }
-
 }

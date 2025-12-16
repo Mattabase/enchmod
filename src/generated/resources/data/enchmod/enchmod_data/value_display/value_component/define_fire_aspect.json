@@ -1,12 +1,14 @@
 {
-  "component": "enchmod:define_fire_aspect",
-  "value_condensers": [],
-  "value_readers": [
-    {
-      "type": "add",
-      "base": 0.0,
-      "name": "enchmod:fire_effect_duration",
-      "self_comparison_only": true
-    }
-  ]
+  "complex_display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:fire_effect_duration",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "component": "enchmod:define_fire_aspect"
 }

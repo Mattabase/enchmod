@@ -29,6 +29,7 @@ public class BubbleTrailHandler {
                 BubbleArrowsHandler.createBubble()
                         .figureOutInfinity(level, projectile.getWeaponItem())
                         .setOwner(projectile.getOwner())
+                        .setAspectBearer(projectile)
                         .noUpwardsVelocity()
                         .setDelay(2)
                         .spawnBubble(level, position, velocity.scale(-0.1f), bubbleData.damage, bubbleData.lifetime);

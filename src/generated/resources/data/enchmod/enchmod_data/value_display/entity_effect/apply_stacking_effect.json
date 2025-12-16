@@ -1,18 +1,20 @@
 {
-  "effect_type": "enchmod:apply_stacking_effect",
-  "value_condensers": [],
-  "value_readers": [
-    {
-      "type": "add",
-      "base": 0.0,
-      "name": "enchmod:stacking_effect_duration",
-      "self_comparison_only": true
-    },
-    {
-      "type": "add",
-      "base": 0.0,
-      "name": "enchmod:stacking_effect_limit",
-      "self_comparison_only": true
-    }
-  ]
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:stacking_effect_duration",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:stacking_effect_limit",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:apply_stacking_effect"
 }

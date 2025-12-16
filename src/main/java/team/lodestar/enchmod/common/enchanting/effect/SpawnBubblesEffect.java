@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -25,6 +26,7 @@ public record SpawnBubblesEffect(LevelBasedValue bubbleCount, LevelBasedValue bu
         float bubbleDamage = this.bubbleDamage.calculate(enchantmentLevel);
         float bubbleDuration = this.bubbleDuration.calculate(enchantmentLevel)*20;
 
+        var weapon = item.itemStack();
         float horizontal = entity.getBbWidth() * 0.6f;
         for (int i = 0; i < bubbleCount; i++) {
             double angle = i * 6.28f / bubbleCount;
@@ -33,7 +35,8 @@ public record SpawnBubblesEffect(LevelBasedValue bubbleCount, LevelBasedValue bu
             var position = origin.add(velocity.multiply(horizontal, 2, horizontal));
             BubbleArrowsHandler.createBubble()
                     .setOwner(item.owner())
-                    .figureOutInfinity(level, item.itemStack())
+                    .figureOutInfinity(level, weapon)
+                    .setAspectBearer(weapon)
                     .spawnBubble(level, position, velocity, bubbleDamage, bubbleDuration);
 
         }

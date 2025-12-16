@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.core.handlers;
 
+import com.mojang.datafixers.util.Either;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -8,10 +9,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.data.attachment.projectile.AspectProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.aspect.FireAspectData;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.helpers.RandomHelper;
+
+import java.util.Optional;
 
 public class BubbleArrowsHandler {
 
@@ -59,7 +63,7 @@ public class BubbleArrowsHandler {
 
     public static class BubbleSpawner {
         public Entity owner;
-        public Entity aspectBearer;
+        public Either<Entity, ItemStack> aspectBearer;
         public boolean isInfinity;
         public int delay = -1;
         public boolean addUpwardsVelocity = true;
@@ -70,7 +74,12 @@ public class BubbleArrowsHandler {
         }
 
         public BubbleSpawner setAspectBearer(Entity aspectBearer) {
-            this.aspectBearer = aspectBearer;
+            this.aspectBearer = Either.left(aspectBearer);
+            return this;
+        }
+
+        public BubbleSpawner setAspectBearer(ItemStack aspectBearer) {
+            this.aspectBearer = Either.right(aspectBearer);
             return this;
         }
 
@@ -109,7 +118,11 @@ public class BubbleArrowsHandler {
             var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, owner,
                     speed, bubbleDamage, lifetime, spawnDelay, isInfinity);
             if (aspectBearer != null) {
-                AspectProjectileData.copyOver(aspectBearer, bubble, 0.5f);
+                Optional<AspectProjectileData> aspectData = aspectBearer.map(
+                        entity -> entity.getExistingData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA),
+                        item -> Optional.of(new AspectProjectileData(item))
+                );
+                aspectData.ifPresent(data -> bubble.setData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA, data.copy(0.5f)));
             }
             if (addUpwardsVelocity) {
                 bubble.setDeltaMovement(

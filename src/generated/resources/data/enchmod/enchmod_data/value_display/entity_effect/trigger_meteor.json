@@ -1,18 +1,20 @@
 {
-  "effect_type": "enchmod:trigger_meteor",
-  "value_condensers": [],
-  "value_readers": [
-    {
-      "type": "add",
-      "base": 0.0,
-      "name": "enchmod:meteor_radius",
-      "self_comparison_only": true
-    },
-    {
-      "type": "add",
-      "base": 0.0,
-      "name": "enchmod:meteor_damage",
-      "self_comparison_only": true
-    }
-  ]
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:meteor_radius",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:meteor_damage",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:trigger_meteor"
 }
