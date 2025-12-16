@@ -64,13 +64,13 @@ public class EnfrostedEffect extends MobEffect {
         var affectedAttributes = List.of(Attributes.MOVEMENT_SPEED, Attributes.JUMP_STRENGTH);
         float delta = Math.min(entity.getPercentFrozen() / ENFROSTMENT, 1f);
         if (delta > 0) {
-            float modifier = -0.2f * delta * (effect.amplifier+1);
+            float modifier = -0.3f * delta * (effect.amplifier+1);
             for (Holder<Attribute> attribute : affectedAttributes) {
                 var instance = entity.getAttribute(attribute);
                 if (instance == null) {
                     continue;
                 }
-                instance.addTransientModifier(new AttributeModifier(ENFROSTED_MODIFIER, modifier, AttributeModifier.Operation.ADD_VALUE));
+                instance.addTransientModifier(new AttributeModifier(ENFROSTED_MODIFIER, modifier, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             }
         }
     }
