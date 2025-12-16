@@ -62,10 +62,13 @@ public class EnfrostedEffect extends MobEffect {
             return;
         }
         var affectedAttributes = List.of(Attributes.MOVEMENT_SPEED, Attributes.JUMP_STRENGTH);
+        //TODO: Make Jump Strength Debuff amp up with consecutive jumps
+        var modifiers = List.of(-0.4f, -0.1f);
         float delta = Math.min(entity.getPercentFrozen() / ENFROSTMENT, 1f);
         if (delta > 0) {
-            float modifier = -0.3f * delta * (effect.amplifier+1);
-            for (Holder<Attribute> attribute : affectedAttributes) {
+            for (int i = 0; i < affectedAttributes.size(); i++) {
+                var attribute = affectedAttributes.get(i);
+                float modifier = modifiers.get(i) * delta * (effect.amplifier + 1);
                 var instance = entity.getAttribute(attribute);
                 if (instance == null) {
                     continue;
