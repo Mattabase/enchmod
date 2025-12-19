@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Explosion;
@@ -114,6 +115,14 @@ public class ExplosionHandler {
         public AspectedExplosionDamageCalculator(@Nullable EnchantedAspectData enchantedAspectData, float damage) {
             this.enchantedAspectData = enchantedAspectData;
             this.damage = damage;
+        }
+
+        @Override
+        public boolean shouldDamageEntity(Explosion explosion, Entity entity) {
+            if (!(entity instanceof LivingEntity)) {
+                return false;
+            }
+            return super.shouldDamageEntity(explosion, entity);
         }
 
         @Override
