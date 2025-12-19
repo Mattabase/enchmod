@@ -6,10 +6,12 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.AcidArrowData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.BombArrowData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.BubbleArrowData;
+import team.lodestar.lodestone.helpers.RandomHelper;
 
 import java.util.Optional;
 
@@ -42,6 +44,16 @@ public class ArrowProjectileData {
         this.bubbleData = bubbleData.orElse(null);
     }
 
+    public ArrowProjectileData copy() {
+        return new ArrowProjectileData(
+                visualData.copy(),
+                Optional.ofNullable(bombData),
+                Optional.ofNullable(bubbleData),
+                Optional.ofNullable(acidData)
+        );
+    }
+
+
     public void setHeavy() {
         visualData.setHeavy();
     }
@@ -57,6 +69,11 @@ public class ArrowProjectileData {
         visualData.setBubble();
     }
 
+    public void removeBubble() {
+        bubbleData = null;
+        visualData.removeBubble();
+    }
+
     public void setAcid(float acidLimit, float acidDuration) {
         int limit = Mth.floor(acidLimit);
         int duration = Mth.floor(acidDuration * 20);
@@ -65,7 +82,8 @@ public class ArrowProjectileData {
     }
 
     public void setBomb(AbstractArrow arrow, float countdown, float damage, float radius) {
-        int delay = Mth.floor(countdown * 20);
+        RandomSource random = arrow.level().getRandom();
+        int delay = Mth.floor(countdown * RandomHelper.randomBetween(random, 18f, 22f));
         bombData = new BombArrowData(delay, damage, radius);
         visualData.setBomb(arrow.level().getGameTime() + delay);
     }

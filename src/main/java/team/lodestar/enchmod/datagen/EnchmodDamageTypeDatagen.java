@@ -15,6 +15,7 @@ public class EnchmodDamageTypeDatagen {
         register(context, ModDamageTypeKeys.HEAD_STOMP);
         register(context, ModDamageTypeKeys.SMOKE_BOMB);
         register(context, ModDamageTypeKeys.SHIELD_BASH);
+        register(context, ModDamageTypeKeys.BOMB_ARROWS);
         register(context, ModDamageTypeKeys.MARATHON_PUNT);
         register(context, ModDamageTypeKeys.DRAGONS_DREAM);
         register(context, ModDamageTypeKeys.COUNTER_ATTACK);

@@ -17,20 +17,20 @@
   "blast_protection_retaliates": {
     "sounds": [
       {
-        "name": "random/explode1",
-        "pitch": 1.5
+        "name": "enchmod:enchant/explode1",
+        "pitch": 1.2
       },
       {
-        "name": "random/explode2",
-        "pitch": 1.5
+        "name": "enchmod:enchant/explode2",
+        "pitch": 1.2
       },
       {
-        "name": "random/explode3",
-        "pitch": 1.5
+        "name": "enchmod:enchant/explode3",
+        "pitch": 1.2
       },
       {
-        "name": "random/explode4",
-        "pitch": 1.5
+        "name": "enchmod:enchant/explode4",
+        "pitch": 1.2
       }
     ],
     "subtitle": "enchmod.subtitle.blast_protection_retaliates"
@@ -38,20 +38,20 @@
   "bomb_arrow_detonation": {
     "sounds": [
       {
-        "name": "random/explode1",
-        "pitch": 1.75
+        "name": "enchmod:enchant/explode1",
+        "pitch": 1.4
       },
       {
-        "name": "random/explode2",
-        "pitch": 1.75
+        "name": "enchmod:enchant/explode2",
+        "pitch": 1.4
       },
       {
-        "name": "random/explode3",
-        "pitch": 1.75
+        "name": "enchmod:enchant/explode3",
+        "pitch": 1.4
       },
       {
-        "name": "random/explode4",
-        "pitch": 1.75
+        "name": "enchmod:enchant/explode4",
+        "pitch": 1.4
       }
     ],
     "subtitle": "enchmod.subtitle.bomb_arrow_detonation"

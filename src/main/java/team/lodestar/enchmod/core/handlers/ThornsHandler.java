@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.core.handlers;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -14,10 +15,10 @@ import static team.lodestar.enchmod.common.network.effects.ThornsRetaliationPart
 
 public class ThornsHandler {
 
-    public static void spawnParticle(LivingDamageEvent.Post event) {
+    //TODO: Enchant-Data-ify this
+    public static void spawnParticle(LivingDamageEvent.Post event, ServerLevel level) {
         DamageSource source = event.getSource();
         if (source.getEntity() instanceof ServerPlayer player) {
-            Level level = player.level();
             if (!source.is(DamageTypes.THORNS)) {
                 return;
             }

@@ -14,6 +14,7 @@ public class ModDamageTypeKeys {
     public static final ResourceKey<DamageType> HEAD_STOMP = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("head_stomp"));
     public static final ResourceKey<DamageType> SMOKE_BOMB = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("smoke_bomb"));
     public static final ResourceKey<DamageType> SHIELD_BASH = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("shield_bash"));
+    public static final ResourceKey<DamageType> BOMB_ARROWS = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bomb_arrows"));
     public static final ResourceKey<DamageType> MARATHON_PUNT = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("marathon_punt"));
     public static final ResourceKey<DamageType> DRAGONS_DREAM = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("dragons_dream"));
     public static final ResourceKey<DamageType> COUNTER_ATTACK = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("counter_attack"));

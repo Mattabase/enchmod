@@ -22,7 +22,8 @@ public class EnchantedAspectData {
     public static final Codec<EnchantedAspectData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
             FireAspectData.CODEC.optionalFieldOf("fireAspectData").forGetter(c -> Optional.ofNullable(c.fireAspectData)),
             FrostAspectData.CODEC.optionalFieldOf("frostAspectData").forGetter(c -> Optional.ofNullable(c.frostAspectData)),
-            FluxAspectData.CODEC.optionalFieldOf("fluxAspectData").forGetter(c -> Optional.ofNullable(c.fluxAspectData))
+            FluxAspectData.CODEC.optionalFieldOf("fluxAspectData").forGetter(c -> Optional.ofNullable(c.fluxAspectData)),
+            Codec.BOOL.optionalFieldOf("canNaturallyTrigger", true).forGetter(c -> c.canNaturallyTrigger)
     ).apply(obj, EnchantedAspectData::new));
 
     public static final StreamCodec<ByteBuf, EnchantedAspectData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -30,6 +31,7 @@ public class EnchantedAspectData {
     public FireAspectData fireAspectData;
     public FrostAspectData frostAspectData;
     public FluxAspectData fluxAspectData;
+    public boolean canNaturallyTrigger = true;
 
     public EnchantedAspectData() {
 
@@ -38,10 +40,18 @@ public class EnchantedAspectData {
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     public EnchantedAspectData(Optional<FireAspectData> fireAspectData,
                                Optional<FrostAspectData> frostAspectData,
-                               Optional<FluxAspectData> fluxAspectData) {
+                               Optional<FluxAspectData> fluxAspectData,
+                               boolean canNaturallyTrigger) {
         this.fireAspectData = fireAspectData.orElse(null);
         this.frostAspectData = frostAspectData.orElse(null);
         this.fluxAspectData = fluxAspectData.orElse(null);
+        this.canNaturallyTrigger = canNaturallyTrigger;
+    }
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public EnchantedAspectData(Optional<FireAspectData> fireAspectData,
+                               Optional<FrostAspectData> frostAspectData,
+                               Optional<FluxAspectData> fluxAspectData) {
+        this(fireAspectData, frostAspectData, fluxAspectData, true);
     }
 
     public EnchantedAspectData(ItemStack stack) {
@@ -64,6 +74,10 @@ public class EnchantedAspectData {
             newData.fluxAspectData = fluxAspectData.copy(factor);
         }
         return newData;
+    }
+
+    public void disableNaturalTrigger() {
+        canNaturallyTrigger = false;
     }
 
     public void apply(Entity target) {

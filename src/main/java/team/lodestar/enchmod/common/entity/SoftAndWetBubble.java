@@ -17,6 +17,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.client.particle.effects.SoftAndWetBubbleParticles;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.GrowthProjectileData;
+import team.lodestar.enchmod.core.handlers.GrowthHandler;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.core.handlers.aspect.AspectUtils;
 import team.lodestar.enchmod.registry.*;
@@ -31,7 +33,7 @@ import java.awt.*;
 import java.util.List;
 import java.util.UUID;
 
-public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinityState {
+public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinityState, GrowthHandler.IGrowthModifier {
 
     private static final EntityDataAccessor<Integer> DATA_SPAWN_DELAY = SynchedEntityData.defineId(
             SoftAndWetBubble.class, EntityDataSerializers.INT
@@ -72,6 +74,17 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
     @Override
     public boolean isInfinitySourced() {
         return isInfinity();
+    }
+
+    @Override
+    public float modifyGainedGrowthDistance(GrowthProjectileData growthData, float movedDistance) {
+        float original = GrowthHandler.IGrowthModifier.super.modifyGainedGrowthDistance(growthData, movedDistance);
+        return original * 6;
+    }
+
+    @Override
+    public float modifyAddedGrowthDamage(GrowthProjectileData growthData, float originalDamage) {
+        return growthData.growthStacks * originalDamage * 0.1f;
     }
 
     public int getSpawnDelay() {
@@ -147,9 +160,14 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
         }
 
         //The same as bubble preservation
+        float gravity = 0.0008f;
+        if (hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) {
+            float gravityModifier = getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA).gravity;
+            gravity *= gravityModifier * gravityModifier;
+        }
         var movement = getDeltaMovement();
         double x = movement.x * 0.92f;
-        double y = (movement.y - 0.0004f) * 0.86f;
+        double y = (movement.y - gravity) * 0.86f;
         double z = movement.z * 0.92f;
         setDeltaMovement(new Vec3(x, y, z));
         setPos(position().add(getDeltaMovement()));
@@ -161,7 +179,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
                 var direction = targetPos.subtract(bubblePos).normalize();
                 var velocity = getDeltaMovement();
                 double rate = Mth.clamp(velocity.length(), 0.25f, 3f) * speed;
-                setDeltaMovement(velocity.add(direction.scale(rate * 0.08f)));
+                setDeltaMovement(velocity.add(direction.scale(rate * 0.06f)));
 
                 if (target.getBoundingBox().inflate(0.5f, 0.3f, 0.5f).contains(position())) {
                     pop(level);

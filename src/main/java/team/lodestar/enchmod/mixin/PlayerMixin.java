@@ -1,5 +1,7 @@
 package team.lodestar.enchmod.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -54,15 +56,15 @@ public class PlayerMixin {
         EnchantmentComponentHandler.handleCriticalHit(player, target, damageSource, weapon);
     }
 
-    @ModifyArg(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
-    private AABB enchmod$modifySweepingRadius(AABB aabb) {
-        Player player = (Player)((Object)this);
-        Optional<AABB> forwardStrike = ForwardStrikeHandler.modifySweepingArea(player, enchmod$target, aabb);
+    @WrapOperation(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getSweepHitBox(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/phys/AABB;"))
+    private AABB enchmod$modifySweepingRadius(ItemStack instance, Player player, Entity entity, Operation<AABB> original) {
+        var area = original.call(instance, player, entity);
+        Optional<AABB> forwardStrike = ForwardStrikeHandler.modifySweepingArea(player, enchmod$target, area);
         if (forwardStrike.isPresent()) {
             enchmod$cancelParticle = true;
-            aabb = forwardStrike.get();
+            area = forwardStrike.get();
         }
-        return aabb;
+        return area;
     }
 
     @Inject(method = "sweepAttack", at = @At("HEAD"), cancellable = true)

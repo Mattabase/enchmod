@@ -14,11 +14,14 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.common.network.effects.FancyExplosionParticleEffect;
+import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import javax.annotation.Nullable;
+import java.awt.*;
+import java.util.Optional;
 
 public class ExplosionHandler {
 
@@ -28,7 +31,7 @@ public class ExplosionHandler {
 
     public static class ExplosionSpawner {
         public Entity owner;
-        public Either<Entity, ItemStack> aspectBearer;
+        public EnchantedAspectData aspectData;
         public boolean isInfinity;
         public boolean spawnParticles = true;
 
@@ -37,13 +40,16 @@ public class ExplosionHandler {
             return this;
         }
 
-        public ExplosionSpawner setAspectBearer(Entity aspectBearer) {
-            this.aspectBearer = Either.left(aspectBearer);
-            return this;
+        public ExplosionSpawner setAspectData(Entity aspectBearer) {
+            return setAspectData(aspectBearer.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA));
         }
 
-        public ExplosionSpawner setAspectBearer(ItemStack aspectBearer) {
-            this.aspectBearer = Either.right(aspectBearer);
+        public ExplosionSpawner setAspectData(ItemStack aspectBearer) {
+            return setAspectData(new EnchantedAspectData(aspectBearer));
+        }
+
+        public ExplosionSpawner setAspectData(EnchantedAspectData aspectData) {
+            this.aspectData = aspectData;
             return this;
         }
 
@@ -72,7 +78,6 @@ public class ExplosionHandler {
         }
 
         public void spawnExplosion(ServerLevel level, DamageSource damageSource, Vec3 explosionCenter, float damage, float radius) {
-            var aspectData = aspectBearer != null ? EnchantedAspectData.fromAspectBearer(aspectBearer) : null;
             var explosion = new Explosion(
                     level, owner, damageSource, new AspectedExplosionDamageCalculator(aspectData, damage),
                     explosionCenter.x, explosionCenter.y, explosionCenter.z, radius, false,
@@ -89,8 +94,10 @@ public class ExplosionHandler {
                     .createEffect(explosionCenter)
                     .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(radius));
             var color = isInfinity ? InfinityHandler.createInfinityParticleColor(level.random) : ColorParticleData.createGrayParticleColor(level.random);
-            if (aspectData != null) {
-                aspectData.pickAspectedColor().ifPresent(effect::color);
+
+            var optional = aspectData.pickAspectedColor();
+            if (aspectData != null && optional.isPresent()) {
+                optional.ifPresent(effect::color);
             }
             else {
                 effect.color(color);

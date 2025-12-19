@@ -3,7 +3,6 @@ package team.lodestar.enchmod.client.renderer.layer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.AgeableListModel;
 import net.minecraft.client.model.HierarchicalModel;
-import net.minecraft.client.model.IronGolemModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -26,7 +25,6 @@ import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileDa
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.mixin_extras.AgeableListModelAccessor;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.lodestone.helpers.RenderHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
@@ -77,7 +75,7 @@ public class BombArrowLayer<T extends LivingEntity, M extends AgeableListModel<T
         RandomSource randomsource = RandomSource.create(livingEntity.getId());
         var toRemove = new ArrayList<BombArrowBombAttachmentData.BombAttachment>();
         for (BombArrowBombAttachmentData.BombAttachment bombAttachment : data.getBombAttachments()) {
-            if (!bombAttachment.getVisualData().isBomb) {
+            if (!bombAttachment.arrowData().visualData.isBomb) {
                 toRemove.add(bombAttachment);
                 continue;
             }
@@ -106,11 +104,11 @@ public class BombArrowLayer<T extends LivingEntity, M extends AgeableListModel<T
 
     protected void renderArrow(PoseStack poseStack, MultiBufferSource buffer, BombArrowBombAttachmentData.BombAttachment bombAttachment, int packedLight, Entity entity, float x, float y, float z, float partialTick) {
         float f = Mth.sqrt(x * x + z * z);
-        EntityType<?> arrowType = bombAttachment.getArrowType();
+        EntityType<?> arrowType = bombAttachment.arrowType();
         if (arrowType.create(entity.level()) instanceof AbstractArrow arrow) {
-            ArrowProjectileData data = new ArrowProjectileData();
-            data.visualData = bombAttachment.getVisualData();
-            arrow.setData(ModAttachmentTypes.ARROW_PROJECTILE_DATA, data);
+            arrow.firedFromWeapon = bombAttachment.weapon();
+            arrow.setData(ModAttachmentTypes.ARROW_PROJECTILE_DATA, bombAttachment.arrowData());
+            arrow.setData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA, bombAttachment.aspectData());
 
             arrow.setPos(entity.position());
             arrow.setYRot((float) (Math.atan2(x, z) * 180.0F / (float) Math.PI));

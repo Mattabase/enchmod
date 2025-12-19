@@ -20,19 +20,24 @@ public record DropArrowEffect(LevelBasedValue chance) implements EnchantmentEnti
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof AbstractArrow arrow) {
-            if (arrow.pickup.equals(AbstractArrow.Pickup.ALLOWED)) {
-                float chance = chance().calculate(enchantmentLevel);
-                if (chance >= 1 || level.random.nextFloat() < chance) {
-                    var drop = new ItemEntity(level, arrow.getX(), arrow.getY()-0.3f, arrow.getZ(), arrow.getPickupItem());
-                    drop.setDefaultPickUpDelay();
-                    var bow = arrow.firedFromWeapon;
-                    if (arrow.getOwner() instanceof LivingEntity owner && bow != null) {
-                        //Uniquely triggers the drop spawned enchantment component, activating effects such as Bubble Preservation
-                        EnchantmentComponentHandler.onDropSpawn(level, drop, owner, bow);
-                    }
-                    level.addFreshEntity(drop);
-                }
+            float chance = chance().calculate(enchantmentLevel);
+            dropArrow(level, arrow, chance);
+        }
+    }
+
+    public static void dropArrow(ServerLevel level, AbstractArrow arrow, float chance) {
+        if (!arrow.pickup.equals(AbstractArrow.Pickup.ALLOWED)) {
+            return;
+        }
+        if (chance >= 1 || level.random.nextFloat() < chance) {
+            var drop = new ItemEntity(level, arrow.getX(), arrow.getY() - 0.3f, arrow.getZ(), arrow.getPickupItem());
+            drop.setDefaultPickUpDelay();
+            var bow = arrow.firedFromWeapon;
+            if (arrow.getOwner() instanceof LivingEntity owner && bow != null) {
+                //Uniquely triggers the drop spawned enchantment component, activating effects such as Bubble Preservation
+                EnchantmentComponentHandler.onDropSpawn(level, drop, owner, bow);
             }
+            level.addFreshEntity(drop);
         }
     }
 

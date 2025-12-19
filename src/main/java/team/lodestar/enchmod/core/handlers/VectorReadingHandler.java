@@ -90,11 +90,8 @@ public class VectorReadingHandler {
         }
     }
 
-    public static void handleDragonsDreamDamage(LivingDamageEvent.Post event) {
+    public static void handleDragonsDreamDamage(LivingDamageEvent.Post event, ServerLevel level) {
         var target = event.getEntity();
-        if (!(target.level() instanceof ServerLevel level)) {
-            return;
-        }
         var source = event.getSource();
         if (!(source.getEntity() instanceof LivingEntity attacker)) {
             return;

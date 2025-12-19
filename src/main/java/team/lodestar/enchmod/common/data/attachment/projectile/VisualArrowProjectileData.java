@@ -58,6 +58,10 @@ public class VisualArrowProjectileData {
         isBubble = true;
     }
 
+    public void removeBubble() {
+        isBubble = false;
+    }
+
     public void setAcid() {
         isAcid = true;
     }

@@ -24,11 +24,10 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.MarathonData;
 import team.lodestar.enchmod.common.effect.CloakedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
+import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.common.network.payloads.SyncReloadListenerDataPayload;
 import team.lodestar.enchmod.core.handlers.*;
-import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
-import team.lodestar.enchmod.core.handlers.aspect.FluxAspectHandler;
-import team.lodestar.enchmod.core.handlers.aspect.FrostAspectHandler;
+import team.lodestar.enchmod.core.handlers.aspect.AspectHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentLookupHandler;
 import team.lodestar.enchmod.core.listeners.*;
@@ -128,10 +127,8 @@ public class GameEvents {
                 PetrifyingGazeHandler.handleGaze(serverLevel, living);
                 BombArrowsHandler.tickBombAttachments(serverLevel, living);
             }
-            if (entity instanceof Projectile projectile) {
-                GrowthHandler.countGrowth(serverLevel, projectile);
-                BubbleTrailHandler.tickBubbleTrail(serverLevel, projectile);
-            }
+            GrowthHandler.countGrowth(serverLevel, entity);
+            BubbleTrailHandler.tickBubbleTrail(serverLevel, entity);
             if (entity instanceof AbstractArrow arrow) {
                 AcidRainHandler.countAcidRain(serverLevel, arrow);
                 BombArrowsHandler.tickBombArrows(serverLevel, arrow);
@@ -141,8 +138,18 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void livingIncomingDamage(LivingIncomingDamageEvent event) {
-        InvulnerabilityTicksHandler.handleInvulnerabilityTicks(event);
+    public static void livingDamage(LivingDamageEvent.Post event) {
+        if (event.getEntity().level() instanceof ServerLevel level) {
+            EnchantmentComponentHandler.handleArrowDamage(event, level);
+
+            BombArrowsHandler.applyBombAttachment(event, level);
+
+            AspectHandler.triggerAspects(event, level);
+
+            CloakedEffect.removeCloak(event, level);
+            ThornsHandler.spawnParticle(event, level);
+            VectorReadingHandler.handleDragonsDreamDamage(event, level);
+        }
     }
 
     @SubscribeEvent
@@ -153,15 +160,8 @@ public class GameEvents {
     }
 
     @SubscribeEvent
-    public static void livingDamage(LivingDamageEvent.Post event) {
-        CloakedEffect.removeCloak(event);
-        ThornsHandler.spawnParticle(event);
-        FireAspectHandler.triggerFireAspect(event);
-        FrostAspectHandler.triggerFrostAspect(event);
-        FluxAspectHandler.triggerFluxAspect(event);
-        BombArrowsHandler.applyBombAttachment(event);
-        EnchantmentComponentHandler.handleArrowDamage(event);
-        VectorReadingHandler.handleDragonsDreamDamage(event);
+    public static void livingIncomingDamage(LivingIncomingDamageEvent event) {
+        InvulnerabilityTicksHandler.handleInvulnerabilityTicks(event);
     }
 
     @SubscribeEvent

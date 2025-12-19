@@ -27,7 +27,7 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> definition(s).with(sounds("ui/close", 2)));
         this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
 
-        this.add(ModSoundEvents.BLAST_PROTECTION_RETALIATION, s -> definition(s).with(sounds("minecraft:random/explode", 4, se -> se.pitch(1.5f))));
+        this.add(ModSoundEvents.BLAST_PROTECTION_RETALIATION, s -> definition(s).with(sounds("enchant/explode", 4, se -> se.pitch(1.2f))));
 
         this.add(ModSoundEvents.GROWTH, s -> definition(s).with(sound("enchant/growth/growth")));
         this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
@@ -38,7 +38,7 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
         this.add(ModSoundEvents.STEALTH_CLOAKING, s -> definition(s).with(sounds("minecraft:mob/phantom/flap", 6, se -> se.pitch(0.6f))));
         this.add(ModSoundEvents.SOUL_EATER_CONSUME, s -> definition(s).with(sounds("minecraft:mob/goat/eat", 3, se -> se.pitch(0.6f))));
-        this.add(ModSoundEvents.BOMB_ARROW_DETONATION, s -> definition(s).with(sounds("minecraft:random/explode", 4, se -> se.pitch(1.75f))));
+        this.add(ModSoundEvents.BOMB_ARROW_DETONATION, s -> definition(s).with(sounds("enchant/explode", 4, se -> se.pitch(1.4f))));
 
         this.add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> definition(s).with(sounds("enchant/marathon/punt_light", 3)));
         this.add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> definition(s).with(sounds("enchant/marathon/impact_light", 3)));

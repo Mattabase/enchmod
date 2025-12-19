@@ -35,6 +35,6 @@ public abstract class EnchantmentMixin {
 
     @Inject(method = "doPostAttack(Lnet/minecraft/server/level/ServerLevel;ILnet/minecraft/world/item/enchantment/EnchantedItemInUse;Lnet/minecraft/world/item/enchantment/EnchantmentTarget;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)V", at = @At("HEAD"))
     private void enchmod$onPostAttack(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, EnchantmentTarget target, Entity entity, DamageSource damageSource, CallbackInfo ci) {
-        EnchantmentComponentHandler.onPostAttack(level, item, damageSource, entity);
+        EnchantmentComponentHandler.onPostAttack(level, item, target, damageSource, entity);
     }
 }

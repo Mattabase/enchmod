@@ -75,7 +75,11 @@ public class InfinityHandler {
 
     public static ColorParticleData createInfinityParticleColor(RandomSource random, float min, float max) {
         float brightness = RandomHelper.randomBetween(random, min, max);
-        Color color = new Color(INFINITY_COLOR.getRed() * brightness, INFINITY_COLOR.getGreen() * brightness, INFINITY_COLOR.getBlue() * brightness);
+        Color color = new Color(
+                Mth.floor(INFINITY_COLOR.getRed() * brightness),
+                Mth.floor(INFINITY_COLOR.getGreen() * brightness),
+                Mth.floor(INFINITY_COLOR.getBlue() * brightness)
+        );
         return ColorParticleData.create(color, color.darker()).setEasing(Easing.SINE_IN_OUT).build();
     }
 

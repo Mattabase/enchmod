@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.common.effect;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
@@ -67,7 +68,7 @@ public class CloakedEffect extends MobEffect {
         cloaked.addEffect(new MobEffectInstance(ModMobEffectTypes.CLOAKED, Mth.floor(duration*20), 0));
     }
 
-    public static void removeCloak(LivingDamageEvent.Post event) {
+    public static void removeCloak(LivingDamageEvent.Post event, ServerLevel level) {
         var source = event.getSource();
         if (source.getDirectEntity() instanceof LivingEntity entity) {
             if (entity.hasEffect(ModMobEffectTypes.CLOAKED)) {

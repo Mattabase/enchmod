@@ -5,16 +5,25 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.common.data.attachment.projectile.VisualArrowProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.BombArrowData;
+import team.lodestar.enchmod.core.handlers.BombArrowsHandler;
+import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.lodestone.network.ExtraStreamCodecs;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,13 +56,16 @@ public class BombArrowBombAttachmentData {
         return bombAttachments.isEmpty();
     }
 
-    public void addBombAttachment(AbstractArrow arrow, LivingEntity target, BombArrowData bombData) {
-        var targetCenter = target.position().add(0, target.getBbHeight()/2, 0);
-        var arrowCenter = arrow.position().add(0, arrow.getBbHeight()/2, 0);
+    public void addBombAttachment(AbstractArrow arrow, LivingEntity target) {
+        var targetCenter = target.position().add(0, target.getBbHeight() / 2, 0);
+        var arrowCenter = arrow.position().add(0, arrow.getBbHeight() / 2, 0);
         var direction = targetCenter.subtract(arrowCenter).normalize();
         Entity owner = arrow.getOwner();
-        VisualArrowProjectileData visualData = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA).visualData;
-        bombAttachments.add(new BombAttachment(arrow.getType(), bombData, visualData.copy(), direction, owner != null ? owner.getUUID() : null));
+        var arrowData = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA).copy();
+        var aspectData = arrow.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA).copy(BombArrowsHandler.ASPECT_POTENCY);
+        boolean isInfinity = InfinityHandler.isInfinityProjectile(arrow);
+        UUID attacker = owner != null ? owner.getUUID() : null;
+        bombAttachments.add(new BombAttachment(arrow.getType(), arrow.firedFromWeapon, arrowData, aspectData, direction, attacker, isInfinity));
     }
 
     public boolean tickBombAttachments(Consumer<BombAttachment> detonator) {
@@ -71,53 +83,36 @@ public class BombArrowBombAttachmentData {
         return false;
     }
 
-    public static final class BombAttachment {
-
+    public record BombAttachment(EntityType<?> arrowType, ItemStack weapon, ArrowProjectileData arrowData, EnchantedAspectData aspectData,
+                                 Vec3 attachmentDirection, UUID attacker, boolean isInfinity) {
         public static final Codec<BombAttachment> CODEC = RecordCodecBuilder.create(obj -> obj.group(
-                BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("arrowType").forGetter(c -> c.arrowType),
-
-                BombArrowData.CODEC.fieldOf("bombData").forGetter(c -> c.bombData),
-                VisualArrowProjectileData.CODEC.fieldOf("visualData").forGetter(c -> c.visualData),
-                Vec3.CODEC.fieldOf("attachmentDirection").forGetter(c -> c.attachmentDirection),
-                UUIDUtil.CODEC.fieldOf("attacker").forGetter(c -> c.attacker)
+                BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("arrowType").forGetter(c -> c.arrowType()),
+                ItemStack.SIMPLE_ITEM_CODEC.fieldOf("weapon").forGetter(c -> c.weapon()),
+                ArrowProjectileData.CODEC.fieldOf("arrowData").forGetter(c -> c.arrowData()),
+                EnchantedAspectData.CODEC.fieldOf("aspectData").forGetter(c -> c.aspectData()),
+                Vec3.CODEC.fieldOf("attachmentDirection").forGetter(c -> c.attachmentDirection()),
+                UUIDUtil.CODEC.fieldOf("attacker").forGetter(BombAttachment::attacker),
+                Codec.BOOL.fieldOf("isInfinity").forGetter(c -> c.isInfinity())
         ).apply(obj, BombAttachment::new));
 
-        private final EntityType<?> arrowType;
-        private final BombArrowData bombData;
-        private final VisualArrowProjectileData visualData;
-        private final Vec3 attachmentDirection;
-        private final UUID attacker;
-
-        public BombAttachment(EntityType<?> arrowType, BombArrowData bombData, VisualArrowProjectileData visualData, Vec3 attachmentDirection, UUID attacker) {
-            this.arrowType = arrowType;
-            this.bombData = bombData;
-            this.visualData = visualData;
-            this.attachmentDirection = attachmentDirection;
-            this.attacker = attacker;
-        }
+        public static final StreamCodec<RegistryFriendlyByteBuf, BombAttachment> STREAM_CODEC =
+                ExtraStreamCodecs.composite(
+                        ByteBufCodecs.registry(Registries.ENTITY_TYPE), BombAttachment::arrowType,
+                        ItemStack.STREAM_CODEC, BombAttachment::weapon,
+                        ArrowProjectileData.STREAM_CODEC, BombAttachment::arrowData,
+                        EnchantedAspectData.STREAM_CODEC, BombAttachment::aspectData,
+                        ByteBufCodecs.fromCodec(Vec3.CODEC), BombAttachment::attachmentDirection,
+                        UUIDUtil.STREAM_CODEC, BombAttachment::attacker,
+                        ByteBufCodecs.BOOL, BombAttachment::isInfinity,
+                        BombAttachment::new
+                );
 
         public boolean tick() {
+            var bombData = arrowData.bombData;
+            if (bombData == null) {
+                return false;
+            }
             return bombData.bombTimer++ >= bombData.delay;
-        }
-
-        public EntityType<?> getArrowType() {
-            return arrowType;
-        }
-
-        public BombArrowData getBombData() {
-            return bombData;
-        }
-
-        public VisualArrowProjectileData getVisualData() {
-            return visualData;
-        }
-
-        public Vec3 getAttachmentDirection() {
-            return attachmentDirection;
-        }
-
-        public UUID getAttacker() {
-            return attacker;
         }
     }
 }

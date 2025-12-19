@@ -102,32 +102,33 @@ public class EnchantmentComponentHandler {
         }
     }
 
-    public static void handleArrowDamage(LivingDamageEvent.Post event) {
+    public static void handleArrowDamage(LivingDamageEvent.Post event, ServerLevel level) {
         var target = event.getEntity();
-        if (target.level() instanceof ServerLevel level) {
-            if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
-                if (arrow.getOwner() instanceof LivingEntity attacker) {
-                    ItemStack weapon = arrow.firedFromWeapon;
-                    if (weapon != null) {
-                        if (attacker instanceof Player player) {
-                            List<ItemStack> items = player.getInventory().compartments.stream().flatMap(Collection::stream).toList();
-                            for (ItemStack otherItem : items) {
-                                if (ItemStack.isSameItemSameComponents(weapon, otherItem)) {
-                                    weapon = otherItem; //We want to use the actual ItemStack object that the player is holding, rather than a 1:1 representation of it
-                                    break;
-                                }
-                            }
-                        }
-                        DamageSource source = event.getSource();
-                        if (arrow.isCritArrow()) {
-                            onCrit(level, attacker, target, source, weapon);
-                        }
-                        createTargetedEffectActivator(ModEnchantmentComponents.ON_RANGED_HIT.get(), level)
-                                .setDamageContext(level, target, source).triggerEntityEffects(weapon, attacker, target);
-                    }
+        DamageSource source = event.getSource();
+        if (!(source.getDirectEntity() instanceof AbstractArrow arrow)) {
+            return;
+        }
+        if (!(arrow.getOwner() instanceof LivingEntity attacker)) {
+            return;
+        }
+        ItemStack weapon = arrow.firedFromWeapon;
+        if (weapon == null) {
+            return;
+        }
+        if (attacker instanceof Player player) {
+            List<ItemStack> items = player.getInventory().compartments.stream().flatMap(Collection::stream).toList();
+            for (ItemStack otherItem : items) {
+                if (ItemStack.isSameItemSameComponents(weapon, otherItem)) {
+                    weapon = otherItem; //We want to use the actual ItemStack object that the player is holding, rather than a 1:1 representation of it
+                    break;
                 }
             }
         }
+        if (arrow.isCritArrow()) {
+            onCrit(level, attacker, target, source, weapon);
+        }
+        createTargetedEffectActivator(ModEnchantmentComponents.ON_RANGED_HIT.get(), level)
+                .setDamageContext(level, target, source).triggerEntityEffects(weapon, attacker, target);
     }
 
     public static void handleDirectHit(Player attacker, Entity target, DamageSource damageSource, ItemStack weapon) {
@@ -211,12 +212,13 @@ public class EnchantmentComponentHandler {
                 .triggerEntityEffects(rangedWeapon, item.owner(), entity);
     }
 
-    public static void onPostAttack(ServerLevel level, EnchantedItemInUse item, DamageSource source, Entity target) {
+    public static void onPostAttack(ServerLevel level, EnchantedItemInUse item, EnchantmentTarget target, DamageSource source, Entity victim) {
         var weapon = item.itemStack();
         var enchanted = item.owner();
         createTargetedEffectActivator(ModEnchantmentComponents.ITEM_CONTEXT_POST_ATTACK.get(), level)
-                .setDamageContext(level, target, source)
-                .triggerEntityEffects(weapon, enchanted, target);
+                .setTargetLimit(target)
+                .setDamageContext(level, victim, source)
+                .triggerEntityEffects(weapon, enchanted, victim);
     }
 
 }

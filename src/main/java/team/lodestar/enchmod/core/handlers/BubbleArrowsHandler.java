@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.core.handlers;
 
-import com.mojang.datafixers.util.Either;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -8,13 +7,13 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
+import team.lodestar.enchmod.common.data.attachment.projectile.CommonProjectileData;
 import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.BubbleArrowData;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.helpers.RandomHelper;
-
-import java.util.Optional;
 
 public class BubbleArrowsHandler {
 
@@ -31,29 +30,42 @@ public class BubbleArrowsHandler {
         if (bubbleData == null) {
             return;
         }
-        float bubbleDamage = bubbleData.damage;
-        int bubbleLifetime = bubbleData.lifetime;
-
+        if (data.bombData != null) {
+            //Bomb arrows manually triggers bubbles
+            return;
+        }
         if (bubbleData.spawnedBubbles < bubbleData.count) {
             if (forceSpawn || bubbleData.bubbleTimer++ >= 4) {
                 bubbleData.bubbleTimer = 0;
                 if (reduceStock) {
                     bubbleData.spawnedBubbles++;
                 }
-                spawnBubble(level, arrow, bubbleDamage, bubbleLifetime);
+                spawnBubble(level, arrow, bubbleData);
             }
         }
     }
 
-    public static void spawnBubble(ServerLevel level, AbstractArrow arrow, float bubbleDamage, float bubbleLifetime) {
+    public static void spawnAllBubbles(ServerLevel level, Vec3 position, Entity owner,
+                                       EnchantedAspectData aspectData, BubbleArrowData bubbleData,
+                                       boolean isInfinity, float bubbleMultiplier) {
+        int spawnedAmount = Mth.floor(bubbleData.count * bubbleMultiplier);
+        createBubble()
+                .copyData(aspectData)
+                .setOwner(owner)
+                .setInfinity(isInfinity)
+                .spawnBubbles(level, position, bubbleData.damage, bubbleData.lifetime, spawnedAmount);
+        bubbleData.spawnedBubbles += spawnedAmount;
+    }
+
+    public static void spawnBubble(ServerLevel level, AbstractArrow arrow, BubbleArrowData data) {
         var direction = arrow.getLookAngle();
         var bubblePosition = arrow.position().add(0, 0.25f, 0).subtract(direction.scale(0.25f));
         var bubbleVelocity = direction.scale(-0.2f);
         createBubble()
-                .setAspectBearer(arrow)
+                .copyData(arrow)
                 .setOwner(arrow.getOwner())
                 .figureOutInfinity(arrow)
-                .spawnBubble(level, bubblePosition, bubbleVelocity, bubbleDamage, bubbleLifetime);
+                .spawnBubble(level, bubblePosition, bubbleVelocity, data.damage, data.lifetime);
     }
 
     public static BubbleSpawner createBubble() {
@@ -62,7 +74,8 @@ public class BubbleArrowsHandler {
 
     public static class BubbleSpawner {
         public Entity owner;
-        public Either<Entity, ItemStack> aspectBearer;
+        public CommonProjectileData commonData;
+        public EnchantedAspectData aspectData;
         public boolean isInfinity;
         public int delay = -1;
         public boolean addUpwardsVelocity = true;
@@ -72,13 +85,22 @@ public class BubbleArrowsHandler {
             return this;
         }
 
-        public BubbleSpawner setAspectBearer(Entity aspectBearer) {
-            this.aspectBearer = Either.left(aspectBearer);
+        public BubbleSpawner copyData(Entity aspectBearer) {
+            return copyData(aspectBearer.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA))
+                    .copyData(aspectBearer.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA));
+        }
+
+        public BubbleSpawner copyData(ItemStack aspectBearer) {
+            return copyData(new EnchantedAspectData(aspectBearer));
+        }
+
+        public BubbleSpawner copyData(CommonProjectileData commonData) {
+            this.commonData = commonData;
             return this;
         }
 
-        public BubbleSpawner setAspectBearer(ItemStack aspectBearer) {
-            this.aspectBearer = Either.right(aspectBearer);
+        public BubbleSpawner copyData(EnchantedAspectData aspectData) {
+            this.aspectData = aspectData;
             return this;
         }
 
@@ -110,13 +132,25 @@ public class BubbleArrowsHandler {
             return this;
         }
 
+        public void spawnBubbles(ServerLevel level, Vec3 center, float bubbleDamage, float bubbleLifetime, int bubbleCount) {
+            for (int i = 0; i < bubbleCount; i++) {
+                double angle = i * 6.28f / bubbleCount;
+                float v = 0.25f;
+                Vec3 velocity = new Vec3(Math.sin(angle) * v, v, Math.cos(angle) * v);
+                var position = center.add(velocity.scale(2f));
+                spawnBubble(level, position, velocity, bubbleDamage, bubbleLifetime);
+            }
+        }
+
         public void spawnBubble(ServerLevel level, Vec3 bubblePosition, Vec3 bubbleVelocity, float bubbleDamage, float bubbleLifetime) {
-            var aspectData = aspectBearer != null ? EnchantedAspectData.fromAspectBearer(aspectBearer) : null;
             float speed = RandomHelper.randomBetween(level.getRandom(), 1.5f, 3f);
             var spawnDelay = delay > 0 ? delay : RandomHelper.randomBetween(level.getRandom(), 2, 8);
             int lifetime = Mth.floor(bubbleLifetime * RandomHelper.randomBetween(level.getRandom(), 0.8f, 1.2f));
             var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, owner,
                     speed, bubbleDamage, lifetime, spawnDelay, isInfinity);
+            if (commonData != null) {
+                bubble.setData(ModAttachmentTypes.COMMON_PROJECTILE_DATA, commonData);
+            }
             if (aspectData != null) {
                 bubble.setData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA, aspectData.copy(0.5f));
             }

@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.data.attachment.projectile.data.GrowthProjectileData;
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
@@ -40,9 +41,21 @@ public class SoftAndWetBubbleRenderer extends EntityRenderer<SoftAndWetBubble> {
         }
         poseStack.pushPose();
         poseStack.translate(0, entity.getBbHeight()/2f, 0);
-        renderBubble(entityRenderDispatcher, poseStack, entity, 0.25f);
+        renderBubble(entityRenderDispatcher, poseStack, entity, getBubbleScale(entity));
         poseStack.popPose();
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
+    }
+
+    public static float getBubbleScale(SoftAndWetBubble entity) {
+        var scale = 0.25f;
+        if (entity.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) {
+            var data = entity.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);
+            var growthData = data.growthData;
+            if (growthData != null) {
+                scale += 0.05f * growthData.growthStacks;
+            }
+        }
+        return scale;
     }
 
     public static void renderBubble(EntityRenderDispatcher renderer, PoseStack poseStack, Entity entity, float scale) {
@@ -51,7 +64,7 @@ public class SoftAndWetBubbleRenderer extends EntityRenderer<SoftAndWetBubble> {
         var token = getBubbleToken(entity);
         var bubble = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(token);
         VFXBuilders.createWorld()
-                .setLightLevel(entity.blockPosition())
+//                .setLightLevel(entity.blockPosition())
                 .setRenderType(bubble)
                 .renderQuad(poseStack, scale);
         poseStack.popPose();

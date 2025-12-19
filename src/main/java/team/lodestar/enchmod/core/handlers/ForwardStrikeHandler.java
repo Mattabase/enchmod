@@ -36,7 +36,7 @@ public class ForwardStrikeHandler {
                 ModParticleEffectTypes.FORWARD_STRIKE.createEffect()
                         .originatesFrom(player)
                         .forwardOffset(2.6f)
-                        .upwardOffset(-0.2f)
+                        .upwardOffset(0.2f)
                         .spawn(level);
             }
         }
@@ -46,7 +46,8 @@ public class ForwardStrikeHandler {
         if (!hasForwardStrike(player.level(), player.getWeaponItem())) {
             return Optional.empty();
         }
-        float offsetStrength = 0.7f;
+        float offsetStrength = 1.8f;
+        float areaGain = 0.6f;
         var targetPosition = target.position().add(0, target.getBbHeight() / 2f, 0);
         var playerPosition = player.position().add(0, player.getBbHeight() / 2f, 0);
         var direction = targetPosition.subtract(playerPosition).normalize();
@@ -54,7 +55,8 @@ public class ForwardStrikeHandler {
         var targetOffset = direction.scale(offsetStrength);
         AABB forwardStrikeRadius = aabb
                 .move(targetOffset)
-                .move(lookOffset);
+                .move(lookOffset)
+                .inflate(areaGain, areaGain/2, areaGain);
         return Optional.of(forwardStrikeRadius);
     }
 

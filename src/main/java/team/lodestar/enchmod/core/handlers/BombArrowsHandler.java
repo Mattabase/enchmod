@@ -7,30 +7,57 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import team.lodestar.enchmod.common.data.attachment.projectile.data.BombArrowData;
-import team.lodestar.enchmod.common.network.effects.FancyExplosionParticleEffect;
-import team.lodestar.enchmod.core.handlers.aspect.AspectUtils;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
+import net.neoforged.neoforge.event.level.ExplosionKnockbackEvent;
+import team.lodestar.enchmod.common.data.attachment.projectile.ArrowProjectileData;
+import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
-import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
-import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 public class BombArrowsHandler {
+
+    public static final float ASPECT_POTENCY = 1.5f;
 
     public static void tickBombArrows(ServerLevel level, AbstractArrow arrow) {
         if (!arrow.inGround) return;
         if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) return;
 
-        var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-        BombArrowData bombData = data.bombData;
+        var arrowData = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
+        var bombData = arrowData.bombData;
         if (bombData == null) {
             return;
         }
         if (bombData.bombTimer++ == bombData.delay) {
-            detonate(level, arrow.getOwner(), arrow.firedFromWeapon, arrow.position(), bombData);
+            var aspectData = arrow.getData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA).copy(ASPECT_POTENCY);
+            ItemStack weapon = arrow.firedFromWeapon == null ? ItemStack.EMPTY : arrow.firedFromWeapon;
+            detonate(level, arrow.getOwner(), weapon, arrowData, aspectData, arrow.position(), InfinityHandler.isInfinityProjectile(arrow));
+            arrow.remove(Entity.RemovalReason.DISCARDED);
+        }
+    }
+
+    public static void applyBombAttachment(LivingDamageEvent.Post event, ServerLevel level) {
+        LivingEntity target = event.getEntity();
+        if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
+            if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) {
+                return;
+            }
+            if (arrow.getPierceLevel() > 0) {
+                return;
+            }
+            var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
+
+            if (data.bombData == null) {
+                return;
+            }
+            arrow.getExistingData(ModAttachmentTypes.ASPECT_PROJECTILE_DATA).ifPresent(EnchantedAspectData::disableNaturalTrigger);
+
+            var bombAttachmentData = target.getData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
+            bombAttachmentData.addBombAttachment(arrow, target);
+            target.syncData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
+
             data.removeBomb();
             arrow.syncData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         }
@@ -46,37 +73,12 @@ public class BombArrowsHandler {
             return;
         }
         boolean needsUpdate = data.tickBombAttachments(b -> {
-            Entity attacker = level.getEntity(b.getAttacker());
-            Vec3 explosionPosition = stuckTarget.position().add(0, stuckTarget.getBbHeight() / 2, 0).add(b.getAttachmentDirection().scale(-0.25f));
-            detonate(level, attacker, ItemStack.EMPTY, explosionPosition, b.getBombData());
+            Entity attacker = level.getEntity(b.attacker());
+            Vec3 explosionPosition = stuckTarget.position().add(0, stuckTarget.getBbHeight() / 2, 0).add(b.attachmentDirection().scale(-0.75f));
+            detonate(level, attacker, b.weapon(), b.arrowData(), b.aspectData(), explosionPosition, b.isInfinity());
         });
         if (needsUpdate) {
             stuckTarget.syncData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
-        }
-    }
-
-    public static void applyBombAttachment(LivingDamageEvent.Post event) {
-        LivingEntity target = event.getEntity();
-        if (!(target.level() instanceof ServerLevel)) {
-            return;
-        }
-        if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
-            if (!arrow.hasData(ModAttachmentTypes.ARROW_PROJECTILE_DATA)) {
-                return;
-            }
-            var data = arrow.getData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
-
-            BombArrowData bombData = data.bombData;
-            if (bombData == null) {
-                return;
-            }
-
-            var attachmentData = target.getData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
-            attachmentData.addBombAttachment(arrow, target, bombData);
-            target.syncData(ModAttachmentTypes.BOMB_ATTACHMENT_DATA);
-
-            data.removeBomb();
-            arrow.syncData(ModAttachmentTypes.ARROW_PROJECTILE_DATA);
         }
     }
 
@@ -88,14 +90,22 @@ public class BombArrowsHandler {
         return false;
     }
 
-    public static void detonate(ServerLevel level, Entity owner, ItemStack weapon, Vec3 position, BombArrowData data) {
-        var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.BLAST_PROTECTION_RETALIATION, owner);
+    public static void detonate(ServerLevel level, Entity owner, ItemStack weapon,
+                                ArrowProjectileData arrowData, EnchantedAspectData aspectData, Vec3 position, boolean isInfinity) {
+        var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.BOMB_ARROWS, owner);
+        var bombData = arrowData.bombData;
+        if (bombData == null) {
+            throw new IllegalArgumentException("Bomb Arrow somehow detonated without bomb data.");
+        }
         ExplosionHandler
                 .createExplosion()
                 .figureOutInfinity(level, weapon)
-                .setAspectBearer(weapon)
+                .setAspectData(aspectData)
                 .setOwner(owner)
-                .spawnExplosion(level, damageSource, position, data.damage, data.radius);
+                .spawnExplosion(level, damageSource, position, bombData.damage, bombData.radius);
+        if (arrowData.bubbleData != null) {
+            BubbleArrowsHandler.spawnAllBubbles(level, position, owner, aspectData, arrowData.bubbleData, isInfinity, 2);
+        }
         SoundHelper.playSound(owner, ModSoundEvents.BOMB_ARROW_DETONATION.get(), owner.getSoundSource(), 1.0f, 1.0f);
     }
 }

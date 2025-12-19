@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.core.handlers.*;
-import team.lodestar.enchmod.core.handlers.aspect.FireAspectHandler;
+import team.lodestar.enchmod.core.handlers.aspect.AspectHandler;
 import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 
 @Mixin(AbstractArrow.class)
@@ -40,7 +40,7 @@ public class AbstractArrowMixin {
     @WrapOperation(method = "onHitEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;igniteForSeconds(F)V"))
     private void enchmod$redirectAppliedBurnDuration(Entity target, float seconds, Operation<Void> original) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
-        if (FireAspectHandler.triggerFireAspect(arrow, target)) {
+        if (AspectHandler.cancelRegularArrowBurn(arrow)) {
             return;
         }
         original.call(target, seconds);
