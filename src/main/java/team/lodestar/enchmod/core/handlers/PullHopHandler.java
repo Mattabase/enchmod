@@ -52,13 +52,11 @@ public class PullHopHandler {
                 if (mainHandEnchantmentLevel > offHandEnchantmentLevel) {
                     enchantmentLevel = mainHandEnchantmentLevel;
                     usedItem = mainHandItem;
-                }
-                else {
+                } else {
                     enchantmentLevel = offHandEnchantmentLevel;
                     usedItem = offHandItem;
                 }
-            }
-            else {
+            } else {
                 enchantmentLevel = ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, usedItem);
             }
             if (enchantmentLevel > 0) {
@@ -113,9 +111,9 @@ public class PullHopHandler {
             var level = player.level();
             var random = player.getRandom();
             var movement = player.getDeltaMovement();
-            var color = ColorParticleData.create(PULL_HOP_COLOR).build();
+            var color = ColorParticleData.createGrayParticleColor(random, 0.8f, 1f);
             WorldParticleBuilder.create(ModParticleTypes.SMALL_PULSE)
-                    .setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
+                    .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
                     .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.75f, 1f)))
                     .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                     .setTransparencyData(GenericParticleData.create(1f, 0.7f).build())
@@ -126,10 +124,9 @@ public class PullHopHandler {
                     .setLifetime(6)
                     .enableNoClip()
                     .spawn(level, player.position());
-            MotionLineParticleEffects.spawnMotionLines(player, color, 2, 4, b ->
-                    b.setRenderType(LodestoneWorldParticleRenderType.ADDITIVE)
-                            .modifyScaleData(d -> d.multiplyValue(0.5f))
-                            .modifyLengthData(d -> d.multiplyValue(0.75f)));
+            MotionLineParticleEffects.spawnMotionLines(player, color, 2, 4, b -> b
+                    .modifyScaleData(d -> d.multiplyValue(0.5f))
+                    .modifyLengthData(d -> d.multiplyValue(0.75f)));
         }
     }
 }
