@@ -19,15 +19,17 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> LARGE_PULSE = PARTICLES.register("large_pulse", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MOTION_LINES = PARTICLES.register("motion_lines", LodestoneWorldParticleType::new);
 
+
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> EXPLOSION = PARTICLES.register("explosion", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> EXPLOSIVE_SPARKS = PARTICLES.register("explosive_sparks", LodestoneWorldParticleType::new);
+
+
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SHOCKWAVE = PARTICLES.register("shockwave", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> WHIRLWIND = PARTICLES.register("whirlwind", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> FORWARD_STRIKE = PARTICLES.register("forward_strike", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> ACID_DRIP = PARTICLES.register("acid_drip", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> ACID_PUDDLE = PARTICLES.register("acid_puddle", LodestoneWorldParticleType::new);
-
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> METEOR_SPARK = PARTICLES.register("meteor_spark", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> METEOR_EXPLOSION = PARTICLES.register("meteor_explosion", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> THORNS = PARTICLES.register("thorns", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> GROWTH = PARTICLES.register("growth", LodestoneWorldParticleType::new);

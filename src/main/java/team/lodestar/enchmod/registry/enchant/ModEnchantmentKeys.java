@@ -53,6 +53,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> SHIELD_BASH = keyOf("shield_bash");
     public static final ResourceKey<Enchantment> VECTOR_READING = keyOf("vector_reading");
 
+    //Axes
+    public static final ResourceKey<Enchantment> WEIGHED = keyOf("weighed");
+
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
     public static final ResourceKey<Enchantment> SHOCKWAVE = keyOf("shockwave");

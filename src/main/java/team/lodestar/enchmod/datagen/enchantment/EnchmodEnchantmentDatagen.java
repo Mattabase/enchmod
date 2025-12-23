@@ -362,6 +362,24 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
+
+        //Weighed
+        register(context, ModEnchantmentKeys.WEIGHED, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.weighed"),
+                            Attributes.ATTACK_SPEED,
+                            LevelBasedValue.perLevel(-0.2f, -0.1f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new AddValue(LevelBasedValue.perLevel(1.0f))
+            );
+        });
+
         //Suplex
         register(context, ModEnchantmentKeys.SUPLEX, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(

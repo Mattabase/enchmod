@@ -127,6 +127,12 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Dragon's Dream.")
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
 
+        // Axes
+        addEnchantmentKeys(ModEnchantmentKeys.WEIGHED, EnchantmentBrick.BrickShape.SMALL, 5)
+                .description("Massively reduces attack speed in exchange for damage.")
+                .subtext("Hit them, hard.")
+                .validItems(LodestoneItemTags.AXE_ENCHANTABLE);
+
         // Axes & Maces
         addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")

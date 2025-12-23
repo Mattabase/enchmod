@@ -9,7 +9,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
@@ -57,7 +56,7 @@ public class FancyExplosionParticleEffect extends NetworkedParticleEffectType<Fa
                 double y = pos.y + (random.nextDouble() - random.nextDouble()) * radius;
                 double z = pos.z + (random.nextDouble() - random.nextDouble()) * radius;
                 float difference = (float) cameraPosition.subtract(x, y, z).length();
-                var particle = random.nextBoolean() ? ModParticleTypes.METEOR_EXPLOSION : ModParticleTypes.METEOR_SPARK;
+                var particle = random.nextBoolean() ? ModParticleTypes.EXPLOSIVE_SPARKS : ModParticleTypes.EXPLOSION;
                 int lifetime = RandomHelper.randomBetween(random, 6, 10);
                 float alpha = 1 * Math.min(difference, 6f) / 6f;
                 float scale = 1 - (i / 16f);
