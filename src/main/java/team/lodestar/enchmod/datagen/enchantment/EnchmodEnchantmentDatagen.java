@@ -364,13 +364,13 @@ public class EnchmodEnchantmentDatagen {
 
 
         //Weighed
-        register(context, ModEnchantmentKeys.WEIGHED, EquipmentSlotGroup.MAINHAND, b -> {
+        register(context, ModEnchantmentKeys.WEIGHTED, EquipmentSlotGroup.MAINHAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
                     new EnchantmentAttributeEffect(
                             EnchMod.path("enchantment.weighed"),
                             Attributes.ATTACK_SPEED,
-                            LevelBasedValue.perLevel(-0.2f, -0.1f),
+                            LevelBasedValue.perLevel(-0.25f, -0.1f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
             );

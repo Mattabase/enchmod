@@ -128,7 +128,7 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
 
         // Axes
-        addEnchantmentKeys(ModEnchantmentKeys.WEIGHED, EnchantmentBrick.BrickShape.SMALL, 5)
+        addEnchantmentKeys(ModEnchantmentKeys.WEIGHTED, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Massively reduces attack speed in exchange for damage.")
                 .subtext("Hit them, hard.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE);

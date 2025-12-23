@@ -54,7 +54,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> VECTOR_READING = keyOf("vector_reading");
 
     //Axes
-    public static final ResourceKey<Enchantment> WEIGHED = keyOf("weighed");
+    public static final ResourceKey<Enchantment> WEIGHTED = keyOf("weighted");
 
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");

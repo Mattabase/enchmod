@@ -1,14 +1,14 @@
 {
   "anvil_cost": 1,
   "description": {
-    "translate": "enchantment.enchmod.weighed"
+    "translate": "enchantment.enchmod.weighted"
   },
   "effects": {
     "minecraft:attributes": [
       {
         "amount": {
           "type": "minecraft:linear",
-          "base": -0.2,
+          "base": -0.25,
           "per_level_above_first": -0.1
         },
         "attribute": "minecraft:generic.attack_speed",
@@ -41,6 +41,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/weighed",
+  "supported_items": "#enchmod:enchantable/weighted",
   "weight": 1
 }
