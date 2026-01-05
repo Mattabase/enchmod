@@ -6,17 +6,13 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
-import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;
 import org.joml.*;
-import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.registry.client.ModModels;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
-import team.lodestar.lodestone.systems.rendering.renderpass.BeforeLevelRenderPass;
 
 import java.lang.Math;
 
@@ -26,8 +22,9 @@ import java.lang.Math;
 public class BookRenderer {
     public static BookRenderer INSTANCE;
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
-    public static final int TARGET_PADDING = 50;
-    private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x(), ORTHO_BOOK_SIZE.y() + TARGET_PADDING, true, Minecraft.ON_OSX);
+    public static final int TARGET_PADDING_ABOVE = 50;
+    public static final int TARGET_PADDING_SIDES = 2;
+    private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE, true, Minecraft.ON_OSX);
 
     public static void render() {
         DeltaTracker deltaTracker = Minecraft.getInstance().timer;
@@ -47,7 +44,7 @@ public class BookRenderer {
 
         poseStack.mulPose(Axis.XP.rotationDegrees(-90));
 
-        float deg = -30f;
+        float deg = -45f;
         float zScale = (float) (1.0f/Math.cos(Math.toRadians(deg)));
 
         poseStack.scale(16, 16, 16 * zScale);
@@ -75,13 +72,17 @@ public class BookRenderer {
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
     }
 
+    public static void renderOutlinePass() {
+        //PostProcess
+    }
+
     public static RenderTarget getTarget() {
         return target;
     }
 
     public static Matrix4f getProjectionMatrix() {
         Matrix4f matrix4f = new Matrix4f();
-        return matrix4f.ortho(-64, getTargetSize().x()-64, -34, getTargetSize().y()-34, 0.005f, 1000.0f);
+        return matrix4f.ortho(-65, getTargetSize().x()-65, -37, getTargetSize().y()-37, 0.005f, 1000.0f);
     }
 
     public static Matrix4f getModelViewMatrix() {
@@ -91,6 +92,6 @@ public class BookRenderer {
     }
 
     public static Vector2ic getTargetSize() {
-        return new Vector2i(ORTHO_BOOK_SIZE.x(), ORTHO_BOOK_SIZE.y() + TARGET_PADDING);
+        return new Vector2i(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE);
     }
 }

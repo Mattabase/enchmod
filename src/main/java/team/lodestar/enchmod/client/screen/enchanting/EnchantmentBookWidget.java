@@ -169,7 +169,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
 
         Vector2ic size = BookRenderer.getTargetSize();
-        Vector2ic offset = new Vector2i(1, 2-BookRenderer.TARGET_PADDING);
+        Vector2ic offset = new Vector2i(1, 5-BookRenderer.TARGET_PADDING_ABOVE);
         bufferbuilder.addVertex(last, getX() + offset.x(), getY() + offset.y(), 0).setUv(0,1);
         bufferbuilder.addVertex(last, getX() + offset.x(), getY() + size.y() + offset.y(), 0).setUv(0,0);
         bufferbuilder.addVertex(last, getX() + size.x() + offset.x(), getY() + size.y() + offset.y(), 0).setUv(1,0);
