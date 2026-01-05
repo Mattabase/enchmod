@@ -27,13 +27,6 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
-        LodestoneRenderSystem.wrap(() -> {
-            RenderPassHandler.registerRenderPass(new BookRenderer());
-        });
-    }
-
-    @SubscribeEvent
     public static void bindEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ModEntityTypes.ClientOnly.bindEntityRenderers(event);
     }

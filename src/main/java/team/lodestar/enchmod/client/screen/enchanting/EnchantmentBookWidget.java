@@ -160,6 +160,8 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     private void renderBook(@NotNull GuiGraphics gui, int pMouseX, int pMouseY, float partial) {
+        BookRenderer.render();
+
         RenderSystem.setShaderTexture(0, BookRenderer.getTarget().getColorTextureId());
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);

@@ -23,18 +23,16 @@ import java.lang.Math;
 /**
  * Orthographic enchantment book renderer
  */
-public class BookRenderer extends BeforeLevelRenderPass {
+public class BookRenderer {
     public static BookRenderer INSTANCE;
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
     public static final int TARGET_PADDING = 50;
     private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x(), ORTHO_BOOK_SIZE.y() + TARGET_PADDING, true, Minecraft.ON_OSX);
 
-    public BookRenderer() {
-        INSTANCE = this;
-    }
+    public static void render() {
+        DeltaTracker deltaTracker = Minecraft.getInstance().timer;
+        Matrix4f oldProjMat = RenderSystem.getProjectionMatrix();
 
-    @Override
-    public void render(DeltaTracker deltaTracker, Camera camera, GameRenderer gameRenderer, Matrix4f viewMat, Matrix4f projMat) {
         target.setClearColor(0, 0, 0, 0);
         target.clear(Minecraft.ON_OSX);
         Minecraft mc = Minecraft.getInstance();
@@ -42,7 +40,7 @@ public class BookRenderer extends BeforeLevelRenderPass {
 
         Matrix4fStack matrix4fstack = RenderSystem.getModelViewStack();
         matrix4fstack.pushMatrix();
-        matrix4fstack.mul(getModelViewMatrix());
+        matrix4fstack.set(getModelViewMatrix());
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(getProjectionMatrix(), VertexSorting.ORTHOGRAPHIC_Z);
         PoseStack poseStack = new PoseStack();
@@ -73,33 +71,20 @@ public class BookRenderer extends BeforeLevelRenderPass {
 
         matrix4fstack.popMatrix();
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.setProjectionMatrix(projMat, VertexSorting.DISTANCE_TO_ORIGIN);
+        RenderSystem.setProjectionMatrix(oldProjMat, VertexSorting.ORTHOGRAPHIC_Z);
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
-    }
-
-    float sinBetween(float a, float b, float f) {
-        return (float) (a + (b - a) * (0.5f + Math.sin(f * Math.PI * 2 - Math.PI / 2) * 0.5f));
-    }
-
-    @Override
-    public boolean shouldRender(DeltaTracker deltaTracker, Camera camera, GameRenderer gameRenderer, Matrix4f viewMat, Matrix4f projMat) {
-        return Minecraft.getInstance().screen instanceof NewEnchantingTableScreen;
-    }
-
-    @Override
-    public void resize(int width, int height) {
     }
 
     public static RenderTarget getTarget() {
         return target;
     }
 
-    public Matrix4f getProjectionMatrix() {
+    public static Matrix4f getProjectionMatrix() {
         Matrix4f matrix4f = new Matrix4f();
         return matrix4f.ortho(-64, getTargetSize().x()-64, -34, getTargetSize().y()-34, 0.005f, 1000.0f);
     }
 
-    public Matrix4f getModelViewMatrix() {
+    public static Matrix4f getModelViewMatrix() {
         Matrix4f matrix4f = new Matrix4f();
         matrix4f.identity();
         return matrix4f;
