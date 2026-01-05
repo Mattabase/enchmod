@@ -1,11 +1,11 @@
 package team.lodestar.enchmod.registry.client;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.lodestone.systems.asset.ReloadListener;
 import team.lodestar.lodestone.systems.model.IRenderableModel;
 import team.lodestar.lodestone.systems.model.geo.BedrockGeometryModel;
 
@@ -15,6 +15,7 @@ import java.util.List;
 @EventBusSubscriber(modid = EnchMod.MODID, value = Dist.CLIENT)
 public class ModModels {
     public static List<IRenderableModel> MODELS = new ArrayList<>();
+    private static final ReloadListener reloadListener = new ReloadListener(ModModels::loadModels);
 
     public static final BedrockGeometryModel BOOK = register(new BedrockGeometryModel(EnchMod.path("models/book3.geo.json")));
 
@@ -23,12 +24,12 @@ public class ModModels {
         return model;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void loadModels(FMLClientSetupEvent event) {
+    private static void loadModels() {
         MODELS.forEach(IRenderableModel::loadModel);
     }
 
-    public static void cleanup() {
-        MODELS.forEach(IRenderableModel::cleanup);
+    @SubscribeEvent
+    public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(reloadListener);
     }
 }
