@@ -141,7 +141,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         if (isOpen) {
             //guiGraphics.blitSprite(BOOK_OPEN_TEXTURE, getX(), getY(), 132, 69);
             for (BookDecal decal : decals) {
-                //decal.render(guiGraphics);
+                decal.render(guiGraphics);
             }
             super.renderWidget(guiGraphics, pMouseX, pMouseY, partial);
         } else {
@@ -166,11 +166,12 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         PoseStack.Pose last = gui.pose().last();
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
 
-        Vector2ic size = BookRenderer.ORTHO_BOOK_SIZE;
-        bufferbuilder.addVertex(last, getX(), getY(), 0).setUv(0,1);
-        bufferbuilder.addVertex(last, getX(), getY() + size.y(), 0).setUv(0,0);
-        bufferbuilder.addVertex(last, getX() + size.x(), getY() + size.y(), 0).setUv(1,0);
-        bufferbuilder.addVertex(last, getX() + size.x(), getY(), 0).setUv(1,1);
+        Vector2ic size = BookRenderer.getTargetSize();
+        Vector2ic offset = new Vector2i(1, 2-BookRenderer.TARGET_PADDING);
+        bufferbuilder.addVertex(last, getX() + offset.x(), getY() + offset.y(), 0).setUv(0,1);
+        bufferbuilder.addVertex(last, getX() + offset.x(), getY() + size.y() + offset.y(), 0).setUv(0,0);
+        bufferbuilder.addVertex(last, getX() + size.x() + offset.x(), getY() + size.y() + offset.y(), 0).setUv(1,0);
+        bufferbuilder.addVertex(last, getX() + size.x() + offset.x(), getY() + offset.y(), 0).setUv(1,1);
 
         BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
     }

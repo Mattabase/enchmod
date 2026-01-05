@@ -86,7 +86,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int beltX = leftPos + 7;
         int beltY = itemSlot.y;
 
-        enchantmentBook = addRenderableWidget(new EnchantmentBookWidget(this, leftPos + 3, topPos + 3));
+        enchantmentBook = addRenderableWidget(new EnchantmentBookWidget(this, leftPos + 22, topPos + 15));
         enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, false, beltX, topPos + beltY + 18));
         cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(this, true, beltX, topPos + beltY + 36));
 
