@@ -1,30 +1,52 @@
 package team.lodestar.enchmod.client.renderer;
 
+import com.google.gson.JsonParseException;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.EffectInstance;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.PostChain;
+import net.minecraft.client.renderer.PostPass;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import org.joml.*;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.client.ModModels;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
+import team.lodestar.lodestone.systems.asset.ReloadListener;
 
+import java.io.IOException;
 import java.lang.Math;
+
+import static com.mojang.blaze3d.platform.GlConst.GL_DRAW_FRAMEBUFFER;
 
 /**
  * Orthographic enchantment book renderer
  */
+@EventBusSubscriber(value = Dist.CLIENT)
 public class BookRenderer {
     public static BookRenderer INSTANCE;
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
     public static final int TARGET_PADDING_ABOVE = 50;
     public static final int TARGET_PADDING_SIDES = 2;
     private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE, true, Minecraft.ON_OSX);
+
+    private static final ResourceLocation POST_CHAIN_LOCATION = EnchMod.path("shaders/post/book_outline.json");
+    private static PostChain postChain;
+    private static EffectInstance[] effects;
+
+    private static final ReloadListener reloadListener = new ReloadListener(BookRenderer::loadPostChain);
 
     public static void render() {
         DeltaTracker deltaTracker = Minecraft.getInstance().timer;
@@ -70,10 +92,41 @@ public class BookRenderer {
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(oldProjMat, VertexSorting.ORTHOGRAPHIC_Z);
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+
+        renderOutlinePass(deltaTracker);
+
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
     }
 
-    public static void renderOutlinePass() {
-        //PostProcess
+    private static void loadPostChain() {
+        if (postChain != null) {
+            postChain.close();
+            postChain = null;
+        }
+
+        try {
+            postChain = new PostChain(
+                    Minecraft.getInstance().getTextureManager(),
+                    Minecraft.getInstance().getResourceManager(),
+                    getTarget(),
+                    POST_CHAIN_LOCATION
+            );
+            postChain.resize(getTargetSize().x(), getTargetSize().y());
+            effects = postChain.passes.stream().map(PostPass::getEffect).toArray(EffectInstance[]::new);
+        } catch (IOException | JsonParseException e) {
+            EnchMod.LOGGER.error("Failed to load post-processing shader: ", e);
+        }
+    }
+
+
+    private static void renderOutlinePass(DeltaTracker deltaTracker) {
+        if (postChain == null) {
+            loadPostChain();
+        }
+        if (postChain == null) return;
+
+        postChain.process(deltaTracker.getGameTimeDeltaPartialTick(false));
+        GlStateManager._glBindFramebuffer(GL_DRAW_FRAMEBUFFER, Minecraft.getInstance().getMainRenderTarget().frameBufferId);
     }
 
     public static RenderTarget getTarget() {
@@ -93,5 +146,10 @@ public class BookRenderer {
 
     public static Vector2ic getTargetSize() {
         return new Vector2i(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE);
+    }
+
+    @SubscribeEvent
+    public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(reloadListener);
     }
 }
