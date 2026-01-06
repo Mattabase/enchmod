@@ -9,5 +9,7 @@ out vec4 fragColor;
 
 void main() {
     fragColor = texture(Sampler0, texCoord);
-    //fragColor = vec4(texCoord, 0.0, 1.0);
+    if (fragColor.a < 0.1) {
+        discard;
+    }
 }

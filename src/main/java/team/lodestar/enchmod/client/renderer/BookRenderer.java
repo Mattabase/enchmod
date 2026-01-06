@@ -38,7 +38,7 @@ import static com.mojang.blaze3d.platform.GlConst.GL_DRAW_FRAMEBUFFER;
 public class BookRenderer {
     public static BookRenderer INSTANCE;
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
-    public static final int TARGET_PADDING_ABOVE = 50;
+    public static final int TARGET_PADDING_ABOVE = 70;
     public static final int TARGET_PADDING_SIDES = 2;
     private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE, true, Minecraft.ON_OSX);
 

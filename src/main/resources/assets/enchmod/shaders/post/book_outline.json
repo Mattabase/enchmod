@@ -19,40 +19,22 @@
       "name": "enchmod:book_outline_expand",
       "intarget": "swap",
       "outtarget": "final",
-      "use_linear_filter": true,
-      "uniforms": [
-        {
-          "name": "BlurDir",
-          "values": [ 1.0, 0.0 ]
-        }
-      ]
-    },
-    {
-      "name": "enchmod:book_outline_expand",
-      "intarget": "final",
-      "outtarget": "swap",
-      "use_linear_filter": true,
-      "uniforms": [
-        {
-          "name": "BlurDir",
-          "values": [ 0.0, 1.0 ]
-        }
-      ]
+      "use_linear_filter": true
     },
     {
       "name": "enchmod:book_outline_compose",
-      "intarget": "swap",
-      "outtarget": "final",
+      "intarget": "final",
+      "outtarget": "swap",
       "auxtargets": [
         {
-            "name": "BookSampler",
-            "id": "minecraft:main"
+          "name": "BookSampler",
+          "id": "minecraft:main"
         }
       ]
     },
     {
       "name": "blit",
-      "intarget": "final",
+      "intarget": "swap",
       "outtarget": "minecraft:main"
     }
   ]
