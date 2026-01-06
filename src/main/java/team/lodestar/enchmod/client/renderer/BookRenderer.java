@@ -77,7 +77,7 @@ public class BookRenderer {
         root.setRotation(180 + deg, 0, 0);
 
         float time = Minecraft.getInstance().level.getGameTime() + deltaTracker.getGameTimeDeltaTicks();
-        time /= 10;
+        time /= 20;
         //time = (Mth.PI + Mth.HALF_PI); // closed
         time = Mth.HALF_PI; // open
         float angle = (float) (-90*(0.5+0.5*Math.sin(time)));

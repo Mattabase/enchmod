@@ -9,9 +9,11 @@ in vec2 oneTexel;
 out vec4 fragColor;
 
 void main() {
+    vec4 diffuseColor = texture(DiffuseSampler, texCoord);
     float bookDepth = texture(BookDepthSampler, texCoord).r;
-    if (bookDepth < 0.99) {
-        fragColor = vec4(1.0, 1.0, 1.0, 1.0);
+
+    if (diffuseColor.a > 0.01) {
+        fragColor = diffuseColor; // Useless shader now, remove from postchain
     } else {
         fragColor = vec4(0.0, 0.0, 0.0, 0.0);
     }
