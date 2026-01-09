@@ -22,9 +22,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import org.joml.*;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.model.BookModel;
 import team.lodestar.enchmod.registry.client.ModModels;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
 import team.lodestar.lodestone.systems.asset.ReloadListener;
+import team.lodestar.lodestone.systems.model.geo.data.GeoBone;
 
 import java.io.IOException;
 import java.lang.Math;
@@ -72,18 +74,29 @@ public class BookRenderer {
         poseStack.scale(16, 16, 16 * zScale);
         poseStack.translate(0, 10, 0);
 
-        var book = ModModels.BOOK;
+        BookModel book = ModModels.BOOK;
         var root = book.getRootBone();
         root.setRotation(180 + deg, 0, 0);
 
         float time = Minecraft.getInstance().level.getGameTime() + deltaTracker.getGameTimeDeltaTicks();
         time /= 20;
         //time = (Mth.PI + Mth.HALF_PI); // closed
-        time = Mth.HALF_PI; // open
+        //time = Mth.HALF_PI; // open
         float angle = (float) (-90*(0.5+0.5*Math.sin(time)));
 
-        root.getChild("bindy_bit").setRotation(0, 0, angle);
-        root.getChild("bindy_bit").getChild("cover").setRotation(0, 0, angle);
+        var bindyBit = root.getChild("bindy_bit");
+        var cover = bindyBit.getChild("cover");
+        var pages = bindyBit.getChild("pages");
+        var page = pages.getChild("page");
+        GeoBone[] pageArray = book.getPages();
+        bindyBit.setRotation(0, 0, -90);
+        cover.setRotation(0, 0, -90);
+        page.setRotation(0, 0, 2*angle+90);
+        for (int i = 0; i < pageArray.length; i++) {
+            float pageAngle = angle * (1.0f - (i/(float)pageArray.length));
+            pageAngle = pageAngle*2 + 90;
+            pageArray[i].setRotation(0, 0, pageAngle);
+        }
 
         book.render(poseStack, ModRenderTypes.ORTHO_BOOK, bufferSource);
         bufferSource.endBatch(ModRenderTypes.ORTHO_BOOK);
