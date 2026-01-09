@@ -36,7 +36,7 @@ import static com.mojang.blaze3d.platform.GlConst.GL_DRAW_FRAMEBUFFER;
 /**
  * Orthographic enchantment book renderer
  */
-@EventBusSubscriber(value = Dist.CLIENT)
+//@EventBusSubscriber(value = Dist.CLIENT)
 public class BookRenderer {
     public static BookRenderer INSTANCE;
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
@@ -161,8 +161,8 @@ public class BookRenderer {
         return new Vector2i(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE);
     }
 
-    @SubscribeEvent
-    public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener(reloadListener);
-    }
+//    @SubscribeEvent
+//    public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
+//        event.registerReloadListener(reloadListener);
+//    }
 }
