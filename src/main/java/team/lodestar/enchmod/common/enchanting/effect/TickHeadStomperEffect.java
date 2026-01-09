@@ -12,11 +12,15 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.checkerframework.checker.units.qual.Force;
 import team.lodestar.enchmod.common.data.attachment.HeadStomperData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.helpers.SoundHelper;
 
 import java.util.List;
 
@@ -48,6 +52,8 @@ public record TickHeadStomperEffect(LevelBasedValue baseDamage, LevelBasedValue 
         entitiesAfter.remove(jumper);
         entitiesAfter.removeAll(entitiesBefore);
 
+        float knockback = knockbackForce.calculate(enchantmentLevel);
+        float randomKnockbackMax = 0.32f * knockback;
         for (LivingEntity living : entitiesAfter) {
             if (!living.isAlive()) continue;
 
@@ -57,9 +63,9 @@ public record TickHeadStomperEffect(LevelBasedValue baseDamage, LevelBasedValue 
 
             RandomSource rand = living.getRandom();
             Vec3 randomKnockback = new Vec3(
-                    RandomHelper.randomBetween(rand, -0.4, 0.4),
+                    RandomHelper.randomBetween(rand, -randomKnockbackMax, randomKnockbackMax),
                     0.05,
-                    RandomHelper.randomBetween(rand, -0.4, 0.4)
+                    RandomHelper.randomBetween(rand, -randomKnockbackMax, randomKnockbackMax)
             );
             living.setDeltaMovement(living.getDeltaMovement().add(randomKnockback));
 
@@ -71,9 +77,18 @@ public record TickHeadStomperEffect(LevelBasedValue baseDamage, LevelBasedValue 
         }
 
         if (jump) {
-            jumper.setDeltaMovement(new Vec3(delta.x, knockbackForce.calculate(enchantmentLevel), delta.z));
+            jumper.setDeltaMovement(new Vec3(delta.x, knockback, delta.z));
             jumper.hurtMarked = true;
             jumper.fallDistance = 0;
+
+            ModParticleEffectTypes.HEAD_STOMP.createEffect()
+                    .forwardOffset(1.4f)
+                    .aimedAt(new Vec3(0, -1, 0))
+                    .originatesFrom(entity)
+                    .spawn(level);
+
+            float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+            SoundHelper.playSound(entity, ModSoundEvents.SHIELD_BASH.get(), entity.getSoundSource(), 1.0f, pitch);
         }
     }
 

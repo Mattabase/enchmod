@@ -120,6 +120,12 @@
     ],
     "subtitle": "enchmod.subtitle.growth"
   },
+  "head_stomp": {
+    "sounds": [
+      "enchmod:enchant/head_stomper/stomp1"
+    ],
+    "subtitle": "enchmod.subtitle.head_stomp"
+  },
   "heavy_marathon_impact": {
     "sounds": [
       "enchmod:enchant/marathon/impact_heavy1",

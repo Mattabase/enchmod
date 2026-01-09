@@ -28,6 +28,8 @@ public class ModParticleEffectTypes {
 
     public static final ShieldBashParticleEffect SHIELD_BASH = new ShieldBashParticleEffect("shield_bash");
 
+    public static final HeadStompParticleEffect HEAD_STOMP = new HeadStompParticleEffect("head_stomp");
+
     //Get rid of this honestly
     public static final VectorReadingRadialParticleEffect VECTOR_READING_RADIAL = new VectorReadingRadialParticleEffect("vector_reading_radial");
     public static final VectorReadingDamageParticleEffect VECTOR_READING_DAMAGE = new VectorReadingDamageParticleEffect("vector_reading_damage");
