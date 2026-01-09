@@ -88,7 +88,7 @@ public record TickHeadStomperEffect(LevelBasedValue baseDamage, LevelBasedValue 
                     .spawn(level);
 
             float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
-            SoundHelper.playSound(entity, ModSoundEvents.SHIELD_BASH.get(), entity.getSoundSource(), 1.0f, pitch);
+            SoundHelper.playSound(entity, ModSoundEvents.HEAD_STOMP.get(), entity.getSoundSource(), 1.0f, pitch);
         }
     }
 
