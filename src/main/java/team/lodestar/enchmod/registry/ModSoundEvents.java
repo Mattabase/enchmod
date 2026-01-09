@@ -25,6 +25,7 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> GROWTH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("growth")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SHOCKWAVE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("shockwave")));
     public static final DeferredHolder<SoundEvent, SoundEvent> WHIRLWIND = register(SoundEvent.createVariableRangeEvent(EnchMod.path("whirlwind")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> HEAD_STOMP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("head_stomp")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SHIELD_BASH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("shield_bash")));
     public static final DeferredHolder<SoundEvent, SoundEvent> METEOR_SLAM = register(SoundEvent.createVariableRangeEvent(EnchMod.path("meteor_slam")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SKULL_BREAKER = register(SoundEvent.createVariableRangeEvent(EnchMod.path("skull_breaker")));
