@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import team.lodestar.enchmod.common.effect.CloakedEffect;
 import team.lodestar.enchmod.common.effect.aspect.EnfrostedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
+import team.lodestar.enchmod.core.handlers.PetrifyingGazeHandler;
 
 import java.util.Stack;
 
@@ -55,4 +56,12 @@ public abstract class LivingEntityMixin {
     private boolean enchmod$updateInvisibilityStatus(LivingEntity instance, Holder<MobEffect> effect, Operation<Boolean> original) {
         return original.call(instance, effect) || CloakedEffect.isInvisible(instance);
     }
+
+    @Inject(method = "updateInvisibilityStatus", at = @At("TAIL"))
+    private void enchmod$updateSynchronizedMobEffectParticles(CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        PetrifyingGazeHandler.syncEffectForEntity(entity);
+    }
+
+
 }

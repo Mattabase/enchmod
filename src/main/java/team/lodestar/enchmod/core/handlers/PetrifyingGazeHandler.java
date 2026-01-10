@@ -11,12 +11,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.data.attachment.PetrifyingGazeData;
 import team.lodestar.enchmod.common.network.effects.PetrifyingGazeParticleEffect;
+import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
-import team.lodestar.lodestone.systems.easing.Easing;
+import team.lodestar.lodestone.helpers.EntityHelper;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;
@@ -37,26 +39,22 @@ public class PetrifyingGazeHandler {
                     int amplifier = Mth.floor(gaze * 4 - 1);
                     int duration = Mth.floor(gaze * 20);
                     boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
-                    if (!hasEffect || level.getGameTime() % 24L == 0) {
+                    if (!hasEffect) {
                         spawnParticle(level, theLooker, target, gaze, hasEffect);
                     }
-                    target.addEffect(new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier));
+                    MobEffectInstance effect = new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier);
+                    target.addEffect(effect);
+                    EntityHelper.syncEffect(effect, target);
                 }
             }
         }
     }
 
     public static void spawnParticle(ServerLevel level, LivingEntity theLooker, LivingEntity target, double gaze, boolean hasEffect) {
-        int lifetime = Mth.floor(8 * gaze);
-        float alpha = hasEffect ? 0.7f : 0.85f;
-        float scale = hasEffect ? 0.5f : 1.0f;
-        Vec3 direction = theLooker.getEyePosition().subtract(target.getEyePosition()).normalize();
-        var offset = direction.scale(0.5f);
-        var velocity = direction.scale(-0.025f);
         ModParticleEffectTypes.PETRIFYING_PULSE.createEffect(target)
-                .at(target.getEyePosition().add(offset))
-                .color(ColorParticleData.create(new Color(18, 22, 44), new Color(1, 4, 8)).setEasing(Easing.SINE_OUT))
-                .customData(new PetrifyingGazeParticleEffect.PulseParticleEffectData(velocity, alpha, scale, lifetime))
+                .at(target.getHitbox().getBottomCenter().add(0, target.getHitbox().getYsize() + 0.5f, 0))
+                .color(ColorParticleData.create(Color.WHITE))
+                .customData(new PetrifyingGazeParticleEffect.PetrifyingGazeParticleEffectData(target.getUUID(), theLooker.getUUID()))
                 .spawn(level);
     }
 
@@ -102,5 +100,21 @@ public class PetrifyingGazeHandler {
         else
             return BlockHitResult.miss(end, Direction.UP, BlockPos.containing(end));
 
+    }
+
+    public static void syncEffectForEntity(LivingEntity entity) {
+        if (entity.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE)) {
+            PetrifyingGazeData data = null;
+            if (entity.hasData(ModAttachmentTypes.PETRIFYING_GAZE_DATA)) {
+                data = entity.getData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
+            }
+            if ((data == null) || (!data.isWatched())) {
+                PetrifyingGazeData newData = new PetrifyingGazeData(true);
+                entity.setData(ModAttachmentTypes.PETRIFYING_GAZE_DATA, newData);
+            }
+        }
+        else if (entity.hasData(ModAttachmentTypes.PETRIFYING_GAZE_DATA)) {
+            entity.removeData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
+        }
     }
 }

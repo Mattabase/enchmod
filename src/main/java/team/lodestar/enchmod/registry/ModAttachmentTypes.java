@@ -92,4 +92,9 @@ public class ModAttachmentTypes {
     public static final Supplier<AttachmentType<ProlongedSneakData>> PROLONGED_SNEAK_DATA = ATTACHMENT_TYPES.register(
             "prolonged_sneak_data", () -> AttachmentType.builder(() -> new ProlongedSneakData())
                     .serialize(ProlongedSneakData.CODEC).build());
+
+    public static final Supplier<AttachmentType<PetrifyingGazeData>> PETRIFYING_GAZE_DATA = ATTACHMENT_TYPES.register(
+            "petrifying_gaze_data", () -> AttachmentType.builder(() -> new PetrifyingGazeData())
+                    .serialize(PetrifyingGazeData.CODEC)
+                    .sync(PetrifyingGazeData.STREAM_CODEC).build());
 }

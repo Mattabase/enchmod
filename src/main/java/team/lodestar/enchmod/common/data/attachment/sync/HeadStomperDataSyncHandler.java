@@ -6,7 +6,6 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.common.data.attachment.HeadStomperData;
-import team.lodestar.enchmod.common.data.attachment.SomersaultData;
 
 public class HeadStomperDataSyncHandler implements AttachmentSyncHandler<HeadStomperData> {
 
