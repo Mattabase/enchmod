@@ -1,126 +1,168 @@
 package team.lodestar.enchmod.client.renderer;
 
+import com.google.gson.JsonParseException;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
-import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.EffectInstance;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.PostChain;
+import net.minecraft.client.renderer.PostPass;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import org.joml.*;
-import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.model.BookModel;
 import team.lodestar.enchmod.registry.client.ModModels;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
-import team.lodestar.lodestone.helpers.StateShardHelper;
-import team.lodestar.lodestone.systems.rendering.renderpass.BeforeLevelRenderPass;
+import team.lodestar.lodestone.systems.asset.ReloadListener;
+import team.lodestar.lodestone.systems.model.geo.data.GeoBone;
 
+import java.io.IOException;
 import java.lang.Math;
+
+import static com.mojang.blaze3d.platform.GlConst.GL_DRAW_FRAMEBUFFER;
 
 /**
  * Orthographic enchantment book renderer
  */
-public class BookRenderer extends BeforeLevelRenderPass {
+//@EventBusSubscriber(value = Dist.CLIENT)
+public class BookRenderer {
     public static BookRenderer INSTANCE;
-    public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(170, 80);
-    private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x(), ORTHO_BOOK_SIZE.y(), true, Minecraft.ON_OSX);
-    private static final RenderStateShard.OutputStateShard outputState = StateShardHelper.createOutputState("parallelWorld", () -> INSTANCE.target.bindWrite(false));
+    public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
+    public static final int TARGET_PADDING_ABOVE = 70;
+    public static final int TARGET_PADDING_SIDES = 2;
+    private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE, true, Minecraft.ON_OSX);
 
-    public BookRenderer() {
-        INSTANCE = this;
-    }
+    private static final ResourceLocation POST_CHAIN_LOCATION = EnchMod.path("shaders/post/book_outline.json");
+    private static PostChain postChain;
+    private static EffectInstance[] effects;
 
-    @Override
-    public void render(DeltaTracker deltaTracker, Camera camera, GameRenderer gameRenderer, Matrix4f viewMat, Matrix4f projMat) {
-        target.setClearColor(0, 0, 1, 1);
+    private static final ReloadListener reloadListener = new ReloadListener(BookRenderer::loadPostChain);
+
+    public static void render() {
+        DeltaTracker deltaTracker = Minecraft.getInstance().timer;
+        Matrix4f oldProjMat = RenderSystem.getProjectionMatrix();
+
+        target.setClearColor(0, 0, 0, 0);
         target.clear(Minecraft.ON_OSX);
         Minecraft mc = Minecraft.getInstance();
         MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
 
         Matrix4fStack matrix4fstack = RenderSystem.getModelViewStack();
         matrix4fstack.pushMatrix();
-        matrix4fstack.mul(getModelViewMatrix());
+        matrix4fstack.set(getModelViewMatrix());
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.setProjectionMatrix(getProjectionMatrix(), VertexSorting.DISTANCE_TO_ORIGIN);
+        RenderSystem.setProjectionMatrix(getProjectionMatrix(), VertexSorting.ORTHOGRAPHIC_Z);
         PoseStack poseStack = new PoseStack();
 
-        poseStack.scale(0.6f, 0.6f, 0.6f);
-        poseStack.translate(0, 0, 0);
         poseStack.mulPose(Axis.XP.rotationDegrees(-90));
 
-        VertexConsumer vc = bufferSource.getBuffer(ModRenderTypes.ORTHO_BOOK);
+        float deg = -45f;
+        float zScale = (float) (1.0f/Math.cos(Math.toRadians(deg)));
+
+        poseStack.scale(16, 16, 16 * zScale);
+        poseStack.translate(0, 10, 0);
+
+        BookModel book = ModModels.BOOK;
+        var root = book.getRootBone();
+        root.setRotation(180 + deg, 0, 0);
 
         float time = Minecraft.getInstance().level.getGameTime() + deltaTracker.getGameTimeDeltaTicks();
-        float degrees = time/100f;
-        degrees = 0;
-        float rads = (float) Math.toRadians(sinBetween(-80, 80, degrees));
+        time /= 20;
+        //time = (Mth.PI + Mth.HALF_PI); // closed
+        //time = Mth.HALF_PI; // open
+        float angle = (float) (-90*(0.5+0.5*Math.sin(time)));
 
-        //model.root().xRot = rads;
-        float zScaleFactor = (float) (1.0f/Math.cos(rads));
-        //poseStack.scale(1, 1, zScaleFactor);
-        //model.renderToBuffer(poseStack, vc, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-        float scale = 0.33f;
-        float deg = -40f;
-        float zScale = (float) (1.0f/Math.cos(Math.toRadians(deg)));
-        poseStack.scale(scale, scale, scale * zScale);
-        poseStack.translate(0, 10, 0);
-        var book = ModModels.BOOK;
-        var root = book.getRootBone();
-        root.setRotation(180 + deg, 180, 0);
-        //root.setRotation(180 + sinBetween(-80, 80, degrees),0,0);
-
-        float angle = (float) (90*(0.5+0.5*Math.sin(time/20f)));
-        //angle = 0;
-        root.getChild("bindy_bit").setRotation(0, 0, angle);
-        root.getChild("bindy_bit").getChild("cover").setRotation(0, 0, angle);
+        var bindyBit = root.getChild("bindy_bit");
+        var cover = bindyBit.getChild("cover");
+        var pages = bindyBit.getChild("pages");
+        var page = pages.getChild("page");
+        GeoBone[] pageArray = book.getPages();
+        bindyBit.setRotation(0, 0, -90);
+        cover.setRotation(0, 0, -90);
+        page.setRotation(0, 0, 2*angle+90);
+        for (int i = 0; i < pageArray.length; i++) {
+            float pageAngle = angle * (1.0f - (i/(float)pageArray.length));
+            pageAngle = pageAngle*2 + 90;
+            pageArray[i].setRotation(0, 0, pageAngle);
+        }
 
         book.render(poseStack, ModRenderTypes.ORTHO_BOOK, bufferSource);
         bufferSource.endBatch(ModRenderTypes.ORTHO_BOOK);
 
         matrix4fstack.popMatrix();
         RenderSystem.applyModelViewMatrix();
-        RenderSystem.setProjectionMatrix(projMat, VertexSorting.DISTANCE_TO_ORIGIN);
+        RenderSystem.setProjectionMatrix(oldProjMat, VertexSorting.ORTHOGRAPHIC_Z);
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+
+        renderOutlinePass(deltaTracker);
+
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
     }
 
-    float sinBetween(float a, float b, float f) {
-        return (float) (a + (b - a) * (0.5f + Math.sin(f * Math.PI * 2 - Math.PI / 2) * 0.5f));
+    private static void loadPostChain() {
+        if (postChain != null) {
+            postChain.close();
+            postChain = null;
+        }
+
+        try {
+            postChain = new PostChain(
+                    Minecraft.getInstance().getTextureManager(),
+                    Minecraft.getInstance().getResourceManager(),
+                    getTarget(),
+                    POST_CHAIN_LOCATION
+            );
+            postChain.resize(getTargetSize().x(), getTargetSize().y());
+            effects = postChain.passes.stream().map(PostPass::getEffect).toArray(EffectInstance[]::new);
+        } catch (IOException | JsonParseException e) {
+            EnchMod.LOGGER.error("Failed to load post-processing shader: ", e);
+        }
     }
 
-    @Override
-    public boolean shouldRender(DeltaTracker deltaTracker, Camera camera, GameRenderer gameRenderer, Matrix4f viewMat, Matrix4f projMat) {
-        return Minecraft.getInstance().screen instanceof NewEnchantingTableScreen;
-    }
 
-    @Override
-    public void resize(int width, int height) {
-        target = new TextureTarget(ORTHO_BOOK_SIZE.x()*10, ORTHO_BOOK_SIZE.y()*10, true, Minecraft.ON_OSX);
+    private static void renderOutlinePass(DeltaTracker deltaTracker) {
+        if (postChain == null) {
+            loadPostChain();
+        }
+        if (postChain == null) return;
+
+        postChain.process(deltaTracker.getGameTimeDeltaPartialTick(false));
+        GlStateManager._glBindFramebuffer(GL_DRAW_FRAMEBUFFER, Minecraft.getInstance().getMainRenderTarget().frameBufferId);
     }
 
     public static RenderTarget getTarget() {
         return target;
     }
 
-    public static RenderStateShard.OutputStateShard getOutputState() {
-        return outputState;
-    }
-
-    public Matrix4f getProjectionMatrix() {
+    public static Matrix4f getProjectionMatrix() {
         Matrix4f matrix4f = new Matrix4f();
-        float aspectRatio = (float) ORTHO_BOOK_SIZE.x() / (float) ORTHO_BOOK_SIZE.y();
-        float f = 0.49f;
-        aspectRatio = aspectRatio * f;
-        return matrix4f.ortho(-aspectRatio, aspectRatio, -f, f, 0.005f, 1000.0f);
+        return matrix4f.ortho(-65, getTargetSize().x()-65, -37, getTargetSize().y()-37, 0.005f, 1000.0f);
     }
 
-    public Matrix4f getModelViewMatrix() {
+    public static Matrix4f getModelViewMatrix() {
         Matrix4f matrix4f = new Matrix4f();
         matrix4f.identity();
         return matrix4f;
     }
+
+    public static Vector2ic getTargetSize() {
+        return new Vector2i(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE);
+    }
+
+//    @SubscribeEvent
+//    public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
+//        event.registerReloadListener(reloadListener);
+//    }
 }

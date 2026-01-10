@@ -1,0 +1,13 @@
+{
+  "vertex": "enchmod:base",
+  "fragment": "enchmod:book_outline_compose",
+  "attributes": [ "Position" ],
+  "samplers": [
+    { "name": "DiffuseSampler" },
+    { "name": "BookSampler" }
+  ],
+  "uniforms": [
+    { "name": "InSize", "type": "float", "count": 2,  "values": [ 1.0, 1.0 ] },
+    { "name": "OutSize", "type": "float", "count": 2,  "values": [ 1.0, 1.0 ] }
+  ]
+}

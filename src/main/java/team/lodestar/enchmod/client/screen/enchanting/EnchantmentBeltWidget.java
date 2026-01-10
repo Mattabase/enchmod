@@ -122,7 +122,8 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
         boolean canInsert = true;
         var bricks = screen.heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
-        int capacity = bricks.enchantments().getCapacity();
+        final StoredEnchantmentBelt enchantments = isCursed ? bricks.cursedEnchantments() : bricks.enchantments();
+        int capacity = enchantments.getCapacity();
         for (int i = slot; i < slot + width; i++) {
             if (i > capacity - 1) {
                 canInsert = false;
@@ -141,13 +142,13 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
     @Override
     public EnchantmentTableMoveBrickPayload.BrickLocation getBrickLocation() {
-        return EnchantmentTableMoveBrickPayload.BrickLocation.ENCHANTMENTS;
+        return isCursed ? EnchantmentTableMoveBrickPayload.BrickLocation.CURSED_ENCHANTMENTS : EnchantmentTableMoveBrickPayload.BrickLocation.ENCHANTMENTS;
     }
 
     @Override
     public int getDisplayedEnchantmentLevel(EnchantmentBrick brick, int index) {
         Holder<Enchantment> enchantment = brick.enchantment();
-        return screen.getDisplayedEnchantmentLevel(enchantment, index);
+        return screen.getDisplayedEnchantmentLevel(enchantment, isCursed ? index + 9 : index);
     }
 
     @Override

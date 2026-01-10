@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.renderer.RenderType;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.renderer.BookRenderer;
+import team.lodestar.lodestone.helpers.StateShardHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.StateShards;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeProvider;
@@ -27,7 +28,7 @@ public class ModRenderTypes extends LodestoneRenderTypes {
                     .setTextureState(new TextureStateShard(EnchMod.path("textures/gui/sprites/book.png"), false, false))
                     .setShaderState(ModShaders.ORTHO_BOOK.getShard())
                     .setCullState(RenderType.CULL)
-                    .setOutputState(BookRenderer.getOutputState())
+                    .setOutputState(StateShardHelper.createOutputState("book", () -> BookRenderer.getTarget().bindWrite(false)))
                     .createCompositeState(false));
 
 }
