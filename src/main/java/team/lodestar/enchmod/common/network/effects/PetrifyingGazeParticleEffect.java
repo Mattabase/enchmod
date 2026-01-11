@@ -18,12 +18,14 @@ import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.common.data.attachment.PetrifyingGazeData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleTypes;
+import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.registry.common.particle.LodestoneParticleTypes;
 import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectType;
+import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
@@ -64,10 +66,10 @@ public class PetrifyingGazeParticleEffect extends NetworkedParticleEffectType<Pe
         var scaleData = GenericParticleData.create(0.5f).build();
         var pos = positionData.getAsVector();
 
-        WorldParticleBuilder.create(ModParticleTypes.PETRIFYING_GAZE.get())
+        WorldParticleBuilder.create(ModParticleTypes.PETRIFYING_GAZE_EYE.get())
                 .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                 .setBehavior(BillboardParticleBehavior.INSTANCE)
-                .setTransparencyData(GenericParticleData.create(1f))
+                .setTransparencyData(GenericParticleData.create(0.5f, 1f, 0.5f))
                 .setColorData(colorData.getColor())
                 .setScaleData(scaleData)
                 .setLifetime(10)
@@ -78,6 +80,7 @@ public class PetrifyingGazeParticleEffect extends NetworkedParticleEffectType<Pe
                         Entity targetEntity = clientLevel.getEntities().get(extraData.target());
                         if (targetEntity instanceof LivingEntity target) {
                             Vec3 lockPos = target.getHitbox().getBottomCenter().add(0, target.getHitbox().getYsize() + 0.5f, 0);
+                            particle.setParticlePosition(lockPos);
                             particle.setParticlePosition(lockPos);
                         }
                     }
@@ -108,15 +111,16 @@ public class PetrifyingGazeParticleEffect extends NetworkedParticleEffectType<Pe
         }
         if ((theLooker != null) && ((Minecraft.getInstance().cameraEntity == null) || !Minecraft.getInstance().cameraEntity.getUUID().equals(extraData.looker()))) {
             Function<Float, Consumer<LodestoneWorldParticle>> behavior = dist -> particle -> {
+                float time = level.getGameTime() + particle.partialTicksCache;
+                particle.pickSprite((int)(dist * 2.7f - 0.5f));
                 if (level instanceof ClientLevel clientLevel) {
                     Entity entity = clientLevel.getEntities().get(extraData.looker());
                     if (entity instanceof LivingEntity looker) {
                         Vec3 direction = looker.getViewVector(particle.partialTicksCache);
-                        Vec3 mainOffset = direction.scale(dist * 3f);
+                        Vec3 mainOffset = direction.scale(dist * 2.5f);
                         var ref = Math.abs(direction.x) < 0.9f ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
                         var u = direction.cross(ref);
                         var v = direction.cross(u);
-                        float time = level.getGameTime() + particle.partialTicksCache;
                         double angle = Math.PI * 2f * time * 0.015f + (dist * 5f);
                         double cos = Math.cos(angle);
                         double sin = Math.sin(angle);
@@ -126,20 +130,21 @@ public class PetrifyingGazeParticleEffect extends NetworkedParticleEffectType<Pe
                                 cos * u.z + sin * v.z
                         ).scale(0.2 * dist);
                         Vec3 offset = mainOffset.add(sideOffset);
-                        Vec3 position = looker.getEyePosition().add(offset);
+                        Vec3 position = looker.getEyePosition().add(offset).add(0, 0.1, 0);
                         particle.setParticlePosition(position);
+                        particle.setOldParticlePosition(position);
                     }
                 }
             };
-            for (float dist = 0f; dist < 1f; dist += 0.1f) {
+            for (float dist = 0f; dist < 1f; dist += 0.125f) {
                 var offset = behavior.apply(dist + 0.2f);
-                float val = 1.0f - dist;
-                WorldParticleBuilder.create(ModParticleTypes.ACID_DRIP)
+                WorldParticleBuilder.create(ModParticleTypes.PETRIFYING_GAZE_SIGHT)
                         .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                         .setBehavior(BillboardParticleBehavior.INSTANCE)
+                        .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.FIRST_INDEX)
                         .setTransparencyData(GenericParticleData.create(1f))
-                        .setColorData(ColorParticleData.create(new Color(70, 54, 158)))
-                        .setScaleData(GenericParticleData.create(0.5f * val))
+                        .setColorData(ColorParticleData.create(ColorHelper.colorLerp(Easing.LINEAR, dist, new Color(57, 45, 99), new Color(79, 40, 197))))
+                        .setScaleData(GenericParticleData.create(0f, 0.25f, 0f))
                         .setLifetime(10)
                         .enableForcedSpawn()
                         .enableNoClip()
