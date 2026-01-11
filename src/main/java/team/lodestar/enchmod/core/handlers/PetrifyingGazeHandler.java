@@ -6,7 +6,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -28,6 +30,7 @@ import java.util.List;
 public class PetrifyingGazeHandler {
 
     public static void handleGaze(ServerLevel level, LivingEntity theLooker) {
+        if (theLooker.isSpectator()) return;
         double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
         if (gaze > 0.1f) {
             float distance = 10;
@@ -75,7 +78,7 @@ public class PetrifyingGazeHandler {
         AABB range = originEntity.getBoundingBox().expandTowards(end.subtract(start));
 
         AbstractQueue<HitResult> hits = new PriorityQueue<>(Comparator.comparingDouble(o -> o.getLocation().distanceToSqr(start)));
-        List<? extends Entity> entities = level.getEntities(originEntity, range, e -> e.isPickable() && e.isAlive());
+        List<? extends Entity> entities = level.getEntities(originEntity, range, e -> e.isPickable() && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand));
         for (Entity target : entities) {
             HitResult hit = checkEntityEyeIntersecting(target, start, end);
             if (hit.getType() != HitResult.Type.MISS) {

@@ -35,16 +35,17 @@ public class HeadStompParticleEffect extends WeaponParticleEffectType<WeaponPart
 
         WorldParticleBuilder.create(ModParticleTypes.MEDIUM_PULSE)
                 .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.5f, 2.0f)))
+                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.75f, 1.25f)))
                 .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .setTransparencyData(GenericParticleData.create(1f, 0.25f).build())
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
                 .setColorData(colorData.getColor())
                 .enableForcedSpawn()
-                .setLifetime(8)
+                .setLifetime(6)
                 .enableNoClip()
                 .spawn(level, pos);
 
+        if (0==0) return;
         var linesBuilder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES)
                 .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                 .setSpinData(SpinParticleData.create(0).setSpinOffset(3.14f))
