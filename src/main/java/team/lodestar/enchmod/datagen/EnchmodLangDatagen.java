@@ -17,6 +17,7 @@ import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.ModAttributeTypes;
+import team.lodestar.enchmod.registry.ModEntityTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
@@ -36,6 +37,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         var sounds = new HashSet<>(ModSoundEvents.SOUNDS.getEntries());
         var effects = new HashSet<>(ModMobEffectTypes.EFFECT_TYPES.getEntries());
         var attributes = new HashSet<>(ModAttributeTypes.ATTRIBUTES.getEntries());
+        var entities = new HashSet<>(ModEntityTypes.ENTITY_TYPES.getEntries());
         sounds.forEach(s -> {
             String name = correctSoundName(s.getId().getPath()).replaceAll("_", " ");
             name = name.substring(0, 1).toUpperCase() + name.substring(1);
@@ -51,6 +53,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
             String name = DataHelper.toTitleCase(a.getId().getPath(), "_");
             add("attribute.name." + EnchMod.MODID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
+
+        entities.forEach(e -> addEntityType(e, simpleTranslation(BuiltInRegistries.ENTITY_TYPE.getKey(e.get()).getPath())));
 
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addLang(this);
@@ -356,5 +360,17 @@ public class EnchmodLangDatagen extends LanguageProvider {
             }
         }
         return properName;
+    }
+
+    public String simpleTranslation(String path) {
+        final StringBuilder builder = new StringBuilder();
+
+        for (String part : path.split("_")) {
+            if (!builder.isEmpty()) {
+                builder.append(" ");
+            }
+            builder.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return builder.toString();
     }
 }

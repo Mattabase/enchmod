@@ -656,5 +656,10 @@
   "enchmod.subtitle.vector_reading_envelops": "Vector reading envelops",
   "enchmod.subtitle.vector_reading_indicates_direction": "Vector reading indicates direction",
   "enchmod.subtitle.vector_reading_resonates": "Vector reading resonates",
-  "enchmod.subtitle.whirlwind": "Whirlwind"
+  "enchmod.subtitle.whirlwind": "Whirlwind",
+  "entity.enchmod.acid_droplet": "Acid Droplet",
+  "entity.enchmod.infinity_arrow": "Infinity Arrow",
+  "entity.enchmod.ripped_soul": "Ripped Soul",
+  "entity.enchmod.soft_and_wet_bubble": "Soft And Wet Bubble",
+  "entity.enchmod.volatile_soul": "Volatile Soul"
 }
