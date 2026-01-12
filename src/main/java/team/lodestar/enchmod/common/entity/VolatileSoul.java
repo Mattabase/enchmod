@@ -75,6 +75,7 @@ public class VolatileSoul extends Entity {
                         .setAspectData(this.itemUsed)
                         .distributeEffects(this.effectsToApply)
                         .disableParticles()
+                        .sparePets()
                         .spawnExplosion(serverLevel,
                         DamageTypeHelper.create(serverLevel, ModDamageTypeKeys.SOUL_RAPTURE, owner, this),
                         this.position(),

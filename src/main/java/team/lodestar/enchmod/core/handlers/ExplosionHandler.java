@@ -7,6 +7,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Explosion;
@@ -36,6 +37,7 @@ public class ExplosionHandler {
         public boolean isInfinity;
         public boolean spawnParticles = true;
         public List<MobEffectInstance> effectsToApply = List.of();
+        public boolean damagePets = true;
 
         public ExplosionSpawner setOwner(Entity owner) {
             this.owner = owner;
@@ -89,9 +91,14 @@ public class ExplosionHandler {
             return this;
         }
 
+        public ExplosionSpawner sparePets() {
+            this.damagePets = false;
+            return this;
+        }
+
         public void spawnExplosion(ServerLevel level, DamageSource damageSource, Vec3 explosionCenter, float damage, float radius) {
             var explosion = new Explosion(
-                    level, owner, damageSource, new AspectedExplosionDamageCalculator(aspectData, damage, effectsToApply),
+                    level, owner, damageSource, new AspectedExplosionDamageCalculator(aspectData, damage, damagePets, effectsToApply),
                     explosionCenter.x, explosionCenter.y, explosionCenter.z, radius, false,
                     Explosion.BlockInteraction.KEEP,
                     ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE
@@ -124,16 +131,21 @@ public class ExplosionHandler {
         public final EnchantedAspectData enchantedAspectData;
         public final float damage;
         public final List<MobEffectInstance> effectsToApply;
+        public final boolean damagePets;
 
-        public AspectedExplosionDamageCalculator(@Nullable EnchantedAspectData enchantedAspectData, float damage, List<MobEffectInstance> effectsToApply) {
+        public AspectedExplosionDamageCalculator(@Nullable EnchantedAspectData enchantedAspectData, float damage, boolean damagePets, List<MobEffectInstance> effectsToApply) {
             this.enchantedAspectData = enchantedAspectData;
             this.damage = damage;
             this.effectsToApply = effectsToApply;
+            this.damagePets = damagePets;
         }
 
         @Override
         public boolean shouldDamageEntity(Explosion explosion, Entity entity) {
             if (!(entity instanceof LivingEntity)) {
+                return false;
+            }
+            if (!damagePets && entity instanceof TamableAnimal tamableanimal && tamableanimal.isTame()) {
                 return false;
             }
             return super.shouldDamageEntity(explosion, entity);
