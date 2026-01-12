@@ -257,6 +257,15 @@
     ],
     "subtitle": "enchmod.subtitle.soul_exhumed"
   },
+  "soul_rupture": {
+    "sounds": [
+      "enchmod:enchant/explode1",
+      "enchmod:enchant/explode2",
+      "enchmod:enchant/explode3",
+      "enchmod:enchant/explode4"
+    ],
+    "subtitle": "enchmod.subtitle.soul_rupture"
+  },
   "stealth_activates": {
     "sounds": [
       {

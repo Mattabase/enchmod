@@ -2,10 +2,9 @@ package team.lodestar.enchmod.datagen;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -17,12 +16,14 @@ import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
-import team.lodestar.enchmod.registry.*;
+import team.lodestar.enchmod.registry.ModAttributeTypes;
+import team.lodestar.enchmod.registry.ModMobEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-import team.lodestar.lodestone.helpers.*;
-import team.lodestar.wayward_attributes.registry.*;
+import team.lodestar.lodestone.helpers.DataHelper;
+import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
-import java.util.*;
+import java.util.HashSet;
 
 public class EnchmodLangDatagen extends LanguageProvider {
 
@@ -293,6 +294,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Somersault
         addModifierKey("enchmod:somersault_launch", "Somersault Launch");
         addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");
+
+        //Soul Rupture
+        addModifierKey("enchmod:explosion_damage", "Explosion Damage");
+        addModifierKey("enchmod:explosion_radius", "Explosion Radius");
+        addModifierKey("enchmod:explosion_timer", "Explosion Timer");
     }
 
     private void addCategoryName(String key, String name) {

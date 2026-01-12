@@ -13,11 +13,9 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.renderer.entity.InfinityArrowRenderer;
 import team.lodestar.enchmod.client.renderer.entity.RippedSoulRenderer;
 import team.lodestar.enchmod.client.renderer.entity.SoftAndWetBubbleRenderer;
-import team.lodestar.enchmod.common.entity.AcidDroplet;
-import team.lodestar.enchmod.common.entity.InfinityArrow;
-import team.lodestar.enchmod.common.entity.RippedSoul;
-import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
+import team.lodestar.enchmod.common.entity.*;
 
+//TODO add lang entries for these
 public class ModEntityTypes {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, EnchMod.MODID);
 
@@ -33,6 +31,9 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<AcidDroplet>> ACID_DROPLET = register("acid_droplet",
             EntityType.Builder.<AcidDroplet>of(AcidDroplet::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).clientTrackingRange(4));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<VolatileSoul>> VOLATILE_SOUL = register("volatile_soul",
+            EntityType.Builder.<VolatileSoul>of(VolatileSoul::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).fireImmune());
+
     public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
     }
@@ -44,6 +45,7 @@ public class ModEntityTypes {
             EntityRenderers.register(ModEntityTypes.INFINITY_ARROW.get(), InfinityArrowRenderer::new);
             EntityRenderers.register(ModEntityTypes.RIPPED_SOUL.get(), RippedSoulRenderer::new);
             EntityRenderers.register(ModEntityTypes.ACID_DROPLET.get(), NoopRenderer::new);
+            EntityRenderers.register(ModEntityTypes.VOLATILE_SOUL.get(), NoopRenderer::new);
         }
     }
 }

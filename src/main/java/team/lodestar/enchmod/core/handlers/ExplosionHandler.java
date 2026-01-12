@@ -1,10 +1,10 @@
 package team.lodestar.enchmod.core.handlers;
 
-import com.mojang.datafixers.util.Either;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -21,8 +21,7 @@ import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import javax.annotation.Nullable;
-import java.awt.*;
-import java.util.Optional;
+import java.util.List;
 
 public class ExplosionHandler {
 
@@ -33,8 +32,10 @@ public class ExplosionHandler {
     public static class ExplosionSpawner {
         public Entity owner;
         public EnchantedAspectData aspectData;
+        public ColorParticleData colorParticleData = null;
         public boolean isInfinity;
         public boolean spawnParticles = true;
+        public List<MobEffectInstance> effectsToApply = List.of();
 
         public ExplosionSpawner setOwner(Entity owner) {
             this.owner = owner;
@@ -78,9 +79,19 @@ public class ExplosionHandler {
             return this;
         }
 
+        public ExplosionSpawner customColor(ColorParticleData data) {
+            colorParticleData = data;
+            return this;
+        }
+
+        public ExplosionSpawner distributeEffects(List<MobEffectInstance> effects) {
+            this.effectsToApply = effects;
+            return this;
+        }
+
         public void spawnExplosion(ServerLevel level, DamageSource damageSource, Vec3 explosionCenter, float damage, float radius) {
             var explosion = new Explosion(
-                    level, owner, damageSource, new AspectedExplosionDamageCalculator(aspectData, damage),
+                    level, owner, damageSource, new AspectedExplosionDamageCalculator(aspectData, damage, effectsToApply),
                     explosionCenter.x, explosionCenter.y, explosionCenter.z, radius, false,
                     Explosion.BlockInteraction.KEEP,
                     ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE
@@ -91,10 +102,11 @@ public class ExplosionHandler {
 
             explosion.explode();
             explosion.finalizeExplosion(false);
+            if (!spawnParticles) return;
             var effect = ModParticleEffectTypes.FANCY_EXPLOSION
                     .createEffect(explosionCenter)
                     .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(radius));
-            var color = isInfinity ? InfinityHandler.createInfinityParticleColor(level.random) : ColorParticleData.createGrayParticleColor(level.random);
+            var color = isInfinity ? InfinityHandler.createInfinityParticleColor(level.random) : colorParticleData != null ? colorParticleData : ColorParticleData.createGrayParticleColor(level.random);
 
             var optional = aspectData.pickAspectedColor();
             if (aspectData != null && optional.isPresent()) {
@@ -111,10 +123,12 @@ public class ExplosionHandler {
         @Nullable
         public final EnchantedAspectData enchantedAspectData;
         public final float damage;
+        public final List<MobEffectInstance> effectsToApply;
 
-        public AspectedExplosionDamageCalculator(@Nullable EnchantedAspectData enchantedAspectData, float damage) {
+        public AspectedExplosionDamageCalculator(@Nullable EnchantedAspectData enchantedAspectData, float damage, List<MobEffectInstance> effectsToApply) {
             this.enchantedAspectData = enchantedAspectData;
             this.damage = damage;
+            this.effectsToApply = effectsToApply;
         }
 
         @Override
@@ -129,6 +143,11 @@ public class ExplosionHandler {
         public float getEntityDamageAmount(Explosion explosion, Entity entity) {
             if (enchantedAspectData != null) {
                 enchantedAspectData.apply(entity);
+            }
+            if (!effectsToApply.isEmpty() && entity instanceof LivingEntity living) {
+                for (MobEffectInstance effect : effectsToApply) {
+                    living.addEffect(effect);
+                }
             }
             return damage;
         }

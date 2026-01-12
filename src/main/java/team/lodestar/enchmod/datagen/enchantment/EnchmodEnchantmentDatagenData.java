@@ -4,7 +4,7 @@ import net.minecraft.tags.ItemTags;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
-import team.lodestar.lodestone.registry.common.tag.*;
+import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 
 import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase.addEnchantmentKeys;
 
@@ -147,6 +147,11 @@ public class EnchmodEnchantmentDatagenData {
         addEnchantmentKeys(ModEnchantmentKeys.SKULL_BREAKER, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Critical strikes stun the struck target.")
                 .subtext("Cripple them.")
+                .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SOUL_RUPTURE, EnchantmentBrick.BrickShape.LARGE, 2)
+                .description("Slain mobs leave behind a volatile soul that explodes after about 3 seconds.")
+                .subtext("Top things off with a blast.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
 
         // Maces

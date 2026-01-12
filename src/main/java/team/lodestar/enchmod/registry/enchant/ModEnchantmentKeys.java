@@ -60,6 +60,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
     public static final ResourceKey<Enchantment> SHOCKWAVE = keyOf("shockwave");
     public static final ResourceKey<Enchantment> SKULL_BREAKER = keyOf("skull_breaker");
+    public static final ResourceKey<Enchantment> SOUL_RUPTURE = keyOf("soul_rupture");
 
     //Maces
     public static final ResourceKey<Enchantment> METEOR = keyOf("meteor");

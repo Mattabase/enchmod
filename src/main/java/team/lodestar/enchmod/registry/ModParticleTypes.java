@@ -1,13 +1,14 @@
 package team.lodestar.enchmod.registry;
 
-import net.minecraft.client.particle.*;
-import net.minecraft.core.particles.*;
+import net.minecraft.client.particle.CritParticle;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.client.particle.*;
+import team.lodestar.enchmod.client.particle.InfinityCritParticle;
 import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
 
 public class ModParticleTypes {
@@ -33,6 +34,10 @@ public class ModParticleTypes {
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE_EYE = PARTICLES.register("petrifying_gaze_eye", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE_SIGHT = PARTICLES.register("petrifying_gaze_sight", LodestoneWorldParticleType::new);
+
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> VOLATILE_SOUL_IDLE = PARTICLES.register("soul_idle", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> VOLATILE_SOUL_RUPTURE = PARTICLES.register("soul_rupture", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> VOLATILE_SOUL_RUPTURE_SMALL = PARTICLES.register("soul_rupture_small", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> THORNS = PARTICLES.register("thorns", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> GROWTH = PARTICLES.register("growth", LodestoneWorldParticleType::new);

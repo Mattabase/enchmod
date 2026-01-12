@@ -212,6 +212,11 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:somersault_launch"))
                 .valueReader(r -> r.name("enchmod:somersault_recoil"))
         );
+        add(entityEffect(ModEnchantmentEffects.TRIGGER_SOUL_RUPTURE)
+                .valueReader(r -> r.name("enchmod:explosion_damage"))
+                .valueReader(r -> r.name("enchmod:explosion_radius"))
+                .valueReader(r -> r.name("enchmod:explosion_timer"))
+        );
     }
 
     public static EntityEffectDisplayBuilder entityEffect(Holder<MapCodec<? extends EnchantmentEntityEffect>> component) {
