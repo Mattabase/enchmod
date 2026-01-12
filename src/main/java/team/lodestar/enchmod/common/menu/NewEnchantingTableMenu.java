@@ -40,6 +40,7 @@ import java.util.*;
 public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public static final int BRICK_SLOTS = 6;
+    public static final int PAGE_COUNT = 20;
 
     private final ContainerLevelAccess access;
 
@@ -221,6 +222,17 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         });
 
         setBricks(newBricks, true);
+    }
+
+    public int getNextPageIndex(EnchantingTableAccessor table) {
+        int currentIdx = table.enchmod$getCurrentPageIndex();
+        while (true) {
+            int nextIdx = random.nextInt(PAGE_COUNT);
+            if (nextIdx != currentIdx) {
+                table.enchmod$setNextPageIndex(nextIdx);
+                return nextIdx;
+            }
+        }
     }
 
     public void playNoSound() {
