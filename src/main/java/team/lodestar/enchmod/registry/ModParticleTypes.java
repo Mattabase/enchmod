@@ -31,10 +31,12 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> ACID_DRIP = PARTICLES.register("acid_drip", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> ACID_PUDDLE = PARTICLES.register("acid_puddle", LodestoneWorldParticleType::new);
 
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE_EYE = PARTICLES.register("petrifying_gaze_eye", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE_SIGHT = PARTICLES.register("petrifying_gaze_sight", LodestoneWorldParticleType::new);
+
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> THORNS = PARTICLES.register("thorns", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> GROWTH = PARTICLES.register("growth", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MARATHON_PUNT = PARTICLES.register("marathon_punt", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE = PARTICLES.register("petrifying_gaze", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_POP = PARTICLES.register("soft_and_wet_pop", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_TRAIL = PARTICLES.register("soft_and_wet_trail", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> DRAGONS_DREAM_POINTER = PARTICLES.register("dragons_dream_pointer", LodestoneWorldParticleType::new);

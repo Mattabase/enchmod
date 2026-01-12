@@ -23,4 +23,12 @@ public interface EnchantingTableAccessor {
     int enchmod$getScribbleSeed();
 
     void enchmod$setScribbleSeed(int seed);
+
+    int enchmod$getCurrentPageIndex();
+
+    void enchmod$setCurrentPageIndex(int index);
+
+    int enchmod$getNextPageIndex();
+
+    void enchmod$setNextPageIndex(int index);
 }
