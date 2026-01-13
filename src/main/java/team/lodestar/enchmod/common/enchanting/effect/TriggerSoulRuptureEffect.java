@@ -11,14 +11,8 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.entity.VolatileSoul;
-import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.enchmod.registry.ModDamageTypeKeys;
-import team.lodestar.lodestone.helpers.DamageTypeHelper;
 
-import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 public record TriggerSoulRuptureEffect(LevelBasedValue damage, LevelBasedValue range, LevelBasedValue explosionTimer) implements EnchantmentEntityEffect {
     public static final MapCodec<TriggerSoulRuptureEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
@@ -30,16 +24,20 @@ public record TriggerSoulRuptureEffect(LevelBasedValue damage, LevelBasedValue r
     @Override
     public void apply(ServerLevel serverLevel, int enchantmentLevel, EnchantedItemInUse enchantedItemInUse, Entity entity, Vec3 vec3) {
         if (entity instanceof LivingEntity living) {
+            float explosionTimer = explosionTimer().calculate(enchantmentLevel);
+            Vec3 pos = living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0));
+            float multiplier = explosionTimer / (60F * explosionTimer);
+            Vec3 floatingDirection = living.getDeltaMovement().multiply(multiplier, 0, multiplier);
             List<MobEffectInstance> effects = living.getActiveEffects().stream().toList();
-            VolatileSoul soul = new VolatileSoul(serverLevel, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)),
+            VolatileSoul soul = new VolatileSoul(serverLevel, pos,
                     living.getLastAttacker().getUUID(),
                     enchantedItemInUse.itemStack(),
                     damage().calculate(enchantmentLevel),
                     range().calculate(enchantmentLevel),
-                    explosionTimer().calculate(enchantmentLevel) * 20,
+                    explosionTimer * 20,
                     effects
             );
-
+            soul.setDeltaMovement(floatingDirection.x, floatingDirection.y, floatingDirection.z);
             serverLevel.addFreshEntity(soul);
             soul.hurtMarked = true;
         }

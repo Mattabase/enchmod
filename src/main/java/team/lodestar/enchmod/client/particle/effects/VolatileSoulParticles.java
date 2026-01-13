@@ -23,7 +23,7 @@ public class VolatileSoulParticles {
                 .setLifetime(lifeTime)
                 .addTickActor(p -> {
                     if (p.getAge() == lifeTime) {
-                        if (timer > 30) {
+                        if (timer > 31) {
                             spawnIdle(entity, p.getPos());
                         } else {
                             spawnRupture(level, p.getPos(), 10, false);
@@ -36,7 +36,7 @@ public class VolatileSoulParticles {
                         }
                     }
                 })
-                .setMotion(new Vec3(0, 0.005, 0))
+                .setMotion(entity.getDeltaMovement())
                 .setTransparencyData(GenericParticleData.create(1.0F))
                 .setScaleData(GenericParticleData.create(1.0f).build())
                 .spawn(level, pos);
