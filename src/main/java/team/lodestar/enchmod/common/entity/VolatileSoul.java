@@ -88,9 +88,16 @@ public class VolatileSoul extends Entity {
             }
         }
 
-        if (this.getDeltaMovement() != Vec3.ZERO) {
-            this.move(MoverType.SELF, this.getDeltaMovement());
-        }
+        float friction = 0.98F;
+        this.moveRelative(this.getFrictionInfluencedSpeed(friction), this.getDeltaMovement());
+        this.setDeltaMovement(getDeltaMovement().x * (double)(friction * 0.91F), getDeltaMovement().y, getDeltaMovement().z * (double)(friction * 0.91F));
+        this.move(MoverType.SELF, this.getDeltaMovement());
+    }
+
+    //Copied from mc's friction logic, but with a static speed value
+    private float getFrictionInfluencedSpeed(float friction) {
+        float speed = 0.05F;
+        return speed * (0.21600002F / (friction * friction * friction));
     }
 
     public LivingEntity getOwner() {

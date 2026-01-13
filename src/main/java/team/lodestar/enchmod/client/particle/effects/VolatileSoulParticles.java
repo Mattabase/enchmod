@@ -17,11 +17,14 @@ public class VolatileSoulParticles {
         int timer = (int) entity.getExplosionTimer();
         int lifeTime = 30;
         float radius = entity.getExplosionRadius();
+
         RandomSource random = entity.getRandom();
         WorldParticleBuilder.create(ModParticleTypes.VOLATILE_SOUL_IDLE)
                 .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
                 .setLifetime(lifeTime)
                 .addTickActor(p -> {
+                    p.setPos(entity.position().x, entity.position().y + 0.2, entity.position().z);
+
                     if (p.getAge() == lifeTime) {
                         if (timer > 31) {
                             spawnIdle(entity, p.getPos());
@@ -36,7 +39,6 @@ public class VolatileSoulParticles {
                         }
                     }
                 })
-                .setMotion(entity.getDeltaMovement())
                 .setTransparencyData(GenericParticleData.create(1.0F))
                 .setScaleData(GenericParticleData.create(1.0f).build())
                 .spawn(level, pos);
@@ -45,7 +47,7 @@ public class VolatileSoulParticles {
     public static void spawnRupture(Level level, Vec3 currentPos, int lifeTime, boolean small) {
         WorldParticleBuilder.create(small ? ModParticleTypes.VOLATILE_SOUL_RUPTURE_SMALL : ModParticleTypes.VOLATILE_SOUL_RUPTURE)
                 .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                .setLifetime(lifeTime)
+                .setLifetime(lifeTime) //todo lifetime delay as well
                 .setTransparencyData(GenericParticleData.create(1.0F))
                 .setScaleData(GenericParticleData.create(small ? RandomHelper.randomBetween(level.getRandom(), 0.1F, 0.5F) : 1.0F).build())
                 .spawn(level, currentPos);

@@ -26,8 +26,7 @@ public record TriggerSoulRuptureEffect(LevelBasedValue damage, LevelBasedValue r
         if (entity instanceof LivingEntity living) {
             float explosionTimer = explosionTimer().calculate(enchantmentLevel);
             Vec3 pos = living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0));
-            float multiplier = explosionTimer / (60F * explosionTimer);
-            Vec3 floatingDirection = living.getDeltaMovement().multiply(multiplier, 0, multiplier);
+            Vec3 floatingDirection = living.getDeltaMovement();
             List<MobEffectInstance> effects = living.getActiveEffects().stream().toList();
             VolatileSoul soul = new VolatileSoul(serverLevel, pos,
                     living.getLastAttacker().getUUID(),
@@ -37,7 +36,7 @@ public record TriggerSoulRuptureEffect(LevelBasedValue damage, LevelBasedValue r
                     explosionTimer * 20,
                     effects
             );
-            soul.setDeltaMovement(floatingDirection.x, floatingDirection.y, floatingDirection.z);
+            soul.setDeltaMovement(floatingDirection.x, 0, floatingDirection.z);
             serverLevel.addFreshEntity(soul);
             soul.hurtMarked = true;
         }
