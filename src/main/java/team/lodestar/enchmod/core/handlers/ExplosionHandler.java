@@ -100,7 +100,7 @@ public class ExplosionHandler {
             var explosion = new Explosion(
                     level, owner, damageSource, new AspectedExplosionDamageCalculator(aspectData, damage, damagePets, effectsToApply),
                     explosionCenter.x, explosionCenter.y, explosionCenter.z, radius, false,
-                    Explosion.BlockInteraction.KEEP,
+                    Explosion.BlockInteraction.KEEP, //todo make this state configurable as well, since overload enchantment exists
                     ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE
             );
             if (EventHooks.onExplosionStart(level, explosion)) {

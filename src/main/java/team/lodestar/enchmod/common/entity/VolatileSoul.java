@@ -34,6 +34,7 @@ public class VolatileSoul extends Entity {
     private float explosionDamage;
     private boolean particleSpawned = false;
     private List<MobEffectInstance> effectsToApply = List.of();
+    private float baseExplosionTimer;
 
     public VolatileSoul(EntityType<? extends VolatileSoul> entityType, Level level) {
         super(entityType, level);
@@ -42,6 +43,7 @@ public class VolatileSoul extends Entity {
     public VolatileSoul(Level level, Vec3 pos, UUID ownerUUID, ItemStack itemUsed, float explosionDamage, float explosionRadius, float explosionTimer, List<MobEffectInstance> effectsToApply) {
         this(ModEntityTypes.VOLATILE_SOUL.get(), level);
         this.setPos(pos);
+        this.baseExplosionTimer = explosionTimer;
         this.setExplosionTimer(explosionTimer);
         this.setExplosionRadius(explosionRadius);
         this.ownerUUID = ownerUUID;
@@ -94,10 +96,30 @@ public class VolatileSoul extends Entity {
         this.move(MoverType.SELF, this.getDeltaMovement());
     }
 
-    //Copied from mc's friction logic, but with a static speed value
+    //Copied from mc's friction logic, but with a fixed speed value
     private float getFrictionInfluencedSpeed(float friction) {
         float speed = 0.05F;
         return speed * (0.21600002F / (friction * friction * friction));
+    }
+
+    @Override
+    public boolean killedEntity(ServerLevel level, LivingEntity entity) {
+        if (entity instanceof LivingEntity living) {
+            Vec3 pos = living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0));
+            Vec3 floatingDirection = living.getDeltaMovement();
+            VolatileSoul soul = new VolatileSoul(level, pos,
+                    this.ownerUUID,
+                    this.itemUsed,
+                    this.explosionDamage / 2F,
+                    this.getExplosionRadius() / 2F,
+                    this.baseExplosionTimer / 2F,
+                    this.effectsToApply
+            );
+            soul.setDeltaMovement(floatingDirection.x, 0, floatingDirection.z);
+            level.addFreshEntity(soul);
+            soul.hurtMarked = true;
+        }
+        return false;
     }
 
     public LivingEntity getOwner() {
@@ -147,6 +169,9 @@ public class VolatileSoul extends Entity {
         if (compoundTag.contains("explosionTimer")) {
             this.setExplosionTimer(compoundTag.getFloat("explosionTimer"));
         }
+        if (compoundTag.contains("baseExplosionTimer")) {
+            baseExplosionTimer = compoundTag.getFloat("baseExplosionTimer");
+        }
         if (compoundTag.contains("itemUsed")) {
             itemUsed = ItemStack.parseOptional(this.registryAccess(), compoundTag.getCompound("itemUsed"));
         }
@@ -170,6 +195,7 @@ public class VolatileSoul extends Entity {
         compoundTag.putFloat("explosionDamage", explosionDamage);
         compoundTag.putFloat("explosionRadius", this.getExplosionRadius());
         compoundTag.putFloat("explosionTimer", this.getExplosionTimer());
+        compoundTag.putFloat("baseExplosionTimer", baseExplosionTimer);
         if (!this.effectsToApply.isEmpty()) {
             ListTag listtag = new ListTag();
 
