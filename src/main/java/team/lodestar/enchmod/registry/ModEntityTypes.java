@@ -15,7 +15,6 @@ import team.lodestar.enchmod.client.renderer.entity.RippedSoulRenderer;
 import team.lodestar.enchmod.client.renderer.entity.SoftAndWetBubbleRenderer;
 import team.lodestar.enchmod.common.entity.*;
 
-//TODO add lang entries for these
 public class ModEntityTypes {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, EnchMod.MODID);
 

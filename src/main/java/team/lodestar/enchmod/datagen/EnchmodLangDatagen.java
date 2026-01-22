@@ -303,6 +303,11 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:explosion_damage", "Explosion Damage");
         addModifierKey("enchmod:explosion_radius", "Explosion Radius");
         addModifierKey("enchmod:explosion_timer", "Explosion Timer");
+
+        //Magic Barrier
+        addModifierKey("enchmod:barrier_cooldown", "Barrier Cooldown");
+        //Safety Shell
+        addModifierKey("enchmod:shell_cooldown", "Shell Cooldown");
     }
 
     private void addCategoryName(String key, String name) {

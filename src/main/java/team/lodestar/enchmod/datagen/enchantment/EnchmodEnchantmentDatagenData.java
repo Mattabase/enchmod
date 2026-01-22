@@ -78,6 +78,16 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Share your miracle with others.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.MAGIC_BARRIER, EnchantmentBrick.BrickShape.LARGE, 2)
+                .description("While the barrier is up, the next damage is greatly reduced.")
+                .subtext("A shield born of focus.")
+                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.SAFETY_SHELL, EnchantmentBrick.BrickShape.LARGE, 1)
+                .description("While the shell is up, you survive most fatal damage.")
+                .subtext("A warm and cozy shell.")
+                .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
+
         // Leggings
         addEnchantmentKeys(ModEnchantmentKeys.STEALTH, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Enemy aggression range is hindered. Sneaking for an extended duration cloaks you in shadows.")

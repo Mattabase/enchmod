@@ -126,6 +126,8 @@ public class GameEvents {
             if (entity instanceof LivingEntity living) {
                 PetrifyingGazeHandler.handleGaze(serverLevel, living);
                 BombArrowsHandler.tickBombAttachments(serverLevel, living);
+                MagicBarrierHandler.tickMagicBarrier(serverLevel, living);
+                SafetyShellHandler.tickSafetyShell(serverLevel, living);
             }
             GrowthHandler.countGrowth(serverLevel, entity);
             BubbleTrailHandler.tickBubbleTrail(serverLevel, entity);
@@ -157,6 +159,7 @@ public class GameEvents {
         GrowthHandler.handleGrowthDamage(event);
         InfinityHandler.handleInfinityDamage(event);
         RicochetHandler.handleRicochetDamage(event);
+        MagicBarrierHandler.handleDamageReduction(event);
     }
 
     @SubscribeEvent
@@ -172,6 +175,7 @@ public class GameEvents {
     @SubscribeEvent
     public static void livingDeath(LivingDeathEvent event) {
         EnchantmentComponentHandler.handleKill(event);
+        SafetyShellHandler.handleDamageReduction(event);
     }
 
     @SubscribeEvent

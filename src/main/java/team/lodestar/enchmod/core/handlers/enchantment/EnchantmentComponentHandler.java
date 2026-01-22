@@ -205,6 +205,12 @@ public class EnchantmentComponentHandler {
         }
     }
 
+    public static void onEquipArmor(ItemStack item, ServerLevel level, LivingEntity living) {
+        createEffectActivator(ModEnchantmentComponents.ON_EQUIP_ARMOR.get(), level)
+                .setEntityContext(level, living)
+                .triggerEntityEffects(item, living);
+    }
+
     public static void onProjectileSpawned(ServerLevel level, EnchantedItemInUse item, Entity entity) {
         var rangedWeapon = entity instanceof ThrownTrident trident ? trident.getWeaponItem() : item.itemStack();
         createEffectActivator(ModEnchantmentComponents.ITEM_CONTEXT_PROJECTILE_SPAWNED.get(), level)

@@ -250,6 +250,24 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
 
+        register(context, ModEnchantmentKeys.MAGIC_BARRIER, EquipmentSlotGroup.ARMOR, b -> {
+            b.withSpecialEffect(ModEnchantmentComponents.HAS_MAGIC_BARRIER.get(), Unit.INSTANCE);
+            b.withEffect(ModEnchantmentComponents.ON_EQUIP_ARMOR.get(),
+                    new TriggerMagicBarrierEffect(
+                            LevelBasedValue.lookup(List.of(6f, 4f), LevelBasedValue.constant(1f))
+                    )
+            );
+        });
+
+        register(context, ModEnchantmentKeys.SAFETY_SHELL, EquipmentSlotGroup.ARMOR, b ->{
+            b.withSpecialEffect(ModEnchantmentComponents.HAS_SAFETY_SHELL.get(), Unit.INSTANCE);
+            b.withEffect(ModEnchantmentComponents.ON_EQUIP_ARMOR.get(),
+                    new TriggerSafetyShellEffect(
+                            LevelBasedValue.constant(30f)
+                    )
+            );
+        });
+
         //Stealth
         register(context, ModEnchantmentKeys.STEALTH, EquipmentSlotGroup.ARMOR, b -> {
             addSlotBoundAttributes(b,
