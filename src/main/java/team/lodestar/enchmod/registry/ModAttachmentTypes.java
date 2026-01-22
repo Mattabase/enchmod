@@ -97,4 +97,8 @@ public class ModAttachmentTypes {
             "petrifying_gaze_data", () -> AttachmentType.builder(() -> new PetrifyingGazeData())
                     .serialize(PetrifyingGazeData.CODEC)
                     .sync(PetrifyingGazeData.STREAM_CODEC).build());
+
+    public static final Supplier<AttachmentType<CooldownData>> COOLDOWN_DATA = ATTACHMENT_TYPES.register(
+            "cooldown_data", () -> AttachmentType.builder(CooldownData::new)
+                    .serialize(CooldownData.CODEC).sync(CooldownData.STREAM_CODEC).build());
 }
