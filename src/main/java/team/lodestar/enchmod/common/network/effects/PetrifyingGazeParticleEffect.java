@@ -134,7 +134,7 @@ public class PetrifyingGazeParticleEffect extends NetworkedParticleEffectType<Pe
                                     cos * u.z + sin * v.z
                             ).scale(0.2 * dist);
                             Vec3 offset = mainOffset.add(sideOffset);
-                            Vec3 position = looker.getEyePosition().add(offset).add(0, 0.1, 0);
+                            Vec3 position = looker.getEyePosition(particle.partialTicksCache).add(offset).add(0, 0.1, 0);
                             particle.setParticlePosition(position);
                             particle.setOldParticlePosition(position);
                         }
