@@ -44,6 +44,12 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
     @Unique
     private int enchmod$scribbleSeed = 0;
 
+    @Unique
+    private int enchmod$currentPageIndex = 0;
+
+    @Unique
+    private int enchmod$nextPageIndex = 0;
+
     @Override
     public ItemStackHandler enchmod$getItems() {
         return enchmod$items;
@@ -79,6 +85,26 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         this.enchmod$scribbleSeed = seed;
     }
 
+    @Override
+    public int enchmod$getCurrentPageIndex() {
+        return enchmod$currentPageIndex;
+    }
+
+    @Override
+    public void enchmod$setCurrentPageIndex(int index) {
+        this.enchmod$currentPageIndex = index;
+    }
+
+    @Override
+    public int enchmod$getNextPageIndex() {
+        return enchmod$nextPageIndex;
+    }
+
+    @Override
+    public void enchmod$setNextPageIndex(int index) {
+        this.enchmod$nextPageIndex = index;
+    }
+
     public EnchantmentTableBlockEntityMixin(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
@@ -89,6 +115,8 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         pTag.put("bricks", EnchantmentBrick.LIST_LOOKUP_CODEC.encodeStart(NbtOps.INSTANCE, enchmod$getBricks()).getOrThrow());
         pTag.put("info", EnchantmentTableInfo.CODEC.encodeStart(NbtOps.INSTANCE, enchmod$info).getOrThrow());
         pTag.putInt("scribbleSeed", enchmod$scribbleSeed);
+        pTag.putInt("currentPageIndex", enchmod$currentPageIndex);
+        pTag.putInt("nextPageIndex", enchmod$nextPageIndex);
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
@@ -97,5 +125,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         enchmod$bricks = EnchantmentBrick.LIST_LOOKUP_CODEC.parse(NbtOps.INSTANCE, pTag.getList("bricks", TAG_COMPOUND)).result().orElse(new ArrayList<>());
         enchmod$info = EnchantmentTableInfo.CODEC.parse(NbtOps.INSTANCE, pTag.getCompound("info")).result().orElse(EnchantmentTableInfo.DEFAULT);
         enchmod$scribbleSeed = pTag.getInt("scribbleSeed");
+        enchmod$currentPageIndex = pTag.getInt("currentPageIndex");
+        enchmod$nextPageIndex = pTag.getInt("nextPageIndex");
     }
 }

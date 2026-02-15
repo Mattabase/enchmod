@@ -1,0 +1,46 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.soul_rupture"
+  },
+  "effects": {
+    "enchmod:on_kill": [
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "enchmod:trigger_soul_rupture",
+          "damage": {
+            "type": "minecraft:linear",
+            "base": 5.0,
+            "per_level_above_first": 2.0
+          },
+          "explosionTimer": {
+            "type": "minecraft:linear",
+            "base": 3.0,
+            "per_level_above_first": 1.5
+          },
+          "range": {
+            "type": "minecraft:linear",
+            "base": 1.5,
+            "per_level_above_first": 0.5
+          }
+        },
+        "enchanted": "attacker"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 2,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#enchmod:enchantable/soul_rupture",
+  "weight": 1
+}

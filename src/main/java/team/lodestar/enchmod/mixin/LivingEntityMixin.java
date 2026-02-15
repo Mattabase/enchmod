@@ -3,8 +3,11 @@ package team.lodestar.enchmod.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -18,6 +21,7 @@ import team.lodestar.enchmod.common.effect.CloakedEffect;
 import team.lodestar.enchmod.common.effect.aspect.EnfrostedEffect;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.core.handlers.PetrifyingGazeHandler;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 
 import java.util.Stack;
 
@@ -63,5 +67,15 @@ public abstract class LivingEntityMixin {
         PetrifyingGazeHandler.syncEffectForEntity(entity);
     }
 
+    @Inject(method = "onEquipItem", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/world/item/Equipable;get(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/Equipable;"))
+    private void enchmod$onEquipItem(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
+        if (!slot.isArmor()) return;
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (entity.level() instanceof ServerLevel serverLevel) {
+            if (!newItem.isEmpty()) {
+                EnchantmentComponentHandler.onEquipArmor(newItem, serverLevel, entity);
+            }
+        }
+    }
 
 }

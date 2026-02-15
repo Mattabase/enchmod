@@ -21,7 +21,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentTarget;
+import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -33,14 +36,15 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.effect.*;
 import team.lodestar.enchmod.common.enchanting.effect.cloaked.EnterStealthEffect;
 import team.lodestar.enchmod.common.enchanting.effect.cloaked.TickStealthEffect;
-import team.lodestar.enchmod.common.enchanting.effect.projectile.*;
-import team.lodestar.enchmod.common.enchanting.effect.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effect.counter_attack.ApplyCounterEffect;
 import team.lodestar.enchmod.common.enchanting.effect.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effect.generic.ApplyStackingEffect;
-import team.lodestar.enchmod.common.enchanting.effect.DealEffectBasedDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effect.TriggerVectorReadingEffect;
 import team.lodestar.enchmod.common.enchanting.effect.generic.RepairItemEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddBubbleTrailToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddGrowthToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.AddRicochetToProjectileEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.ModifyProjectileGravityEffect;
+import team.lodestar.enchmod.common.enchanting.effect.projectile.arrow.*;
 import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.*;
 import team.lodestar.enchmod.common.enchanting.effect.protection.BlastProtectionRetaliate;
 import team.lodestar.enchmod.common.enchanting.effect.protection.FireProtectionIgnite;
@@ -53,10 +57,10 @@ import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
-import team.lodestar.lodestone.registry.common.*;
-import team.lodestar.lodestone.registry.common.tag.*;
-import team.lodestar.lodestone.systems.enchanting.*;
-import team.lodestar.wayward_attributes.registry.*;
+import team.lodestar.lodestone.registry.common.LodestoneEnchantmentComponents;
+import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
+import team.lodestar.lodestone.systems.enchanting.LodestoneSlotBasedEnchantmentAttributeEffect;
+import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
 import java.util.List;
 import java.util.Optional;
@@ -246,6 +250,24 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
 
+        register(context, ModEnchantmentKeys.MAGIC_BARRIER, EquipmentSlotGroup.ARMOR, b -> {
+            b.withSpecialEffect(ModEnchantmentComponents.HAS_MAGIC_BARRIER.get(), Unit.INSTANCE);
+            b.withEffect(ModEnchantmentComponents.ON_EQUIP_ARMOR.get(),
+                    new TriggerMagicBarrierEffect(
+                            LevelBasedValue.lookup(List.of(6f, 4f), LevelBasedValue.constant(1f))
+                    )
+            );
+        });
+
+        register(context, ModEnchantmentKeys.SAFETY_SHELL, EquipmentSlotGroup.ARMOR, b ->{
+            b.withSpecialEffect(ModEnchantmentComponents.HAS_SAFETY_SHELL.get(), Unit.INSTANCE);
+            b.withEffect(ModEnchantmentComponents.ON_EQUIP_ARMOR.get(),
+                    new TriggerSafetyShellEffect(
+                            LevelBasedValue.constant(30f)
+                    )
+            );
+        });
+
         //Stealth
         register(context, ModEnchantmentKeys.STEALTH, EquipmentSlotGroup.ARMOR, b -> {
             addSlotBoundAttributes(b,
@@ -414,6 +436,15 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(-0.1f),
                             AttributeModifier.Operation.ADD_VALUE
                     )
+            );
+        });
+
+        //Soul Rupture
+        register(context, ModEnchantmentKeys.SOUL_RUPTURE, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(ModEnchantmentComponents.ON_KILL.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new TriggerSoulRuptureEffect(LevelBasedValue.perLevel(5F, 2F), LevelBasedValue.perLevel(1.5F, 0.5F), LevelBasedValue.perLevel(3F, 1.5F))
             );
         });
 

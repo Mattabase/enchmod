@@ -2,10 +2,9 @@ package team.lodestar.enchmod.datagen;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -17,12 +16,15 @@ import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
-import team.lodestar.enchmod.registry.*;
+import team.lodestar.enchmod.registry.ModAttributeTypes;
+import team.lodestar.enchmod.registry.ModEntityTypes;
+import team.lodestar.enchmod.registry.ModMobEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-import team.lodestar.lodestone.helpers.*;
-import team.lodestar.wayward_attributes.registry.*;
+import team.lodestar.lodestone.helpers.DataHelper;
+import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
-import java.util.*;
+import java.util.HashSet;
 
 public class EnchmodLangDatagen extends LanguageProvider {
 
@@ -35,6 +37,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         var sounds = new HashSet<>(ModSoundEvents.SOUNDS.getEntries());
         var effects = new HashSet<>(ModMobEffectTypes.EFFECT_TYPES.getEntries());
         var attributes = new HashSet<>(ModAttributeTypes.ATTRIBUTES.getEntries());
+        var entities = new HashSet<>(ModEntityTypes.ENTITY_TYPES.getEntries());
         sounds.forEach(s -> {
             String name = correctSoundName(s.getId().getPath()).replaceAll("_", " ");
             name = name.substring(0, 1).toUpperCase() + name.substring(1);
@@ -50,6 +53,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
             String name = DataHelper.toTitleCase(a.getId().getPath(), "_");
             add("attribute.name." + EnchMod.MODID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
+
+        entities.forEach(e -> addEntityType(e, simpleTranslation(BuiltInRegistries.ENTITY_TYPE.getKey(e.get()).getPath())));
 
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addLang(this);
@@ -293,6 +298,16 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Somersault
         addModifierKey("enchmod:somersault_launch", "Somersault Launch");
         addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");
+
+        //Soul Rupture
+        addModifierKey("enchmod:explosion_damage", "Explosion Damage");
+        addModifierKey("enchmod:explosion_radius", "Explosion Radius");
+        addModifierKey("enchmod:explosion_timer", "Explosion Timer");
+
+        //Magic Barrier
+        addModifierKey("enchmod:barrier_cooldown", "Barrier Cooldown");
+        //Safety Shell
+        addModifierKey("enchmod:shell_cooldown", "Shell Cooldown");
     }
 
     private void addCategoryName(String key, String name) {
@@ -350,5 +365,17 @@ public class EnchmodLangDatagen extends LanguageProvider {
             }
         }
         return properName;
+    }
+
+    public String simpleTranslation(String path) {
+        final StringBuilder builder = new StringBuilder();
+
+        for (String part : path.split("_")) {
+            if (!builder.isEmpty()) {
+                builder.append(" ");
+            }
+            builder.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return builder.toString();
     }
 }

@@ -1,0 +1,31 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.safety_shell"
+  },
+  "effects": {
+    "enchmod:has_safety_shell": {},
+    "enchmod:on_equip_armor": [
+      {
+        "effect": {
+          "type": "enchmod:trigger_safety_shell",
+          "downTime": 30.0
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "armor"
+  ],
+  "supported_items": "#enchmod:enchantable/safety_shell",
+  "weight": 1
+}

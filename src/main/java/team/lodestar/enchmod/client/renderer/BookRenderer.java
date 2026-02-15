@@ -10,10 +10,7 @@ import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.EffectInstance;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.PostChain;
-import net.minecraft.client.renderer.PostPass;
+import net.minecraft.client.renderer.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
@@ -42,7 +39,7 @@ public class BookRenderer {
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
     public static final int TARGET_PADDING_ABOVE = 70;
     public static final int TARGET_PADDING_SIDES = 2;
-    private static RenderTarget target = new TextureTarget(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE, true, Minecraft.ON_OSX);
+    private static RenderTarget target = new TextureTarget(getTargetSize().x(), getTargetSize().y(), true, Minecraft.ON_OSX);
 
     private static final ResourceLocation POST_CHAIN_LOCATION = EnchMod.path("shaders/post/book_outline.json");
     private static PostChain postChain;
@@ -87,16 +84,15 @@ public class BookRenderer {
         var bindyBit = root.getChild("bindy_bit");
         var cover = bindyBit.getChild("cover");
         var pages = bindyBit.getChild("pages");
-        var page = pages.getChild("page");
-        GeoBone[] pageArray = book.getPages();
+
         bindyBit.setRotation(0, 0, -90);
         cover.setRotation(0, 0, -90);
-        page.setRotation(0, 0, 2*angle+90);
-        for (int i = 0; i < pageArray.length; i++) {
-            float pageAngle = angle * (1.0f - (i/(float)pageArray.length));
-            pageAngle = pageAngle*2 + 90;
-            pageArray[i].setRotation(0, 0, pageAngle);
-        }
+
+        int currentPage = 0;
+        int nextPage = 8;
+        float f = time*0.07f % 1f;
+        GeoBone[] pageArray = book.getPages();
+        applyPageFlip(pageArray, currentPage, nextPage, f);
 
         book.render(poseStack, ModRenderTypes.ORTHO_BOOK, bufferSource);
         bufferSource.endBatch(ModRenderTypes.ORTHO_BOOK);
@@ -109,6 +105,52 @@ public class BookRenderer {
         renderOutlinePass(deltaTracker);
 
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+    }
+
+    public static void applyPageFlip(GeoBone[] pages, int currentPage, int nextPage, float t) {
+        int n = pages.length;
+        if (n == 0) return;
+
+        t = Mth.clamp(t, 0f, 1f);
+
+        int dir = Integer.compare(nextPage, currentPage);
+        if (dir == 0) dir = 1;
+
+        int flips = Math.min(Math.abs(nextPage - currentPage), n);
+
+        float LEFT  = -90f;
+        float RIGHT =  90f;
+
+        float restAngle   = (dir > 0) ? RIGHT : LEFT;
+        float targetAngle = (dir > 0) ? LEFT  : RIGHT;
+
+        for (GeoBone p : pages) {
+            p.setRotation(0, 0, restAngle);
+        }
+
+        if (t == 0f || t == 1f) return;
+
+        float progress = t * flips;
+        int pageIndex = Mth.clamp(Mth.floor(progress), 0, flips - 1);
+
+        float turn = progress - pageIndex;
+        int smoothStepRecursions = 2;
+        for (int i = 0; i < smoothStepRecursions; i++) {
+            turn = smoothstep(turn);
+        }
+
+        int baseIndex = (dir > 0) ? (n - 1) : 0;
+        int idx = baseIndex - dir * pageIndex;
+
+        if (idx >= 0 && idx < n) {
+            float angle = Mth.lerp(turn, restAngle, targetAngle);
+            pages[idx].setRotation(0, 0, angle);
+        }
+    }
+
+    private static float smoothstep(float x) {
+        x = Mth.clamp(x, 0f, 1f);
+        return x * x * (3f - 2f * x);
     }
 
     private static void loadPostChain() {

@@ -1,8 +1,9 @@
 package team.lodestar.enchmod.datagen;
 
-import net.minecraft.data.worldgen.*;
-import net.minecraft.resources.*;
-import net.minecraft.world.damagesource.*;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.damagesource.DamageEffects;
+import net.minecraft.world.damagesource.DamageType;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 
 public class EnchmodDamageTypeDatagen {
@@ -21,6 +22,7 @@ public class EnchmodDamageTypeDatagen {
         register(context, ModDamageTypeKeys.COUNTER_ATTACK);
         register(context, ModDamageTypeKeys.SOFT_AND_WET_POP);
         register(context, ModDamageTypeKeys.BLAST_PROTECTION_RETALIATION);
+        register(context, ModDamageTypeKeys.SOUL_RAPTURE);
 
     }
 

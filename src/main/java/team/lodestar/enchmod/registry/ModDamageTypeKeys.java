@@ -6,7 +6,7 @@ import net.minecraft.world.damagesource.DamageType;
 import team.lodestar.enchmod.EnchMod;
 
 public class ModDamageTypeKeys {
-
+    //TODO add lang entries for these
     public static final ResourceKey<DamageType> RAGE = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("rage"));
     public static final ResourceKey<DamageType> METEOR = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("meteor"));
     public static final ResourceKey<DamageType> BULLSEYE = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bullseye"));
@@ -20,5 +20,6 @@ public class ModDamageTypeKeys {
     public static final ResourceKey<DamageType> COUNTER_ATTACK = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("counter_attack"));
     public static final ResourceKey<DamageType> SOFT_AND_WET_POP = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("bubble_impact"));
     public static final ResourceKey<DamageType> BLAST_PROTECTION_RETALIATION = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("blast_protection_retaliation"));
+    public static final ResourceKey<DamageType> SOUL_RAPTURE = ResourceKey.create(Registries.DAMAGE_TYPE, EnchMod.path("soul_rapture"));
 
 }

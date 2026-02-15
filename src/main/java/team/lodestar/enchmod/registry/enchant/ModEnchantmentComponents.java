@@ -62,6 +62,8 @@ public class ModEnchantmentComponents {
             entityEffect("on_shield_attack");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_IMPACT =
             entityEffect("on_block_impact");
+    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_EQUIP_ARMOR =
+            entityEffect("on_equip_armor");
 
     public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL =
             targetedEffect("on_kill");
@@ -75,6 +77,8 @@ public class ModEnchantmentComponents {
             targetedEffect("on_shield_block");
 
     public static final Supplier<DataComponentType<Unit>> PREVENT_ZOMBIE_FIRE_SPREAD = special("prevent_zombie_fire_spread", wa -> wa.persistent(Unit.CODEC));
+    public static final Supplier<DataComponentType<Unit>> HAS_MAGIC_BARRIER = special("has_magic_barrier", wa -> wa.persistent(Unit.CODEC));
+    public static final Supplier<DataComponentType<Unit>> HAS_SAFETY_SHELL = special("has_safety_shell", wa -> wa.persistent(Unit.CODEC));
 
     private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> valueEffect(String name) {
         return LodestoneEnchantmentComponents.valueEffect(ENCHANTMENT_COMPONENTS, name);
