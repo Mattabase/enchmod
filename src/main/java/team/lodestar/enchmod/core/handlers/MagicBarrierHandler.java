@@ -13,9 +13,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.network.effects.MagicBarrierParticleEffect;
+import team.lodestar.enchmod.common.network.effects.PetrifyingGazeParticleEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
+
+import java.awt.*;
 
 public class MagicBarrierHandler {
     private static final ResourceLocation TEXTURE = EnchMod.path("textures/gui/sprites/hud/magic_barrier.png");
@@ -26,6 +32,7 @@ public class MagicBarrierHandler {
         int length = data.barrierCooldownLength;
         if (length <= 0) return;
         if (data.barrierCooldown == 0) {
+            spawnParticle(level, living);
             living.syncData(ModAttachmentTypes.COOLDOWN_DATA);
             return;
         }
@@ -74,6 +81,14 @@ public class MagicBarrierHandler {
                 }
             }
         }
+    }
+
+    public static void spawnParticle(ServerLevel level, LivingEntity owner) {
+        ModParticleEffectTypes.MAGIC_BARRIER.createEffect(owner)
+                .at(owner.getHitbox().getCenter())
+                .color(ColorParticleData.create(Color.WHITE))
+                .customData(new MagicBarrierParticleEffect.MagicBarrierParticleEffectData(owner.getUUID()))
+                .spawn(level);
     }
 
     public static boolean hasBarrierChestplate(LivingEntity entity) {

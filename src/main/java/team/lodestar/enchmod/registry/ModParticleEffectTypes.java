@@ -43,6 +43,7 @@ public class ModParticleEffectTypes {
     public static final RicochetBounceParticleEffect RICOCHET_BOUNCE = new RicochetBounceParticleEffect("ricochet_bounce");
     public static final PetrifyingGazeParticleEffect PETRIFYING_PULSE = new PetrifyingGazeParticleEffect("petrifying_pulse");
     public static final ForwardStrikeAttackParticleEffect FORWARD_STRIKE = new ForwardStrikeAttackParticleEffect("forward_strike");
+    public static final MagicBarrierParticleEffect MAGIC_BARRIER = new MagicBarrierParticleEffect("magic_barrier");
 
     public static void init() {
 
