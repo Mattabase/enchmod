@@ -677,7 +677,7 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
-        //Bullseye
+        //Hipster
         register(context, ModEnchantmentKeys.HIPSTER, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(
                     EnchantmentEffectComponents.ATTRIBUTES,
