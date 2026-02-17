@@ -68,6 +68,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     protected int heldBrickSlot = -1;
     protected EnchantmentTableMoveBrickPayload.BrickLocation heldBrickLocation;
     protected BrickHolderWidget selectedHolder = null;
+    protected boolean upgradeButtonHeld = false;
 
     private Runnable tooltipDraw;
 
@@ -161,7 +162,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     @Override
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
-        this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
         if (heldBrick != null) {
             int x = pMouseX - 8;
@@ -174,6 +174,18 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        releaseUpgradeButtonIfHeld();
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public void onClose() {
+        releaseUpgradeButtonIfHeld();
+        super.onClose();
     }
 
     @Override
@@ -216,7 +228,16 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     @SuppressWarnings("DataFlowIssue")
     private void upgradeButtonClicked(Button button) {
-        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.UPGRADE_BUTTON);
+        upgradeButtonHeld = true;
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.UPGRADE_BUTTON_PRESS);
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    private void releaseUpgradeButtonIfHeld() {
+        if (upgradeButtonHeld) {
+            upgradeButtonHeld = false;
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.UPGRADE_BUTTON_RELEASE);
+        }
     }
 
     @SuppressWarnings("DataFlowIssue")

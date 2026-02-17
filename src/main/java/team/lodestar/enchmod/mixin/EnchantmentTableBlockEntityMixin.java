@@ -4,6 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -14,13 +17,17 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import team.lodestar.enchmod.Config;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.ModUtils;
+import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
+import team.lodestar.enchmod.registry.ModDataComponents;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 import static net.minecraft.nbt.Tag.TAG_COMPOUND;
 
@@ -127,5 +134,69 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         enchmod$scribbleSeed = pTag.getInt("scribbleSeed");
         enchmod$currentPageIndex = pTag.getInt("currentPageIndex");
         enchmod$nextPageIndex = pTag.getInt("nextPageIndex");
+    }
+
+    @Unique
+    List<UUID> enchmod$xpTransferPlayers = new LinkedList<>();
+
+    @Override
+    @Unique
+    public void enchmod$addXpTransferPlayer(Player p) {
+        enchmod$xpTransferPlayers.add(p.getUUID());
+    }
+
+    @Override
+    @Unique
+    public void enchmod$removeXpTransferPlayer(Player p) {
+        enchmod$xpTransferPlayers.remove(p.getUUID());
+    }
+
+    @Override
+    @Unique
+    public void enchmod$xpTransferTick(Level level, BlockPos pos, BlockState state) {
+        ItemStack heldItem = enchmod$items.getStackInSlot(0);
+        if (heldItem.isEmpty()) return;
+        WaywardItemEnchantmentsDataComponent component = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
+        int unlockedSlots = component.getEnchantmentBeltCapacity();
+        if (unlockedSlots >= 9) return;
+        int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
+        int neededXp = Config.slotUpgradeCosts[unlockedSlots];
+        int remainingXp = neededXp - itemXp;
+
+        boolean changed = false;
+        for (int i = enchmod$xpTransferPlayers.size() - 1; i >= 0; i--) {
+            UUID uuid = enchmod$xpTransferPlayers.get(i);
+            Player player = level.getPlayerByUUID(uuid);
+            if (player != null) {
+                int playerXp = ModUtils.getTotalExperience(player);
+                if (playerXp <= 0) {
+                    enchmod$xpTransferPlayers.remove(i);
+                    continue;
+                }
+
+                int takeXp = remainingXp;
+                if (!player.isCreative())
+                    takeXp = Math.min(unlockedSlots + 1, remainingXp);
+                int transferXp = Math.min(takeXp, playerXp);
+
+                itemXp += transferXp;
+                player.giveExperiencePoints(-transferXp);
+
+                changed = true;
+                continue;
+            }
+            enchmod$xpTransferPlayers.remove(i);
+        }
+        if (changed) {
+            if (itemXp >= neededXp) {
+                component = component.increaseEnchantmentCapacity(heldItem, 1);
+                heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+                //playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
+                itemXp = 0;
+                enchmod$xpTransferPlayers.clear();
+            }
+            heldItem.set(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(itemXp));
+            enchmod$items.setStackInSlot(0, heldItem);
+        }
     }
 }
