@@ -32,6 +32,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+//Todo maybe move to client particle
 public class MagicBarrierParticleEffect extends NetworkedParticleEffectType<MagicBarrierParticleEffect.MagicBarrierParticleEffectData> {
 
     public record MagicBarrierParticleEffectData(UUID owner) implements NetworkedParticleEffectExtraData {
@@ -54,8 +55,7 @@ public class MagicBarrierParticleEffect extends NetworkedParticleEffectType<Magi
     @Override
     public void act(Level level, RandomSource randomSource, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, MagicBarrierParticleEffectData extraData) {
         var pos = positionData.getAsVector();
-        var scaleData = GenericParticleData.create(0.3f).build();
-
+        var scaleData = GenericParticleData.create(0.2f).build();
 
         LivingEntity owner = null;
         if (level instanceof ClientLevel clientLevel) {
@@ -65,55 +65,49 @@ public class MagicBarrierParticleEffect extends NetworkedParticleEffectType<Magi
             }
         }
 
-
         Minecraft mc = Minecraft.getInstance();
-
         if (owner != null) {
             Entity camera = mc.cameraEntity;
             if (camera != null && camera.getUUID().equals(extraData.owner)) {
                 if (mc.options.getCameraType().isFirstPerson()) return;
+                Function<Boolean, Consumer<LodestoneWorldParticle>> behavior = opposite -> particle -> {
+                    float time = level.getGameTime() + particle.partialTicksCache;
+                    float angle = time / 20F;
+                    var playerPos = camera.getPosition(particle.partialTicksCache);
 
-                long gameTime = level.getGameTime();
-                float angle = gameTime / 20F;
-                double x = Math.cos(angle) + pos.x;
-                double z = Math.sin(angle) + pos.z;
-                Vec3 particlePos = new Vec3(x, pos.y, z);
+                    var calculatedAngle = opposite ? angle + Math.PI : angle;
+                    var distance = 0.8;
+                    double x = (Math.cos(calculatedAngle) * distance) + playerPos.x;
+                    double z = (Math.sin(calculatedAngle) * distance) + playerPos.z;
+                    double y = (Math.sin(calculatedAngle * 1.2) * 0.25) + playerPos.y + 1.2;
+                    Vec3 particlePos = new Vec3(x, y, z);
 
-                double x2 = Math.cos(angle + Math.PI) + pos.x;
-                double z2 = Math.sin(angle + Math.PI) + pos.z;
-                Vec3 particlePos2 = new Vec3(x2, pos.y, z2);
-
-                Vec3 particleDirection = pos.subtract(particlePos).normalize();
-
-                Function<Vec3, Consumer<LodestoneWorldParticle>> behavior = pp -> particle -> {
-                    particle.setParticlePosition(pp);
-                    particle.setOldParticlePosition(pp);
+                    particle.setParticlePosition(particlePos);
+                    particle.setOldParticlePosition(particlePos);
                     particle.remove();
                 };
 
-
                 WorldParticleBuilder.create(ModParticleTypes.MAGIC_BARRIER.get())
                         .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                        .setBehavior(DirectionalParticleBehavior.directional(particleDirection))
+                        .setBehavior(BillboardParticleBehavior.INSTANCE)
                         .setColorData(colorData.getColor())
                         .setScaleData(scaleData)
                         .setLifetime(1)
                         .enableForcedSpawn()
                         .enableNoClip()
-                        .addRenderActor(behavior.apply(particlePos))
+                        .addRenderActor(behavior.apply(false))
                         .spawn(level, pos);
 
                 WorldParticleBuilder.create(ModParticleTypes.MAGIC_BARRIER.get())
                         .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                        .setBehavior(DirectionalParticleBehavior.directional(particleDirection))
+                        .setBehavior(BillboardParticleBehavior.INSTANCE)
                         .setColorData(colorData.getColor())
                         .setScaleData(scaleData)
                         .setLifetime(1)
                         .enableForcedSpawn()
                         .enableNoClip()
-                        .addRenderActor(behavior.apply(particlePos2))
+                        .addRenderActor(behavior.apply(true))
                         .spawn(level, pos);
-
             }
         }
     }
