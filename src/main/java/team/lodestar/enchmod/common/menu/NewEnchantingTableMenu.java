@@ -22,6 +22,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import team.lodestar.enchmod.Config;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
@@ -53,8 +54,9 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public static final int ITEM_SLOT = 0;
     public static final int LAPIS_SLOT = 1;
-    public static final int UPGRADE_BUTTON = 0;
-    public static final int REROLL_BUTTON = 1;
+    public static final int UPGRADE_BUTTON_PRESS = 0;
+    public static final int UPGRADE_BUTTON_RELEASE = 1;
+    public static final int REROLL_BUTTON = 2;
 
     public long mostRecentSound = 0;
 
@@ -99,7 +101,8 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player pPlayer, int pId) {
         switch (pId) {
-            case UPGRADE_BUTTON -> upgradeButtonClicked(pPlayer);
+            case UPGRADE_BUTTON_PRESS -> upgradeButtonClicked(pPlayer);
+            case UPGRADE_BUTTON_RELEASE -> upgradeButtonUnclicked(pPlayer);
             case REROLL_BUTTON -> rerollButtonClicked(pPlayer);
         }
 
@@ -156,24 +159,34 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     private void upgradeButtonClicked(Player player) {
-        ItemStack heldItem = getEnchantItemSlot().getItem();
-        WaywardItemEnchantmentsDataComponent component = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
-        int unlockedSlots = component.getEnchantmentBeltCapacity();
-        int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
-        int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
-        int playerXp = ModUtils.getTotalExperience(player);
+        getEnchantingTable().ifPresent(e -> {
+            e.enchmod$addXpTransferPlayer(player);
+        });
 
-        if (player.isCreative() || playerXp >= neededXp) {
-            component = component.increaseEnchantmentCapacity(heldItem, 1);
-            heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
-            playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
-            player.giveExperiencePoints(-neededXp);
-            itemXp = 0;
-        } else {
-            itemXp += playerXp;
-            player.giveExperiencePoints(-playerXp);
-        }
-        heldItem.set(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(itemXp));
+//        ItemStack heldItem = getEnchantItemSlot().getItem();
+//        WaywardItemEnchantmentsDataComponent component = heldItem.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
+//        int unlockedSlots = component.getEnchantmentBeltCapacity();
+//        int itemXp = heldItem.getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
+//        int neededXp = Config.slotUpgradeCosts[unlockedSlots] - itemXp;
+//        int playerXp = ModUtils.getTotalExperience(player);
+//
+//        if (player.isCreative() || playerXp >= neededXp) {
+//            component = component.increaseEnchantmentCapacity(heldItem, 1);
+//            heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+//            playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
+//            player.giveExperiencePoints(-neededXp);
+//            itemXp = 0;
+//        } else {
+//            itemXp += playerXp;
+//            player.giveExperiencePoints(-playerXp);
+//        }
+//        heldItem.set(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(itemXp));
+    }
+
+    private void upgradeButtonUnclicked(Player player) {
+        getEnchantingTable().ifPresent(e -> {
+            e.enchmod$removeXpTransferPlayer(player);
+        });
     }
 
     private void rerollButtonClicked(Player player) {

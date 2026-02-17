@@ -7,17 +7,25 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.EnchantingTableBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 
 @Mixin(EnchantingTableBlock.class)
-public abstract class EnchantingTableBlockMixin extends Block {
+public abstract class EnchantingTableBlockMixin extends BaseEntityBlock {
 
     public EnchantingTableBlockMixin(Properties p_49795_) {
         super(p_49795_);
@@ -64,5 +72,23 @@ public abstract class EnchantingTableBlockMixin extends Block {
                 Containers.dropItemStack(pLevel, pPos.getX(), pPos.getY(), pPos.getZ(), accessor.enchmod$getItems().getStackInSlot(i));
         }
         super.onRemove(pState, pLevel, pPos, pNewState, pMovedByPiston);
+    }
+
+    @Inject(method = "getTicker", at = @At("RETURN"), cancellable = true)
+    private <T extends BlockEntity> void getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType, CallbackInfoReturnable<BlockEntityTicker<T>> cir) {
+        if (!level.isClientSide && cir.getReturnValue() == null) {
+            cir.setReturnValue(
+                    createTickerHelper(
+                            blockEntityType,
+                            BlockEntityType.ENCHANTING_TABLE,
+                            EnchantingTableBlockMixin::enchmod$xpTransferTick
+                    )
+            );
+        }
+    }
+
+    @Unique
+    private static void enchmod$xpTransferTick(Level level, BlockPos pos, BlockState state, EnchantingTableBlockEntity enchantingTable) {
+        ((EnchantingTableAccessor)enchantingTable).enchmod$xpTransferTick(level, pos, state);
     }
 }
