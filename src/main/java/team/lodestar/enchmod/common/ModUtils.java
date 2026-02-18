@@ -38,4 +38,11 @@ public class ModUtils {
             o -> o.map(Either::<O, Unit>left).orElse(Either.right(Unit.INSTANCE))
         );
     }
+
+    public static int ditherFloatToInt(float value, long step) {
+        int base = (int) Math.floor(value);
+        float frac = value - base;
+        double phase = (step * frac) % 1.0;
+        return (phase < frac) ? base + 1 : base;
+    }
 }
