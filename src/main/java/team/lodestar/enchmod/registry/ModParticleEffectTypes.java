@@ -39,11 +39,12 @@ public class ModParticleEffectTypes {
     public static final WhirlwindParticleEffect WHIRLWIND = new WhirlwindParticleEffect("whirlwind");
     public static final ThornsRetaliationParticleEffect THORN = new ThornsRetaliationParticleEffect("thorn");
     public static final RecoilPulseParticleEffect RECOIL_PULSE = new RecoilPulseParticleEffect("recoil_pulse");
+    public static final MagicBarrierParticleEffect MAGIC_BARRIER = new MagicBarrierParticleEffect("magic_barrier");
     public static final SoftAndWetPopParticleEffect SOFT_AND_WET_POP = new SoftAndWetPopParticleEffect("soft_and_wet_pop");
     public static final RicochetBounceParticleEffect RICOCHET_BOUNCE = new RicochetBounceParticleEffect("ricochet_bounce");
     public static final PetrifyingGazeParticleEffect PETRIFYING_PULSE = new PetrifyingGazeParticleEffect("petrifying_pulse");
     public static final ForwardStrikeAttackParticleEffect FORWARD_STRIKE = new ForwardStrikeAttackParticleEffect("forward_strike");
-    public static final MagicBarrierParticleEffect MAGIC_BARRIER = new MagicBarrierParticleEffect("magic_barrier");
+
 
     public static void init() {
 
