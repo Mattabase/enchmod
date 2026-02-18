@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ItemStack;
@@ -71,6 +72,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     protected boolean upgradeButtonHeld = false;
 
     private Runnable tooltipDraw;
+
+    private float itemXpFill = 0;
+    private float oldItemXpFill = 0;
 
     public NewEnchantingTableScreen(NewEnchantingTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -158,6 +162,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             enchantmentBelt.updateBricksFromItem();
             cursedBelt.updateBricksFromItem();
         }
+
+        updateExperienceBarFill();
     }
 
     @Override
@@ -245,10 +251,25 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.REROLL_BUTTON);
     }
 
+    private void updateExperienceBarFill() {
+        oldItemXpFill = itemXpFill;
+        float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
+        int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY).getEnchantmentBeltCapacity();
+
+        if (!menu.getEnchantItemSlot().hasItem() || slots >= WaywardItemEnchantmentsDataComponent.MAX_SLOTS) {
+            itemXpFill = 0;
+            oldItemXpFill = 0;
+            return;
+        }
+
+        float neededXp = Config.slotUpgradeCosts[slots];
+
+        itemXpFill = itemXp / neededXp;
+    }
+
     private void renderItemExperienceBar(GuiGraphics graphics) {
         int x = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 39;
-        float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY).getEnchantmentBeltCapacity();
 
         if (!menu.getEnchantItemSlot().hasItem() || slots >= WaywardItemEnchantmentsDataComponent.MAX_SLOTS) {
@@ -256,9 +277,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             return;
         }
 
-        float neededXp = Config.slotUpgradeCosts[slots];
         graphics.blitSprite(XP_BAR_BACKGROUND_TEXTURE, x, y, 162, 5);
-        graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (itemXp / neededXp * 162), 5);
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float smoothItemXpFill = Mth.lerp(partial, oldItemXpFill, itemXpFill);
+        graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (smoothItemXpFill * 162), 5);
     }
 
     public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay) {
