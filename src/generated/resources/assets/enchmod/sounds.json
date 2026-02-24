@@ -144,6 +144,12 @@
     ],
     "subtitle": "enchmod.subtitle.heavy_marathon_punt"
   },
+  "item_enchantments_fill": {
+    "sounds": [
+      "random/orb"
+    ],
+    "subtitle": "enchmod.subtitle.item_enchantments_fill"
+  },
   "item_enchantments_upgraded": {
     "sounds": [
       "enchmod:ui/upgrade"

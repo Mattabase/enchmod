@@ -4,6 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -12,6 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,8 +27,12 @@ import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
+import team.lodestar.enchmod.common.network.payloads.EnchantmentTableConfirmMoveBrickPayload;
+import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpgradeItemPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.lodestone.helpers.RandomHelper;
 
 import java.util.*;
 
@@ -193,8 +200,12 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
             if (itemXp >= neededXp) {
                 component = component.increaseEnchantmentCapacity(heldItem, 1);
                 heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
-                //playSound(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, 1.2f);
+                float randomPitch = RandomHelper.randomBetween(level.getRandom(), 1.0f, 1.3f);
+                level.playSound(null, getBlockPos(), ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE.get(), SoundSource.BLOCKS, 1.0f, randomPitch);
                 itemXp = 0;
+                if (level instanceof ServerLevel serverLevel) {
+                    PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpgradeItemPayload(pos));
+                }
                 enchmod$xpTransferPlayers.clear();
             }
             heldItem.set(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(itemXp));

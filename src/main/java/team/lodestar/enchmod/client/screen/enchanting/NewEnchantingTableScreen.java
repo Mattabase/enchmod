@@ -7,6 +7,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.tooltip.*;
@@ -26,6 +28,7 @@ import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
@@ -38,12 +41,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private static final ResourceLocation BOOK_OPEN_TEXTURE = EnchMod.path("book_open");
     private static final ResourceLocation XP_BAR_DISABLED_TEXTURE = EnchMod.path("xp_bar_disabled");
     private static final ResourceLocation XP_BAR_BACKGROUND_TEXTURE = EnchMod.path("xp_bar_background");
+    private static final ResourceLocation XP_BAR_BLINK_TEXTURE = EnchMod.path("xp_bar_blink");
     private static final ResourceLocation EMPTY_SCRIBBLE_TEXTURE = EnchMod.path("empty_scribble");
     private static final ResourceLocation XP_BAR_FILL_TEXTURE = EnchMod.path("xp_bar_fill");
     private static final WidgetSprites UPGRADE_BUTTON_SPRITES = new WidgetSprites(
             EnchMod.path("upgrade_button"),
             EnchMod.path("upgrade_button_highlight")
     );
+    private static final ResourceLocation UPGRADE_BUTTON_HELD = EnchMod.path("upgrade_button_held");
     private static final WidgetSprites REROLL_BUTTON_SPRITES = new WidgetSprites(
             EnchMod.path("reroll_button"),
             EnchMod.path("reroll_button_disabled"),
@@ -69,12 +74,13 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     protected int heldBrickSlot = -1;
     protected EnchantmentTableMoveBrickPayload.BrickLocation heldBrickLocation;
     protected BrickHolderWidget selectedHolder = null;
-    protected boolean upgradeButtonHeld = false;
+    public boolean upgradeButtonHeld = false;
 
     private Runnable tooltipDraw;
 
     private float itemXpFill = 0;
-    private float oldItemXpFill = 0;
+    private float oldItemXpFill = -1;
+    private int xpBarBlinkTimer = 0;
 
     public NewEnchantingTableScreen(NewEnchantingTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -102,6 +108,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 18,
                 18,
                 UPGRADE_BUTTON_SPRITES,
+                UPGRADE_BUTTON_HELD,
                 this::upgradeButtonClicked
         ));
         rerollButton = addRenderableWidget(new TooltipImageButton(
@@ -164,6 +171,13 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
 
         updateExperienceBarFill();
+
+        if (upgradeButtonHeld) {
+            if (player != null) {
+                float pitch = (float)Math.pow(itemXpFill, 3f) * 0.5f + 0.75f;
+                player.playSound(ModSoundEvents.ENCHANTMENT_TABLE_FILL.get(), 0.25f, pitch);
+            }
+        }
     }
 
     @Override
@@ -246,25 +260,37 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
     }
 
+    public void onItemUpgrade() {
+        upgradeButtonHeld = false;
+        xpBarBlinkTimer = 4;
+    }
+
     @SuppressWarnings("DataFlowIssue")
     private void rerollButtonClicked(Button button) {
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.REROLL_BUTTON);
     }
 
     private void updateExperienceBarFill() {
-        oldItemXpFill = itemXpFill;
+        if (xpBarBlinkTimer > 0) xpBarBlinkTimer--;
+
         float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY).getEnchantmentBeltCapacity();
 
         if (!menu.getEnchantItemSlot().hasItem() || slots >= WaywardItemEnchantmentsDataComponent.MAX_SLOTS) {
             itemXpFill = 0;
-            oldItemXpFill = 0;
+            oldItemXpFill = -1;
             return;
         }
 
         float neededXp = Config.slotUpgradeCosts[slots];
 
+        float prevItemXpFill = itemXpFill;
         itemXpFill = itemXp / neededXp;
+        if (oldItemXpFill == -1) {
+            oldItemXpFill = itemXpFill;
+        } else {
+            oldItemXpFill = prevItemXpFill;
+        }
     }
 
     private void renderItemExperienceBar(GuiGraphics graphics) {
@@ -274,6 +300,11 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         if (!menu.getEnchantItemSlot().hasItem() || slots >= WaywardItemEnchantmentsDataComponent.MAX_SLOTS) {
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);
+            return;
+        }
+
+        if (xpBarBlinkTimer > 0) {
+            graphics.blitSprite(XP_BAR_BLINK_TEXTURE, x, y, 162, 5);
             return;
         }
 
@@ -327,5 +358,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             }
         }
         return level;
+    }
+
+    public BlockPos getEnchantingTablePos() {
+        return menu.getEnchantingTablePos();
     }
 }

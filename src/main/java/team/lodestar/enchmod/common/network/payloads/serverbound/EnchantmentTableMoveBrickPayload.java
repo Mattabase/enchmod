@@ -93,7 +93,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                 setBrickAtLocation(accessor, menu, null, oldLocation, oldSlot); //Remove the brick from the old location
                 setBrickAtLocation(accessor, menu, oldBrick, newLocation, newSlot); //Insert the brick into the new location
                 if (player.level() instanceof ServerLevel serverLevel) {
-                    PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableConfirmMoveBrickPayload());
+                    PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableConfirmMoveBrickPayload(pos));
                 }
 
             }

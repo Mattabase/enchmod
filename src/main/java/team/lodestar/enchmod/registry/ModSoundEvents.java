@@ -17,6 +17,7 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_REROLL = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantments_rerolled")));
     public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_UPGRADE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("item_enchantments_upgraded")));
     public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_CLOSE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_closed")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENCHANTMENT_TABLE_FILL = register(SoundEvent.createVariableRangeEvent(EnchMod.path("item_enchantments_fill")));
     public static final DeferredHolder<SoundEvent, SoundEvent> NO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("enchantment_table_denies_service")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> BLAST_PROTECTION_RETALIATION = register(SoundEvent.createVariableRangeEvent(EnchMod.path("blast_protection_retaliates")));

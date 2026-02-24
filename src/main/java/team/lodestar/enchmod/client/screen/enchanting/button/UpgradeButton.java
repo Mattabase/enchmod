@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
@@ -16,19 +17,26 @@ import java.util.List;
 
 public class UpgradeButton extends ImageButton {
     private final NewEnchantingTableScreen screen;
+    private ResourceLocation heldSprite;
 
     public static final String UPGRADE = "enchmod.container.enchant.upgrade";
 
     private static final Component HEADER = Component.translatable(UPGRADE).withStyle(ChatFormatting.YELLOW);
 
-    public UpgradeButton(NewEnchantingTableScreen screen, int x, int y, int width, int height, WidgetSprites sprites, OnPress onPress) {
+    public UpgradeButton(NewEnchantingTableScreen screen, int x, int y, int width, int height, WidgetSprites sprites, ResourceLocation heldSprite, OnPress onPress) {
         super(x, y, width, height, sprites, onPress);
         this.screen = screen;
+        this.heldSprite = heldSprite;
     }
 
     @Override
     public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
+        if (screen.upgradeButtonHeld) {
+            guiGraphics.blitSprite(heldSprite, this.getX(), this.getY(), this.width, this.height);
+        }
+        else {
+            super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
+        }
         if (isHovered()) {
             var menu = screen.getMenu();
             var oldStack = menu.getEnchantItemSlot().getItem();

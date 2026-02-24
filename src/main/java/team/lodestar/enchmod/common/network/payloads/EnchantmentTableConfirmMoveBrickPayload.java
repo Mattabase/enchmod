@@ -18,22 +18,28 @@ public class EnchantmentTableConfirmMoveBrickPayload extends OneSidedPayloadData
     //TODO: this packet probably needs some functionality like oh, some failure state reaction that reloads the inventory or smth.
     // As of right now, all it does is it deselects the brick from the cursor.
 
-    public EnchantmentTableConfirmMoveBrickPayload() {
+    private final BlockPos pos;
 
+    public EnchantmentTableConfirmMoveBrickPayload(BlockPos pos) {
+        this.pos = pos;
     }
 
     public EnchantmentTableConfirmMoveBrickPayload(FriendlyByteBuf buf) {
+        this.pos = BlockPos.STREAM_CODEC.decode(buf);
     }
 
     @OnlyIn(Dist.CLIENT)
     @Override
     public void handle(IPayloadContext iPayloadContext) {
         if (Minecraft.getInstance().screen instanceof NewEnchantingTableScreen screen) {
-            screen.confirmMove();
+            if (screen.getEnchantingTablePos().equals(pos)) {
+                screen.confirmMove();
+            }
         }
     }
 
     @Override
     public void serialize(RegistryFriendlyByteBuf buf) {
+        BlockPos.STREAM_CODEC.encode(buf, pos);
     }
 }

@@ -23,7 +23,8 @@ public class ModPayloads {
         ENCHMOD_CHANNEL.playToServer(registrar, "shield_attack", AttackWhileUsingItemPayload.class, AttackWhileUsingItemPayload::new);
 
         ENCHMOD_CHANNEL.playToServer(registrar, "move_brick", EnchantmentTableMoveBrickPayload.class, EnchantmentTableMoveBrickPayload::new);
-        ENCHMOD_CHANNEL.playToClient(registrar, "sync_bricks", EnchantmentTableUpdateBricksPayload.class, EnchantmentTableUpdateBricksPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "upgrade_item", EnchantmentTableUpgradeItemPayload.class, EnchantmentTableUpgradeItemPayload::new);
+        ENCHMOD_CHANNEL.playToClient(registrar, "update_bricks", EnchantmentTableUpdateBricksPayload.class, EnchantmentTableUpdateBricksPayload::new);
         ENCHMOD_CHANNEL.playToClient(registrar, "move_brick_confirmation", EnchantmentTableConfirmMoveBrickPayload.class, EnchantmentTableConfirmMoveBrickPayload::new);
 
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_reload_listener_data", SyncReloadListenerDataPayload.class, SyncReloadListenerDataPayload::deserialize);

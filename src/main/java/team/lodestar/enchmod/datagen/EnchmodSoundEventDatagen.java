@@ -25,6 +25,7 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_REROLL, s -> definition(s).with(sounds("ui/reroll", 3)));
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, s -> definition(s).with(sound("ui/upgrade")));
         this.add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> definition(s).with(sounds("ui/close", 2)));
+        this.add(ModSoundEvents.ENCHANTMENT_TABLE_FILL, s -> definition(s).with(sound("minecraft:random/orb")));
         this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
 
         this.add(ModSoundEvents.BLAST_PROTECTION_RETALIATION, s -> definition(s).with(sounds("enchant/explode", 4, se -> se.pitch(1.2f))));
