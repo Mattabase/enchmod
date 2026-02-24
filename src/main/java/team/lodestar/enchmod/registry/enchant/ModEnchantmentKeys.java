@@ -37,8 +37,8 @@ public class ModEnchantmentKeys {
     //Chestplate
     public static final ResourceKey<Enchantment> REACH = keyOf("reach");
     public static final ResourceKey<Enchantment> HEALING_AURA = keyOf("healing_aura");
-    public static final ResourceKey<Enchantment> MAGIC_BARRIER = keyOf("magic_barrier");
     public static final ResourceKey<Enchantment> SAFETY_SHELL = keyOf("safety_shell");
+    public static final ResourceKey<Enchantment> MAGIC_BARRIER = keyOf("magic_barrier");
 
     //Leggings
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
@@ -61,8 +61,8 @@ public class ModEnchantmentKeys {
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
     public static final ResourceKey<Enchantment> SHOCKWAVE = keyOf("shockwave");
-    public static final ResourceKey<Enchantment> SKULL_BREAKER = keyOf("skull_breaker");
     public static final ResourceKey<Enchantment> SOUL_RUPTURE = keyOf("soul_rupture");
+    public static final ResourceKey<Enchantment> SKULL_BREAKER = keyOf("skull_breaker");
 
     //Maces
     public static final ResourceKey<Enchantment> METEOR = keyOf("meteor");

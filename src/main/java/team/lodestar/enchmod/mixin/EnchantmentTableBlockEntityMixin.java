@@ -174,9 +174,11 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
                     continue;
                 }
 
-                int takeXp = remainingXp;
-                if (!player.isCreative())
-                    takeXp = Math.min(unlockedSlots + 1, remainingXp);
+                float fillProgress = (float)itemXp / neededXp;
+                float easeMult = Math.max((1 - fillProgress) * 2f, 0.2f);
+                float demandXpSmooth = (1 + unlockedSlots) * easeMult;
+                int demandXp = ModUtils.ditherFloatToInt(demandXpSmooth, level.getGameTime());
+                int takeXp = (player.isCreative()) ? remainingXp : Math.min(demandXp, remainingXp);
                 int transferXp = Math.min(takeXp, playerXp);
 
                 itemXp += transferXp;
