@@ -176,7 +176,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
             Player player = level.getPlayerByUUID(uuid);
             if (player != null) {
                 int playerXp = ModUtils.getTotalExperience(player);
-                if (playerXp <= 0) {
+                if ((playerXp <= 0) && (!player.isCreative())) {
                     enchmod$xpTransferPlayers.remove(i);
                     continue;
                 }
@@ -186,7 +186,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
                 float demandXpSmooth = (1 + unlockedSlots) * easeMult;
                 int demandXp = ModUtils.ditherFloatToInt(demandXpSmooth, level.getGameTime());
                 int takeXp = (player.isCreative()) ? remainingXp : Math.min(demandXp, remainingXp);
-                int transferXp = Math.min(takeXp, playerXp);
+                int transferXp = (player.isCreative()) ? takeXp : Math.min(takeXp, playerXp);
 
                 itemXp += transferXp;
                 player.giveExperiencePoints(-transferXp);

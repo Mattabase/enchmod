@@ -7,10 +7,9 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -21,6 +20,7 @@ import team.lodestar.enchmod.client.screen.enchanting.button.TooltipImageButton;
 import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipRenderer;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
+import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
@@ -44,6 +44,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private static final ResourceLocation XP_BAR_BLINK_TEXTURE = EnchMod.path("xp_bar_blink");
     private static final ResourceLocation EMPTY_SCRIBBLE_TEXTURE = EnchMod.path("empty_scribble");
     private static final ResourceLocation XP_BAR_FILL_TEXTURE = EnchMod.path("xp_bar_fill");
+    private static final ResourceLocation XP_BAR_PREVIEW_TEXTURE = EnchMod.path("xp_bar_preview");
     private static final WidgetSprites UPGRADE_BUTTON_SPRITES = new WidgetSprites(
             EnchMod.path("upgrade_button"),
             EnchMod.path("upgrade_button_highlight")
@@ -80,6 +81,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     private float itemXpFill = 0;
     private float oldItemXpFill = -1;
+    private float itemXpPreview = 0;
+    private boolean itemXpPreviewCalculated = false;
     private int xpBarBlinkTimer = 0;
 
     public NewEnchantingTableScreen(NewEnchantingTableMenu menu, Inventory inventory, Component title) {
@@ -134,7 +137,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         var item = itemSlot.getItem();
         boolean hasItem = !item.isEmpty();
         boolean hasBook = item.is(LodestoneItemTags.ENCHANTMENT_HOLDER);
-        var player = Minecraft.getInstance().player;
+        var player = getMinecraft().player;
         boolean isCreative = player != null && player.isCreative();
         var bricks = item.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
         int capacity = bricks.enchantments().getCapacity();
@@ -174,8 +177,13 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
         if (upgradeButtonHeld) {
             if (player != null) {
-                float pitch = (float)Math.pow(itemXpFill, 3f) * 0.5f + 0.75f;
-                player.playSound(ModSoundEvents.ENCHANTMENT_TABLE_FILL.get(), 0.25f, pitch);
+                if (ModUtils.getTotalExperience(player) <= 0 && !player.isCreative()) {
+                    releaseUpgradeButtonIfHeld();
+                }
+                else {
+                    float pitch = (float) Math.pow(itemXpFill, 3f) * 0.5f + 0.75f;
+                    player.playSound(ModSoundEvents.ENCHANTMENT_TABLE_FILL.get(), 0.25f, pitch);
+                }
             }
         }
     }
@@ -263,6 +271,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     public void onItemUpgrade() {
         upgradeButtonHeld = false;
         xpBarBlinkTimer = 4;
+        itemXpPreviewCalculated = false;
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -273,27 +282,48 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private void updateExperienceBarFill() {
         if (xpBarBlinkTimer > 0) xpBarBlinkTimer--;
 
-        float itemXp = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
+        int playerXp = 0;
+        if (getMinecraft().player != null) {
+            playerXp = ModUtils.getTotalExperience(getMinecraft().player);
+        }
+
+        float xpFill = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ITEM_EXPERIENCE.get(), new ItemExperienceDataComponent(0)).xp();
         int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY).getEnchantmentBeltCapacity();
 
         if (!menu.getEnchantItemSlot().hasItem() || slots >= WaywardItemEnchantmentsDataComponent.MAX_SLOTS) {
             itemXpFill = 0;
             oldItemXpFill = -1;
+            itemXpPreview = 0;
+            itemXpPreviewCalculated = false;
             return;
         }
 
         float neededXp = Config.slotUpgradeCosts[slots];
 
         float prevItemXpFill = itemXpFill;
-        itemXpFill = itemXp / neededXp;
+        itemXpFill = xpFill / neededXp;
         if (oldItemXpFill == -1) {
             oldItemXpFill = itemXpFill;
         } else {
             oldItemXpFill = prevItemXpFill;
         }
+
+        if (upgradeButton.isHovered() || upgradeButtonHeld) {
+            if (!itemXpPreviewCalculated) {
+                itemXpPreviewCalculated = true;
+                float xpPreview = xpFill + playerXp;
+                itemXpPreview = Math.min(xpPreview / neededXp, 1);
+            }
+        }
+        else {
+            itemXpPreviewCalculated = false;
+        }
     }
 
     private void renderItemExperienceBar(GuiGraphics graphics) {
+        Player player = getMinecraft().player;
+        if (player == null) return;
+        
         int x = leftPos + 7;
         int y = topPos + menu.getEnchantItemSlot().y + 39;
         int slots = menu.getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY).getEnchantmentBeltCapacity();
@@ -302,14 +332,16 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             graphics.blitSprite(XP_BAR_DISABLED_TEXTURE, x, y, 162, 5);
             return;
         }
-
         if (xpBarBlinkTimer > 0) {
             graphics.blitSprite(XP_BAR_BLINK_TEXTURE, x, y, 162, 5);
             return;
         }
 
         graphics.blitSprite(XP_BAR_BACKGROUND_TEXTURE, x, y, 162, 5);
-        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partial = getMinecraft().getTimer().getGameTimeDeltaPartialTick(false);
+        if ((upgradeButton.isHovered() || upgradeButtonHeld) && itemXpPreviewCalculated && (!player.isCreative())) {
+            graphics.blitSprite(XP_BAR_PREVIEW_TEXTURE, 162, 5, 0, 0, x, y, (int) (itemXpPreview * 162), 5);
+        }
         float smoothItemXpFill = Mth.lerp(partial, oldItemXpFill, itemXpFill);
         graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (smoothItemXpFill * 162), 5);
     }

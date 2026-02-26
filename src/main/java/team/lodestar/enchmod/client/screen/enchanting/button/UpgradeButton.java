@@ -49,7 +49,7 @@ public class UpgradeButton extends ImageButton {
             EnchantmentModifierDataStack dataStack = new EnchantmentModifierDataStack();
             tooltip.addAll(EnchantmentTooltipHelper.getEnchantmentComparisonTooltip(dataStack, oldStack, newStack, capacity));
 
-            screen.renderTooltip(guiGraphics, tooltip, mouseX, mouseY);
+            screen.renderTooltip(guiGraphics, tooltip, mouseX, mouseY-12);
         }
     }
 }
