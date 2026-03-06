@@ -1,5 +1,6 @@
 {
   "attribute.name.enchmod.petrification_slowdown": "Petrification Slowdown",
+  "effect.enchmod.bloodlust": "Bloodlust",
   "effect.enchmod.bullseye": "Bullseye",
   "effect.enchmod.cloaked": "Cloaked",
   "effect.enchmod.counter": "Counter",
@@ -52,6 +53,9 @@
   "enchantment.enchmod.eagles_eye": "Eagles Eye",
   "enchantment.enchmod.eagles_eye.desc": "Fired arrows have less gravity.",
   "enchantment.enchmod.eagles_eye.subtext": "Your arrows feel lighter.",
+  "enchantment.enchmod.flesh_ripper": "Flesh Ripper",
+  "enchantment.enchmod.flesh_ripper.desc": "Hitting a mob with a fully charged strike rips a chunk out of it, that can be grabbed to temporary increase damage.",
+  "enchantment.enchmod.flesh_ripper.subtext": "Tear your foes to shreds.",
   "enchantment.enchmod.flux_aspect": "Flux Aspect",
   "enchantment.enchmod.flux_aspect.desc": "Hits charge enemies. Charged enemies chain damage taken to other charged enemies.",
   "enchantment.enchmod.flux_aspect.subtext": "Weave lightning between your foes.",
@@ -669,8 +673,9 @@
   "enchmod.subtitle.vector_reading_resonates": "Vector reading resonates",
   "enchmod.subtitle.whirlwind": "Whirlwind",
   "entity.enchmod.acid_droplet": "Acid Droplet",
+  "entity.enchmod.delicious_soul": "Delicious Soul",
+  "entity.enchmod.flesh_chunk": "Flesh Chunk",
   "entity.enchmod.infinity_arrow": "Infinity Arrow",
-  "entity.enchmod.ripped_soul": "Ripped Soul",
   "entity.enchmod.soft_and_wet_bubble": "Soft And Wet Bubble",
   "entity.enchmod.volatile_soul": "Volatile Soul"
 }

@@ -19,7 +19,7 @@ public class EnchmodEntityTypeTagDatagen extends EntityTypeTagsProvider {
     @SuppressWarnings("unchecked")
     @Override
     protected void addTags(Provider pProvider) {
-        tag(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER)
+        tag(ModTags.EntityTypeTags.SENSETIVE_TO_SOUL_EATER)
                 .addTag(EntityTypeTags.UNDEAD);
     }
 }

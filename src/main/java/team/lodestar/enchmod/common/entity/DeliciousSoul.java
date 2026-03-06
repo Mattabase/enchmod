@@ -22,10 +22,10 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.UUID;
 
-public class RippedSoul extends Entity {
+public class DeliciousSoul extends Entity {
 
     private static final EntityDataAccessor<Integer> DATA_TARGET_ID = SynchedEntityData.defineId(
-            RippedSoul.class, EntityDataSerializers.INT
+            DeliciousSoul.class, EntityDataSerializers.INT
     );
 
     private UUID targetUUID;
@@ -36,12 +36,12 @@ public class RippedSoul extends Entity {
 
     public final Deque<Vec3> trailPoints = new ArrayDeque<>();
 
-    public RippedSoul(EntityType<? extends RippedSoul> entityType, Level level) {
+    public DeliciousSoul(EntityType<? extends DeliciousSoul> entityType, Level level) {
         super(entityType, level);
     }
 
-    public RippedSoul(Level level, Vec3 pos, UUID targetUUID, float recoveredHealth, int recoveredHunger) {
-        this(ModEntityTypes.RIPPED_SOUL.get(), level);
+    public DeliciousSoul(Level level, Vec3 pos, UUID targetUUID, float recoveredHealth, int recoveredHunger) {
+        this(ModEntityTypes.DELICIOUS_SOUL.get(), level);
         this.setPos(pos);
         this.targetUUID = targetUUID;
         this.recoveredHealth = recoveredHealth;
@@ -152,5 +152,10 @@ public class RippedSoul extends Entity {
     @Override
     public @NotNull AABB getBoundingBoxForCulling() {
         return this.getBoundingBox().inflate(4.0);
+    }
+
+    @Override
+    public boolean isAttackable() {
+        return false;
     }
 }

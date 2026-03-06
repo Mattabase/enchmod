@@ -7,27 +7,27 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.entity.RippedSoul;
+import team.lodestar.enchmod.common.entity.DeliciousSoul;
 import team.lodestar.lodestone.helpers.RenderHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 
-public class RippedSoulRenderer extends EntityRenderer<RippedSoul> {
-    private static final RenderTypeToken RIPPED_SOUL = RenderTypeToken.createToken(EnchMod.path("textures/entity/ripped_soul.png"));
+public class DeliciousSoulRenderer extends EntityRenderer<DeliciousSoul> {
+    private static final RenderTypeToken DELICIOUS_SOUL = RenderTypeToken.createToken(EnchMod.path("textures/entity/delicious_soul.png"));
     private static final VFXBuilders.WorldVFXBuilder BUILDER = VFXBuilders.createWorld();
 
-    public RippedSoulRenderer(EntityRendererProvider.Context context) {
+    public DeliciousSoulRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public ResourceLocation getTextureLocation(RippedSoul entity) {
-        return RIPPED_SOUL.getTexture();
+    public ResourceLocation getTextureLocation(DeliciousSoul entity) {
+        return DELICIOUS_SOUL.getTexture();
     }
 
     @Override
-    public void render(RippedSoul entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void render(DeliciousSoul entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
 
         renderBlob(this, 0, Vec3.ZERO, poseStack);
 
@@ -45,7 +45,7 @@ public class RippedSoulRenderer extends EntityRenderer<RippedSoul> {
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
     }
 
-    private static void renderBlob(RippedSoulRenderer renderer, int frame, Vec3 offset, PoseStack poseStack) {
+    private static void renderBlob(DeliciousSoulRenderer renderer, int frame, Vec3 offset, PoseStack poseStack) {
         poseStack.pushPose();
 
         float uMin = (float)(frame * 8) / 32.0F;
@@ -53,11 +53,11 @@ public class RippedSoulRenderer extends EntityRenderer<RippedSoul> {
         float vMin = 0F;
         float vMax = 1F;
 
-        poseStack.translate(offset.x(), offset.y(), offset.z());
+        poseStack.translate(offset.x(), offset.y() + 0.1, offset.z());
         poseStack.mulPose(renderer.entityRenderDispatcher.cameraOrientation());
 
-        var rippedSoul = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(RIPPED_SOUL);
-        BUILDER.setRenderType(rippedSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
+        var deliciousSoul = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(DELICIOUS_SOUL);
+        BUILDER.setRenderType(deliciousSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
 
         poseStack.popPose();
     }

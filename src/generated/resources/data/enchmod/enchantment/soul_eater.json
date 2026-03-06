@@ -25,7 +25,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "type": "#enchmod:triggers_soul_eater"
+            "type": "#enchmod:sensetive_to_soul_eater"
           }
         }
       }

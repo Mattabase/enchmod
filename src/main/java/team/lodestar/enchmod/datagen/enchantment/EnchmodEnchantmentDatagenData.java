@@ -143,6 +143,11 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Hit them, hard.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.FLESH_RIPPER, EnchantmentBrick.BrickShape.LARGE, 5)
+                .description("Hitting a mob with a fully charged strike rips a chunk out of it, that can be grabbed to temporary increase damage.")
+                .subtext("Tear your foes to shreds.")
+                .validItems(LodestoneItemTags.AXE_ENCHANTABLE);
+
         // Axes & Maces
         addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")

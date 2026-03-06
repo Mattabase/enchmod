@@ -1,0 +1,56 @@
+package team.lodestar.enchmod.client.renderer.entity;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.entity.DeliciousSoul;
+import team.lodestar.enchmod.common.entity.FleshChunk;
+import team.lodestar.lodestone.helpers.AngleHelper;
+import team.lodestar.lodestone.helpers.RenderHelper;
+import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
+import team.lodestar.lodestone.systems.rendering.VFXBuilders;
+import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
+
+public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
+    private static final RenderTypeToken FLESH_CHUNK = RenderTypeToken.createToken(EnchMod.path("textures/entity/delicious_soul.png"));
+    private static final VFXBuilders.WorldVFXBuilder BUILDER = VFXBuilders.createWorld();
+
+    public FleshChunkRenderer(EntityRendererProvider.Context context) {
+        super(context);
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(FleshChunk entity) {
+        return FLESH_CHUNK.getTexture();
+    }
+
+    @Override
+    public void render(FleshChunk entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+
+        poseStack.pushPose();
+
+        float uMin = 0F;
+        float uMax = 8F / 32.0F;
+        float vMin = 0F;
+        float vMax = 1F;
+
+        Vector3f angles = entity.position().scale(2.0F).toVector3f();
+        poseStack.mulPose(new Quaternionf().rotateXYZ(angles.x(), angles.y(), angles.z()));
+        poseStack.translate(0, 0.2, 0);
+        poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
+
+        var fleshChunk = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(FLESH_CHUNK);
+        BUILDER.setRenderType(fleshChunk).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
+
+        poseStack.popPose();
+
+        super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
+    }
+}

@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.entity.RippedSoul;
+import team.lodestar.enchmod.common.entity.DeliciousSoul;
 import team.lodestar.lodestone.helpers.RandomHelper;
 
 public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hunger) implements EnchantmentEntityEffect {
@@ -22,7 +22,7 @@ public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hun
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof LivingEntity living) {
-            RippedSoul soul = new RippedSoul(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID(),
+            DeliciousSoul soul = new DeliciousSoul(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID(),
                     health.calculate(enchantmentLevel), (int)hunger.calculate(enchantmentLevel));
             level.addFreshEntity(soul);
             soul.setDeltaMovement(

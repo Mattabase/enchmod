@@ -401,6 +401,15 @@ public class EnchmodEnchantmentDatagen {
                     new AddValue(LevelBasedValue.perLevel(1.0f))
             );
         });
+        //Flesh Ripper
+        register(context, ModEnchantmentKeys.FLESH_RIPPER, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                        EnchantmentTarget.ATTACKER,
+                        EnchantmentTarget.VICTIM,
+                        new TriggerFleshRipperEffect(LevelBasedValue.perLevel(4, 1), LevelBasedValue.perLevel(2, 1))
+                )
+        );
 
         //Suplex
         register(context, ModEnchantmentKeys.SUPLEX, EquipmentSlotGroup.MAINHAND, b -> {
@@ -907,7 +916,7 @@ public class EnchmodEnchantmentDatagen {
                         new TriggerSoulEaterEffect(LevelBasedValue.perLevel(4, 1), LevelBasedValue.perLevel(2, 1)),
                                 LootItemEntityPropertyCondition.hasProperties(
                                         LootContext.EntityTarget.THIS,
-                                        EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.TRIGGERS_SOUL_EATER))
+                                        EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(ModTags.EntityTypeTags.SENSETIVE_TO_SOUL_EATER))
                                 )
                 )
         );

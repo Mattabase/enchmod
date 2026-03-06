@@ -1,0 +1,184 @@
+package team.lodestar.enchmod.common.entity;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+import team.lodestar.enchmod.registry.ModEntityTypes;
+import team.lodestar.enchmod.registry.ModMobEffectTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.helpers.SoundHelper;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.UUID;
+
+public class FleshChunk extends Entity {
+
+    private static final EntityDataAccessor<Integer> DATA_TARGET_ID = SynchedEntityData.defineId(
+            FleshChunk.class, EntityDataSerializers.INT
+    );
+
+    private UUID targetUUID;
+    private LivingEntity cachedTarget;
+
+    private float recoveredHealth = 1;
+    private int recoveredHunger = 1;
+
+    public FleshChunk(EntityType<? extends FleshChunk> entityType, Level level) {
+        super(entityType, level);
+    }
+
+    public FleshChunk(Level level, Vec3 pos, UUID targetUUID, float recoveredHealth, int recoveredHunger) {
+        this(ModEntityTypes.FLESH_CHUNK.get(), level);
+        this.setPos(pos);
+        this.targetUUID = targetUUID;
+        this.recoveredHealth = recoveredHealth;
+        this.recoveredHunger = recoveredHunger;
+
+        LivingEntity target = getTarget();
+        if (target != null) {
+            setTargetId(target.getId());
+        }
+    }
+
+    public int getTargetId() {
+        return getEntityData().get(DATA_TARGET_ID);
+    }
+
+    public void setTargetId(int id) {
+        getEntityData().set(DATA_TARGET_ID, id);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(DATA_TARGET_ID, -1);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag compound) {
+        if (compound.contains("targetId"))
+            setTargetId(compound.getInt("targetId"));
+        if (compound.contains("target"))
+            targetUUID = compound.getUUID("target");
+        if (compound.contains("recoveredHealth"))
+            recoveredHealth = compound.getFloat("recoveredHealth");
+        if (compound.contains("recoveredHunger"))
+            recoveredHunger = compound.getInt("recoveredHunger");
+    }
+
+    @Override
+    protected void addAdditionalSaveData(@NotNull CompoundTag compound) {
+        compound.putInt("targetId", getTargetId());
+        if (targetUUID != null) {
+            compound.putUUID("target", targetUUID);
+        }
+        compound.putFloat("recoveredHealth", recoveredHealth);
+        compound.putFloat("recoveredHunger", recoveredHunger);
+    }
+
+    public LivingEntity getTarget() {
+        if (cachedTarget != null && !cachedTarget.isRemoved() && cachedTarget.level() == level()) {
+            return cachedTarget;
+        }
+        if (targetUUID == null) {
+            return level().getNearestPlayer(this, 32F);
+        }
+        if (level() instanceof ServerLevel level) {
+            if (level.getEntity(targetUUID) instanceof LivingEntity living) {
+                setTargetId(living.getId());
+                return cachedTarget = living;
+            }
+        } else {
+            int id = getTargetId();
+            if (id != -1) {
+                if (level().getEntity(id) instanceof LivingEntity living) {
+                    return cachedTarget = living;
+                }
+            }
+        }
+        setTargetId(-1);
+        cachedTarget = null;
+        return null;
+    }
+
+    @Override
+    protected double getDefaultGravity() {
+        return 0.04;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        if (this.isEyeInFluid(FluidTags.WATER)) {
+            this.setUnderwaterMovement();
+        } else {
+            this.applyGravity();
+        }
+        if (onGround()) {
+            setGroundMovement();
+        }
+        this.move(MoverType.SELF, this.getDeltaMovement());
+
+
+        Entity target = getTarget();
+        if (target == null || target.isRemoved() || target.level() != level()) {
+            this.discard();
+            return;
+        }
+
+        if (level() instanceof ServerLevel) {
+            if (target instanceof LivingEntity living) {
+                if (target.getBoundingBox().inflate(0.1).contains(position())) {
+                    int amplifier = 0;
+                    MobEffectInstance lastEffect = living.getEffect(ModMobEffectTypes.BLOODLUST);
+                    if (lastEffect != null) {
+                        amplifier += lastEffect.amplifier + 1;
+                    }
+                    amplifier = Math.min(amplifier, 4);
+                    living.addEffect(new MobEffectInstance(
+                            ModMobEffectTypes.BLOODLUST, Mth.floor(4 * 20), amplifier
+                    ));
+                    SoundHelper.playSound(this, ModSoundEvents.SOUL_EATER_CONSUME.get(), 0.5f, RandomHelper.randomBetween(random, 0.9f, 1.1f));
+                    this.discard();
+                }
+            }
+        }
+    }
+
+    private void setUnderwaterMovement() {
+        Vec3 velocity = this.getDeltaMovement();
+        this.setDeltaMovement(velocity.x * (double)0.99F, Math.min(velocity.y + (double)5.0E-4F, (double)0.06F), velocity.z * (double)0.99F);
+    }
+
+    private void setGroundMovement() {
+        Vec3 velocity = this.getDeltaMovement();
+        this.setDeltaMovement(velocity.x * (double)0.9F, velocity.y, velocity.z * (double)0.9F);
+    }
+
+
+    @Override
+    public @NotNull AABB getBoundingBoxForCulling() {
+        return this.getBoundingBox().inflate(4.0);
+    }
+
+    @Override
+    public boolean isAttackable() {
+        return false;
+    }
+}

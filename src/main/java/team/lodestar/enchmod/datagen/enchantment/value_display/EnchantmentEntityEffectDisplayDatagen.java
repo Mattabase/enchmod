@@ -202,6 +202,10 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:bash_force"))
                 .valueReader(r -> r.name("enchmod:bash_cooldown"))
         );
+        add(entityEffect(ModEnchantmentEffects.TRIGGER_FLESH_RIPPER)
+                .valueReader(r -> r.name("enchmod:restored_health"))
+                .valueReader(r -> r.name("enchmod:restored_hunger"))
+        );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_VECTOR_READING)
                 .valueReader(r -> r.name("enchmod:vector_reading_damage"))
                 .valueReader(r -> r.name("enchmod:vector_reading_range"))

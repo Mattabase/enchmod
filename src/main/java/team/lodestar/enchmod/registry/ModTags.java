@@ -81,7 +81,7 @@ public class ModTags {
     }
 
     public static class EntityTypeTags {
-        public static final TagKey<EntityType<?>> TRIGGERS_SOUL_EATER = tag("triggers_soul_eater");
+        public static final TagKey<EntityType<?>> SENSETIVE_TO_SOUL_EATER = tag("sensetive_to_soul_eater");
 
         public static TagKey<EntityType<?>> tag(String path) {
             return ModTags.tag(Registries.ENTITY_TYPE, path);
