@@ -16,10 +16,11 @@ import team.lodestar.lodestone.helpers.AngleHelper;
 import team.lodestar.lodestone.helpers.RenderHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
+import team.lodestar.lodestone.systems.rendering.cube.CubeVertexData;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 
 public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
-    private static final RenderTypeToken FLESH_CHUNK = RenderTypeToken.createToken(EnchMod.path("textures/entity/delicious_soul.png"));
+    private static final RenderTypeToken FLESH_CHUNK = RenderTypeToken.createToken(EnchMod.path("textures/entity/flesh_chunk.png"));
     private static final VFXBuilders.WorldVFXBuilder BUILDER = VFXBuilders.createWorld();
 
     public FleshChunkRenderer(EntityRendererProvider.Context context) {
@@ -36,18 +37,15 @@ public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
 
         poseStack.pushPose();
 
-        float uMin = 0F;
-        float uMax = 8F / 32.0F;
-        float vMin = 0F;
-        float vMax = 1F;
-
-        Vector3f angles = entity.position().scale(2.0F).toVector3f();
-        poseStack.mulPose(new Quaternionf().rotateXYZ(angles.x(), angles.y(), angles.z()));
         poseStack.translate(0, 0.2, 0);
-        poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
+        Vector3f angles = entity.getPosition(partialTicks).scale(-4.0F).toVector3f();
+        poseStack.mulPose(new Quaternionf().rotateLocalX(angles.z()).rotateLocalZ(angles.x()));
 
         var fleshChunk = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(FLESH_CHUNK);
-        BUILDER.setRenderType(fleshChunk).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
+
+        BUILDER.setRenderType(fleshChunk).setLight(packedLight)
+                .renderCube(poseStack, CubeVertexData.makeCubePositions(0.2f))
+                .setAlpha(0.5f).renderCube(poseStack, CubeVertexData.makeCubePositions(0.4f));
 
         poseStack.popPose();
 

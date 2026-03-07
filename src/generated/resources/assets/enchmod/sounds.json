@@ -146,7 +146,7 @@
   },
   "item_enchantments_fill": {
     "sounds": [
-      "random/orb"
+      "enchmod:ui/fill"
     ],
     "subtitle": "enchmod.subtitle.item_enchantments_fill"
   },

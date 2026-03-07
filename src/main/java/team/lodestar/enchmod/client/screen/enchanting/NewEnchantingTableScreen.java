@@ -182,7 +182,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 }
                 else {
                     float pitch = (float) Math.pow(itemXpFill, 3f) * 0.5f + 0.75f;
-                    player.playSound(ModSoundEvents.ENCHANTMENT_TABLE_FILL.get(), 0.25f, pitch);
+                    player.playSound(ModSoundEvents.ENCHANTMENT_TABLE_FILL.get(), 1.0f, pitch);
                 }
             }
         }
