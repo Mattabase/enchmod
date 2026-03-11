@@ -37,15 +37,20 @@ public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
 
         poseStack.pushPose();
 
+        int frame = 0;
+        float uMin = 0F;//(float)(frame * 8) / 32.0F;
+        float uMax = 1F;//(float)(frame * 8 + 8) / 32.0F;
+        float vMin = 0F;
+        float vMax = 1F;
+
+        float angle = entity.getTravel(partialTicks) * 2F;
+
         poseStack.translate(0, 0.2, 0);
-        Vector3f angles = entity.getPosition(partialTicks).scale(-4.0F).toVector3f();
-        poseStack.mulPose(new Quaternionf().rotateLocalX(angles.z()).rotateLocalZ(angles.x()));
+        poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
+        poseStack.mulPose(new Quaternionf().rotateZ(angle));
 
-        var fleshChunk = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(FLESH_CHUNK);
-
-        BUILDER.setRenderType(fleshChunk).setLight(packedLight)
-                .renderCube(poseStack, CubeVertexData.makeCubePositions(0.2f))
-                .setAlpha(0.5f).renderCube(poseStack, CubeVertexData.makeCubePositions(0.4f));
+        var deliciousSoul = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(FLESH_CHUNK);
+        BUILDER.setRenderType(deliciousSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
 
         poseStack.popPose();
 

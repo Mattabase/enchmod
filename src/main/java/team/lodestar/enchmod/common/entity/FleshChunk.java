@@ -15,8 +15,10 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector2f;
 import team.lodestar.enchmod.registry.ModEntityTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
@@ -38,6 +40,9 @@ public class FleshChunk extends Entity {
 
     private float recoveredHealth = 1;
     private int recoveredHunger = 1;
+
+    private float travel = 0f;
+    private float oldTravel = 0f;
 
     public FleshChunk(EntityType<? extends FleshChunk> entityType, Level level) {
         super(entityType, level);
@@ -133,6 +138,9 @@ public class FleshChunk extends Entity {
         if (onGround()) {
             setGroundMovement();
         }
+
+        oldTravel = travel;
+        travel += new Vec2((float)this.getDeltaMovement().x(), (float)this.getDeltaMovement().z()).length();
         this.move(MoverType.SELF, this.getDeltaMovement());
 
 
@@ -168,7 +176,11 @@ public class FleshChunk extends Entity {
 
     private void setGroundMovement() {
         Vec3 velocity = this.getDeltaMovement();
-        this.setDeltaMovement(velocity.x * (double)0.9F, velocity.y, velocity.z * (double)0.9F);
+        this.setDeltaMovement(velocity.x * (double)0.75F, velocity.y, velocity.z * (double)0.75F);
+    }
+
+    public float getTravel(float partial) {
+        return Mth.lerp(partial, oldTravel, travel);
     }
 
 
