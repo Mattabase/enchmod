@@ -38,8 +38,8 @@ public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
         poseStack.pushPose();
 
         int frame = 0;
-        float uMin = 0F;//(float)(frame * 8) / 32.0F;
-        float uMax = 1F;//(float)(frame * 8 + 8) / 32.0F;
+        float uMin = 0F;//(float)(frame * 8) / 48.0F;
+        float uMax = 1F;//(float)(frame * 8 + 8) / 48.0F;
         float vMin = 0F;
         float vMax = 1F;
 
