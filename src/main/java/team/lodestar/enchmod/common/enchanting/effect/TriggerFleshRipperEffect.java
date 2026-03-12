@@ -23,15 +23,17 @@ public record TriggerFleshRipperEffect(LevelBasedValue health, LevelBasedValue h
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof LivingEntity living) {
-            FleshChunk soul = new FleshChunk(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID(),
-                    health.calculate(enchantmentLevel), (int)hunger.calculate(enchantmentLevel));
-            level.addFreshEntity(soul);
-            soul.setDeltaMovement(
-                RandomHelper.randomBetween(level.random, -0.25f, 0.25f),
-                RandomHelper.randomBetween(level.random, 0.2f, 0.3f),
-                RandomHelper.randomBetween(level.random, -0.25f, 0.25f)
-            );
-            soul.hurtMarked = true;
+            for (int i = 0; i<100; i++) {
+                FleshChunk chunk = new FleshChunk(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID(),
+                        health.calculate(enchantmentLevel), (int) hunger.calculate(enchantmentLevel));
+                level.addFreshEntity(chunk);
+                chunk.setDeltaMovement(
+                        RandomHelper.randomBetween(level.random, -0.25f, 0.25f),
+                        RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
+                        RandomHelper.randomBetween(level.random, -0.25f, 0.25f)
+                );
+                chunk.hurtMarked = true;
+            }
         }
     }
 

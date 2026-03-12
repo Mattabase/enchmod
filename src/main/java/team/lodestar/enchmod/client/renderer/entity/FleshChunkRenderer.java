@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -25,6 +26,8 @@ public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
 
     public FleshChunkRenderer(EntityRendererProvider.Context context) {
         super(context);
+        this.shadowRadius = 0.15F;
+        this.shadowStrength = 0.75F;
     }
 
     @Override
@@ -37,20 +40,20 @@ public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
 
         poseStack.pushPose();
 
-        int frame = 0;
-        float uMin = 0F;//(float)(frame * 8) / 48.0F;
-        float uMax = 1F;//(float)(frame * 8 + 8) / 48.0F;
+        int frame = Mth.floor(entity.rotation);
+        float uMin = (float)(frame * 8) / 40.0F;
+        float uMax = (float)(frame * 8 + 8) / 40.0F;
         float vMin = 0F;
         float vMax = 1F;
 
-        float angle = entity.getTravel(partialTicks) * 2F;
+        //float angle = entity.getTravel(partialTicks) * 2F;
 
-        poseStack.translate(0, 0.2, 0);
+        poseStack.translate(0, 0.1, 0);
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
-        poseStack.mulPose(new Quaternionf().rotateZ(angle));
+        //poseStack.mulPose(new Quaternionf().rotateZ(angle));
 
         var deliciousSoul = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(FLESH_CHUNK);
-        BUILDER.setRenderType(deliciousSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).renderQuad(poseStack, 0.25f);
+        BUILDER.setRenderType(deliciousSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).setAlpha(0.75f).renderQuad(poseStack, 0.25f);
 
         poseStack.popPose();
 

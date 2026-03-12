@@ -1,5 +1,7 @@
 package team.lodestar.enchmod.common.entity;
 
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,6 +21,7 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2f;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.ModEntityTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
@@ -28,6 +31,7 @@ import team.lodestar.lodestone.helpers.SoundHelper;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 public class FleshChunk extends Entity {
 
@@ -41,8 +45,7 @@ public class FleshChunk extends Entity {
     private float recoveredHealth = 1;
     private int recoveredHunger = 1;
 
-    private float travel = 0f;
-    private float oldTravel = 0f;
+    public float rotation = 0f;
 
     public FleshChunk(EntityType<? extends FleshChunk> entityType, Level level) {
         super(entityType, level);
@@ -135,18 +138,28 @@ public class FleshChunk extends Entity {
         } else {
             this.applyGravity();
         }
-        if (onGround()) {
-            setGroundMovement();
+
+        if (level().isClientSide()) {
+            updateRotation();
         }
 
-        oldTravel = travel;
-        travel += new Vec2((float)this.getDeltaMovement().x(), (float)this.getDeltaMovement().z()).length();
+        float bouncePotential = -(float)this.getDeltaMovement().y();
+        boolean wasOnGround = onGround();
         this.move(MoverType.SELF, this.getDeltaMovement());
-
+        if (!wasOnGround && onGround()) {
+            if (bouncePotential > 0.1f) {
+                Vec3 delta = this.getDeltaMovement();
+                this.setDeltaMovement(new Vec3(delta.x() * 0.6, bouncePotential * 0.6f, delta.z() * 0.6));
+            }
+            else {
+                this.setDeltaMovement(new Vec3(0, 0, 0));
+            }
+        }
 
         Entity target = getTarget();
         if (target == null || target.isRemoved() || target.level() != level()) {
-            this.discard();
+            if (!level().isClientSide)
+                this.discard();
             return;
         }
 
@@ -169,6 +182,21 @@ public class FleshChunk extends Entity {
         }
     }
 
+    private void updateRotation() {
+        Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+        float yaw = -(float)Math.toRadians(cam.getYRot());
+        Vec3 right = new Vec3(Math.cos(yaw), 0, -Math.sin(yaw));
+        float spin = (float) this.getDeltaMovement().dot(right) * 5f;
+
+        rotation -= spin;
+        if (rotation >= 5f) {
+            rotation -= 5f;
+        }
+        else if (rotation < 0) {
+            rotation += 5f;
+        }
+    }
+
     private void setUnderwaterMovement() {
         Vec3 velocity = this.getDeltaMovement();
         this.setDeltaMovement(velocity.x * (double)0.99F, Math.min(velocity.y + (double)5.0E-4F, (double)0.06F), velocity.z * (double)0.99F);
@@ -176,11 +204,7 @@ public class FleshChunk extends Entity {
 
     private void setGroundMovement() {
         Vec3 velocity = this.getDeltaMovement();
-        this.setDeltaMovement(velocity.x * (double)0.75F, velocity.y, velocity.z * (double)0.75F);
-    }
-
-    public float getTravel(float partial) {
-        return Mth.lerp(partial, oldTravel, travel);
+        this.setDeltaMovement(velocity.x * (double)0.85F, velocity.y, velocity.z * (double)0.85F);
     }
 
 

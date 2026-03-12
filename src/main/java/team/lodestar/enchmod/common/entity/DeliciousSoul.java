@@ -123,7 +123,8 @@ public class DeliciousSoul extends Entity {
 
         Entity target = getTarget();
         if (target == null || target.isRemoved() || target.level() != level()) {
-            this.discard();
+            if (!level().isClientSide)
+                this.discard();
             return;
         }
 
