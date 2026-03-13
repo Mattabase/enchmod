@@ -206,6 +206,15 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
 
+        //Counter Pulse
+        register(context, ModEnchantmentKeys.COUNTER_PULSE, EquipmentSlotGroup.ARMOR, b ->
+                b.withEffect(EnchantmentEffectComponents.POST_ATTACK,
+                        EnchantmentTarget.VICTIM,
+                        EnchantmentTarget.ATTACKER,
+                        new TriggerCounterPulse(LevelBasedValue.perLevel(2.5F, 1F))
+                )
+        );
+
         //Quick Eater
         register(context, ModEnchantmentKeys.QUICK_EATER, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,

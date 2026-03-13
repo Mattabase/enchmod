@@ -89,6 +89,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> RECHARGE_PULL_HOP = registerEntityEffect("recharge_pull_hop", RechargePullHopEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_EATER = registerEntityEffect("trigger_soul_eater", TriggerSoulEaterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHIELD_BASH = registerEntityEffect("trigger_shield_bash", TriggerShieldBashEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER_PULSE = registerEntityEffect("trigger_counter_pulse", TriggerCounterPulse.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_FLESH_RIPPER = registerEntityEffect("trigger_flesh_ripper", TriggerFleshRipperEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_RUPTURE = registerEntityEffect("trigger_soul_rupture", TriggerSoulRuptureEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SAFETY_SHELL = registerEntityEffect("trigger_safety_shell", TriggerSafetyShellEffect.CODEC);

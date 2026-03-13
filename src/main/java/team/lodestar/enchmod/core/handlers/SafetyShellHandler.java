@@ -20,6 +20,7 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
+//TODO add death message (refer to doc)
 public class SafetyShellHandler {
     private static final ResourceLocation TEXTURE = EnchMod.path("textures/gui/sprites/hud/safety_shell.png");
 

@@ -32,7 +32,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-//Todo maybe move to client particle
+//Todo @uraneptus maybe move to client particle
 public class MagicBarrierParticleEffect extends NetworkedParticleEffectType<MagicBarrierParticleEffect.MagicBarrierParticleEffectData> {
 
     public record MagicBarrierParticleEffectData(UUID owner) implements NetworkedParticleEffectExtraData {
