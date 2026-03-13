@@ -34,10 +34,11 @@ public class PowerSpikeRenderer extends EntityRenderer<PowerSpike> {
         poseStack.pushPose();
 
         int frame = Mth.floor(entity.rotation * 16f);
+        boolean flash = entity.tickCount % 15 <= 1;
         float uMin = (float)(frame * 16) / 256.0F;
         float uMax = (float)(frame * 16 + 16) / 256.0F;
-        float vMin = 0F;
-        float vMax = 1F;
+        float vMin = flash ? 0.5F : 0F;
+        float vMax = flash ? 1F : 0.5F;
 
         //float angle = entity.getTravel(partialTicks) * 2F;
 

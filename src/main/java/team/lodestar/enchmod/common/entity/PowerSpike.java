@@ -134,7 +134,6 @@ public class PowerSpike extends Entity {
         if (!wasOnGround && onGround()) {
             SoundEvent bounceSound;
             if (bouncePotential > 0.1f) {
-                EnchMod.LOGGER.info(Float.toString(bouncePotential));
                 Vec3 delta = this.getDeltaMovement();
                 this.setDeltaMovement(new Vec3(delta.x() * 0.6, bouncePotential * 0.6f, delta.z() * 0.6));
                 if (bouncePotential > 0.4f) {
@@ -151,7 +150,9 @@ public class PowerSpike extends Entity {
                 this.setDeltaMovement(new Vec3(0, 0, 0));
                 bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_EXTRA_LIGHT.get();
             }
-            SoundHelper.playSound(this, bounceSound, 0.5f, RandomHelper.randomBetween(random, 0.95f, 1.05f));
+            float pitch = 0.5f * ((float)Math.pow(2f, (RandomHelper.randomBetween(random, -1, 1) * 2f + 12f) / 12f));
+            EnchMod.LOGGER.info(Float.toString(pitch));
+            SoundHelper.playSound(this, bounceSound, 0.75f, pitch);
         }
 
         Entity target = getTarget();
@@ -173,7 +174,7 @@ public class PowerSpike extends Entity {
                     living.addEffect(new MobEffectInstance(
                             ModMobEffectTypes.BLOODLUST, Mth.floor(4 * 20), amplifier
                     ));
-                    SoundHelper.playSound(this, ModSoundEvents.SOUL_EATER_CONSUME.get(), 0.5f, RandomHelper.randomBetween(random, 0.9f, 1.1f));
+                    SoundHelper.playSound(this, ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY.get(), 1.0f, RandomHelper.randomBetween(random, 0.7f, 0.9f));
                     this.discard();
                 }
             }
