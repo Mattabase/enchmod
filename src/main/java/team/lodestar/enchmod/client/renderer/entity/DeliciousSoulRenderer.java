@@ -29,7 +29,11 @@ public class DeliciousSoulRenderer extends EntityRenderer<DeliciousSoul> {
     @Override
     public void render(DeliciousSoul entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
 
-        renderBlob(this, 0, Vec3.ZERO, poseStack);
+        float absorbTimer = entity.absorbTimer - partialTicks + 1f;
+
+        if (!entity.absorbing || (absorbTimer > 0f)) {
+            renderBlob(this, 0, Vec3.ZERO, poseStack);
+        }
 
         if (entity.trailPoints.size() < 2) return;
         Vec3[] points = entity.trailPoints.toArray(new Vec3[0]);
@@ -39,6 +43,12 @@ public class DeliciousSoulRenderer extends EntityRenderer<DeliciousSoul> {
             Vec3 pos2 = points[i];
             Vec3 pos = pos1.scale(partialTicks).add(pos2.scale(1f - partialTicks));
             Vec3 offset = pos.subtract(entity.getPosition(partialTicks));
+            if (entity.absorbing) {
+                if (offset.length() < 0.1) {
+                    continue;
+                }
+                offset = offset.scale(1f - Math.max(-absorbTimer/ 5f, 0));
+            }
             renderBlob(this, (i + 1) / 2, offset, poseStack);
         }
 
