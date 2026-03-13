@@ -31,6 +31,8 @@ public class ModPayloads {
 
         ENCHMOD_CHANNEL.playToClient(registrar, "sync_bubble_item_data", SyncBubbleItemDataPayload.class, SyncBubbleItemDataPayload::new);
 
+        ENCHMOD_CHANNEL.playToClient(registrar, "consume_delicious_soul", ConsumeDeliciousSoulPayload.class, ConsumeDeliciousSoulPayload::new);
+
         ENCHMOD_CHANNEL.playToClient(registrar, "frenzy_crit", FrenzyCritParticleDataPayload.class, FrenzyCritParticleDataPayload::new);
         ENCHMOD_CHANNEL.playToClient(registrar, "counter_crit", CounterCritParticleDataPayload.class, CounterCritParticleDataPayload::new);
     }

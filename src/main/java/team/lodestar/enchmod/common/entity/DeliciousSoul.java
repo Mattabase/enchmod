@@ -12,13 +12,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3f;
+import team.lodestar.enchmod.common.network.payloads.ConsumeDeliciousSoulPayload;
 import team.lodestar.enchmod.registry.ModEntityTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
-import team.lodestar.lodestone.helpers.VecHelper;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -37,9 +37,9 @@ public class DeliciousSoul extends Entity {
     private int recoveredHunger = 1;
 
     public final Deque<Vec3> trailPoints = new ArrayDeque<>();
-    public boolean absorbing = false;
-    public int absorbTimer;
-    private Vec3 preAbsorbPos;
+    public boolean consuming = false;
+    public int consumeTimer;
+    private Vec3 preConsumePos;
 
     public DeliciousSoul(EntityType<? extends DeliciousSoul> entityType, Level level) {
         super(entityType, level);
@@ -134,7 +134,7 @@ public class DeliciousSoul extends Entity {
         }
 
         Vec3 targetPos = target.position().add(new Vec3(0, target.getBbHeight() * 0.5, 0));
-        if (!absorbing) {
+        if (!consuming) {
             Vec3 direction = targetPos.subtract(getEyePosition());
             Vec3 velocity = getDeltaMovement();
             velocity = velocity.add(direction.normalize().scale(0.1));
@@ -143,13 +143,13 @@ public class DeliciousSoul extends Entity {
             setPos(position().add(getDeltaMovement()));
         }
         else {
-            setPos(targetPos.lerp(preAbsorbPos, Math.max(absorbTimer  / 5f, 0f)));
+            setPos(targetPos.lerp(preConsumePos, Math.max(consumeTimer / 5f, 0f)));
         }
 
         if (target instanceof LivingEntity living) {
-            if (absorbing) {
-                absorbTimer -= 1;
-                if ((level() instanceof ServerLevel) && (absorbTimer <= -5)) {
+            if (consuming) {
+                consumeTimer -= 1;
+                if ((level() instanceof ServerLevel) && (consumeTimer <= -5)) {
                     living.heal(recoveredHealth);
                     if (living instanceof Player player) {
                         player.getFoodData().add(recoveredHunger, 0.05f);
@@ -159,10 +159,20 @@ public class DeliciousSoul extends Entity {
                 }
             }
             else if (target.getBoundingBox().inflate(0.4).contains(position())) {
-                absorbing = true;
-                absorbTimer = 5;
-                preAbsorbPos = this.position();
+                if (level() instanceof ServerLevel) {
+                    consume();
+                }
             }
+        }
+    }
+
+    public void consume() {
+        consuming = true;
+        consumeTimer = 5;
+        preConsumePos = this.position();
+        if (level() instanceof ServerLevel) {
+            var payload = new ConsumeDeliciousSoulPayload(this);
+            PacketDistributor.sendToPlayersTrackingEntity(this, payload);
         }
     }
 
