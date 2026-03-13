@@ -193,6 +193,30 @@
     ],
     "subtitle": "enchmod.subtitle.meteor_slam"
   },
+  "power_spike_bounce_extra_light": {
+    "sounds": [
+      "enchmod:entity/power_spike/bounce_extra_light"
+    ],
+    "subtitle": "enchmod.subtitle.power_spike_bounce_extra_light"
+  },
+  "power_spike_bounce_heavy": {
+    "sounds": [
+      "enchmod:entity/power_spike/bounce_heavy"
+    ],
+    "subtitle": "enchmod.subtitle.power_spike_bounce_heavy"
+  },
+  "power_spike_bounce_light": {
+    "sounds": [
+      "enchmod:entity/power_spike/bounce_light"
+    ],
+    "subtitle": "enchmod.subtitle.power_spike_bounce_light"
+  },
+  "power_spike_bounce_medium": {
+    "sounds": [
+      "enchmod:entity/power_spike/bounce_medium"
+    ],
+    "subtitle": "enchmod.subtitle.power_spike_bounce_medium"
+  },
   "shield_bash": {
     "sounds": [
       "enchmod:enchant/shield_bash/bash1",

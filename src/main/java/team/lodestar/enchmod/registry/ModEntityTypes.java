@@ -10,7 +10,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.client.renderer.entity.FleshChunkRenderer;
+import team.lodestar.enchmod.client.renderer.entity.PowerSpikeRenderer;
 import team.lodestar.enchmod.client.renderer.entity.InfinityArrowRenderer;
 import team.lodestar.enchmod.client.renderer.entity.DeliciousSoulRenderer;
 import team.lodestar.enchmod.client.renderer.entity.SoftAndWetBubbleRenderer;
@@ -34,8 +34,8 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<VolatileSoul>> VOLATILE_SOUL = register("volatile_soul",
             EntityType.Builder.<VolatileSoul>of(VolatileSoul::new, MobCategory.MISC).sized(0.2F, 0.2F).eyeHeight(0.1F).fireImmune());
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FleshChunk>> FLESH_CHUNK = register("flesh_chunk",
-            EntityType.Builder.<FleshChunk>of(FleshChunk::new, MobCategory.MISC).sized(0.4F, 0.4F).eyeHeight(0.2F).fireImmune());
+    public static final DeferredHolder<EntityType<?>, EntityType<PowerSpike>> POWER_SPIKE = register("power_spike",
+            EntityType.Builder.<PowerSpike>of(PowerSpike::new, MobCategory.MISC).sized(0.4F, 0.4F).eyeHeight(0.2F).fireImmune());
 
     public static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(EnchMod.path(name).toString()));
@@ -49,7 +49,7 @@ public class ModEntityTypes {
             EntityRenderers.register(ModEntityTypes.DELICIOUS_SOUL.get(), DeliciousSoulRenderer::new);
             EntityRenderers.register(ModEntityTypes.ACID_DROPLET.get(), NoopRenderer::new);
             EntityRenderers.register(ModEntityTypes.VOLATILE_SOUL.get(), NoopRenderer::new);
-            EntityRenderers.register(ModEntityTypes.FLESH_CHUNK.get(), FleshChunkRenderer::new);
+            EntityRenderers.register(ModEntityTypes.POWER_SPIKE.get(), PowerSpikeRenderer::new);
         }
     }
 }

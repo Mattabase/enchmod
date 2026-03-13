@@ -7,6 +7,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,13 +15,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector2f;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.ModEntityTypes;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
@@ -28,35 +27,27 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.UUID;
-import java.util.logging.Logger;
 
-public class FleshChunk extends Entity {
+public class PowerSpike extends Entity {
 
     private static final EntityDataAccessor<Integer> DATA_TARGET_ID = SynchedEntityData.defineId(
-            FleshChunk.class, EntityDataSerializers.INT
+            PowerSpike.class, EntityDataSerializers.INT
     );
 
     private UUID targetUUID;
     private LivingEntity cachedTarget;
 
-    private float recoveredHealth = 1;
-    private int recoveredHunger = 1;
-
     public float rotation = 0f;
 
-    public FleshChunk(EntityType<? extends FleshChunk> entityType, Level level) {
+    public PowerSpike(EntityType<? extends PowerSpike> entityType, Level level) {
         super(entityType, level);
     }
 
-    public FleshChunk(Level level, Vec3 pos, UUID targetUUID, float recoveredHealth, int recoveredHunger) {
-        this(ModEntityTypes.FLESH_CHUNK.get(), level);
+    public PowerSpike(Level level, Vec3 pos, UUID targetUUID) {
+        this(ModEntityTypes.POWER_SPIKE.get(), level);
         this.setPos(pos);
         this.targetUUID = targetUUID;
-        this.recoveredHealth = recoveredHealth;
-        this.recoveredHunger = recoveredHunger;
 
         LivingEntity target = getTarget();
         if (target != null) {
@@ -83,10 +74,6 @@ public class FleshChunk extends Entity {
             setTargetId(compound.getInt("targetId"));
         if (compound.contains("target"))
             targetUUID = compound.getUUID("target");
-        if (compound.contains("recoveredHealth"))
-            recoveredHealth = compound.getFloat("recoveredHealth");
-        if (compound.contains("recoveredHunger"))
-            recoveredHunger = compound.getInt("recoveredHunger");
     }
 
     @Override
@@ -95,8 +82,6 @@ public class FleshChunk extends Entity {
         if (targetUUID != null) {
             compound.putUUID("target", targetUUID);
         }
-        compound.putFloat("recoveredHealth", recoveredHealth);
-        compound.putFloat("recoveredHunger", recoveredHunger);
     }
 
     public LivingEntity getTarget() {
@@ -147,13 +132,26 @@ public class FleshChunk extends Entity {
         boolean wasOnGround = onGround();
         this.move(MoverType.SELF, this.getDeltaMovement());
         if (!wasOnGround && onGround()) {
+            SoundEvent bounceSound;
             if (bouncePotential > 0.1f) {
+                EnchMod.LOGGER.info(Float.toString(bouncePotential));
                 Vec3 delta = this.getDeltaMovement();
                 this.setDeltaMovement(new Vec3(delta.x() * 0.6, bouncePotential * 0.6f, delta.z() * 0.6));
+                if (bouncePotential > 0.4f) {
+                    bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY.get();
+                }
+                else if (bouncePotential > 0.2f) {
+                    bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM.get();
+                }
+                else {
+                    bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT.get();
+                }
             }
             else {
                 this.setDeltaMovement(new Vec3(0, 0, 0));
+                bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_EXTRA_LIGHT.get();
             }
+            SoundHelper.playSound(this, bounceSound, 0.5f, RandomHelper.randomBetween(random, 0.95f, 1.05f));
         }
 
         Entity target = getTarget();
@@ -186,14 +184,14 @@ public class FleshChunk extends Entity {
         Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
         float yaw = -(float)Math.toRadians(cam.getYRot());
         Vec3 right = new Vec3(Math.cos(yaw), 0, -Math.sin(yaw));
-        float spin = (float) this.getDeltaMovement().dot(right) * 5f;
+        float spin = (float) this.getDeltaMovement().dot(right) * 2f;
 
         rotation -= spin;
-        if (rotation >= 5f) {
-            rotation -= 5f;
+        if (rotation >= 1f) {
+            rotation -= 1f;
         }
         else if (rotation < 0) {
-            rotation += 5f;
+            rotation += 1f;
         }
     }
 

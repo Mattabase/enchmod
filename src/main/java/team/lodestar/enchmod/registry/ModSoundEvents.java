@@ -48,6 +48,11 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_DAMAGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_reading_resonates")));
     public static final DeferredHolder<SoundEvent, SoundEvent> DRAGONS_DREAM_INDICATE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("vector_reading_indicates_direction")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_EXTRA_LIGHT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_extra_light")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_LIGHT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_light")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_MEDIUM = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_medium")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_HEAVY = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_heavy")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_READY = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_winds_up")));
     public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_ACTIVATES = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_discharges")));
 

@@ -6,43 +6,36 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.entity.DeliciousSoul;
-import team.lodestar.enchmod.common.entity.FleshChunk;
-import team.lodestar.lodestone.helpers.AngleHelper;
+import team.lodestar.enchmod.common.entity.PowerSpike;
 import team.lodestar.lodestone.helpers.RenderHelper;
 import team.lodestar.lodestone.registry.client.LodestoneRenderTypes;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
-import team.lodestar.lodestone.systems.rendering.cube.CubeVertexData;
 import team.lodestar.lodestone.systems.rendering.rendeertype.RenderTypeToken;
 
-public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
-    private static final RenderTypeToken FLESH_CHUNK = RenderTypeToken.createToken(EnchMod.path("textures/entity/flesh_chunk.png"));
+public class PowerSpikeRenderer extends EntityRenderer<PowerSpike> {
+    private static final RenderTypeToken POWER_SPIKE = RenderTypeToken.createToken(EnchMod.path("textures/entity/power_spike.png"));
     private static final VFXBuilders.WorldVFXBuilder BUILDER = VFXBuilders.createWorld();
 
-    public FleshChunkRenderer(EntityRendererProvider.Context context) {
+    public PowerSpikeRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.shadowRadius = 0.15F;
         this.shadowStrength = 0.75F;
     }
 
     @Override
-    public ResourceLocation getTextureLocation(FleshChunk entity) {
-        return FLESH_CHUNK.getTexture();
+    public ResourceLocation getTextureLocation(PowerSpike entity) {
+        return POWER_SPIKE.getTexture();
     }
 
     @Override
-    public void render(FleshChunk entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void render(PowerSpike entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
 
         poseStack.pushPose();
 
-        int frame = Mth.floor(entity.rotation);
-        float uMin = (float)(frame * 8) / 40.0F;
-        float uMax = (float)(frame * 8 + 8) / 40.0F;
+        int frame = Mth.floor(entity.rotation * 16f);
+        float uMin = (float)(frame * 16) / 256.0F;
+        float uMax = (float)(frame * 16 + 16) / 256.0F;
         float vMin = 0F;
         float vMax = 1F;
 
@@ -52,8 +45,8 @@ public class FleshChunkRenderer extends EntityRenderer<FleshChunk> {
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
         //poseStack.mulPose(new Quaternionf().rotateZ(angle));
 
-        var deliciousSoul = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(FLESH_CHUNK);
-        BUILDER.setRenderType(deliciousSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).setAlpha(0.75f).renderQuad(poseStack, 0.25f);
+        var deliciousSoul = LodestoneRenderTypes.TRANSPARENT_TEXTURE.apply(POWER_SPIKE);
+        BUILDER.setRenderType(deliciousSoul).setLight(RenderHelper.FULL_BRIGHT).setUV(uMin, vMin, uMax, vMax).setAlpha(0.65f).renderQuad(poseStack, 0.25f);
 
         poseStack.popPose();
 
