@@ -56,6 +56,11 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Stand your ground.")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.COUNTER_PULSE, EnchantmentBrick.BrickShape.SMALL, 3)
+                .description("Pushes mobs away when hurt")
+                .subtext("Keep your foes at bay.")
+                .validItems(ItemTags.ARMOR_ENCHANTABLE);
+
         // Helmet
         addEnchantmentKeys(ModEnchantmentKeys.QUICK_EATER, EnchantmentBrick.BrickShape.MEDIUM, 2)
                 .description("Food eating is accelerated")

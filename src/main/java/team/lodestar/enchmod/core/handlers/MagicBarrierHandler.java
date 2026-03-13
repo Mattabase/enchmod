@@ -23,6 +23,7 @@ import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
 import java.awt.*;
 
+//TODO add death message (refer to doc)
 public class MagicBarrierHandler {
     private static final ResourceLocation TEXTURE = EnchMod.path("textures/gui/sprites/hud/magic_barrier.png");
 

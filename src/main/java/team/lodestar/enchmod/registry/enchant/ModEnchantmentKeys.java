@@ -29,6 +29,7 @@ public class ModEnchantmentKeys {
     //Armor
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
+    public static final ResourceKey<Enchantment> COUNTER_PULSE = keyOf("counter_pulse");
 
     //Helmet
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
