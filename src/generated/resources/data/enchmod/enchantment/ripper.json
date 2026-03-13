@@ -1,22 +1,17 @@
 {
   "anvil_cost": 1,
   "description": {
-    "translate": "enchantment.enchmod.flesh_ripper"
+    "translate": "enchantment.enchmod.ripper"
   },
   "effects": {
     "enchmod:on_direct_hit": [
       {
         "affected": "victim",
         "effect": {
-          "type": "enchmod:trigger_flesh_ripper",
-          "health": {
+          "type": "enchmod:trigger_ripper",
+          "spikes": {
             "type": "minecraft:linear",
-            "base": 4.0,
-            "per_level_above_first": 1.0
-          },
-          "hunger": {
-            "type": "minecraft:linear",
-            "base": 2.0,
+            "base": 1.0,
             "per_level_above_first": 1.0
           }
         },
@@ -28,7 +23,7 @@
     "base": 20,
     "per_level_above_first": 10
   },
-  "max_level": 5,
+  "max_level": 2,
   "min_cost": {
     "base": 5,
     "per_level_above_first": 10
@@ -36,6 +31,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/flesh_ripper",
+  "supported_items": "#enchmod:enchantable/ripper",
   "weight": 1
 }

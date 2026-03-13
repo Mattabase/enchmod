@@ -57,7 +57,7 @@ public class ModEnchantmentKeys {
 
     //Axes
     public static final ResourceKey<Enchantment> WEIGHTED = keyOf("weighted");
-    public static final ResourceKey<Enchantment> FLESH_RIPPER = keyOf("flesh_ripper");
+    public static final ResourceKey<Enchantment> RIPPER = keyOf("ripper");
 
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");

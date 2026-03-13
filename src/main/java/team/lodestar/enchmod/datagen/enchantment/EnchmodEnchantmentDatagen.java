@@ -401,13 +401,13 @@ public class EnchmodEnchantmentDatagen {
                     new AddValue(LevelBasedValue.perLevel(1.0f))
             );
         });
-        //Flesh Ripper
-        register(context, ModEnchantmentKeys.FLESH_RIPPER, EquipmentSlotGroup.MAINHAND, b ->
+        //Ripper
+        register(context, ModEnchantmentKeys.RIPPER, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.VICTIM,
-                        new TriggerFleshRipperEffect(LevelBasedValue.perLevel(4, 1), LevelBasedValue.perLevel(2, 1))
+                        new TriggerRipperEffect(LevelBasedValue.perLevel(1, 1))
                 )
         );
 

@@ -143,7 +143,7 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Hit them, hard.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.FLESH_RIPPER, EnchantmentBrick.BrickShape.LARGE, 5)
+        addEnchantmentKeys(ModEnchantmentKeys.RIPPER, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Hitting a mob with a fully charged strike rips a chunk out of it, that can be grabbed to temporary increase damage.")
                 .subtext("Tear your foes to shreds.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE);

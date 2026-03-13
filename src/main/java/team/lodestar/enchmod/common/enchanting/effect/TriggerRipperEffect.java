@@ -1,0 +1,42 @@
+package team.lodestar.enchmod.common.enchanting.effect;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.enchantment.EnchantedItemInUse;
+import net.minecraft.world.item.enchantment.LevelBasedValue;
+import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
+import net.minecraft.world.phys.Vec3;
+import team.lodestar.enchmod.common.entity.PowerSpike;
+import team.lodestar.lodestone.helpers.RandomHelper;
+
+public record TriggerRipperEffect(LevelBasedValue spikes) implements EnchantmentEntityEffect {
+
+    public static final MapCodec<TriggerRipperEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("spikes").forGetter(TriggerRipperEffect::spikes)
+    ).apply(obj, TriggerRipperEffect::new));
+
+    @Override
+    public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
+        if (entity instanceof LivingEntity living) {
+            int spikeCount = (int)spikes.calculate(enchantmentLevel);
+            for (int i = 0; i < spikeCount; i++) {
+                PowerSpike spike = new PowerSpike(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID());
+                level.addFreshEntity(spike);
+                spike.setDeltaMovement(
+                        RandomHelper.randomBetween(level.random, -0.25f, 0.25f),
+                        RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
+                        RandomHelper.randomBetween(level.random, -0.25f, 0.25f)
+                );
+                spike.hurtMarked = true;
+            }
+        }
+    }
+
+    @Override
+    public MapCodec<TriggerRipperEffect> codec() {
+        return CODEC;
+    }
+}

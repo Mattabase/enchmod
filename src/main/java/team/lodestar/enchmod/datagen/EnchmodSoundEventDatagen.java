@@ -55,6 +55,11 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
         this.add(ModSoundEvents.DRAGONS_DREAM_DAMAGE, s -> definition(s).with(sounds("enchant/vector_reading/hit", 6)));
         this.add(ModSoundEvents.DRAGONS_DREAM_INDICATE, s -> definition(s).with(sounds("enchant/vector_reading/indicate", 2)));
 
+        this.add(ModSoundEvents.POWER_SPIKE_BOUNCE_EXTRA_LIGHT, s -> definition(s).with(sound("entity/power_spike/bounce_extra_light")));
+        this.add(ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT, s -> definition(s).with(sound("entity/power_spike/bounce_light")));
+        this.add(ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM, s -> definition(s).with(sound("entity/power_spike/bounce_medium")));
+        this.add(ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY, s -> definition(s).with(sound("entity/power_spike/bounce_heavy")));
+
         this.add(ModSoundEvents.WIND_UP_READY, s -> definition(s).with(sounds("enchant/wind_up/charge", 3)));
 //        this.add(ModSoundEvents.WIND_UP_ACTIVATES, s -> definition(s).with(sounds("enchant/wind_up/discharge", 3)));
 
@@ -63,7 +68,6 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
 
         this.add(ModSoundEvents.ACID_RAIN_DRIP, s -> definition(s).with(sounds("enchant/acid_rain/drip", 4)));
 //        this.add(ModSoundEvents.ACID_RAIN_SIZZLE, s -> definition(s).with(sounds("enchant/acid_rain/sizzle", 4)));
-
     }
 
     protected SoundDefinition definition(SoundEvent soundEvent) {
