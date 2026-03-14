@@ -136,23 +136,21 @@ public class PowerSpike extends Entity {
             if (bouncePotential > 0.1f) {
                 Vec3 delta = this.getDeltaMovement();
                 this.setDeltaMovement(new Vec3(delta.x() * 0.6, bouncePotential * 0.6f, delta.z() * 0.6));
-                if (bouncePotential > 0.4f) {
+                if (bouncePotential > 0.35f) {
                     bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY.get();
                 }
-                else if (bouncePotential > 0.2f) {
-                    bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM.get();
-                }
                 else {
-                    bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT.get();
+                    bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM.get();
                 }
             }
             else {
                 this.setDeltaMovement(new Vec3(0, 0, 0));
-                bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_EXTRA_LIGHT.get();
+                bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT.get();
             }
             float pitch = 0.5f * ((float)Math.pow(2f, (RandomHelper.randomBetween(random, -1, 1) * 2f + 12f) / 12f));
+            //float pitch = 0.75f + Math.clamp (bouncePotential * 1f, 0, 1f) * 1.0f;
             EnchMod.LOGGER.info(Float.toString(pitch));
-            SoundHelper.playSound(this, bounceSound, 0.75f, pitch);
+            SoundHelper.playSound(this, bounceSound, 0.5f, pitch);
         }
 
         Entity target = getTarget();
@@ -200,12 +198,6 @@ public class PowerSpike extends Entity {
         Vec3 velocity = this.getDeltaMovement();
         this.setDeltaMovement(velocity.x * (double)0.99F, Math.min(velocity.y + (double)5.0E-4F, (double)0.06F), velocity.z * (double)0.99F);
     }
-
-    private void setGroundMovement() {
-        Vec3 velocity = this.getDeltaMovement();
-        this.setDeltaMovement(velocity.x * (double)0.85F, velocity.y, velocity.z * (double)0.85F);
-    }
-
 
     @Override
     public @NotNull AABB getBoundingBoxForCulling() {

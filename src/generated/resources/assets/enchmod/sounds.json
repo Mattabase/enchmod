@@ -193,12 +193,6 @@
     ],
     "subtitle": "enchmod.subtitle.meteor_slam"
   },
-  "power_spike_bounce_extra_light": {
-    "sounds": [
-      "enchmod:entity/power_spike/bounce_extra_light"
-    ],
-    "subtitle": "enchmod.subtitle.power_spike_bounce_extra_light"
-  },
   "power_spike_bounce_heavy": {
     "sounds": [
       "enchmod:entity/power_spike/bounce_heavy"
