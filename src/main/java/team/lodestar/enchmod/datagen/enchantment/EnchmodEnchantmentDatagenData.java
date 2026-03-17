@@ -241,6 +241,11 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Berserk.")
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.PERIL, EnchantmentBrick.BrickShape.MEDIUM, 2)
+                .description("As your health goes down - your damage goes up.")
+                .subtext("On the knife's edge.")
+                .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
+
 
         //Tridents & Bows
         addEnchantmentKeys(ModEnchantmentKeys.GROWTH, EnchantmentBrick.BrickShape.LARGE, 2)

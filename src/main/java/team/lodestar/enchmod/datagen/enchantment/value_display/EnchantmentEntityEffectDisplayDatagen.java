@@ -174,6 +174,9 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:marathon_punt_damage"))
                 .valueReader(r -> r.name("enchmod:marathon_punt_force"))
         );
+        add(entityEffect(ModEnchantmentEffects.TRIGGER_PERIL)
+                .valueReader(r -> r.name("enchmod:peril_damage"))
+        );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_METEOR)
                 .valueReader(r -> r.name("enchmod:meteor_radius"))
                 .valueReader(r -> r.name("enchmod:meteor_damage"))

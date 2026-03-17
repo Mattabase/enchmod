@@ -266,6 +266,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_sprint_speed", "Marathon Sprint Speed");
         addModifierKey("enchmod:marathon_punt_damage", "Marathon Punt Damage");
         addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");
+        //Peril
+        addModifierKey("enchmod:peril_damage", "Peril Damage");
         //Meteor
         addModifierKey("enchmod:meteor_radius", "Impact Radius");
         addModifierKey("enchmod:meteor_damage", "Impact Damage");

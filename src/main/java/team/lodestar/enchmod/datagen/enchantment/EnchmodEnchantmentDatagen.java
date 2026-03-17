@@ -673,6 +673,16 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
+        //Peril
+        register(context, ModEnchantmentKeys.PERIL, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.POST_ATTACK,
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.VICTIM,
+                    new TriggerPerilEffect(LevelBasedValue.perLevel(1.0f, 1.0f))
+            );
+        });
+
         //Growth
         register(context, ModEnchantmentKeys.GROWTH, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(

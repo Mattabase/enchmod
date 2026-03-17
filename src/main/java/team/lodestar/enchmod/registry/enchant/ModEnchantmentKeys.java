@@ -87,6 +87,7 @@ public class ModEnchantmentKeys {
 
     //Melee Weapons
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
+    public static final ResourceKey<Enchantment> PERIL = keyOf("peril");
 
     //Tridents & Bows
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
