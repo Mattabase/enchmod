@@ -128,7 +128,10 @@ public class ModEnchantmentKeys {
     //TODO: move this to lodestone, there's a duplicate in malum
     public static int getEnchantmentLevel(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
         HolderGetter<Enchantment> enchantmentLookup = level.registryAccess().asGetterLookup().lookupOrThrow(Registries.ENCHANTMENT);
-        return stack.getEnchantmentLevel(enchantmentLookup.getOrThrow(key));
+        if (stack != null) {
+            return stack.getEnchantmentLevel(enchantmentLookup.getOrThrow(key));
+        }
+        return 0;
     }
 
     public static boolean hasEnchantment(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
