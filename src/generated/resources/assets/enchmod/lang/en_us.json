@@ -486,6 +486,8 @@
   "enchmod.enchant.value_display.enchmod:pull_hop_velocity.comparison": "Hop Velocity: %1$s >> %2$s",
   "enchmod.enchant.value_display.enchmod:pulse_knockback": "Pulse Knockback: %2$s",
   "enchmod.enchant.value_display.enchmod:pulse_knockback.comparison": "Pulse Knockback: %1$s >> %2$s",
+  "enchmod.enchant.value_display.enchmod:pulse_radius": "Pulse Radius: %2$s",
+  "enchmod.enchant.value_display.enchmod:pulse_radius.comparison": "Pulse Radius: %1$s >> %2$s",
   "enchmod.enchant.value_display.enchmod:recoil_force": "Recoil Force: %2$s",
   "enchmod.enchant.value_display.enchmod:recoil_force.comparison": "Recoil Force: %1$s >> %2$s",
   "enchmod.enchant.value_display.enchmod:restored_health": "Health Gain: %2$s",

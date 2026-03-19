@@ -302,6 +302,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
         //Counter Pulse
         addModifierKey("enchmod:pulse_knockback", "Pulse Knockback");
+        addModifierKey("enchmod:pulse_radius", "Pulse Radius");
         //Feng Shui
         addModifierKey("enchmod:vector_reading_damage", "Added Damage");
         addModifierKey("enchmod:vector_reading_range", "Pulse Range");

@@ -13,6 +13,11 @@
             "type": "minecraft:linear",
             "base": 2.5,
             "per_level_above_first": 1.0
+          },
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 1.0
           }
         },
         "enchanted": "victim"
