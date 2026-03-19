@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.block.AcidPuddleBlock;
-import team.lodestar.lodestone.systems.block.LodestoneBlockProperties;
+import team.lodestar.lodestone.modules.toolkit.block.LodestoneBlockProperties;
 
 public class ModBlocks {
 

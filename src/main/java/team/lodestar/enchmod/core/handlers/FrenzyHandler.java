@@ -8,7 +8,7 @@ import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.network.*;
 import team.lodestar.enchmod.common.network.payloads.crit.FrenzyCritParticleDataPayload;
 import team.lodestar.enchmod.registry.enchant.*;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
 public class FrenzyHandler {
 

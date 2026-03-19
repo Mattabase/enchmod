@@ -15,7 +15,7 @@ import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.helpers.RandomHelper;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentValueEffectHelper;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentValueEffectHelper;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
@@ -25,8 +25,8 @@ import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParti
 
 import java.awt.*;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
 
 public class PullHopHandler {
     public static final Color PULL_HOP_COLOR = new Color(131, 239, 41);

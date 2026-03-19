@@ -14,9 +14,9 @@ import team.lodestar.enchmod.common.enchanting.effect.whirlwind.*;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.isChargedAttack;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.*;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper.isChargedAttack;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEntityEnchantmentEffectFilter.*;
 
 public class SomersaultHandler {
 

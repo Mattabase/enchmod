@@ -28,7 +28,8 @@ import team.lodestar.lodestone.registry.common.tag.*;
 import javax.annotation.Nullable;
 import java.util.*;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectActivator.*;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createTargetedEffectActivator;
 
 public class EnchantmentComponentHandler {
 

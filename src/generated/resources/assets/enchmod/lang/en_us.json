@@ -690,5 +690,6 @@
   "entity.enchmod.infinity_arrow": "Infinity Arrow",
   "entity.enchmod.power_spike": "Power Spike",
   "entity.enchmod.soft_and_wet_bubble": "Soft And Wet Bubble",
-  "entity.enchmod.volatile_soul": "Volatile Soul"
+  "entity.enchmod.volatile_soul": "Volatile Soul",
+  "item.enchmod.lapis_ruboris": "Lapis Ruboris"
 }

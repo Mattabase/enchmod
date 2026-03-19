@@ -1,17 +1,11 @@
 package team.lodestar.enchmod.common.network.effects;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
@@ -19,9 +13,6 @@ import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectT
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
-import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
-
-import java.util.Optional;
 
 public class SoftAndWetPopParticleEffect extends NetworkedParticleEffectType<NetworkedParticleEffectExtraData> {
 

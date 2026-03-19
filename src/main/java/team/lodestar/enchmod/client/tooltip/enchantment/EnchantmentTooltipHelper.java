@@ -24,8 +24,7 @@ import team.lodestar.enchmod.common.enchanting.value_display.data.DisplayedEncha
 import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
-import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentAttributeHelper;
 
 import java.text.DecimalFormat;
 import java.util.*;

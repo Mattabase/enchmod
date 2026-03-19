@@ -12,7 +12,7 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
 import static team.lodestar.enchmod.common.network.effects.WhirlwindParticleEffect.WhirlwindParticleEffectData.DEFAULT;
 

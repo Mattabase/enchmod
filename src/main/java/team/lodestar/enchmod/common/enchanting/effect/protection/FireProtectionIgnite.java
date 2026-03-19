@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
 
 /**
  * A version of the {@link net.minecraft.world.item.enchantment.effects.Ignite} effect that adds up across different armor pieces.

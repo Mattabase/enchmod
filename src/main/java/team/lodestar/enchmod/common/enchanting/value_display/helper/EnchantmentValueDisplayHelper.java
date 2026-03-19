@@ -7,7 +7,7 @@ import net.minecraft.world.item.enchantment.*;
 import team.lodestar.enchmod.common.enchanting.value_display.*;
 import team.lodestar.enchmod.common.enchanting.value_display.data.*;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentValueEffectHelper;
 
 import javax.annotation.*;
 import java.util.*;

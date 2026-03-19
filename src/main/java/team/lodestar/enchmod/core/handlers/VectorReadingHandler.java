@@ -23,9 +23,9 @@ import team.lodestar.lodestone.helpers.SoundHelper;
 
 import java.awt.*;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.attackPredicate;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper.attackPredicate;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
 
 public class VectorReadingHandler {
 

@@ -16,7 +16,7 @@ import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 
 public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue launch) implements EnchantmentEntityEffect {

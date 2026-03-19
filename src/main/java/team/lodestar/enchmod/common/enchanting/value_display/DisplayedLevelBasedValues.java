@@ -11,10 +11,10 @@ import team.lodestar.enchmod.common.enchanting.value_display.data.DisplayedEncha
 import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.common.enchanting.value_display.reader.EnchantmentEntityEffectValueCondenser;
 import team.lodestar.enchmod.common.enchanting.value_display.reader.LevelBasedValueReader;
-import team.lodestar.lodestone.systems.enchanting.LocatedEnchantmentEffect;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentDataHelper;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEntityEnchantmentEffectFilter;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LocatedEnchantmentEffect;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEntityEnchantmentEffectFilter;
 
 import javax.annotation.Nonnull;
 import java.util.*;

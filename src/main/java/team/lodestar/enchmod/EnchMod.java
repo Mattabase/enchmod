@@ -20,7 +20,7 @@ public class EnchMod
     public EnchMod(IEventBus modEventBus) {
         NeoForgeMod.enableMergedAttributeTooltips();
 
-
+        ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModSoundEvents.SOUNDS.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);

@@ -7,7 +7,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.helpers.RandomHelper;
-import team.lodestar.lodestone.systems.easing.Easing;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponParticleEffectData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;

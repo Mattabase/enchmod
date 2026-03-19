@@ -8,17 +8,11 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.client.particle.effects.MotionLineParticleEffects;
-import team.lodestar.enchmod.client.particle.effects.WeaponParticleEffects;
-import team.lodestar.enchmod.common.network.effects.GrowthParticleEffect;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
-import team.lodestar.lodestone.systems.easing.Easing;
-import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
-import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponParticleEffectData;
+import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
@@ -27,8 +21,6 @@ import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.spin.SpinParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
-import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParticleBehavior;
-import team.lodestar.lodestone.systems.particle.world.behaviors.SparkParticleBehavior;
 
 import java.util.Optional;
 

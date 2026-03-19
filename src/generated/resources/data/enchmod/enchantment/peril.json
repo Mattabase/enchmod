@@ -4,9 +4,9 @@
     "translate": "enchantment.enchmod.peril"
   },
   "effects": {
-    "enchmod:on_direct_hit": [
+    "minecraft:post_attack": [
       {
-        "affected": "attacker",
+        "affected": "victim",
         "effect": {
           "type": "enchmod:trigger_peril",
           "damage": {

@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import team.lodestar.enchmod.common.enchanting.value_display.helper.*;
 import team.lodestar.enchmod.common.enchanting.value_display.reader.*;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;

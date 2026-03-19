@@ -6,18 +6,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.enchmod.common.network.effects.FancyExplosionParticleEffect;
 import team.lodestar.enchmod.core.handlers.ExplosionHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
-import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
-import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
 
 public record BlastProtectionRetaliate() implements EnchantmentEntityEffect {
     public static final MapCodec<BlastProtectionRetaliate> CODEC = MapCodec.unit(new BlastProtectionRetaliate());

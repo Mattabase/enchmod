@@ -5,7 +5,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import team.lodestar.enchmod.common.data.attachment.projectile.EnchantedAspectData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.lodestone.systems.easing.Easing;
+import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import javax.annotation.Nullable;

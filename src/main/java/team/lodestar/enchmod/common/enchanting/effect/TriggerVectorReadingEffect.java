@@ -15,10 +15,10 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.disableShield;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.hasEnchantmentEffect;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper.disableShield;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper.hasEnchantmentEffect;
 
 public record TriggerVectorReadingEffect(LevelBasedValue damage, LevelBasedValue range, LevelBasedValue duration, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
 

@@ -12,7 +12,7 @@ import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import java.util.Collection;
 import java.util.Collections;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
 
 public class FishingLootHandler {
 

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import team.lodestar.enchmod.client.particle.effects.AcidDropletParticles;
 import team.lodestar.enchmod.registry.ModBlockEntities;
-import team.lodestar.lodestone.systems.blockentity.LodestoneBlockEntity;
+import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
 
 public class AcidPuddleBlockEntity extends LodestoneBlockEntity {
 

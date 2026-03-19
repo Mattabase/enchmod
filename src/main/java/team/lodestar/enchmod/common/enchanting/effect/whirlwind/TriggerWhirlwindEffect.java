@@ -10,7 +10,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.WhirlwindHandler;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
 public record TriggerWhirlwindEffect(LevelBasedValue radius, LevelBasedValue damage) implements EnchantmentEntityEffect {
 

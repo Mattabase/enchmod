@@ -59,7 +59,7 @@ import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.registry.common.LodestoneEnchantmentComponents;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
-import team.lodestar.lodestone.systems.enchanting.LodestoneSlotBasedEnchantmentAttributeEffect;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneSlotBasedEnchantmentAttributeEffect;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
 import java.util.List;

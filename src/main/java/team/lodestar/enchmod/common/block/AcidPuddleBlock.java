@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
-import team.lodestar.lodestone.systems.block.WaterLoggedEntityBlock;
+import team.lodestar.lodestone.modules.toolkit.block.WaterLoggedEntityBlock;
 
 public class AcidPuddleBlock extends WaterLoggedEntityBlock<AcidPuddleBlockEntity> {
     public static final MapCodec<CarpetBlock> CODEC = simpleCodec(CarpetBlock::new);

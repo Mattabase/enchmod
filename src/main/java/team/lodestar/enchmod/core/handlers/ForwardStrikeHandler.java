@@ -9,7 +9,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
 import java.util.Optional;
 

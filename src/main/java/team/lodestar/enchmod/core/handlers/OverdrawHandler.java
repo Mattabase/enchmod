@@ -11,10 +11,10 @@ import net.neoforged.neoforge.event.entity.living.*;
 import team.lodestar.enchmod.common.data.attachment.*;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.*;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 import team.lodestar.wayward_attributes.registry.*;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
 
 public class OverdrawHandler {
 

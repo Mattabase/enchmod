@@ -12,8 +12,7 @@ import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFl
 import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFrostAspectEffect;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentDataHelper;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentValueEffectHelper;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
 
 import java.util.Optional;
 

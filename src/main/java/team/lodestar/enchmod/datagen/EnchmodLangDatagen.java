@@ -7,6 +7,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -16,10 +18,7 @@ import team.lodestar.enchmod.client.screen.enchanting.button.UpgradeButton;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
-import team.lodestar.enchmod.registry.ModAttributeTypes;
-import team.lodestar.enchmod.registry.ModEntityTypes;
-import team.lodestar.enchmod.registry.ModMobEffectTypes;
-import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.DataHelper;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
@@ -34,10 +33,19 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        var items = new HashSet<>(ModItems.ITEMS.getEntries());
         var sounds = new HashSet<>(ModSoundEvents.SOUNDS.getEntries());
         var effects = new HashSet<>(ModMobEffectTypes.EFFECT_TYPES.getEntries());
         var attributes = new HashSet<>(ModAttributeTypes.ATTRIBUTES.getEntries());
         var entities = new HashSet<>(ModEntityTypes.ENTITY_TYPES.getEntries());
+
+        DataHelper.takeAll(items, i -> i.get() instanceof BlockItem && !(i.get() instanceof ItemNameBlockItem));
+        items.forEach(i -> {
+            String name = i.get().getDescriptionId().replaceFirst("item\\.enchmod\\.", "");
+            name = DataHelper.toTitleCase(name, "_");
+            add(i.get().getDescriptionId(), name);
+        });
+
         sounds.forEach(s -> {
             String name = correctSoundName(s.getId().getPath()).replaceAll("_", " ");
             name = name.substring(0, 1).toUpperCase() + name.substring(1);

@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.entity.living.*;
 import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.registry.enchant.*;
 import team.lodestar.lodestone.helpers.RandomHelper;
-import team.lodestar.lodestone.systems.easing.Easing;
+import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;

@@ -22,11 +22,9 @@ import team.lodestar.enchmod.core.handlers.GrowthHandler;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.core.handlers.aspect.AspectUtils;
 import team.lodestar.enchmod.registry.*;
-import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
-import team.lodestar.lodestone.systems.easing.Easing;
 
 import javax.annotation.Nullable;
 import java.awt.*;

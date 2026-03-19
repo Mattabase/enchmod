@@ -9,8 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFireAspectEffect;
 import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFrostAspectEffect;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentDataHelper;
-import team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentValueEffectHelper;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
 
 import java.util.Optional;
 

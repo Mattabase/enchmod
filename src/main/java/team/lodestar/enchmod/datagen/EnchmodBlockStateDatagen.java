@@ -8,20 +8,20 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.block.AcidPuddleBlock;
 import team.lodestar.enchmod.registry.ModBlocks;
-import team.lodestar.lodestone.systems.datagen.ItemModelSmithTypes;
-import team.lodestar.lodestone.systems.datagen.providers.LodestoneBlockStateProvider;
-import team.lodestar.lodestone.systems.datagen.providers.LodestoneItemModelProvider;
-import team.lodestar.lodestone.systems.datagen.statesmith.AbstractBlockStateSmith;
-import team.lodestar.lodestone.systems.datagen.statesmith.BlockStateSmith;
+import team.lodestar.lodestone.modules.datagen.ItemModelSmithTypes;
+import team.lodestar.lodestone.modules.datagen.providers.block.LodestoneBlockStateSystem;
+import team.lodestar.lodestone.modules.datagen.providers.item.LodestoneItemModelSystem;
+import team.lodestar.lodestone.modules.datagen.smith.blockstate.BlockStateSmith;
+import team.lodestar.lodestone.modules.datagen.smith.blockstate.BlockStateSystemData;
 
 import javax.annotation.Nonnull;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Supplier;
 
-public class EnchmodBlockStateDatagen extends LodestoneBlockStateProvider {
+public class EnchmodBlockStateDatagen extends LodestoneBlockStateSystem {
 
-    public EnchmodBlockStateDatagen(PackOutput output, ExistingFileHelper exFileHelper, LodestoneItemModelProvider itemModelProvider) {
+    public EnchmodBlockStateDatagen(PackOutput output, ExistingFileHelper exFileHelper, LodestoneItemModelSystem itemModelProvider) {
         super(output, EnchMod.MODID, exFileHelper, itemModelProvider);
     }
 
@@ -35,7 +35,7 @@ public class EnchmodBlockStateDatagen extends LodestoneBlockStateProvider {
     protected void registerStatesAndModels() {
         Set<Supplier<? extends Block>> blocks = new HashSet<>(ModBlocks.BLOCKS.getEntries());
 
-        AbstractBlockStateSmith.StateSmithData data = new AbstractBlockStateSmith.StateSmithData(this, blocks::remove);
+        BlockStateSystemData data = new BlockStateSystemData(this, blocks::remove);
 
         ACID_PUDDLE.act(data, ModBlocks.ACID_PUDDLE);
     }

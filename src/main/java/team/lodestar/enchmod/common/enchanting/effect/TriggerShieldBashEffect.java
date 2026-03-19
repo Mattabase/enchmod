@@ -13,10 +13,10 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.ShieldBashHandler;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
-import team.lodestar.lodestone.systems.enchanting.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEffectCommonsHelper.disableShield;
-import static team.lodestar.lodestone.systems.enchanting.LodestoneEnchantmentEntityEffectHelper.hasEnchantmentEffect;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper.disableShield;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper.hasEnchantmentEffect;
 
 public record TriggerShieldBashEffect(LevelBasedValue damage, LevelBasedValue force, LevelBasedValue cooldown) implements EnchantmentEntityEffect {
 
