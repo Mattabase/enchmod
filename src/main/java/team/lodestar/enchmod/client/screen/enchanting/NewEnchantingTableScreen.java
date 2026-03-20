@@ -1,6 +1,5 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -101,8 +100,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         int beltY = itemSlot.y;
 
         enchantmentBook = addRenderableWidget(new EnchantmentBookWidget(this, leftPos + 22, topPos + 15));
-        enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, false, beltX, topPos + beltY + 18));
-        cursedBelt = addRenderableWidget(new EnchantmentBeltWidget(this, true, beltX, topPos + beltY + 36));
+        enchantmentBelt = addRenderableWidget(new EnchantmentBeltWidget(this, beltX, topPos + beltY + 18));
+        cursedBelt = addRenderableWidget(new CursedBeltWidget(this, beltX, topPos + beltY + 36));
 
         upgradeButton = addRenderableWidget(new UpgradeButton(
                 this,

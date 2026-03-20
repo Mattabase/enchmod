@@ -124,9 +124,9 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
 
 
     public enum BrickShape implements StringRepresentable {
-        SMALL("small", 1, 16, EnchMod.path("brick/highlight_small")),
-        MEDIUM("medium", 2, 34, EnchMod.path("brick/highlight_medium")),
-        LARGE("large", 3, 52, EnchMod.path("brick/highlight_large"));
+        SMALL("small", 1, 16),
+        MEDIUM("medium", 2, 34),
+        LARGE("large", 3, 52);
 
         public static final EnumCodec<BrickShape> CODEC = StringRepresentable.fromEnum(BrickShape::values);
 
@@ -135,13 +135,11 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
         private final String name;
         private final int widthInSlots;
         private final int widthInPixels;
-        private final ResourceLocation highlightTexture;
 
-        BrickShape(String name, int widthInSlots, int widthInPixels, ResourceLocation highlightTexture) {
+        BrickShape(String name, int widthInSlots, int widthInPixels) {
             this.name = name;
             this.widthInSlots = widthInSlots;
             this.widthInPixels = widthInPixels;
-            this.highlightTexture = highlightTexture;
         }
 
         public int getWidthInSlots() {
@@ -153,7 +151,11 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
         }
 
         public ResourceLocation getHighlightTexture() {
-            return highlightTexture;
+            return EnchMod.path("brick/highlight_" + name);
+        }
+
+        public ResourceLocation getUnderlyingSlotTexture(boolean cursed) {
+            return EnchMod.path("enchant_slot" + (cursed ? "_cursed" : "") + ((widthInSlots == 1) ? "" : ("_" + name)));
         }
 
         @Override
