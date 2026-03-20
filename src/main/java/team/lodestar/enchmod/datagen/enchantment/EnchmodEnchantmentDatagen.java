@@ -211,7 +211,7 @@ public class EnchmodEnchantmentDatagen {
                 b.withEffect(EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.VICTIM,
                         EnchantmentTarget.ATTACKER,
-                        new TriggerCounterPulse(LevelBasedValue.perLevel(2.5F, 1F))
+                        new TriggerCounterPulse(LevelBasedValue.perLevel(2.5F, 1F), LevelBasedValue.perLevel(1F, 1F))
                 )
         );
 

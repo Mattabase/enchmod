@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import team.lodestar.enchmod.EnchMod;
@@ -41,18 +42,18 @@ public class SafetyShellHandler {
         LivingEntity living = event.getEntity();
         DamageSource source = event.getSource();
         if (living.level() instanceof ServerLevel) {
+            if (source.is(Tags.DamageTypes.IS_TECHNICAL)) return;
             if (!hasShellChestplate(living)) return;
             if (source.is(DamageTypes.FALL)) return;
 
             var data = living.getData(ModAttachmentTypes.COOLDOWN_DATA);
             if (data.shellCooldown == 0) {
-
+                event.setCanceled(true);
                 living.setHealth(1.0F);
-                data.barrierCooldown = data.barrierCooldownLength;
+                data.shellCooldown = data.shellCooldownLength;
                 living.syncData(ModAttachmentTypes.COOLDOWN_DATA);
             }
         }
-
     }
 
     public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {

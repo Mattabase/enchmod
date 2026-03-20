@@ -207,6 +207,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_COUNTER_PULSE)
                 .valueReader(r -> r.name("enchmod:pulse_knockback"))
+                .valueReader(r -> r.name("enchmod:pulse_radius"))
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_RIPPER)
                 .valueReader(r -> r.name("enchmod:restored_health"))

@@ -100,5 +100,5 @@ public class ModAttachmentTypes {
 
     public static final Supplier<AttachmentType<CooldownData>> COOLDOWN_DATA = ATTACHMENT_TYPES.register(
             "cooldown_data", () -> AttachmentType.builder(CooldownData::new)
-                    .serialize(CooldownData.CODEC).sync(CooldownData.STREAM_CODEC).build());
+                    .serialize(CooldownData.CODEC).sync(CooldownData.STREAM_CODEC).copyOnDeath().build());
 }
