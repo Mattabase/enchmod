@@ -28,10 +28,10 @@ public class EnchantRollProvider {
     public static final float FAVORABLE_ROLL_MINIMUM_BOOKSHELVES = 10;
     public static final float FAVORABLE_ROLL_CHANCE = 0.2f;
 
-    public static List<EnchantmentBrick> rollRandomBricks(Level level, ItemStack stack, BlockPos pos) {
+    public static List<EnchantmentBrick> rollRandomBricks(Level level, ItemStack stack, BlockPos pos, boolean curses) {
         var nearby = getNearbyInfo(level, pos);
         var access = level.registryAccess();
-        var availableEnchantments = getApplicableEnchantments(access, stack);
+        var availableEnchantments = getApplicableEnchantments(access, stack, curses);
         var chosenEnchantments = new ArrayList<Holder<Enchantment>>();
         var random = level.getRandom();
         int bookshelfCount = nearby.bookshelfCount();
@@ -71,9 +71,9 @@ public class EnchantRollProvider {
         return chosenEnchantments.stream().map(EnchantmentBrick::getEnchantmentBrick).collect(Collectors.toCollection(ArrayList::new));
     }
 
-    public static List<Holder<Enchantment>> getApplicableEnchantments(RegistryAccess access, ItemStack stack) {
+    public static List<Holder<Enchantment>> getApplicableEnchantments(RegistryAccess access, ItemStack stack, boolean curses) {
         var registry = access.registryOrThrow(Registries.ENCHANTMENT);
-        var enchantingTableEnchantments = registry.getTag(EnchantmentTags.IN_ENCHANTING_TABLE).orElseThrow();
+        var enchantingTableEnchantments = registry.getTag(curses ? EnchantmentTags.CURSE : EnchantmentTags.IN_ENCHANTING_TABLE).orElseThrow();
         List<Holder<Enchantment>> enchantments = new ArrayList<>();
         for (Holder<Enchantment> possible : enchantingTableEnchantments) {
             if (!stack.isPrimaryItemFor(possible)) {

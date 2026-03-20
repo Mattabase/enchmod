@@ -1,4 +1,4 @@
-package team.lodestar.enchmod.datagen;
+package team.lodestar.enchmod.datagen.tag;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;

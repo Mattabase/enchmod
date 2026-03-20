@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:quick_charge",
   "shape": "small",
-  "texture": "enchmod:enchant/quick_charge"
+  "texture": "enchmod:brick/quick_charge"
 }

@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:smoke_bomb",
   "shape": "large",
-  "texture": "enchmod:enchant/smoke_bomb"
+  "texture": "enchmod:brick/smoke_bomb"
 }

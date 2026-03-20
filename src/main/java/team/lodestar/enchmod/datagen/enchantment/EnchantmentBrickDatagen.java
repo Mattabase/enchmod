@@ -37,6 +37,6 @@ public record EnchantmentBrickDatagen(PackOutput packOutput, String modId) imple
     }
 
     public String getTextureLocation(String texture) {
-        return modId + ":enchant/" + texture;
+        return modId + ":brick/" + texture;
     }
 }

@@ -46,6 +46,9 @@ public class ModTags {
         public static final TagKey<Item> SCYTHE_ENCHANTABLE = tag("malum:enchantable/scythe");
         public static final TagKey<Item> STAFF_ENCHANTABLE = tag("malum:enchantable/staff");
 
+        public static final TagKey<Item> ENCHANTING_TABLE_ENCHANTMENT_FUEL = tag("enchanting_table_enchantment_fuel");
+        public static final TagKey<Item> ENCHANTING_TABLE_CURSE_FUEL = tag("enchanting_table_curse_fuel");
+
         public static TagKey<Item> vanilla(String path) {
             return ModTags.tag(Registries.ITEM, "minecraft:" + path);
         }

@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:protection",
   "shape": "medium",
-  "texture": "enchmod:enchant/contact_protection"
+  "texture": "enchmod:brick/contact_protection"
 }

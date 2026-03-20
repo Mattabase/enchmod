@@ -32,6 +32,7 @@ import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.enchmod.registry.ModTags;
 import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.block.BlockStateHelper;
 import team.lodestar.lodestone.registry.common.tag.*;
@@ -85,7 +86,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         this.random = player.getRandom();
         addSlot(new ModularSlotItemHandler(inventory, ITEM_SLOT, 80, 93, true, this::isValidItem,
                 () -> moveItem(true), () -> moveItem(false)));
-        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 83, getEnchantItemSlot().hasItem(), stack -> stack.is(Items.LAPIS_LAZULI)));
+        addSlot(new ModularSlotItemHandler(inventory, LAPIS_SLOT, 115, 83, getEnchantItemSlot().hasItem(), stack -> stack.is(ModTags.ItemTags.ENCHANTING_TABLE_ENCHANTMENT_FUEL) || stack.is(ModTags.ItemTags.ENCHANTING_TABLE_CURSE_FUEL)));
 
         for (int l = 0; l < 3; l++)
             for (int j1 = 0; j1 < 9; j1++)
@@ -128,7 +129,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(rawStack, 2, 38, true))
                 return ItemStack.EMPTY;
         } else {
-            if (rawStack.getItem() == Items.LAPIS_LAZULI && getLapisSlot().isActive()) {
+            if (getLapisSlot().isActive() && (rawStack.is(ModTags.ItemTags.ENCHANTING_TABLE_ENCHANTMENT_FUEL) || rawStack.is(ModTags.ItemTags.ENCHANTING_TABLE_CURSE_FUEL))) {
                 if (!moveItemStackTo(rawStack, LAPIS_SLOT, LAPIS_SLOT + 1, false))
                     return ItemStack.EMPTY;
             } else if (rawStack.isEnchantable() || rawStack.isEnchanted()) {
@@ -171,6 +172,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     private void rerollButtonClicked(Player player) {
+        boolean curses = getLapisSlot().getItem().is(ModTags.ItemTags.ENCHANTING_TABLE_CURSE_FUEL);
         if (!player.isCreative()) {
             getLapisSlot().remove(1);
         }
@@ -181,7 +183,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         }
 
         List<EnchantmentBrick> rollResult = access.evaluate(
-                        (level, pos) -> EnchantRollProvider.rollRandomBricks(level, getEnchantItemSlot().getItem(), pos))
+                        (level, pos) -> EnchantRollProvider.rollRandomBricks(level, getEnchantItemSlot().getItem(), pos, curses))
                 .orElseThrow();
 
         while (!rollResult.isEmpty()) {

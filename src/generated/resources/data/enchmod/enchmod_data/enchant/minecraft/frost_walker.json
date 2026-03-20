@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:frost_walker",
   "shape": "medium",
-  "texture": "enchmod:enchant/frost_walker"
+  "texture": "enchmod:brick/frost_walker"
 }

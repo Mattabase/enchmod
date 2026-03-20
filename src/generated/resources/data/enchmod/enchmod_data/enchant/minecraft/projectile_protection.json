@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:projectile_protection",
   "shape": "medium",
-  "texture": "enchmod:enchant/projectile_protection"
+  "texture": "enchmod:brick/projectile_protection"
 }

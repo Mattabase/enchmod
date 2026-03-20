@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:safety_shell",
   "shape": "large",
-  "texture": "enchmod:enchant/safety_shell"
+  "texture": "enchmod:brick/safety_shell"
 }

@@ -124,9 +124,9 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
 
 
     public enum BrickShape implements StringRepresentable {
-        SMALL("small", 1, 16, EnchMod.path("enchant/highlight_small")),
-        MEDIUM("medium", 2, 34, EnchMod.path("enchant/highlight_medium")),
-        LARGE("large", 3, 52, EnchMod.path("enchant/highlight_large"));
+        SMALL("small", 1, 16, EnchMod.path("brick/highlight_small")),
+        MEDIUM("medium", 2, 34, EnchMod.path("brick/highlight_medium")),
+        LARGE("large", 3, 52, EnchMod.path("brick/highlight_large"));
 
         public static final EnumCodec<BrickShape> CODEC = StringRepresentable.fromEnum(BrickShape::values);
 

@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:magic_barrier",
   "shape": "large",
-  "texture": "enchmod:enchant/magic_barrier"
+  "texture": "enchmod:brick/magic_barrier"
 }

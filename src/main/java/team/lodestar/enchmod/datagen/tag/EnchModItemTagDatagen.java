@@ -7,15 +7,20 @@ import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
+import team.lodestar.enchmod.registry.ModItems;
 import team.lodestar.enchmod.registry.ModTags;
 
 import java.util.concurrent.CompletableFuture;
+
+import static team.lodestar.enchmod.registry.ModTags.ItemTags.ENCHANTING_TABLE_CURSE_FUEL;
+import static team.lodestar.enchmod.registry.ModTags.ItemTags.ENCHANTING_TABLE_ENCHANTMENT_FUEL;
 
 public class EnchModItemTagDatagen extends ItemTagsProvider {
 
@@ -28,6 +33,8 @@ public class EnchModItemTagDatagen extends ItemTagsProvider {
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addItemTags(this);
         }
+        tag(ENCHANTING_TABLE_ENCHANTMENT_FUEL).add(Items.LAPIS_LAZULI);
+        tag(ENCHANTING_TABLE_CURSE_FUEL).add(ModItems.LAPIS_RUBORIS.get());
     }
 
     public final IntrinsicTagAppender<Item> enchantmentTag(ResourceKey<Enchantment> enchantment) {
