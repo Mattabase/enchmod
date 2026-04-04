@@ -173,6 +173,9 @@ dependencies {
     localRuntime("curse.maven:prickle-1023259:5836410")
     localRuntime("curse.maven:bookshelf-228525:6438571")
     localRuntime("curse.maven:enchantment-descriptions-250419:6348560")
+
+    //damage amount testing
+    localRuntime("curse.maven:neat-238372:7774002")
 }
 
 val generateModMetadata by tasks.registering(ProcessResources::class) {

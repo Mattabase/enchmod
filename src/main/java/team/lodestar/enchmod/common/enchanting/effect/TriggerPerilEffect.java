@@ -33,6 +33,7 @@ public record TriggerPerilEffect(LevelBasedValue damage) implements EnchantmentE
 
         var lastDamageSource = victim.getLastDamageSource();
         if (lastDamageSource != null) {
+            victim.invulnerableTime = 0;
             victim.hurt(lastDamageSource, finalDamage);
         }
 
