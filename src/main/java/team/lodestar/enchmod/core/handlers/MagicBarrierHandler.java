@@ -25,6 +25,7 @@ import java.awt.*;
 
 //TODO add death message (refer to doc)
 public class MagicBarrierHandler {
+
     private static final ResourceLocation TEXTURE = EnchMod.path("textures/gui/sprites/hud/magic_barrier.png");
 
     public static void tickMagicBarrier(ServerLevel level, LivingEntity living) {
@@ -59,6 +60,7 @@ public class MagicBarrierHandler {
 
     }
 
+    //TODO: This needs to be in a dedicated class, you can't reference Minecraft or other rendering thingies without the server complaining lest this be loaded
     public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
         var minecraft = Minecraft.getInstance();
         var poseStack = guiGraphics.pose();
