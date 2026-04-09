@@ -8,12 +8,13 @@ import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.lodestone.modules.datagen.providers.sound.LodestoneSoundEventSystem;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
+public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
 
     public EnchmodSoundEventDatagen(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
         super(packOutput, EnchMod.MODID, existingFileHelper);
@@ -21,88 +22,51 @@ public class EnchmodSoundEventDatagen extends SoundDefinitionsProvider {
 
     @Override
     public void registerSounds() {
-        this.add(ModSoundEvents.ENCHANTMENT_TABLE_OPEN, s -> definition(s).with(sounds("ui/open", 4)));
-        this.add(ModSoundEvents.ENCHANTMENT_TABLE_REROLL, s -> definition(s).with(sounds("ui/reroll", 3)));
-        this.add(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, s -> definition(s).with(sound("ui/upgrade")));
-        this.add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> definition(s).with(sounds("ui/close", 2)));
-        this.add(ModSoundEvents.ENCHANTMENT_TABLE_FILL, s -> definition(s).with(sound("ui/fill")));
-        this.add(ModSoundEvents.NO, s -> definition(s).with(sounds("minecraft:mob/villager/no", 3)));
+        add(ModSoundEvents.ENCHANTMENT_TABLE_OPEN, s -> s.with(allSounds("ui/open")));
+        add(ModSoundEvents.ENCHANTMENT_TABLE_REROLL, s -> s.with(allSounds("ui/reroll")));
+        add(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, s -> s.with(sound("ui/upgrade")));
+        add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> s.with(allSounds("ui/close")));
+        add(ModSoundEvents.ENCHANTMENT_TABLE_FILL, s -> s.with(sound("ui/fill")));
+        add(ModSoundEvents.NO, s -> s.with(allSounds("minecraft:mob/villager/no")));
 
-        this.add(ModSoundEvents.BLAST_PROTECTION_RETALIATION, s -> definition(s).with(sounds("enchant/explode", 4, se -> se.pitch(1.2f))));
+        add(ModSoundEvents.BLAST_PROTECTION_RETALIATION, s -> s.with(allSounds("enchant/explode", se -> se.pitch(1.2f))));
 
-        this.add(ModSoundEvents.GROWTH, s -> definition(s).with(sound("enchant/growth/growth")));
-        this.add(ModSoundEvents.SHOCKWAVE, s -> definition(s).with(sounds("minecraft:entity/player/attack/sweep", 7, se -> se.pitch(1.75f))));
-        this.add(ModSoundEvents.WHIRLWIND, s -> definition(s).with(sounds("enchant/whirlwind/whirlwind", 1)));
-        this.add(ModSoundEvents.HEAD_STOMP, s -> definition(s).with(sounds("enchant/head_stomper/stomp", 3)));
-        this.add(ModSoundEvents.SHIELD_BASH, s -> definition(s).with(sounds("enchant/shield_bash/bash", 4)));
-        this.add(ModSoundEvents.METEOR_SLAM, s -> definition(s).with(sounds("minecraft:random/explode", 4, se -> se.pitch(0.75f))));
-        this.add(ModSoundEvents.SKULL_BREAKER, s -> definition(s).with(sounds("enchant/skull_breaker/stun", 6)));
-        this.add(ModSoundEvents.RICOCHET_BOUNCE, s -> definition(s).with(sounds("enchant/ricochet/bounce", 1)));
-        this.add(ModSoundEvents.STEALTH_CLOAKING, s -> definition(s).with(sounds("minecraft:mob/phantom/flap", 6, se -> se.pitch(0.6f))));
-        this.add(ModSoundEvents.SOUL_EATER_CONSUME, s -> definition(s).with(sounds("minecraft:mob/goat/eat", 3, se -> se.pitch(0.6f))));
-        this.add(ModSoundEvents.BOMB_ARROW_DETONATION, s -> definition(s).with(sounds("enchant/explode", 4, se -> se.pitch(1.4f))));
-        this.add(ModSoundEvents.SOUL_RUPTURE, s -> definition(s).with(sounds("enchant/explode", 4, se -> se.pitch(1.0f))));
+        add(ModSoundEvents.GROWTH, s -> s.with(sound("enchant/growth/growth")));
+        add(ModSoundEvents.SHOCKWAVE, s -> s.with(allSounds("minecraft:entity/player/attack/sweep", se -> se.pitch(1.75f))));
+        add(ModSoundEvents.WHIRLWIND, s -> s.with(allSounds("enchant/whirlwind/whirlwind")));
+        add(ModSoundEvents.HEAD_STOMP, s -> s.with(allSounds("enchant/head_stomper/stomp")));
+        add(ModSoundEvents.SHIELD_BASH, s -> s.with(allSounds("enchant/shield_bash/bash")));
+        add(ModSoundEvents.METEOR_SLAM, s -> s.with(allSounds("minecraft:random/explode", se -> se.pitch(0.75f))));
+        add(ModSoundEvents.SKULL_BREAKER, s -> s.with(allSounds("enchant/skull_breaker/stun")));
+        add(ModSoundEvents.RICOCHET_BOUNCE, s -> s.with(allSounds("enchant/ricochet/bounce")));
+        add(ModSoundEvents.STEALTH_CLOAKING, s -> s.with(allSounds("minecraft:mob/phantom/flap", se -> se.pitch(0.6f))));
+        add(ModSoundEvents.SOUL_EATER_CONSUME, s -> s.with(allSounds("minecraft:mob/goat/eat", se -> se.pitch(0.6f))));
+        add(ModSoundEvents.BOMB_ARROW_DETONATION, s -> s.with(allSounds("enchant/explode", se -> se.pitch(1.4f))));
+        add(ModSoundEvents.SOUL_RUPTURE, s -> s.with(allSounds("enchant/explode", se -> se.pitch(1.0f))));
 
-        this.add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> definition(s).with(sounds("enchant/marathon/punt_light", 3)));
-        this.add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> definition(s).with(sounds("enchant/marathon/impact_light", 3)));
-        this.add(ModSoundEvents.MARATHON_HEAVY_PUNT, s -> definition(s).with(sounds("enchant/marathon/punt_heavy", 3)));
-        this.add(ModSoundEvents.MARATHON_HEAVY_IMPACT, s -> definition(s).with(sounds("enchant/marathon/impact_heavy", 3)));
+        add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> s.with(allSounds("enchant/marathon/punt_light")));
+        add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> s.with(allSounds("enchant/marathon/impact_light")));
+        add(ModSoundEvents.MARATHON_HEAVY_PUNT, s -> s.with(allSounds("enchant/marathon/punt_heavy")));
+        add(ModSoundEvents.MARATHON_HEAVY_IMPACT, s -> s.with(allSounds("enchant/marathon/impact_heavy")));
 
-        this.add(ModSoundEvents.COUNTER_BLOCK, s -> definition(s).with(sounds("enchant/counter_attack/counter", 3)));
-        this.add(ModSoundEvents.COUNTER_ATTACK, s -> definition(s).with(sounds("enchant/counter_attack/attack", 5)));
+        add(ModSoundEvents.COUNTER_BLOCK, s -> s.with(allSounds("enchant/counter_attack/counter")));
+        add(ModSoundEvents.COUNTER_ATTACK, s -> s.with(allSounds("enchant/counter_attack/attack")));
 
-        this.add(ModSoundEvents.DRAGONS_DREAM_SCAN, s -> definition(s).with(sounds("enchant/vector_reading/scan", 3)));
-        this.add(ModSoundEvents.DRAGONS_DREAM_DAMAGE, s -> definition(s).with(sounds("enchant/vector_reading/hit", 6)));
-        this.add(ModSoundEvents.DRAGONS_DREAM_INDICATE, s -> definition(s).with(sounds("enchant/vector_reading/indicate", 2)));
+        add(ModSoundEvents.DRAGONS_DREAM_SCAN, s -> s.with(allSounds("enchant/vector_reading/scan")));
+        add(ModSoundEvents.DRAGONS_DREAM_DAMAGE, s -> s.with(allSounds("enchant/vector_reading/hit")));
+        add(ModSoundEvents.DRAGONS_DREAM_INDICATE, s -> s.with(allSounds("enchant/vector_reading/indicate")));
 
-        this.add(ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT, s -> definition(s).with(sound("entity/power_spike/bounce_light")));
-        this.add(ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM, s -> definition(s).with(sound("entity/power_spike/bounce_medium")));
-        this.add(ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY, s -> definition(s).with(sound("entity/power_spike/bounce_heavy")));
+        add(ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT, s -> s.with(sound("entity/power_spike/bounce_light")));
+        add(ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM, s -> s.with(sound("entity/power_spike/bounce_medium")));
+        add(ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY, s -> s.with(sound("entity/power_spike/bounce_heavy")));
 
-        this.add(ModSoundEvents.WIND_UP_READY, s -> definition(s).with(sounds("enchant/wind_up/charge", 3)));
-//        this.add(ModSoundEvents.WIND_UP_ACTIVATES, s -> definition(s).with(sounds("enchant/wind_up/discharge", 3)));
+        add(ModSoundEvents.WIND_UP_READY, s -> s.with(allSounds("enchant/wind_up/charge")));
+//        add(ModSoundEvents.WIND_UP_ACTIVATES, s -> s.with(allSounds("enchant/wind_up/discharge", 3)));
 
-        this.add(ModSoundEvents.SOFT_AND_WET_POP, s -> definition(s).with(sounds("enchant/bubble_arrows/pop", 3)));
-//        this.add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> definition(s).with(sounds("enchant/bubble_arrows/explode", 3)));
+        add(ModSoundEvents.SOFT_AND_WET_POP, s -> s.with(allSounds("enchant/bubble_arrows/pop")));
+//        add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> s.with(allSounds("enchant/bubble_arrows/explode", 3)));
 
-        this.add(ModSoundEvents.ACID_RAIN_DRIP, s -> definition(s).with(sounds("enchant/acid_rain/drip", 4)));
-//        this.add(ModSoundEvents.ACID_RAIN_SIZZLE, s -> definition(s).with(sounds("enchant/acid_rain/sizzle", 4)));
-    }
-
-    protected SoundDefinition definition(SoundEvent soundEvent) {
-        return SoundDefinition.definition().subtitle(enchmodSubtitle(soundEvent));
-    }
-
-    public void add(final Supplier<SoundEvent> soundEvent, final Function<SoundEvent, SoundDefinition> definition) {
-        add(soundEvent, definition.apply(soundEvent.get()));
-    }
-
-    public static SoundDefinition.Sound sound(String name) {
-        return sound(name.contains(":") ? ResourceLocation.parse(name) : EnchMod.path(name));
-    }
-
-    public SoundDefinition.Sound[] sounds(String name, int variants) {
-        SoundDefinition.Sound[] sounds = new SoundDefinition.Sound[variants];
-        for (int i = 0; i < variants; i++) {
-            var resourceLocation = name.contains(":") ? ResourceLocation.parse(name + (i + 1)) : EnchMod.path(name + (i + 1));
-            sounds[i] = sound(resourceLocation);
-        }
-        return sounds;
-    }
-
-    public SoundDefinition.Sound[] sounds(String name, int variants, Consumer<SoundDefinition.Sound> modifier) {
-        var sounds = sounds(name, variants);
-        for (SoundDefinition.Sound sound : sounds) {
-            modifier.accept(sound);
-        }
-        return sounds;
-    }
-
-    public String enchmodSubtitle(SoundEvent soundEvent) {
-        return enchmodSubtitle(soundEvent.getLocation());
-    }
-
-    public String enchmodSubtitle(ResourceLocation id) {
-        return EnchMod.MODID + ".subtitle." + id.getPath();
+        add(ModSoundEvents.ACID_RAIN_DRIP, s -> s.with(allSounds("enchant/acid_rain/drip")));
+//        add(ModSoundEvents.ACID_RAIN_SIZZLE, s -> s.with(allSounds("enchant/acid_rain/sizzle", 4)));
     }
 }

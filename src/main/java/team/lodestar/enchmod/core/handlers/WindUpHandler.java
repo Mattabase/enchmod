@@ -46,7 +46,7 @@ public class WindUpHandler {
         if (isWindUpReady(level, entity, stack)) {
             if (entity instanceof LivingEntity living) {
                 living.addEffect(new MobEffectInstance(effectType, duration, 0, true, false, false));
-                SoundHelper.playSound(entity, SoundEvents.BLAZE_SHOOT, 1.0F, 1.5F);
+                SoundHelper.playSound(entity, ModSoundEvents.WIND_UP_ACTIVATES.get(), 1.0F, 1.5F);
             }
         }
         //Regardless if wind up is activated, update the effectType
