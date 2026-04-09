@@ -39,7 +39,6 @@ public class DeliciousSoul extends Entity {
     public final Deque<Vec3> trailPoints = new ArrayDeque<>();
     public boolean consuming = false;
     public int consumeTimer;
-    private Vec3 preConsumePos;
 
     public DeliciousSoul(EntityType<? extends DeliciousSoul> entityType, Level level) {
         super(entityType, level);
@@ -118,6 +117,12 @@ public class DeliciousSoul extends Entity {
         return null;
     }
 
+    public Vec3 getTargetPos(float partial) {
+        LivingEntity target = getTarget();
+        if (target == null) return null;
+        return target.getPosition(partial).add(new Vec3(0, target.getBbHeight() * 0.5, 0));
+    }
+
     @Override
     public void tick() {
         trailPoints.addFirst(this.position());
@@ -133,18 +138,13 @@ public class DeliciousSoul extends Entity {
             return;
         }
 
-        Vec3 targetPos = target.position().add(new Vec3(0, target.getBbHeight() * 0.5, 0));
-        if (!consuming) {
-            Vec3 direction = targetPos.subtract(getEyePosition());
-            Vec3 velocity = getDeltaMovement();
-            velocity = velocity.add(direction.normalize().scale(0.1));
-            velocity = velocity.scale(0.96);
-            setDeltaMovement(velocity);
-            setPos(position().add(getDeltaMovement()));
-        }
-        else {
-            setPos(targetPos.lerp(preConsumePos, Math.max(consumeTimer / 5f, 0f)));
-        }
+        Vec3 targetPos = getTargetPos(1.0f);
+        Vec3 direction = targetPos.subtract(getEyePosition());
+        Vec3 velocity = getDeltaMovement();
+        velocity = velocity.add(direction.normalize().scale(0.1));
+        velocity = velocity.scale(consuming ? 0.8 : 0.93);
+        setDeltaMovement(velocity);
+        setPos(position().add(getDeltaMovement()));
 
         if (target instanceof LivingEntity living) {
             if (consuming) {
@@ -169,7 +169,6 @@ public class DeliciousSoul extends Entity {
     public void consume() {
         consuming = true;
         consumeTimer = 5;
-        preConsumePos = this.position();
         if (level() instanceof ServerLevel) {
             var payload = new ConsumeDeliciousSoulPayload(this);
             PacketDistributor.sendToPlayersTrackingEntity(this, payload);

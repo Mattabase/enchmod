@@ -28,9 +28,9 @@ public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hun
                     health.calculate(enchantmentLevel), (int)hunger.calculate(enchantmentLevel));
             level.addFreshEntity(soul);
             soul.setDeltaMovement(
-                RandomHelper.randomBetween(level.random, -0.25f, 0.25f),
-                RandomHelper.randomBetween(level.random, 0.25f, 0.75f),
-                RandomHelper.randomBetween(level.random, -0.25f, 0.25f)
+                RandomHelper.randomBetween(level.random, -0.2f, 0.2f),
+                RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
+                RandomHelper.randomBetween(level.random, -0.2f, 0.2f)
             );
             soul.hurtMarked = true;
             soul.playSound(ModSoundEvents.SOUL_EATER_RELEASE.get(), 1f, RandomHelper.randomBetween(soul.getRandom(), 0.8f, 1.0f));
