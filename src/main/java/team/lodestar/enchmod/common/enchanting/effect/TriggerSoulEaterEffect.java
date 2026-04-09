@@ -10,7 +10,9 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.entity.DeliciousSoul;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.helpers.SoundHelper;
 
 public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hunger) implements EnchantmentEntityEffect {
 
@@ -31,6 +33,7 @@ public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hun
                 RandomHelper.randomBetween(level.random, -0.25f, 0.25f)
             );
             soul.hurtMarked = true;
+            soul.playSound(ModSoundEvents.SOUL_EATER_RELEASE.get(), 1f, RandomHelper.randomBetween(soul.getRandom(), 0.8f, 1.0f));
         }
     }
 

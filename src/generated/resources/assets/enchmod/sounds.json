@@ -266,20 +266,18 @@
   },
   "soul_exhumed": {
     "sounds": [
-      {
-        "name": "mob/goat/eat1",
-        "pitch": 0.6
-      },
-      {
-        "name": "mob/goat/eat2",
-        "pitch": 0.6
-      },
-      {
-        "name": "mob/goat/eat3",
-        "pitch": 0.6
-      }
+      "enchmod:enchant/soul_eater/absorb1",
+      "enchmod:enchant/soul_eater/absorb2",
+      "enchmod:enchant/soul_eater/absorb3"
     ],
     "subtitle": "enchmod.subtitle.soul_exhumed"
+  },
+  "soul_released": {
+    "sounds": [
+      "enchmod:enchant/soul_eater/release1",
+      "enchmod:enchant/soul_eater/release2"
+    ],
+    "subtitle": "enchmod.subtitle.soul_released"
   },
   "soul_rupture": {
     "sounds": [

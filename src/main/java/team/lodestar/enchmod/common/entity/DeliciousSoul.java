@@ -154,7 +154,7 @@ public class DeliciousSoul extends Entity {
                     if (living instanceof Player player) {
                         player.getFoodData().add(recoveredHunger, 0.05f);
                     }
-                    SoundHelper.playSound(this, ModSoundEvents.SOUL_EATER_CONSUME.get(), 0.5f, RandomHelper.randomBetween(random, 0.9f, 1.1f));
+                    SoundHelper.playSound(living, ModSoundEvents.SOUL_EATER_ABSORB.get(), 1.0f, RandomHelper.randomBetween(random, 1.1f, 1.3f));
                     this.discard();
                 }
             }
