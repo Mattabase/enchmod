@@ -103,6 +103,10 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
 
     @Override
     public boolean canInsertBrick(int slot, EnchantmentBrick brick) {
+        if (brick.isCurse()) {
+            return false;
+        }
+
         int width = brick.shape().getWidthInSlots();
 
         List<Optional<EnchantmentBrick>> enchantmentBricks = getEnchantmentBricks();

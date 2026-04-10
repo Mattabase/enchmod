@@ -54,4 +54,12 @@ public class CursedBeltWidget extends EnchantmentBeltWidget {
         var bricks = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
         return bricks.curses();
     }
+
+    @Override
+    public boolean canInsertBrick(int slot, EnchantmentBrick brick) {
+        if (brick.isCurse()) {
+            return true;
+        }
+        return super.canInsertBrick(slot, brick);
+    }
 }
