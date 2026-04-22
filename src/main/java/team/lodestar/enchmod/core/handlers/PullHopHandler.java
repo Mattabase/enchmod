@@ -37,6 +37,10 @@ public class PullHopHandler {
         boolean canHop = entity.isUsingItem();
         var level = entity.level();
         long gameTime = level.getGameTime();
+        Vec3 movement = entity.getDeltaMovement();
+        if (Math.sqrt(movement.x * movement.x + movement.z * movement.z) < 0.025f) {
+            return;
+        }
         if (!canHop && hasPullHopData) {
             var data = entity.getData(ModAttachmentTypes.PULL_HOP_DATA);
             canHop = data.canHopViaGracePeriod(level);
@@ -74,7 +78,6 @@ public class PullHopHandler {
                             ClientOnly.handlePullHopPlayerMovement(player, velocity);
                         }
                     } else {
-                        Vec3 movement = entity.getDeltaMovement();
                         movement = movement.add(entity.getLookAngle().multiply(velocity, 0, velocity));
                         entity.setDeltaMovement(movement);
                         entity.hasImpulse = true;
