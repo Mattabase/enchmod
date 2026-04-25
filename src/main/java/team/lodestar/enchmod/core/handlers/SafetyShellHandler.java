@@ -56,32 +56,33 @@ public class SafetyShellHandler {
         }
     }
 
-    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-        var minecraft = Minecraft.getInstance();
-        var poseStack = guiGraphics.pose();
-        if (!minecraft.options.hideGui) {
-            var player = minecraft.player;
-            if (player == null) return;
-            if (!player.isCreative() && !player.isSpectator()) {
-                var data = player.getData(ModAttachmentTypes.COOLDOWN_DATA);
-                float currentHealth = player.getHealth();
-                if (data.shellCooldown == 0 && hasShellChestplate(player)) {
-                    int left = guiGraphics.guiWidth() / 2 - 91;
-                    int top = guiGraphics.guiHeight() - minecraft.gui.leftHeight;
-                    poseStack.pushPose();
-                    var builder = VFXBuilders.createScreen();
-                    builder.setPositionWithWidth(left, top + 20, 9, 9);
-                    builder.setShader(GameRenderer::getPositionTexShader).setTexture(TEXTURE).blit(poseStack);
-                    poseStack.popPose();
-                }
-            }
-        }
-    }
-
     public static boolean hasShellChestplate(LivingEntity entity) {
         ItemStack stack = entity.getItemBySlot(EquipmentSlot.CHEST);
         if (stack.isEmpty()) return false;
         return EnchantmentHelper.has(stack, ModEnchantmentComponents.HAS_SAFETY_SHELL.get());
     }
 
+    public static class Client {
+        public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
+            var minecraft = Minecraft.getInstance();
+            var poseStack = guiGraphics.pose();
+            if (!minecraft.options.hideGui) {
+                var player = minecraft.player;
+                if (player == null) return;
+                if (!player.isCreative() && !player.isSpectator()) {
+                    var data = player.getData(ModAttachmentTypes.COOLDOWN_DATA);
+                    float currentHealth = player.getHealth();
+                    if (data.shellCooldown == 0 && hasShellChestplate(player)) {
+                        int left = guiGraphics.guiWidth() / 2 - 91;
+                        int top = guiGraphics.guiHeight() - minecraft.gui.leftHeight;
+                        poseStack.pushPose();
+                        var builder = VFXBuilders.createScreen();
+                        builder.setPositionWithWidth(left, top + 20, 9, 9);
+                        builder.setShader(GameRenderer::getPositionTexShader).setTexture(TEXTURE).blit(poseStack);
+                        poseStack.popPose();
+                    }
+                }
+            }
+        }
+    }
 }
