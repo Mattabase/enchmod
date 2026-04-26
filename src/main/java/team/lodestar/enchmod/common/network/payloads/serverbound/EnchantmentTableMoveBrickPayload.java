@@ -151,18 +151,18 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                 bricks.set(slot, Optional.ofNullable(brick));
                 menu.setBricks(bricks, true);
             }
-            case ENCHANTMENTS -> {
+            case ENCHANTMENTS, CURSED_ENCHANTMENTS -> {
+                boolean cursed = location == BrickLocation.CURSED_ENCHANTMENTS;
                 if (brick != null) {
-                    component = component.wedgeBrick(brick, false, slot);
-                } else {
-                    component = component.removeBrick(false, slot);
+                    if (!brick.isCurse()) {
+                        component = component.wedgeBrick(brick, cursed, slot);
+                    }
+                    else if (cursed) {
+                        component = component.addCurse(brick);
+                    }
                 }
-            }
-            case CURSED_ENCHANTMENTS -> {
-                if (brick != null) {
-                    component = component.wedgeBrick(brick, true, slot);
-                } else {
-                    component = component.removeBrick(true, slot);
+                else {
+                    component = component.removeBrick(cursed, slot);
                 }
             }
         }

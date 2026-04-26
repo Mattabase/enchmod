@@ -6,10 +6,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.opengl.GL11;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
+import team.lodestar.enchmod.common.enchanting.EnchantRollProvider;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrickStorage;
 import team.lodestar.enchmod.registry.ModDataComponents;
@@ -58,6 +60,19 @@ public class CursedBeltWidget extends EnchantmentBeltWidget {
     @Override
     public boolean canInsertBrick(int slot, EnchantmentBrick brick) {
         if (brick.isCurse()) {
+            ItemStack stack = screen.heldItem;
+            Holder<Enchantment> enchantment = brick.enchantment();
+            int enchantmentLevel = stack.getEnchantmentLevel(enchantment);
+            if (enchantmentLevel >= enchantment.value().getMaxLevel()) {
+                return false;
+            }
+            if (!EnchantRollProvider.canBeApplied(screen.getMenu().getRegistryAccess(), stack, enchantment)) {
+                return false;
+            }
+            var bricks = screen.getMenu().getEnchantItemSlot().getItem().getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
+            if (bricks.getCursedBeltCapacity() + brick.shape().getWidthInSlots() > WaywardItemEnchantmentsDataComponent.MAX_SLOTS) {
+                return false;
+            }
             return true;
         }
         return super.canInsertBrick(slot, brick);
