@@ -27,6 +27,7 @@ import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataCo
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpgradeItemPayload;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModSoundEvents;
@@ -197,6 +198,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         if (changed) {
             if (itemXp >= neededXp) {
                 component = component.increaseEnchantmentCapacity(heldItem, 1);
+                EnchantmentComponentHandler.modifyRarityForCapacity(heldItem, component);
                 heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
                 float randomPitch = Easing.SINE_IN_OUT.asWeighedRandom(level.getRandom(), 1.0f, 1.3f);
                 level.playSound(null, getBlockPos(), ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE.get(), SoundSource.BLOCKS, 1.0f, randomPitch);

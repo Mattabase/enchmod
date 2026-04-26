@@ -3,8 +3,10 @@ package team.lodestar.enchmod.mixin;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.network.chat.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.Level;
@@ -15,9 +17,12 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.core.handlers.WindUpHandler;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import javax.annotation.*;
+import java.awt.*;
+import java.util.List;
 import java.util.function.*;
 
 @Mixin(ItemStack.class)
@@ -72,5 +77,28 @@ public abstract class ItemStackMixin {
             ItemStack stack = (ItemStack) (Object) this;
             WindUpHandler.handleTick(serverLevel, entity, stack);
         }
+    }
+
+    /**
+     * @author Uraneptus
+     * @reason We don't want enchanted items to have the UNCOMMON rarity by default and instead use the rarity we set in EnchantmentComponentHandler.
+     */
+    @Inject(method = "getRarity()Lnet/minecraft/world/item/Rarity;", at = @At("HEAD"), cancellable = true)
+    public void enchmod$removeRarityForEnchanted(CallbackInfoReturnable<Rarity> cir) {
+        if (this.isEnchanted()) {
+            Rarity rarity = this.getComponents().getOrDefault(DataComponents.RARITY, Rarity.COMMON);
+            cir.setReturnValue(rarity);
+        }
+    }
+
+    /**
+     * @author Uraneptus
+     * @reason This simply adds the roman numerals to the item name in the tooltip.
+     */
+    @Inject(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 0), locals = LocalCapture.CAPTURE_FAILSOFT)
+    public void enchmod$addRomanNumeralToName(Item.TooltipContext tooltipContext, Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> cir, List list, MutableComponent mutablecomponent) {
+        EnchantmentComponentHandler.handleRomanNumeralAddition(mutablecomponent, (ItemStack)(Object)this);
+        //TODO modify attribute colors based on rarity too (as described in the doc)
+        //TODO: apply enchanting glint to item name (as a test)
     }
 }

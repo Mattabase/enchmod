@@ -13,6 +13,7 @@ import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.*;
@@ -61,6 +62,7 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
         var appliedEnchantment = conversion.orElse(enchantment);
         var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
         component = component.forceAddBrick(stack, EnchantmentBrick.getEnchantmentBrick(appliedEnchantment), enchantmentLevel);
+        EnchantmentComponentHandler.modifyRarityForCapacity(stack, component);
         stack.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
     }
 

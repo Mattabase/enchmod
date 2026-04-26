@@ -1,7 +1,10 @@
 package team.lodestar.enchmod.core.handlers.enchantment;
 
-import com.mojang.datafixers.util.*;
 import net.minecraft.core.component.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.*;
@@ -11,22 +14,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.enchantment.effects.*;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.loot.*;
-import net.minecraft.world.level.storage.loot.parameters.*;
-import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.*;
-import org.apache.commons.lang3.mutable.*;
-import team.lodestar.enchmod.common.network.payloads.serverbound.AttackWhileUsingItemPayload;
-import team.lodestar.enchmod.registry.ModTags;
+import team.lodestar.enchmod.common.ModUtils;
+import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
+import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.enchant.*;
+import team.lodestar.lodestone.helpers.ColorHelper;
 import team.lodestar.lodestone.registry.common.tag.*;
 
 import javax.annotation.Nullable;
+import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createTargetedEffectActivator;
@@ -228,4 +229,44 @@ public class EnchantmentComponentHandler {
                 .triggerEntityEffects(weapon, enchanted, victim);
     }
 
+    public static void handleRomanNumeralAddition(MutableComponent mutablecomponent, ItemStack lastToolHighlight) {
+        if (lastToolHighlight.isEnchanted()) {
+            var component = lastToolHighlight.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
+            int level = component.getEnchantmentBeltCapacity();
+
+            String romanLevel = ModUtils.intToRoman(level);
+            Style style = Style.EMPTY;
+            var rarityStyle = lastToolHighlight.getRarity().getStyleModifier().apply(style);
+            TextColor color = rarityStyle.getColor();
+            int romanColor = 0;
+            if (color != null) {
+                Color darkerColor = ColorHelper.darker(ColorHelper.getColor(color.getValue()), 2);
+                romanColor = ColorHelper.getColor(darkerColor);
+            }
+
+            MutableComponent romanLevelComponent = Component.literal(" " + romanLevel).withColor(romanColor);
+            mutablecomponent.append(romanLevelComponent);
+        }
+    }
+
+    public static void modifyRarityForCapacity(ItemStack stack, WaywardItemEnchantmentsDataComponent component) {
+        Rarity rarity = getRarityForCapacity(stack, component.getEnchantmentBeltCapacity(), component.getCursedBeltCapacity());
+        stack.set(DataComponents.RARITY, rarity);
+    }
+
+    private static Rarity getRarityForCapacity(ItemStack stack, int capacity, int cursedCapacity) {
+        if (cursedCapacity > 0) {
+            return Rarity.EPIC; //TODO change to cursed
+        }
+        Rarity originalRarity = stack.getRarity();
+        Rarity finalRarity = Rarity.COMMON;
+        if (capacity <= 4) {
+            finalRarity = Rarity.UNCOMMON;
+        } else if (capacity <= 8) {
+            finalRarity = Rarity.RARE;
+        } else if (capacity == 9) {
+            finalRarity = Rarity.EPIC;
+        }
+        return originalRarity.compareTo(finalRarity) <= 0 ? finalRarity : originalRarity;
+    }
 }

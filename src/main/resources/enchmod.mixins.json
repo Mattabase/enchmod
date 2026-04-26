@@ -32,6 +32,7 @@
     "client.AgeableListModelMixin",
     "client.ArrowRendererMixin",
     "client.ClientHooksMixin",
+    "client.GuiMixin",
     "client.HumanoidArmorLayerMixin",
     "client.ItemEntityRendererMixin",
     "client.LivingEntityRendererMixin",

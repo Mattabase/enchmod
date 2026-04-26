@@ -10,6 +10,8 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 
+import java.awt.*;
+
 public record TriggerPerilEffect(LevelBasedValue damage) implements EnchantmentEntityEffect {
     public static final MapCodec<TriggerPerilEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
             LevelBasedValue.CODEC.fieldOf("damage").forGetter(TriggerPerilEffect::damage)
@@ -36,7 +38,6 @@ public record TriggerPerilEffect(LevelBasedValue damage) implements EnchantmentE
             victim.invulnerableTime = 0;
             victim.hurt(lastDamageSource, finalDamage);
         }
-
     }
 
     private static float getFinalDamage(float maxHealth, float currentHealth, float damagePerLevel) {
