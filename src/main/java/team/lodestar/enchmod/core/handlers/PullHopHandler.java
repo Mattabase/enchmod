@@ -2,6 +2,7 @@ package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -12,9 +13,11 @@ import team.lodestar.enchmod.common.data.attachment.PullHopData;
 import team.lodestar.enchmod.common.enchanting.effect.RechargePullHopEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleTypes;
+import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
+import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentValueEffectHelper;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
@@ -38,8 +41,8 @@ public class PullHopHandler {
         boolean canHop = entity.isUsingItem();
         var level = entity.level();
         long gameTime = level.getGameTime();
-        Vec3 movement = entity.getDeltaMovement();
-        if (Math.sqrt(movement.x * movement.x + movement.z * movement.z) < 0.025f) {
+        Vec3 movement = entity instanceof ServerPlayer ? entity.getKnownMovement() : entity.getDeltaMovement();
+        if (Math.sqrt(movement.x * movement.x + movement.z * movement.z) < 0.02f) {
             return;
         }
         if (!canHop && hasPullHopData) {
@@ -83,6 +86,10 @@ public class PullHopHandler {
                         entity.setDeltaMovement(movement);
                         entity.hasImpulse = true;
                     }
+
+                    float pitch = 1.0f - (((float)(enchantmentLevel - (data.getAvailableHops() + 1)) / enchantmentLevel) * 0.3f);
+                    SoundHelper.playSound(entity, ModSoundEvents.PULL_HOP_DASH.get(), entity.getSoundSource(), 1.0f, pitch);
+
                     entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
                 }
             }

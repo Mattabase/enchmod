@@ -211,6 +211,14 @@
     ],
     "subtitle": "enchmod.subtitle.power_spike_bounce_medium"
   },
+  "pull_hop_dash": {
+    "sounds": [
+      "enchmod:enchant/pull_hop/dash1",
+      "enchmod:enchant/pull_hop/dash2",
+      "enchmod:enchant/pull_hop/dash3"
+    ],
+    "subtitle": "enchmod.subtitle.pull_hop_dash"
+  },
   "shield_bash": {
     "sounds": [
       "enchmod:enchant/shield_bash/bash1",

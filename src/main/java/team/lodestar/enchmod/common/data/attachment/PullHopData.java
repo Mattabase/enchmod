@@ -41,6 +41,10 @@ public class PullHopData {
         return false;
     }
 
+    public int getAvailableHops() {
+        return availableHops;
+    }
+
     public void reset(Level level, int availableHops) {
         this.availableHops = availableHops;
         this.gracePeriodSnapshot = level.getGameTime();
