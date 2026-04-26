@@ -10,7 +10,8 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.entity.PowerSpike;
-import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
+
 
 public record TriggerRipperEffect(LevelBasedValue spikes) implements EnchantmentEntityEffect {
 
@@ -26,9 +27,9 @@ public record TriggerRipperEffect(LevelBasedValue spikes) implements Enchantment
                 PowerSpike spike = new PowerSpike(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID());
                 level.addFreshEntity(spike);
                 spike.setDeltaMovement(
-                        RandomHelper.randomBetween(level.random, -0.25f, 0.25f),
-                        RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
-                        RandomHelper.randomBetween(level.random, -0.25f, 0.25f)
+                        Easing.SINE_IN_OUT.asWeighedRandom(level.random, -0.25f, 0.25f),
+                        Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.2f, 0.4f),
+                        Easing.SINE_IN_OUT.asWeighedRandom(level.random, -0.25f, 0.25f)
                 );
                 spike.hurtMarked = true;
             }

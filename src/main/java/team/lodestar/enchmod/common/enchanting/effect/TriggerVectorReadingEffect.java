@@ -13,8 +13,9 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.VectorReadingHandler;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper.disableShield;
@@ -48,7 +49,7 @@ public record TriggerVectorReadingEffect(LevelBasedValue damage, LevelBasedValue
             else {
                 VectorReadingHandler.triggerRadialPulse(level, shieldUser, damage, range, duration);
             }
-            float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+            float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f);
             SoundHelper.playSound(shieldUser, ModSoundEvents.DRAGONS_DREAM_SCAN.get(), shieldUser.getSoundSource(), 1.0f, pitch);
         }
     }

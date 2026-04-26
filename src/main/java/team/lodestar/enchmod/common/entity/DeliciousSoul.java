@@ -17,8 +17,8 @@ import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.common.network.payloads.ConsumeDeliciousSoulPayload;
 import team.lodestar.enchmod.registry.ModEntityTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -154,7 +154,7 @@ public class DeliciousSoul extends Entity {
                     if (living instanceof Player player) {
                         player.getFoodData().add(recoveredHunger, 0.05f);
                     }
-                    SoundHelper.playSound(living, ModSoundEvents.SOUL_EATER_ABSORB.get(), 1.0f, RandomHelper.randomBetween(random, 1.1f, 1.3f));
+                    SoundHelper.playSound(living, ModSoundEvents.SOUL_EATER_ABSORB.get(), 1.0f, Easing.SINE_IN_OUT.asWeighedRandom(random, 1.1f, 1.3f));
                     this.discard();
                 }
             }

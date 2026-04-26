@@ -14,7 +14,8 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentValueEffectHelper;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
@@ -117,7 +118,7 @@ public class PullHopHandler {
             var color = ColorParticleData.createGrayParticleColor(random, 0.8f, 1f);
             WorldParticleBuilder.create(ModParticleTypes.SMALL_PULSE)
                     .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
-                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.75f, 1f)))
+                    .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.75f, 1f)))
                     .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                     .setTransparencyData(GenericParticleData.create(1f, 0.7f).build())
                     .setBehavior(DirectionalParticleBehavior.directional(movement.normalize().multiply(0.25f, 1f, 0.25f)))

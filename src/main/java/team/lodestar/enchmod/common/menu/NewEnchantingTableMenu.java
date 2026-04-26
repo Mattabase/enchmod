@@ -33,8 +33,9 @@ import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.ModTags;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.block.BlockStateHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.registry.common.tag.*;
 
 import java.util.*;
@@ -207,7 +208,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
             if (rowBricks.get(row).isPresent()) {
                 EnchantmentBrick brick = rowBricks.get(row).get();
                 brickRandom.setSeed(Objects.hash(seed, row));
-                int column = RandomHelper.randomBetween(brickRandom, 0, 3 - brick.shape().getWidthInSlots());
+                int column = Easing.SINE_IN_OUT.asWeighedRandom(brickRandom, 0, 3 - brick.shape().getWidthInSlots());
                 newBricks.set(row * 3 + column, Optional.of(brick));
             }
         }
@@ -245,7 +246,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         if (!level.isClientSide) {
             long gameTime = level.getGameTime();
             if (mostRecentSound != gameTime) {
-                float randomPitch = RandomHelper.randomBetween(random, 0.9f, 1.1f) * pitch;
+                float randomPitch = Easing.SINE_IN_OUT.asWeighedRandom(random, 0.9f, 1.1f) * pitch;
                 access.execute((l, pos) -> l.playSound(null, pos, soundEvent.value(), SoundSource.BLOCKS, 1.0F, randomPitch));
                 mostRecentSound = gameTime;
             }

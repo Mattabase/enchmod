@@ -6,7 +6,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponParticleEffectData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
@@ -30,11 +30,11 @@ public class HeadStompParticleEffect extends WeaponParticleEffectType<WeaponPart
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, WeaponParticleEffectData extraData) {
         var direction = extraData.getDirection();
         Vec3 pos = positionData.getAsVector();
-        var velocity = direction.scale(RandomHelper.randomBetween(random, -0.2f, -0.15f));
+        var velocity = direction.scale(Easing.SINE_IN_OUT.asWeighedRandom(random, -0.2f, -0.15f));
 
         WorldParticleBuilder.create(ModParticleTypes.MEDIUM_PULSE)
                 .setRenderType(LodestoneWorldParticleRenderType.TRANSPARENT)
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.75f, 1.25f)))
+                .setScaleData(GenericParticleData.create(Easing.QUAD_IN_OUT.asWeighedRandom(random, 0.75f, 1.25f)))
                 .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .setTransparencyData(GenericParticleData.create(1f, 0.25f).build())
                 .setBehavior(DirectionalParticleBehavior.directional(direction))
@@ -71,7 +71,7 @@ public class HeadStompParticleEffect extends WeaponParticleEffectType<WeaponPart
             var fullOffset = backOffset.scale(0.75f).add(sideOffset.scale(1.25f));
             var sidePos = pos.add(fullOffset);
             linesBuilder
-                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.6f, 0.8f)))
+                    .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.6f, 0.8f)))
                     .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointDirection))
                     .spawn(level, sidePos.x(), sidePos.y(), sidePos.z());
         }

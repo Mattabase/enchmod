@@ -13,7 +13,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.client.particle.effects.WeaponParticleEffects;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponParticleEffectData;
@@ -89,8 +90,8 @@ public class ThornsRetaliationParticleEffect extends WeaponParticleEffectType<Th
             var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.THORNS, colorData);
             slash.getBuilder()
                     .setSpinData(SpinParticleData.create(0).build())
-                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.4f, 0.5f)).build())
-                    .setMotion(thornDirection.scale(RandomHelper.randomBetween(random, 0.2f, 0.3f)))
+                    .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.4f, 0.5f)).build())
+                    .setMotion(thornDirection.scale(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.2f, 0.3f)))
                     .setBehavior(SparkParticleBehavior.sparkBehavior());
             slash.spawnParticles();
         }

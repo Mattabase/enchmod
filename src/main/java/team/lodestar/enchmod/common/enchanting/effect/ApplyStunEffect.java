@@ -14,6 +14,7 @@ import net.minecraft.world.phys.*;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.*;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.util.List;
 import java.util.function.*;
@@ -32,7 +33,7 @@ public record ApplyStunEffect(LevelBasedValue stunDuration) implements Enchantme
         }
         boolean canSmash = item.itemStack().is(ItemTags.MACE_ENCHANTABLE) && MaceItem.canSmashAttack(attacker);
 
-        SoundHelper.playSound(entity, ModSoundEvents.SKULL_BREAKER.get(), attacker.getSoundSource(), 1.0f, RandomHelper.randomBetween(level.random, 0.9f, 1.1f));
+        SoundHelper.playSound(entity, ModSoundEvents.SKULL_BREAKER.get(), attacker.getSoundSource(), 1.0f, Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f));
         int duration = Mth.floor(stunDuration.calculate(enchantmentLevel)*20);
         if (canSmash) {
             var area = entity.getBoundingBox().inflate(3.5f);

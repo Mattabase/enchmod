@@ -12,7 +12,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
@@ -57,7 +56,7 @@ public class FancyExplosionParticleEffect extends NetworkedParticleEffectType<Fa
                 double z = pos.z + (random.nextDouble() - random.nextDouble()) * radius;
                 float difference = (float) cameraPosition.subtract(x, y, z).length();
                 var particle = random.nextBoolean() ? ModParticleTypes.EXPLOSIVE_SPARKS : ModParticleTypes.EXPLOSION;
-                int lifetime = RandomHelper.randomBetween(random, 6, 10);
+                int lifetime = Easing.SINE_IN_OUT.asWeighedRandom(random, 6, 10);
                 float alpha = 1 * Math.min(difference, 6f) / 6f;
                 float scale = 1 - (i / 16f);
                 WorldParticleBuilder.create(particle)

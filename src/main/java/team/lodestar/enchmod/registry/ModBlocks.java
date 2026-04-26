@@ -29,6 +29,6 @@ public class ModBlocks {
                 .noOcclusion();
     }
 
-    public static final DeferredHolder<Block, Block> ACID_PUDDLE = BLOCKS.register("acid_puddle", () -> new AcidPuddleBlock(ACID_PUDDLE()).setBlockEntity(ModBlockEntities.ACID_PUDDLE));
+    public static final DeferredHolder<Block, Block> ACID_PUDDLE = BLOCKS.register("acid_puddle", () -> new AcidPuddleBlock(ACID_PUDDLE()));
 
 }

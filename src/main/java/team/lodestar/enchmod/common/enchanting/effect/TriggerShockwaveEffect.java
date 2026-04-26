@@ -14,8 +14,9 @@ import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.core.handlers.KnockbackHandler;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectCommonsHelper;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 
@@ -55,7 +56,7 @@ public record TriggerShockwaveEffect(LevelBasedValue force, LevelBasedValue laun
             area = area.move(attacker.getLookAngle().scale(2f));
         }
         effect.spawn(level);
-        float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+        float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f);
         SoundHelper.playSound(attacker, ModSoundEvents.SHOCKWAVE.get(), attacker.getSoundSource(), 1.0f, pitch);
 
         float force = force().calculate(enchantmentLevel);

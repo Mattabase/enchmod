@@ -23,8 +23,9 @@ import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.core.handlers.aspect.AspectUtils;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import javax.annotation.Nullable;
 import java.awt.*;
@@ -189,7 +190,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
     public void pop(ServerLevel level) {
         var bubblePos = position().add(0, getBbHeight() / 2f, 0);
         hurtNearbyEntities(level);
-        SoundHelper.playSound(this, ModSoundEvents.SOFT_AND_WET_POP.get(), 0.8f, RandomHelper.randomBetween(random, 0.8f, 1.2f));
+        SoundHelper.playSound(this, ModSoundEvents.SOFT_AND_WET_POP.get(), 0.8f, Easing.SINE_IN_OUT.asWeighedRandom(random, 0.8f, 1.2f));
         ModParticleEffectTypes.SOFT_AND_WET_POP.createEffect(bubblePos)
                 .color(getBubbleColor())
                 .spawn(level);

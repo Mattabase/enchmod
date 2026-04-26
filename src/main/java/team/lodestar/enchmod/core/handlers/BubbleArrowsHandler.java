@@ -1,7 +1,7 @@
 package team.lodestar.enchmod.core.handlers;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
+import net.minecraft.util.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +13,7 @@ import team.lodestar.enchmod.common.data.attachment.projectile.data.BubbleArrowD
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
-import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 public class BubbleArrowsHandler {
 
@@ -143,9 +143,10 @@ public class BubbleArrowsHandler {
         }
 
         public void spawnBubble(ServerLevel level, Vec3 bubblePosition, Vec3 bubbleVelocity, float bubbleDamage, float bubbleLifetime) {
-            float speed = RandomHelper.randomBetween(level.getRandom(), 1.5f, 3f);
-            var spawnDelay = delay > 0 ? delay : RandomHelper.randomBetween(level.getRandom(), 2, 8);
-            int lifetime = Mth.floor(bubbleLifetime * RandomHelper.randomBetween(level.getRandom(), 0.8f, 1.2f));
+            var random = level.getRandom();
+            float speed = Easing.QUAD_IN_OUT.asWeighedRandom(random, 1.5f, 3f);
+            var spawnDelay = delay > 0 ? delay : Easing.SINE_IN_OUT.asWeighedRandom(random, 2, 8);
+            int lifetime = Mth.floor(bubbleLifetime * Easing.SINE_IN_OUT.asWeighedRandom(random, 0.8f, 1.2f));
             var bubble = new SoftAndWetBubble(level, bubblePosition, bubbleVelocity, owner,
                     speed, bubbleDamage, lifetime, spawnDelay, isInfinity);
             if (commonData != null) {
@@ -156,9 +157,9 @@ public class BubbleArrowsHandler {
             }
             if (addUpwardsVelocity) {
                 bubble.setDeltaMovement(
-                        RandomHelper.randomBetween(level.random, -0.1f, 0.1f),
-                        RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
-                        RandomHelper.randomBetween(level.random, -0.1f, 0.1f)
+                        Easing.SINE_IN_OUT.asWeighedRandom(level.random, -0.1f, 0.1f),
+                        Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.2f, 0.4f),
+                        Easing.SINE_IN_OUT.asWeighedRandom(level.random, -0.1f, 0.1f)
                 );
             }
             level.addFreshEntity(bubble);

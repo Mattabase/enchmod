@@ -5,7 +5,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.entity.VolatileSoul;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneWorldParticleRenderType;
@@ -34,7 +35,7 @@ public class VolatileSoulParticles {
                                 double x = p.getPos().x + (random.nextDouble() - random.nextDouble()) * (radius * 1.3F);
                                 double y = p.getPos().y + (random.nextDouble() - random.nextDouble()) * (radius * 1.3F);
                                 double z = p.getPos().z + (random.nextDouble() - random.nextDouble()) * (radius * 1.3F);
-                                spawnRupture(level, new Vec3(x, y, z), RandomHelper.randomBetween(random, 6, 10), i, true);
+                                spawnRupture(level, new Vec3(x, y, z), Easing.SINE_IN_OUT.asWeighedRandom(random, 6, 10), i, true);
                             }
                         }
                     }
@@ -50,7 +51,7 @@ public class VolatileSoulParticles {
                 .setLifetime(lifeTime)
                 .setLifeDelay(lifeDelay)
                 .setTransparencyData(GenericParticleData.create(1.0F))
-                .setScaleData(GenericParticleData.create(small ? RandomHelper.randomBetween(level.getRandom(), 0.1F, 0.5F) : 1.0F).build())
+                .setScaleData(GenericParticleData.create(small ? Easing.SINE_IN_OUT.asWeighedRandom(level.getRandom(), 0.1F, 0.5F) : 1.0F).build())
                 .spawn(level, currentPos);
     }
 }

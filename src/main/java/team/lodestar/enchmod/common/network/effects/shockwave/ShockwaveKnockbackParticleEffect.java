@@ -7,7 +7,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.client.particle.effects.WeaponParticleEffects;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponParticleEffectData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
@@ -35,8 +36,8 @@ public class ShockwaveKnockbackParticleEffect extends WeaponParticleEffectType<W
         var slash = WeaponParticleEffects.spawnSlashParticle(level, positionData.getAsVector(), ModParticleTypes.SHOCKWAVE, colorData);
         boolean flip = !(direction.y > 0);
         slash.getBuilder()
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.75f)).build())
-                .setMotion(direction.scale(RandomHelper.randomBetween(random, 0.8f, 1.2f)))
+                .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 1.25f, 1.75f)).build())
+                .setMotion(direction.scale(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.8f, 1.2f)))
                 .setSpinData(SpinParticleData.create(0).setSpinOffset(flip ? 3.14f : 0))
                 .setBehavior(DirectionalParticleBehavior.directional(particleDirection));
         slash.spawnParticles();

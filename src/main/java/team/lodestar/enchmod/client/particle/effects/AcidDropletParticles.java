@@ -8,7 +8,7 @@ import team.lodestar.enchmod.common.block.AcidPuddleBlockEntity;
 import team.lodestar.enchmod.common.entity.AcidDroplet;
 import team.lodestar.enchmod.core.handlers.AcidRainHandler;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
@@ -26,9 +26,9 @@ public class AcidDropletParticles {
         int lifetime = Mth.clamp(entity.age * 2, 8, 20);
         int delay = random.nextInt(1, 4);
         Vec3 pos = anchor.add(new Vec3(
-                RandomHelper.randomBetween(random, -offset, offset),
-                RandomHelper.randomBetween(random, -offset, offset),
-                RandomHelper.randomBetween(random, -offset, offset)
+                Easing.SINE_IN_OUT.asWeighedRandom(random, -offset, offset),
+                Easing.SINE_IN_OUT.asWeighedRandom(random, -offset, offset),
+                Easing.SINE_IN_OUT.asWeighedRandom(random, -offset, offset)
         ));
         WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
                 .setColorData(ColorParticleData.create(AcidRainHandler.ACID_COLOR))

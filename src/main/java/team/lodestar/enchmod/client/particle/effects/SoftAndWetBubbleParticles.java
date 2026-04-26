@@ -2,7 +2,8 @@ package team.lodestar.enchmod.client.particle.effects;
 
 import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
@@ -20,9 +21,9 @@ public class SoftAndWetBubbleParticles {
             var random = level.random;
             float offset = 0.06f;
             var bubblePos = entity.getPosition(0.5f).add(0, entity.getBbHeight() / 2f, 0);
-            var bubbleX = bubblePos.x + RandomHelper.randomBetween(random, -offset, offset);
-            var bubbleY = bubblePos.y + RandomHelper.randomBetween(random, -offset, offset);
-            var bubbleZ = bubblePos.z + RandomHelper.randomBetween(random, -offset, offset);
+            var bubbleX = bubblePos.x + Easing.SINE_IN_OUT.asWeighedRandom(random, -offset, offset);
+            var bubbleY = bubblePos.y + Easing.SINE_IN_OUT.asWeighedRandom(random, -offset, offset);
+            var bubbleZ = bubblePos.z + Easing.SINE_IN_OUT.asWeighedRandom(random, -offset, offset);
 
             WorldParticleBuilder.create(ModParticleTypes.SOFT_AND_WET_TRAIL)
                     .setRenderType(LodestoneWorldParticleRenderType.LUMITRANSPARENT)
