@@ -36,7 +36,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void registerOverlays(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, EnchMod.path("magic_barrier"), MagicBarrierHandler::render);
-        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, EnchMod.path("safety_shell"), SafetyShellHandler::render);
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, EnchMod.path("magic_barrier"), MagicBarrierHandler.Client::render);
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, EnchMod.path("safety_shell"), SafetyShellHandler.Client::render);
     }
 }

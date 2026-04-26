@@ -16,8 +16,9 @@ import team.lodestar.enchmod.common.network.effects.RicochetBounceParticleEffect
 import team.lodestar.enchmod.core.handlers.KnockbackHandler;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.awt.*;
 
@@ -59,7 +60,7 @@ public record TriggerCounterPulse(LevelBasedValue knockback, LevelBasedValue rad
                     .color(PULSE_COLOR)
                     .spawn(serverLevel);
         }
-        float pitch = RandomHelper.randomBetween(serverLevel.random, 0.9f, 1.1f);
+        float pitch = Easing.SINE_IN_OUT.asWeighedRandom(serverLevel.random, 0.9f, 1.1f);
         //todo add proper sound
         SoundHelper.playSound(enchantedPlayer, ModSoundEvents.SHOCKWAVE.get(), enchantedPlayer.getSoundSource(), 1.0f, pitch);
 

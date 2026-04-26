@@ -21,8 +21,9 @@ import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 public record TickMarathonEffect(LevelBasedValue warmUpDuration, LevelBasedValue speed, LevelBasedValue puntDamage, LevelBasedValue puntForce) implements EnchantmentEntityEffect {
@@ -93,7 +94,7 @@ public record TickMarathonEffect(LevelBasedValue warmUpDuration, LevelBasedValue
         boolean isSmallCreature = StunnedEffect.isSmallCreature(target);
         var puntSound = isSmallCreature ? ModSoundEvents.MARATHON_HEAVY_PUNT : ModSoundEvents.MARATHON_LIGHT_PUNT;
         var impactSound = isSmallCreature ? ModSoundEvents.MARATHON_HEAVY_IMPACT : ModSoundEvents.MARATHON_LIGHT_IMPACT;
-        SoundHelper.playSound(sprinter, puntSound.get(), 1, RandomHelper.randomBetween(random, 0.9f, 1.1f));
+        SoundHelper.playSound(sprinter, puntSound.get(), 1, Easing.SINE_IN_OUT.asWeighedRandom(random, 0.9f, 1.1f));
         data.addLaunchSound(impactSound);
         var color = ColorParticleData.createGrayParticleColor(random, 0.8f, 1f);
         ModParticleEffectTypes.MARATHON_PRIMER.createEffect()

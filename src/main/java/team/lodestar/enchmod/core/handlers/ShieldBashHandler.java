@@ -11,8 +11,9 @@ import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -27,7 +28,7 @@ public class ShieldBashHandler {
                     .originatesFrom(shieldUser)
                     .spawn(level);
         }
-        float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+        float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f);
         SoundHelper.playSound(shieldUser, ModSoundEvents.SHIELD_BASH.get(), shieldUser.getSoundSource(), 1.0f, pitch);
 
         var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.SHIELD_BASH, shieldUser);

@@ -11,6 +11,7 @@ import team.lodestar.enchmod.common.data.component.WindUpStatusDataComponent;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.*;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEffectActivator.createEffectActivator;
 
@@ -35,7 +36,7 @@ public class WindUpHandler {
                 return;
             }
             if (isWindUpReady(level, entity, stack)) {
-                float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+                float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f);
                 SoundHelper.playSound(entity, ModSoundEvents.WIND_UP_READY.get(), 1.0F, pitch);
                 stack.set(component, data.setCharged());
             }

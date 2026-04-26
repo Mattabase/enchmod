@@ -12,8 +12,9 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.phys.*;
 import team.lodestar.enchmod.common.effect.stun.StunnedEffect;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.util.*;
 
@@ -105,7 +106,7 @@ public class StunEffectData {
             if (velocity.length() > 0) {
                 entity.setDeltaMovement(velocity);
                 if (launchSound.isPresent()) {
-                    float pitch = RandomHelper.randomBetween(entity.level().random, 0.9f, 1.1f);
+                    float pitch = Easing.SINE_IN_OUT.asWeighedRandom(entity.level().random, 0.9f, 1.1f);
                     SoundHelper.playSound(entity, launchSound.get().value(), 1, pitch);
                 }
             }

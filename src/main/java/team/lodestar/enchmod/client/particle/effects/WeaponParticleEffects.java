@@ -2,7 +2,8 @@ package team.lodestar.enchmod.client.particle.effects;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.particle.ParticleEffectSpawner;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
@@ -29,7 +30,7 @@ public class WeaponParticleEffects {
     public static ParticleEffectSpawner spawnSlashParticle(Level level, Vec3 pos, WorldParticleBuilder builder) {
         var rand = level.getRandom();
         final WorldParticleBuilder worldParticleBuilder = builder
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(rand, 1.5f, 2f)).build())
+                .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(rand, 1.5f, 2f)).build())
                 .setSpritePicker(SimpleParticleOptions.ParticleSpritePicker.WITH_AGE)
                 .setTransparencyData(GenericParticleData.create(1f, 0.9f).build())
                 .enableForcedSpawn()

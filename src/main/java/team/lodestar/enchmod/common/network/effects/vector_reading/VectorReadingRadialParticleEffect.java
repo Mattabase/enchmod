@@ -11,7 +11,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectPositionData;
@@ -52,7 +53,7 @@ public class VectorReadingRadialParticleEffect extends NetworkedParticleEffectTy
             var renderType = i == 0 ? LodestoneWorldParticleRenderType.ADDITIVE : LodestoneWorldParticleRenderType.LUMITRANSPARENT;
             float alpha = i == 0 ? 0.1f : 0.7f;
             WorldParticleBuilder.create(ModParticleTypes.LARGE_PULSE)
-                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.8f, 2.2f) * range))
+                    .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 1.8f, 2.2f) * range))
                     .setBehavior(DirectionalParticleBehavior.directional(new Vec3(0, 1, 0)))
                     .setTransparencyData(GenericParticleData.create(alpha, 0f).build())
                     .setColorData(colorData.getColor())

@@ -9,14 +9,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import team.lodestar.enchmod.client.particle.effects.AcidDropletParticles;
 import team.lodestar.enchmod.registry.ModBlockEntities;
-import team.lodestar.lodestone.modules.toolkit.blockentity.LodestoneBlockEntity;
+import team.lodestar.lodestone.modules.toolkit.blockentity.*;
 
 public class AcidPuddleBlockEntity extends LodestoneBlockEntity {
 
     protected int age;
     protected int lifetime;
 
-    public AcidPuddleBlockEntity(BlockEntityType<? extends AcidPuddleBlockEntity> type, BlockPos pos, BlockState state) {
+    public AcidPuddleBlockEntity(LodestoneBlockEntityType<? extends AcidPuddleBlockEntity> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 

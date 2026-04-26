@@ -3,7 +3,6 @@ package team.lodestar.enchmod.client.particle.effects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
@@ -38,9 +37,9 @@ public class MotionLineParticleEffects {
                     .addSpawnActor(p -> {
                         float offsetScale = 0.4f;
                         Vec3 offset = new Vec3(
-                                RandomHelper.randomBetween(random, -offsetScale, offsetScale),
-                                RandomHelper.randomBetween(random, -offsetScale, offsetScale),
-                                RandomHelper.randomBetween(random, -offsetScale, offsetScale)
+                                Easing.SINE_IN_OUT.asWeighedRandom(random, -offsetScale, offsetScale),
+                                Easing.SINE_IN_OUT.asWeighedRandom(random, -offsetScale, offsetScale),
+                                Easing.SINE_IN_OUT.asWeighedRandom(random, -offsetScale, offsetScale)
                         );
                         var position = target.position().add(0, target.getBbHeight() / 2, 0).add(offset);
                         p.setParticlePosition(position);

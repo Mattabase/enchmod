@@ -7,7 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.client.particle.effects.WeaponParticleEffects;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType;
 import team.lodestar.lodestone.systems.network.WeaponParticleEffectType.WeaponParticleEffectData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
@@ -28,19 +28,19 @@ public class MarathonPrimerParticleEffect extends WeaponParticleEffectType<Weapo
     @Override
     public void act(Level level, RandomSource random, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, WeaponParticleEffectData extraData) {
         var direction = extraData.getDirection();
-        var velocity = direction.scale(RandomHelper.randomBetween(random, 0.15f, 0.2f));
+        var velocity = direction.scale(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.15f, 0.2f));
         Vec3 pos = positionData.getAsVector();
         boolean flip = !(direction.y > 0);
         var slash = WeaponParticleEffects.spawnSlashParticle(level, pos, ModParticleTypes.MEDIUM_PULSE, colorData);
         slash.getBuilder()
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 1.25f, 1.5f)).build())
+                .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 1.25f, 1.5f)).build())
                 .setMotion(velocity)
                 .setSpinData(SpinParticleData.create(0).setSpinOffset(flip ? 3.14f : 0))
                 .setBehavior(DirectionalParticleBehavior.directional(direction));
         slash.spawnParticles();
 
         var sideBuilder = WorldParticleBuilder.create(ModParticleTypes.MOTION_LINES)
-                .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.4f, 0.8f)).build())
+                .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.4f, 0.8f)).build())
                 .setSpinData(SpinParticleData.create(0).setSpinOffset(3.14f))
                 .setColorData(colorData.getColor())
                 .enableForcedSpawn()

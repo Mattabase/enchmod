@@ -11,7 +11,8 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.AcidArrowData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.BombArrowData;
 import team.lodestar.enchmod.common.data.attachment.projectile.data.BubbleArrowData;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.util.Optional;
 
@@ -83,7 +84,7 @@ public class ArrowProjectileData {
 
     public void setBomb(AbstractArrow arrow, float countdown, float damage, float radius) {
         RandomSource random = arrow.level().getRandom();
-        int delay = Mth.floor(countdown * RandomHelper.randomBetween(random, 18f, 22f));
+        int delay = Mth.floor(countdown * Easing.SINE_IN_OUT.asWeighedRandom(random, 18f, 22f));
         bombData = new BombArrowData(delay, damage, radius);
         visualData.setBomb(arrow.level().getGameTime() + delay);
     }

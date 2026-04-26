@@ -10,8 +10,9 @@ import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 import team.lodestar.lodestone.modules.toolkit.enchanting.*;
 
 import static team.lodestar.enchmod.common.network.effects.WhirlwindParticleEffect.WhirlwindParticleEffectData.DEFAULT;
@@ -36,7 +37,7 @@ public class WhirlwindHandler {
         boolean hasForwardStrike = ForwardStrikeHandler.hasForwardStrike(level, weapon);
         dealWhirlwindDamage(level, attacker, weapon, radius, power, hasForwardStrike, isSomersault);
         spawnWhirlwindParticle(level, attacker, radius, hasForwardStrike);
-        float pitch = RandomHelper.randomBetween(attacker.getRandom(), 1.5f, 1.75f);
+        float pitch = Easing.SINE_IN_OUT.asWeighedRandom(attacker.getRandom(), 1.5f, 1.75f);
         SoundHelper.playSound(attacker, ModSoundEvents.WHIRLWIND.get(), 1f, pitch);
     }
 

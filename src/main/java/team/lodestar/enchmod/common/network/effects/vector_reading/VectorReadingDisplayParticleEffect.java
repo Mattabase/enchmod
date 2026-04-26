@@ -13,7 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.common.data.attachment.VectorReadingData;
 import team.lodestar.enchmod.registry.ModParticleTypes;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
@@ -83,13 +83,13 @@ public class VectorReadingDisplayParticleEffect extends NetworkedParticleEffectT
         for (VectorReadingData.UnfavorableAngle angle : angles) {
             float width = 0.5f + anchor.getBbWidth();
             float x = Mth.sin(angle.getAngle()) * width;
-            float y = RandomHelper.randomBetween(random, -0.15f, 0.15f);
+            float y = Easing.SINE_IN_OUT.asWeighedRandom(random, -0.15f, 0.15f);
             float z = Mth.cos(angle.getAngle()) * width;
             var pointerOffset = offset.add(x, y, z);
             var pointerMotion = pointerOffset.subtract(offset).normalize().scale(-0.2f);
             Consumer<LodestoneWorldParticle> positionActor = particle -> particle.setParticlePosition(anchor.position().add(pointerOffset));
             var pointers = WorldParticleBuilder.create(ModParticleTypes.DRAGONS_DREAM_POINTER)
-                    .setScaleData(GenericParticleData.create(RandomHelper.randomBetween(random, 0.6f, 0.9f)))
+                    .setScaleData(GenericParticleData.create(Easing.SINE_IN_OUT.asWeighedRandom(random, 0.6f, 0.9f)))
                     .addTickActor(particle -> particle.setParticleSpeed(particle.getParticleSpeed().scale(0.95f)))
                     .setBehavior(SparkParticleBehavior.sparkBehavior().setForcedDirection(pointerMotion.normalize()))
                     .setColorData(colorData.getColor())

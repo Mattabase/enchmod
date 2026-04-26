@@ -15,8 +15,9 @@ import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandl
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.awt.*;
 
@@ -66,7 +67,7 @@ public class RicochetHandler {
                     if (projectile instanceof AbstractArrow arrow) {
                         BubbleArrowsHandler.trySpawnBubble(serverLevel, arrow, true, false);
                     }
-                    float pitch = RandomHelper.randomBetween(projectile.getRandom(), 0.9f, 1.1f) + ricochetData.bounces / (float)ricochetData.limit;
+                    float pitch = Easing.SINE_IN_OUT.asWeighedRandom(projectile.getRandom(), 0.9f, 1.1f) + ricochetData.bounces / (float)ricochetData.limit;
                     SoundHelper.playSound(projectile, ModSoundEvents.RICOCHET_BOUNCE.get(), 1.5f, pitch);
                     var color = InfinityHandler.isInfinityProjectile(projectile) ? InfinityHandler.INFINITY_COLOR : RicochetHandler.RICOCHET_COLOR;
                     ModParticleEffectTypes.RICOCHET_BOUNCE.createEffect(newPos)

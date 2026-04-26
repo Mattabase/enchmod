@@ -18,8 +18,9 @@ import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReading
 import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingRadialParticleEffect;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.awt.*;
 
@@ -120,7 +121,7 @@ public class VectorReadingHandler {
                     .targets(target)
                     .tiedToTarget()
                     .spawn(level);
-            float pitch = RandomHelper.randomBetween(level.random, 0.6f, 0.8f);
+            float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.6f, 0.8f);
             SoundHelper.playSound(directAttacker, ModSoundEvents.DRAGONS_DREAM_DAMAGE.get(), attacker.getSoundSource(), 1.0f, pitch);
         }
     }

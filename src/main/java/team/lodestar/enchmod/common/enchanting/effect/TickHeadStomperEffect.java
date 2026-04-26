@@ -19,8 +19,9 @@ import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.DamageTypeHelper;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.util.List;
 
@@ -63,9 +64,9 @@ public record TickHeadStomperEffect(LevelBasedValue baseDamage, LevelBasedValue 
 
             RandomSource rand = living.getRandom();
             Vec3 randomKnockback = new Vec3(
-                    RandomHelper.randomBetween(rand, -randomKnockbackMax, randomKnockbackMax),
+                    Easing.SINE_IN_OUT.asWeighedRandom(rand, -randomKnockbackMax, randomKnockbackMax),
                     0.05,
-                    RandomHelper.randomBetween(rand, -randomKnockbackMax, randomKnockbackMax)
+                    Easing.SINE_IN_OUT.asWeighedRandom(rand, -randomKnockbackMax, randomKnockbackMax)
             );
             living.setDeltaMovement(living.getDeltaMovement().add(randomKnockback));
 
@@ -87,7 +88,7 @@ public record TickHeadStomperEffect(LevelBasedValue baseDamage, LevelBasedValue 
                     .originatesFrom(entity)
                     .spawn(level);
 
-            float pitch = RandomHelper.randomBetween(level.random, 0.9f, 1.1f);
+            float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f);
             SoundHelper.playSound(entity, ModSoundEvents.HEAD_STOMP.get(), entity.getSoundSource(), 1.0f, pitch);
         }
     }

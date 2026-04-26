@@ -11,7 +11,6 @@ import net.minecraft.world.level.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import team.lodestar.enchmod.common.entity.*;
 import team.lodestar.enchmod.registry.enchant.*;
-import team.lodestar.lodestone.helpers.RandomHelper;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
@@ -74,7 +73,7 @@ public class InfinityHandler {
     }
 
     public static ColorParticleData createInfinityParticleColor(RandomSource random, float min, float max) {
-        float brightness = RandomHelper.randomBetween(random, min, max);
+        float brightness = Easing.SINE_IN_OUT.asWeighedRandom(random, min, max);
         Color color = new Color(
                 Mth.floor(INFINITY_COLOR.getRed() * brightness),
                 Mth.floor(INFINITY_COLOR.getGreen() * brightness),

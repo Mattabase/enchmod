@@ -11,8 +11,9 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.entity.DeliciousSoul;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.RandomHelper;
+
 import team.lodestar.lodestone.helpers.SoundHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hunger) implements EnchantmentEntityEffect {
 
@@ -28,12 +29,12 @@ public record TriggerSoulEaterEffect(LevelBasedValue health, LevelBasedValue hun
                     health.calculate(enchantmentLevel), (int)hunger.calculate(enchantmentLevel));
             level.addFreshEntity(soul);
             soul.setDeltaMovement(
-                RandomHelper.randomBetween(level.random, -0.2f, 0.2f),
-                RandomHelper.randomBetween(level.random, 0.2f, 0.4f),
-                RandomHelper.randomBetween(level.random, -0.2f, 0.2f)
+                Easing.SINE_IN_OUT.asWeighedRandom(level.random, -0.2f, 0.2f),
+                Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.2f, 0.4f),
+                Easing.SINE_IN_OUT.asWeighedRandom(level.random, -0.2f, 0.2f)
             );
             soul.hurtMarked = true;
-            soul.playSound(ModSoundEvents.SOUL_EATER_RELEASE.get(), 1f, RandomHelper.randomBetween(soul.getRandom(), 0.8f, 1.0f));
+            soul.playSound(ModSoundEvents.SOUL_EATER_RELEASE.get(), 1f, Easing.SINE_IN_OUT.asWeighedRandom(soul.getRandom(), 0.8f, 1.0f));
         }
     }
 

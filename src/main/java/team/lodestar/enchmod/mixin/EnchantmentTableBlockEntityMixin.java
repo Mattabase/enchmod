@@ -21,18 +21,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import team.lodestar.enchmod.Config;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentTableInfo;
-import team.lodestar.enchmod.common.network.payloads.EnchantmentTableConfirmMoveBrickPayload;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpgradeItemPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.RandomHelper;
+import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.util.*;
 
@@ -200,7 +198,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
             if (itemXp >= neededXp) {
                 component = component.increaseEnchantmentCapacity(heldItem, 1);
                 heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
-                float randomPitch = RandomHelper.randomBetween(level.getRandom(), 1.0f, 1.3f);
+                float randomPitch = Easing.SINE_IN_OUT.asWeighedRandom(level.getRandom(), 1.0f, 1.3f);
                 level.playSound(null, getBlockPos(), ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE.get(), SoundSource.BLOCKS, 1.0f, randomPitch);
                 itemXp = 0;
                 if (level instanceof ServerLevel serverLevel) {

@@ -60,32 +60,6 @@ public class MagicBarrierHandler {
 
     }
 
-    //TODO: This needs to be in a dedicated class, you can't reference Minecraft or other rendering thingies without the server complaining lest this be loaded
-    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-        var minecraft = Minecraft.getInstance();
-        var poseStack = guiGraphics.pose();
-        if (!minecraft.options.hideGui) {
-            var player = minecraft.player;
-            if (player == null) return;
-            if (!player.isCreative() && !player.isSpectator()) {
-                var data = player.getData(ModAttachmentTypes.COOLDOWN_DATA);
-                float armor = (float) player.getAttribute(Attributes.ARMOR).getValue();
-                if (data.barrierCooldown == 0 && armor > 0 && hasBarrierChestplate(player)) {
-                    int left = guiGraphics.guiWidth() / 2 - 91;
-                    int top = guiGraphics.guiHeight() - minecraft.gui.leftHeight;
-
-                    int armorOffset = (int) Math.ceil(armor / 2.0f) * 8 - 8;
-
-                    poseStack.pushPose();
-                    var builder = VFXBuilders.createScreen();
-                    builder.setPositionWithWidth(left + armorOffset , top + 9, 9, 11);
-                    builder.setShader(GameRenderer::getPositionTexShader).setTexture(TEXTURE).blit(poseStack);
-                    poseStack.popPose();
-                }
-            }
-        }
-    }
-
     public static void spawnParticle(ServerLevel level, LivingEntity owner) {
         ModParticleEffectTypes.MAGIC_BARRIER.createEffect(owner)
                 .at(owner.getHitbox().getCenter())
@@ -100,4 +74,30 @@ public class MagicBarrierHandler {
         return EnchantmentHelper.has(stack, ModEnchantmentComponents.HAS_MAGIC_BARRIER.get());
     }
 
+    public static class Client {
+        public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
+            var minecraft = Minecraft.getInstance();
+            var poseStack = guiGraphics.pose();
+            if (!minecraft.options.hideGui) {
+                var player = minecraft.player;
+                if (player == null) return;
+                if (!player.isCreative() && !player.isSpectator()) {
+                    var data = player.getData(ModAttachmentTypes.COOLDOWN_DATA);
+                    float armor = (float) player.getAttribute(Attributes.ARMOR).getValue();
+                    if (data.barrierCooldown == 0 && armor > 0 && hasBarrierChestplate(player)) {
+                        int left = guiGraphics.guiWidth() / 2 - 91;
+                        int top = guiGraphics.guiHeight() - minecraft.gui.leftHeight;
+
+                        int armorOffset = (int) Math.ceil(armor / 2.0f) * 8 - 8;
+
+                        poseStack.pushPose();
+                        var builder = VFXBuilders.createScreen();
+                        builder.setPositionWithWidth(left + armorOffset , top + 9, 9, 11);
+                        builder.setShader(GameRenderer::getPositionTexShader).setTexture(TEXTURE).blit(poseStack);
+                        poseStack.popPose();
+                    }
+                }
+            }
+        }
+    }
 }
