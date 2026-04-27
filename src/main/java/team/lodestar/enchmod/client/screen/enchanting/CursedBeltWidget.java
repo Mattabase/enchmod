@@ -17,6 +17,7 @@ import team.lodestar.enchmod.common.enchanting.EnchantmentBrickStorage;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

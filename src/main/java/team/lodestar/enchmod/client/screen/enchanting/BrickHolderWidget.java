@@ -3,6 +3,7 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -11,8 +12,11 @@ import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentToolti
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
+import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
+import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 public abstract class BrickHolderWidget extends AbstractWidget {
 
@@ -33,10 +37,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             boolean focused = focusedBrick == i;
             boolean selected = selectedBrick == i;
             Vector2i pos = getSlotPosition(i);
-            if (selected) {
-                pos.add(0, -2);
-            }
-            screen.renderBrick(guiGraphics, b, pos.x, pos.y, focused);
+            screen.renderBrick(guiGraphics, b, pos.x, pos.y, focused, selected ? 0.5f : 1f);
             if (focused && !selected) {
                 screen.renderTooltip(guiGraphics, b, getBrickTooltipType(), getDisplayedEnchantmentLevel(b, i), mouseX, mouseY);
             }
@@ -48,10 +49,20 @@ public abstract class BrickHolderWidget extends AbstractWidget {
                 var heldBrick = replaceInsertedEnchantment(focusedSlot, screen.heldBrick);
                 if (canInsertBrick(focusedSlot, heldBrick)) {
                     Vector2i pos = getSlotPosition(focusedSlot);
-                    guiGraphics.blitSprite(heldBrick.shape().getHighlightTexture(), pos.x, pos.y, heldBrick.shape().getWidthInPixels(), 16);
+                    var highlightTexture = heldBrick.shape().getHighlightTexture().withPrefix("textures/gui/sprites/").withSuffix(".png");
+                    VFXBuilders.createScreen()
+                            .setShader(GameRenderer::getPositionTexColorShader)
+                            .setTexture(highlightTexture)
+                            .setColor(getSlotHighlightColor())
+                            .setPositionWithWidth(pos.x, pos.y, heldBrick.shape().getWidthInPixels(), 16)
+                            .blit(guiGraphics);
                 }
             }
         }
+    }
+
+    protected Color getSlotHighlightColor() {
+        return Color.WHITE;
     }
 
     @Override

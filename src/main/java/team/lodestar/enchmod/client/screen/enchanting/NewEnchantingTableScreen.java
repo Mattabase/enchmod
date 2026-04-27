@@ -1,8 +1,10 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -29,6 +31,7 @@ import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.registry.common.tag.*;
+import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
 import java.util.*;
 
@@ -193,7 +196,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         if (heldBrick != null) {
             int x = pMouseX - 8;
             int y = pMouseY - 10;
-            renderBrick(graphics, heldBrick, x, y, true);
+            renderBrick(graphics, heldBrick, x, y, false, 1);
         }
         this.renderTooltip(graphics, pMouseX, pMouseY);
     }
@@ -345,12 +348,19 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (smoothItemXpFill * 162), 5);
     }
 
-    public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay) {
+    public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay, float alpha) {
         int width = brick.shape().getWidthInPixels();
-
-        guiGraphics.blitSprite(brick.icon(), x, y, width, 16);
+        var brickTexture = brick.icon().withPrefix("textures/gui/sprites/").withSuffix(".png");
+        var highlightTexture = brick.shape().getHighlightTexture().withPrefix("textures/gui/sprites/").withSuffix(".png");
+        var builder = VFXBuilders.createScreen()
+                .setShader(GameRenderer::getPositionTexColorShader)
+                .setTexture(brickTexture)
+                .setAlpha(alpha)
+                .setPositionWithWidth(x, y, width, 16)
+                .blit(guiGraphics);
         if (hasOverlay) {
-            guiGraphics.blitSprite(brick.shape().getHighlightTexture(), x, y, width, 16);
+            builder.setTexture(highlightTexture)
+                    .blit(guiGraphics);
         }
     }
 

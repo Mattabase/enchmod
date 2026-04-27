@@ -19,6 +19,7 @@ import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTabl
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
+import java.awt.*;
 import java.util.List;
 import java.util.Optional;
 
@@ -213,5 +214,10 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
     public void tick() {
         prevSmoothScrollFac = smoothScrollFac;
         smoothScrollFac = Mth.lerp(0.5f, smoothScrollFac, scrollFac);
+    }
+
+    @Override
+    protected Color getSlotHighlightColor() {
+        return new Color(236, 213, 169);
     }
 }

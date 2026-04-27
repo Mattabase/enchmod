@@ -14,7 +14,9 @@ import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentToolti
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 
+import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 public class EnchantmentBookWidget extends BrickHolderWidget {
 
@@ -299,5 +301,10 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
                 guiGraphics.blitSprite(texture, 150, 7, variants[i] * 6, 0, scribbleX, scribbleY, 0, 5, 7);
             }
         }
+    }
+
+    @Override
+    protected Color getSlotHighlightColor() {
+        return new Color(135, 120, 84);
     }
 }
