@@ -50,11 +50,6 @@ public class PullHopHandler {
         var level = entity.level();
         long gameTime = level.getGameTime();
         var usedItem = entity.getUseItem();
-        var item = getEnchantedItem(entity, ModEnchantmentKeys.PULL_HOP);
-        int enchantmentLevel = item.getSecond();
-        if (enchantmentLevel <= 0) {
-            return;
-        }
         if (!entity.hasData(ModAttachmentTypes.PULL_HOP_DATA)) {
             var effect = findEnchantmentEffect(usedItem, byType(RechargePullHopEffect.class));
             float activations = effect.getValue(RechargePullHopEffect::activations, 0f);
@@ -76,6 +71,8 @@ public class PullHopHandler {
             entity.setDeltaMovement(movement);
             entity.hasImpulse = true;
         }
+        var item = getEnchantedItem(entity, ModEnchantmentKeys.PULL_HOP);
+        int enchantmentLevel = item.getSecond();
 
         float pitch = 1.0f - (((float) (enchantmentLevel - (data.getAvailableHops() + 1)) / enchantmentLevel) * 0.3f);
         SoundHelper.playSound(entity, ModSoundEvents.PULL_HOP_DASH.get(), 1.0f, pitch);
