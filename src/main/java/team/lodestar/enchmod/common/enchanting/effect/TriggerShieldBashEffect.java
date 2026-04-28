@@ -32,11 +32,7 @@ public record TriggerShieldBashEffect(LevelBasedValue damage, LevelBasedValue fo
         if (shieldUser == null) {
             return;
         }
-        ItemStack shield = item.itemStack();
-        if (hasEnchantmentEffect(shield, LodestoneEntityEnchantmentEffectFilter.byRegistry(ModEnchantmentEffects.TRIGGER_VECTOR_READING))) {
-            return;
-        }
-
+        var shield = item.itemStack();
         int cooldown = Mth.floor(cooldown().calculate(enchantmentLevel) * 20);
         if (disableShield(shieldUser, shield, cooldown)) {
             float damage = damage().calculate(enchantmentLevel);

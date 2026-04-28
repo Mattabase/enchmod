@@ -120,7 +120,6 @@ public class GameEvents {
             SuplexHandler.handleSuplex(living);
             HeadStomperHandler.updateSquish(living);
             SomersaultHandler.handleSomersault(living);
-            VectorReadingHandler.handleDragonsDreamIndicator(living);
         }
         if (entity.level() instanceof ServerLevel serverLevel) {
             if (entity instanceof LivingEntity living) {
@@ -150,7 +149,6 @@ public class GameEvents {
 
             CloakedEffect.removeCloak(event, level);
             ThornsHandler.spawnParticle(event, level);
-            VectorReadingHandler.handleDragonsDreamDamage(event, level);
         }
     }
 

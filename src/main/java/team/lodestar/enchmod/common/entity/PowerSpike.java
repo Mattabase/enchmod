@@ -126,7 +126,7 @@ public class PowerSpike extends Entity {
         }
 
         if (level().isClientSide()) {
-            updateRotation();
+            ClientOnly.updateRotation(this);
         }
 
         float bouncePotential = -(float)this.getDeltaMovement().y();
@@ -180,21 +180,6 @@ public class PowerSpike extends Entity {
         }
     }
 
-    private void updateRotation() {
-        Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
-        float yaw = -(float)Math.toRadians(cam.getYRot());
-        Vec3 right = new Vec3(Math.cos(yaw), 0, -Math.sin(yaw));
-        float spin = (float) this.getDeltaMovement().dot(right) * 2f;
-
-        rotation -= spin;
-        if (rotation >= 1f) {
-            rotation -= 1f;
-        }
-        else if (rotation < 0) {
-            rotation += 1f;
-        }
-    }
-
     private void setUnderwaterMovement() {
         Vec3 velocity = this.getDeltaMovement();
         this.setDeltaMovement(velocity.x * (double)0.99F, Math.min(velocity.y + (double)5.0E-4F, (double)0.06F), velocity.z * (double)0.99F);
@@ -208,5 +193,24 @@ public class PowerSpike extends Entity {
     @Override
     public boolean isAttackable() {
         return false;
+    }
+
+    public static class ClientOnly {
+
+        public static void updateRotation(PowerSpike spike) {
+            Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+            float yaw = -(float)Math.toRadians(cam.getYRot());
+            Vec3 right = new Vec3(Math.cos(yaw), 0, -Math.sin(yaw));
+            float spin = (float) spike.getDeltaMovement().dot(right) * 2f;
+
+            spike.rotation -= spin;
+            if (spike.rotation >= 1f) {
+                spike.rotation -= 1f;
+            }
+            else if (spike.rotation < 0) {
+                spike.rotation += 1f;
+            }
+        }
+
     }
 }

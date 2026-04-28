@@ -17,7 +17,6 @@ import team.lodestar.enchmod.common.enchanting.effect.counter_attack.ApplyCounte
 import team.lodestar.enchmod.common.enchanting.effect.counter_attack.TriggerCounterDamageEffect;
 import team.lodestar.enchmod.common.enchanting.effect.generic.ApplyStackingEffect;
 import team.lodestar.enchmod.common.enchanting.effect.DealEffectBasedDamageEffect;
-import team.lodestar.enchmod.common.enchanting.effect.TriggerVectorReadingEffect;
 import team.lodestar.enchmod.common.enchanting.effect.generic.RepairItemEffect;
 import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.*;
 import team.lodestar.enchmod.common.enchanting.effect.protection.BlastProtectionRetaliate;
@@ -95,7 +94,6 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_RUPTURE = registerEntityEffect("trigger_soul_rupture", TriggerSoulRuptureEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SAFETY_SHELL = registerEntityEffect("trigger_safety_shell", TriggerSafetyShellEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_MAGIC_BARRIER = registerEntityEffect("trigger_magic_barrier", TriggerMagicBarrierEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_VECTOR_READING = registerEntityEffect("trigger_vector_reading", TriggerVectorReadingEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOMERSAULT_FLIP = registerEntityEffect("trigger_somersault_flip", TriggerSomersaultFlipEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {

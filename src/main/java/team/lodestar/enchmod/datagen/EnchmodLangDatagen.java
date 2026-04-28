@@ -279,6 +279,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Meteor
         addModifierKey("enchmod:meteor_radius", "Impact Radius");
         addModifierKey("enchmod:meteor_damage", "Impact Damage");
+        addModifierKey("enchmod:effect_cooldown", "Effect Cooldown");
         //Wind Up
         addModifierKey("enchmod:wind_up_duration", "Effect Duration");
         //Shockwave

@@ -7,9 +7,6 @@ import team.lodestar.enchmod.common.network.effects.marathon.MarathonPrimerParti
 import team.lodestar.enchmod.common.network.effects.marathon.MarathonPuntParticleEffect;
 import team.lodestar.enchmod.common.network.effects.shockwave.RadialShockwaveKnockbackParticleEffect;
 import team.lodestar.enchmod.common.network.effects.shockwave.ShockwaveKnockbackParticleEffect;
-import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingDamageParticleEffect;
-import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingDisplayParticleEffect;
-import team.lodestar.enchmod.common.network.effects.vector_reading.VectorReadingRadialParticleEffect;
 
 public class ModParticleEffectTypes {
 
@@ -29,11 +26,6 @@ public class ModParticleEffectTypes {
     public static final ShieldBashParticleEffect SHIELD_BASH = new ShieldBashParticleEffect("shield_bash");
 
     public static final HeadStompParticleEffect HEAD_STOMP = new HeadStompParticleEffect("head_stomp");
-
-    //Get rid of this honestly
-    public static final VectorReadingRadialParticleEffect VECTOR_READING_RADIAL = new VectorReadingRadialParticleEffect("vector_reading_radial");
-    public static final VectorReadingDamageParticleEffect VECTOR_READING_DAMAGE = new VectorReadingDamageParticleEffect("vector_reading_damage");
-    public static final VectorReadingDisplayParticleEffect VECTOR_READING_DISPLAY = new VectorReadingDisplayParticleEffect("vector_reading_display");
 
     public static final GrowthParticleEffect GROWTH = new GrowthParticleEffect("growth");
     public static final WhirlwindParticleEffect WHIRLWIND = new WhirlwindParticleEffect("whirlwind");

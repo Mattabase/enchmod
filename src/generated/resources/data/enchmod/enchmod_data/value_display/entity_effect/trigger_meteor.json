@@ -13,6 +13,12 @@
         "base": 0.0,
         "name": "enchmod:meteor_damage",
         "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "name": "enchmod:meteor_cooldown",
+        "self_comparison_only": true
       }
     ]
   },

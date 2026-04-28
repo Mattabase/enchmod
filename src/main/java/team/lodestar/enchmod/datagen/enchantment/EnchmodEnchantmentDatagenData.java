@@ -136,12 +136,6 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Shed your scales and bash.")
                 .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
 
-        //TODO: Probably gonna remove this one
-        addEnchantmentKeys(ModEnchantmentKeys.VECTOR_READING, EnchantmentBrick.BrickShape.LARGE, 2)
-                .description("Attack while guarding to release a binding pulse. Creatures caught within are assigned an unfavorable direction. Any attack vector that aligns with it enables a damage bonus.")
-                .subtext("Dragon's Dream.")
-                .validItems(LodestoneItemTags.SHIELD_ENCHANTABLE);
-
         // Axes
         addEnchantmentKeys(ModEnchantmentKeys.WEIGHTED, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Massively reduces attack speed in exchange for damage.")

@@ -32,7 +32,6 @@ public class ModMobEffectTypes {
     public static final DeferredHolder<MobEffect, MobEffect> COUNTER = EFFECT_TYPES.register("counter", CounterEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> BULLSEYE = EFFECT_TYPES.register("bullseye", BullseyeEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> BLOODLUST = EFFECT_TYPES.register("bloodlust", BloodlustEffect::new);
-    public static final DeferredHolder<MobEffect, MobEffect> DRAGONS_DREAM = EFFECT_TYPES.register("unfavorable_direction", DragonsDreamEffect::new);
 
     public static final DeferredHolder<MobEffect, MobEffect> CLOAKED = EFFECT_TYPES.register("cloaked", CloakedEffect::new);
 

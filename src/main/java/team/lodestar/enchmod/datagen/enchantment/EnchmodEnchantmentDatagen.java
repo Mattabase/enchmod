@@ -381,17 +381,6 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
         });
-        //Vector Reading
-        register(context, ModEnchantmentKeys.VECTOR_READING, EquipmentSlotGroup.OFFHAND, b -> {
-            b.withEffect(
-                    ModEnchantmentComponents.ON_SHIELD_ATTACK.get(),
-                    new TriggerVectorReadingEffect(LevelBasedValue.perLevel(4f, 2f),
-                            LevelBasedValue.perLevel(3f, 1f),
-                            LevelBasedValue.constant(12f),
-                            LevelBasedValue.constant(10f)
-                    )
-            );
-        });
 
 
         //Weighed
@@ -472,7 +461,7 @@ public class EnchmodEnchantmentDatagen {
                         ModEnchantmentComponents.ON_DIRECT_HIT.get(),
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.VICTIM,
-                        new TriggerMeteorSlamEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(6f, 2f)),
+                        new TriggerMeteorSlamEffect(LevelBasedValue.perLevel(2f, 1f), LevelBasedValue.perLevel(4f, 2f), LevelBasedValue.constant(8f)),
                         LootItemEntityPropertyCondition.hasProperties(
                                 LootContext.EntityTarget.DIRECT_ATTACKER,
                                 EntityPredicate.Builder.entity()

@@ -180,6 +180,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
         add(entityEffect(ModEnchantmentEffects.TRIGGER_METEOR)
                 .valueReader(r -> r.name("enchmod:meteor_radius"))
                 .valueReader(r -> r.name("enchmod:meteor_damage"))
+                .valueReader(r -> r.name("enchmod:meteor_cooldown"))
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_WIND_UP)
                 .valueReader(r -> r.name("enchmod:wind_up_duration"))
@@ -212,12 +213,6 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
         add(entityEffect(ModEnchantmentEffects.TRIGGER_RIPPER)
                 .valueReader(r -> r.name("enchmod:restored_health"))
                 .valueReader(r -> r.name("enchmod:restored_hunger"))
-        );
-        add(entityEffect(ModEnchantmentEffects.TRIGGER_VECTOR_READING)
-                .valueReader(r -> r.name("enchmod:vector_reading_damage"))
-                .valueReader(r -> r.name("enchmod:vector_reading_range"))
-                .valueReader(r -> r.name("enchmod:vector_reading_duration"))
-                .valueReader(r -> r.name("enchmod:vector_reading_cooldown"))
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_SOMERSAULT_FLIP)
                 .valueReader(r -> r.name("enchmod:somersault_launch"))
