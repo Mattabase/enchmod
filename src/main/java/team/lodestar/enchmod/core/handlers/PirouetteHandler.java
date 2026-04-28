@@ -19,11 +19,6 @@ public class PirouetteHandler {
             return;
         }
         var level = entity.level();
-        var item = PullHopHandler.getEnchantedItem(entity, ModEnchantmentKeys.PIROUETTE);
-        int enchantmentLevel = item.getSecond();
-        if (enchantmentLevel <= 0) {
-            return;
-        }
         var data = entity.getData(ModAttachmentTypes.PIROUETTE_DATA);
         if (!data.trySidestep(level)) {
             return;
@@ -41,6 +36,8 @@ public class PirouetteHandler {
             entity.hasImpulse = true;
         }
 
+        var item = PullHopHandler.getEnchantedItem(entity, ModEnchantmentKeys.PIROUETTE);
+        int enchantmentLevel = item.getSecond();
         float pitch = 1.0f - (((float) (enchantmentLevel - (data.getAvailableSidesteps() + 1)) / enchantmentLevel) * 0.3f);
         SoundHelper.playSound(entity, ModSoundEvents.PULL_HOP_DASH.get(), 1.0f, pitch);
 
