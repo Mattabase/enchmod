@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:iron_stance",
   "shape": "small",
-  "texture": "enchmod:brick/iron_stance"
+  "texture": "enchmod:brick/enchant/iron_stance"
 }

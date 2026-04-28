@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:breach",
   "shape": "medium",
-  "texture": "enchmod:brick/breach"
+  "texture": "enchmod:brick/enchant/breach"
 }

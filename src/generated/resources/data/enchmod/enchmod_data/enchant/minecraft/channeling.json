@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:channeling",
   "shape": "medium",
-  "texture": "enchmod:brick/channeling"
+  "texture": "enchmod:brick/enchant/channeling"
 }

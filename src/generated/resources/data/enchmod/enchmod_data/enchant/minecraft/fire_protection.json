@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:fire_protection",
   "shape": "medium",
-  "texture": "enchmod:brick/fire_protection"
+  "texture": "enchmod:brick/enchant/fire_protection"
 }

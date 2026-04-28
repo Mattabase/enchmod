@@ -151,7 +151,7 @@ public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape
         }
 
         public ResourceLocation getHighlightTexture() {
-            return EnchMod.path("brick/highlight_" + name);
+            return EnchMod.path("brick_highlight_" + name);
         }
 
         public ResourceLocation getUnderlyingSlotTexture(boolean cursed) {

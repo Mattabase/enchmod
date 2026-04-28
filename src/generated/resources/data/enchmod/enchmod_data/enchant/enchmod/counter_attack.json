@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:counter_attack",
   "shape": "large",
-  "texture": "enchmod:brick/counter_attack"
+  "texture": "enchmod:brick/enchant/counter_attack"
 }

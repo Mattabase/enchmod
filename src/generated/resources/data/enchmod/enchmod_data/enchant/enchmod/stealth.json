@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:stealth",
   "shape": "medium",
-  "texture": "enchmod:brick/stealth"
+  "texture": "enchmod:brick/enchant/stealth"
 }

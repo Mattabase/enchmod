@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:bubble_preservation",
   "shape": "small",
-  "texture": "enchmod:brick/bubble_preservation"
+  "texture": "enchmod:brick/enchant/bubble_preservation"
 }

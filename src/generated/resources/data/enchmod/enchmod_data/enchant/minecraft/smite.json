@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:smite",
   "shape": "large",
-  "texture": "enchmod:brick/smite"
+  "texture": "enchmod:brick/enchant/smite"
 }

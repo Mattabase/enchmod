@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:impaling",
   "shape": "small",
-  "texture": "enchmod:brick/impaling"
+  "texture": "enchmod:brick/enchant/impaling"
 }

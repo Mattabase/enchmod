@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:multishot",
   "shape": "medium",
-  "texture": "enchmod:brick/multishot"
+  "texture": "enchmod:brick/enchant/multishot"
 }

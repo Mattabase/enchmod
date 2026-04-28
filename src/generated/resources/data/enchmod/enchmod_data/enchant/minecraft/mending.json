@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:mending",
   "shape": "small",
-  "texture": "enchmod:brick/mending"
+  "texture": "enchmod:brick/enchant/mending"
 }

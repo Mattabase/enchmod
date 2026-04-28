@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:arrow_preservation",
   "shape": "medium",
-  "texture": "enchmod:brick/arrow_preservation"
+  "texture": "enchmod:brick/enchant/arrow_preservation"
 }

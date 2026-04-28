@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:pull_hop",
   "shape": "small",
-  "texture": "enchmod:brick/pull_hop"
+  "texture": "enchmod:brick/enchant/pull_hop"
 }

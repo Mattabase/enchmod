@@ -112,7 +112,8 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.BINDING_CURSE, EnchantmentBrick.BrickShape.SMALL, 1)
                 .description("Prevents the cursed item from being removed from an armor slot.")
                 .subtext("Binding chains.")
-                .validItems(ItemTags.ARMOR_ENCHANTABLE);
+                .validItems(ItemTags.ARMOR_ENCHANTABLE)
+                .addCurseStatus();
 
         addEnchantmentKeys(Enchantments.SOUL_SPEED, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Increases movement speed on soul blocks.")
@@ -240,6 +241,7 @@ public class VanillaEnchantmentDatagenData {
         addEnchantmentKeys(Enchantments.VANISHING_CURSE, EnchantmentBrick.BrickShape.MEDIUM, 1)
                 .description("Destroys the cursed item if you die with it in your inventory.")
                 .subtext("Forever gone.")
-                .validItems(ItemTags.VANISHING_ENCHANTABLE);
+                .validItems(ItemTags.VANISHING_ENCHANTABLE)
+                .addCurseStatus();
     }
 }

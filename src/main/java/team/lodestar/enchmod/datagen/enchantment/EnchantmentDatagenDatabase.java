@@ -3,6 +3,7 @@ package team.lodestar.enchmod.datagen.enchantment;
 import com.google.gson.JsonObject;
 import com.machinezoo.noexception.optional.OptionalBoolean;
 import com.mojang.datafixers.util.Either;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EnchantmentTags;
@@ -53,6 +54,7 @@ public class EnchantmentDatagenDatabase {
         private String subtext;
 
         private OptionalBoolean treasureStatus = OptionalBoolean.empty();
+        private boolean curseStatus = false;
 
         private final List<TagKey<Item>> validItems = new ArrayList<>();
         private final List<TagKey<Item>> invalidItems = new ArrayList<>();
@@ -103,6 +105,11 @@ public class EnchantmentDatagenDatabase {
             return this;
         }
 
+        public EnchantmentDatagenData addCurseStatus() {
+            this.curseStatus = true;
+            return this;
+        }
+
         @SafeVarargs
         public final EnchantmentDatagenData validItems(TagKey<Item>... tags) {
             validItems.addAll(List.of(tags));
@@ -135,7 +142,7 @@ public class EnchantmentDatagenDatabase {
             var location = key.map(ResourceKey::location, r -> r);
             object.addProperty("enchantment", location.toString());
             object.addProperty("shape", shape.getSerializedName());
-            object.addProperty("texture", datagen.getTextureLocation(texture != null ? texture : location.getPath()));
+            object.addProperty("texture", datagen.getTextureLocation(texture != null ? texture : location.getPath(), curseStatus));
             return object;
         }
 
@@ -162,6 +169,9 @@ public class EnchantmentDatagenDatabase {
 
         public void addEnchantmentTags(EnchmodEnchantmentTagDatagen datagen) {
             key.ifLeft(k -> {
+                if (curseStatus) {
+                    datagen.enchantmentTag(EnchantmentTags.CURSE).add(k);
+                }
                 if (treasureStatus.isPresent()) {
                     var status = treasureStatus.getAsBoolean();
                     if (status) {

@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:skull_breaker",
   "shape": "large",
-  "texture": "enchmod:brick/skull_breaker"
+  "texture": "enchmod:brick/enchant/skull_breaker"
 }

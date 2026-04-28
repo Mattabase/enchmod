@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:ripper",
   "shape": "large",
-  "texture": "enchmod:brick/ripper"
+  "texture": "enchmod:brick/enchant/ripper"
 }

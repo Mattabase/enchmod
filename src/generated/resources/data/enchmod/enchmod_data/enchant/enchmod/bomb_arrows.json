@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:bomb_arrows",
   "shape": "large",
-  "texture": "enchmod:brick/bomb_arrows"
+  "texture": "enchmod:brick/enchant/bomb_arrows"
 }

@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:acid_rain",
   "shape": "large",
-  "texture": "enchmod:brick/acid_rain"
+  "texture": "enchmod:brick/enchant/acid_rain"
 }

@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:forward_strike",
   "shape": "medium",
-  "texture": "enchmod:brick/forward_strike"
+  "texture": "enchmod:brick/enchant/forward_strike"
 }

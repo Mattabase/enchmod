@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:soul_speed",
   "shape": "medium",
-  "texture": "enchmod:brick/soul_speed"
+  "texture": "enchmod:brick/enchant/soul_speed"
 }

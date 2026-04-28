@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:light_alloy",
   "shape": "small",
-  "texture": "enchmod:brick/light_alloy"
+  "texture": "enchmod:brick/enchant/light_alloy"
 }

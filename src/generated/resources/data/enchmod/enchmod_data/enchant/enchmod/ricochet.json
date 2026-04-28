@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:ricochet",
   "shape": "medium",
-  "texture": "enchmod:brick/ricochet"
+  "texture": "enchmod:brick/enchant/ricochet"
 }

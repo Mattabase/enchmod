@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:peril",
   "shape": "medium",
-  "texture": "enchmod:brick/peril"
+  "texture": "enchmod:brick/enchant/peril"
 }

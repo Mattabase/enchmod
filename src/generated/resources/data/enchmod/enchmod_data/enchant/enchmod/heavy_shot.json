@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:heavy_shot",
   "shape": "medium",
-  "texture": "enchmod:brick/heavy_shot"
+  "texture": "enchmod:brick/enchant/heavy_shot"
 }

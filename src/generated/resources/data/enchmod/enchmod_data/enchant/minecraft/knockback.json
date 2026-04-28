@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:knockback",
   "shape": "medium",
-  "texture": "enchmod:brick/knockback"
+  "texture": "enchmod:brick/enchant/knockback"
 }

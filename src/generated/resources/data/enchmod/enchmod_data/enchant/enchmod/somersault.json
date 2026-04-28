@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:somersault",
   "shape": "large",
-  "texture": "enchmod:brick/somersault"
+  "texture": "enchmod:brick/enchant/somersault"
 }

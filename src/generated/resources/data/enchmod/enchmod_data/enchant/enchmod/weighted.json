@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:weighted",
   "shape": "small",
-  "texture": "enchmod:brick/weighted"
+  "texture": "enchmod:brick/enchant/weighted"
 }

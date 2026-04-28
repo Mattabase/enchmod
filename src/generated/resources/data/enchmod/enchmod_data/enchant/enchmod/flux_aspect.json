@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:flux_aspect",
   "shape": "medium",
-  "texture": "enchmod:brick/flux_aspect"
+  "texture": "enchmod:brick/enchant/flux_aspect"
 }

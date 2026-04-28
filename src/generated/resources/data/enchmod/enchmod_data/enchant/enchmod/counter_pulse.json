@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:counter_pulse",
   "shape": "small",
-  "texture": "enchmod:brick/counter_pulse"
+  "texture": "enchmod:brick/enchant/counter_pulse"
 }

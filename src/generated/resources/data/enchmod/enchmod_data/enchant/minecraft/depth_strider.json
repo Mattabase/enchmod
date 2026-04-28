@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:depth_strider",
   "shape": "medium",
-  "texture": "enchmod:brick/depth_strider"
+  "texture": "enchmod:brick/enchant/depth_strider"
 }

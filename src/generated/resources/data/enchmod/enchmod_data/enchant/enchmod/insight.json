@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:insight",
   "shape": "small",
-  "texture": "enchmod:brick/insight"
+  "texture": "enchmod:brick/enchant/insight"
 }

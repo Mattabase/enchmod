@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:piercing",
   "shape": "small",
-  "texture": "enchmod:brick/piercing"
+  "texture": "enchmod:brick/enchant/piercing"
 }

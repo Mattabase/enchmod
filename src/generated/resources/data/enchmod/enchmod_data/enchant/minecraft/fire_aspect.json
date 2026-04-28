@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:fire_aspect",
   "shape": "medium",
-  "texture": "enchmod:brick/fire_aspect"
+  "texture": "enchmod:brick/enchant/fire_aspect"
 }

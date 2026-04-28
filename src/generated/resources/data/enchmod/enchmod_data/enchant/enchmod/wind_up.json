@@ -1,5 +1,5 @@
 {
   "enchantment": "enchmod:wind_up",
   "shape": "small",
-  "texture": "enchmod:brick/wind_up"
+  "texture": "enchmod:brick/enchant/wind_up"
 }

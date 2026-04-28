@@ -1,5 +1,5 @@
 {
   "enchantment": "minecraft:power",
   "shape": "small",
-  "texture": "enchmod:brick/power"
+  "texture": "enchmod:brick/enchant/power"
 }
