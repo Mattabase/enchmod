@@ -3,6 +3,7 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.*;
@@ -33,7 +34,9 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.registry.common.tag.*;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
+import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
@@ -352,18 +355,33 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay, float alpha) {
+        var builder = VFXBuilders.createScreen();
         int width = brick.shape().getWidthInPixels();
         var brickTexture = brick.icon().withPrefix("textures/gui/sprites/").withSuffix(".png");
-        var highlightTexture = brick.shape().getHighlightTexture().withPrefix("textures/gui/sprites/").withSuffix(".png");
-        var builder = VFXBuilders.createScreen()
-                .setShader(GameRenderer::getPositionTexColorShader)
-                .setTexture(brickTexture)
-                .setAlpha(alpha)
-                .setPositionWithWidth(x, y, width, 16)
-                .blit(guiGraphics);
-        if (hasOverlay) {
-            builder.setTexture(highlightTexture)
+        if (!brick.isCurse()) {
+            builder.setShader(GameRenderer::getPositionTexColorShader)
+                    .setTexture(brickTexture)
+                    .setAlpha(alpha)
+                    .setPositionWithWidth(x, y, width, 16)
                     .blit(guiGraphics);
+            if (hasOverlay) {
+                var highlightTexture = brick.shape().getHighlightTexture().withPrefix("textures/gui/sprites/").withSuffix(".png");
+                builder.setTexture(highlightTexture)
+                        .blit(guiGraphics);
+            }
+        }
+        else {
+            builder.setShader(GameRenderer::getPositionTexColorShader)
+                    .setTexture(brickTexture)
+                    .setAlpha(alpha)
+                    .setColor(new Color(183, 34, 27))
+                    .setPositionWithWidth(x - 8, y - 8, width + 16, 32);
+            builder.setUVWithWidth(0, 0, width + 16, 32, 128)
+                    .blit(guiGraphics);
+            builder.setUVWithWidth(0, 32, width + 16, 32, 128)
+                    .blit(guiGraphics);
+//            builder.setUVWithWidth(0, 64, width + 16, 32, 128)
+//                    .blit(guiGraphics);
         }
     }
 

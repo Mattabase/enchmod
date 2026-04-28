@@ -3,6 +3,7 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -16,6 +17,7 @@ import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrickStorage;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
+import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -46,7 +48,13 @@ public class CursedBeltWidget extends EnchantmentBeltWidget {
             for (int i = 0; i < level; i++) {
                 var curse = ModEnchantmentData.ENCHANTMENT_BRICKS.get(enchant);
                 int width = curse.shape().getWidthInPixels() + 2;
-                guiGraphics.blitSprite(curse.icon(), leftEdge + offset - scroll, getY(), width, 18);
+                var texture = curse.icon().withPrefix("textures/gui/sprites/").withSuffix(".png");
+                VFXBuilders.createScreen()
+                        .setShader(GameRenderer::getPositionTexColorShader)
+                        .setTexture(texture)
+                        .setUVWithWidth(0, 96, width, 18, 128)
+                        .setPositionWithWidth(leftEdge + offset - scroll, getY(), width, 18)
+                        .blit(guiGraphics);
                 offset += width;
             }
         }
