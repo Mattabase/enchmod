@@ -77,6 +77,8 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_STEALTH = registerEntityEffect("tick_stealth", TickStealthEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ENTER_STEALTH = registerEntityEffect("enter_stealth", EnterStealthEffect.CODEC);
 
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SAFETY_SHELL = registerEntityEffect("trigger_safety_shell", TriggerSafetyShellEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_MAGIC_BARRIER = registerEntityEffect("trigger_magic_barrier", TriggerMagicBarrierEffect.CODEC);
 
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
@@ -90,10 +92,8 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHOCKWAVE = registerEntityEffect("trigger_shockwave", TriggerShockwaveEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_EATER = registerEntityEffect("trigger_soul_eater", TriggerSoulEaterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHIELD_BASH = registerEntityEffect("trigger_shield_bash", TriggerShieldBashEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER_PULSE = registerEntityEffect("trigger_counter_pulse", TriggerCounterPulse.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_RUPTURE = registerEntityEffect("trigger_soul_rupture", TriggerSoulRuptureEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SAFETY_SHELL = registerEntityEffect("trigger_safety_shell", TriggerSafetyShellEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_MAGIC_BARRIER = registerEntityEffect("trigger_magic_barrier", TriggerMagicBarrierEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER_PULSE = registerEntityEffect("trigger_counter_pulse", TriggerCounterPulseEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOMERSAULT_FLIP = registerEntityEffect("trigger_somersault_flip", TriggerSomersaultFlipEffect.CODEC);
 
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {

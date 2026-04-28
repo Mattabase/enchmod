@@ -35,12 +35,17 @@ public record TriggerMeteorSlamEffect(LevelBasedValue radius, LevelBasedValue da
             float cooldown = cooldown().calculate(enchantmentLevel);
             var damageSource = DamageTypeHelper.create(level, ModDamageTypeKeys.METEOR, attacker);
 
+            var stack = item.itemStack();
             if (attacker instanceof Player player) {
                 var cooldowns = player.getCooldowns();
-                cooldowns.addCooldown(item.itemStack().getItem(), Mth.floor(cooldown*20));
+                var usedItem = stack.getItem();
+                if (cooldowns.isOnCooldown(usedItem)) {
+                    return;
+                }
+                cooldowns.addCooldown(usedItem, Mth.floor(cooldown*20));
             }
             ExplosionHandler.createExplosion()
-                    .setAspectData(item.itemStack())
+                    .setAspectData(stack)
                     .setOwner(attacker)
                     .spawnExplosion(level, damageSource, explosionCenter, damage, radius);
             SoundHelper.playSound(attacker, ModSoundEvents.METEOR_SLAM.get(), attacker.getSoundSource(), 1.0f, 1.0f);

@@ -9,14 +9,15 @@
       {
         "effect": {
           "type": "enchmod:trigger_magic_barrier",
-          "downTime": {
+          "cooldown": {
             "type": "minecraft:lookup",
             "fallback": 1.0,
             "values": [
               6.0,
               4.0
             ]
-          }
+          },
+          "damageReduction": 0.75
         }
       }
     ]

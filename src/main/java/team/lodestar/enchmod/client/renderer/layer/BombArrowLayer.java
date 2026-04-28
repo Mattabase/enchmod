@@ -42,7 +42,6 @@ public class BombArrowLayer<T extends LivingEntity, M extends AgeableListModel<T
     private static final RenderTypeToken FLUX = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb/flux.png"));
     private static final RenderTypeToken INFINITY = RenderTypeToken.createToken(EnchMod.path("textures/entity/bomb/infinity.png"));
 
-
     private final EntityRenderDispatcher dispatcher;
 
     public BombArrowLayer(EntityRendererProvider.Context context, LivingEntityRenderer<T, M> renderer) {

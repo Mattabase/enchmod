@@ -211,7 +211,7 @@ public class EnchmodEnchantmentDatagen {
                 b.withEffect(EnchantmentEffectComponents.POST_ATTACK,
                         EnchantmentTarget.VICTIM,
                         EnchantmentTarget.ATTACKER,
-                        new TriggerCounterPulse(LevelBasedValue.perLevel(2.5F, 1F), LevelBasedValue.perLevel(1F, 1F))
+                        new TriggerCounterPulseEffect(LevelBasedValue.perLevel(2.5F, 1F), LevelBasedValue.perLevel(1F, 1F))
                 )
         );
 
@@ -263,7 +263,8 @@ public class EnchmodEnchantmentDatagen {
             b.withSpecialEffect(ModEnchantmentComponents.HAS_MAGIC_BARRIER.get(), Unit.INSTANCE);
             b.withEffect(ModEnchantmentComponents.ON_EQUIP_ARMOR.get(),
                     new TriggerMagicBarrierEffect(
-                            LevelBasedValue.lookup(List.of(6f, 4f), LevelBasedValue.constant(1f))
+                            LevelBasedValue.lookup(List.of(6f, 4f), LevelBasedValue.constant(1f)),
+                            LevelBasedValue.constant(0.75f)
                     )
             );
         });

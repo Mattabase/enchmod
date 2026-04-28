@@ -31,7 +31,7 @@ public class MagicBarrierHandler {
     public static void tickMagicBarrier(ServerLevel level, LivingEntity living) {
         if (!hasBarrierChestplate(living)) return;
         var data = living.getData(ModAttachmentTypes.COOLDOWN_DATA);
-        int length = data.barrierCooldownLength;
+        int length = data.barrierCooldownDuration;
         if (length <= 0) return;
         if (data.barrierCooldown == 0) {
             spawnParticle(level, living);
@@ -50,14 +50,11 @@ public class MagicBarrierHandler {
             }
             var data = living.getData(ModAttachmentTypes.COOLDOWN_DATA);
             if (data.barrierCooldown == 0) {
-                float oldDamage = event.getNewDamage();
-                float damageToReduce = (75F * oldDamage) / 100F;
-                event.setNewDamage(oldDamage - damageToReduce);
-                data.barrierCooldown = data.barrierCooldownLength;
+                event.setNewDamage(event.getNewDamage() * (1 - data.barrierDamageReduction));
+                data.barrierCooldown = data.barrierCooldownDuration;
                 living.syncData(ModAttachmentTypes.COOLDOWN_DATA);
             }
         }
-
     }
 
     public static void spawnParticle(ServerLevel level, LivingEntity owner) {

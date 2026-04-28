@@ -262,11 +262,19 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:whirlwind_size", "Whirlwind Radius");
         addModifierKey("enchmod:whirlwind_damage", "Whirlwind Damage");
 
-        //Stun
-        addModifierKey("enchmod:stun_duration", "Stun Duration");
         //Stealth
         addModifierKey("enchmod:sneak_time", "Sneaking Duration");
         addModifierKey("enchmod:cloak_duration", "Cloak Duration");
+
+
+        //Safety Shell
+        addModifierKey("enchmod:shell_cooldown", "Shell Cooldown");
+        //Magic Barrier
+        addModifierKey("enchmod:barrier_cooldown", "Barrier Cooldown");
+        addModifierKey("enchmod:barrier_effectiveness", "Barrier Effectiveness");
+
+        //Stun
+        addModifierKey("enchmod:stun_duration", "Stun Duration");
         //Suplex
         addModifierKey("enchmod:suplex_force", "Suplex Force");
         //Marathon
@@ -276,15 +284,12 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:marathon_punt_force", "Marathon Punt Force");
         //Peril
         addModifierKey("enchmod:peril_damage", "Base Peril Damage");
+        //Wind Up
+        addModifierKey("enchmod:wind_up_duration", "Effect Duration");
         //Meteor
         addModifierKey("enchmod:meteor_radius", "Impact Radius");
         addModifierKey("enchmod:meteor_damage", "Impact Damage");
-        addModifierKey("enchmod:effect_cooldown", "Effect Cooldown");
-        //Wind Up
-        addModifierKey("enchmod:wind_up_duration", "Effect Duration");
-        //Shockwave
-        addModifierKey("enchmod:shockwave_force", "Shockwave Force");
-        addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");
+        addModifierKey("enchmod:meteor_cooldown", "Meteor Cooldown");
         //Head Stomper
         addModifierKey("enchmod:base_stomp_damage", "Stomp Damage");
         addModifierKey("enchmod:stomp_damage_per_fallen_block", "Stomp Damage Gain");
@@ -292,36 +297,26 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Pull Hop
         addModifierKey("enchmod:pull_hop_activations", "Consecutive Hops");
         addModifierKey("enchmod:pull_hop_velocity", "Hop Velocity");
-
+        //Shockwave
+        addModifierKey("enchmod:shockwave_force", "Shockwave Force");
+        addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");
         //Soul Eater
         addModifierKey("enchmod:restored_health", "Health Gain");
         addModifierKey("enchmod:restored_hunger", "Hunger Gain");
-
         //Shield Bash
         addModifierKey("enchmod:bash_damage", "Bash Damage");
         addModifierKey("enchmod:bash_force", "Bash Force");
         addModifierKey("enchmod:bash_cooldown", "Bash Cooldown");
-        //Counter Pulse
-        addModifierKey("enchmod:pulse_knockback", "Pulse Knockback");
-        addModifierKey("enchmod:pulse_radius", "Pulse Radius");
-        //Feng Shui
-        addModifierKey("enchmod:vector_reading_damage", "Added Damage");
-        addModifierKey("enchmod:vector_reading_range", "Pulse Range");
-        addModifierKey("enchmod:vector_reading_duration", "Reading Duration");
-        addModifierKey("enchmod:vector_reading_cooldown", "Reading Cooldown");
-        //Somersault
-        addModifierKey("enchmod:somersault_launch", "Somersault Launch");
-        addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");
-
         //Soul Rupture
         addModifierKey("enchmod:explosion_damage", "Explosion Damage");
         addModifierKey("enchmod:explosion_radius", "Explosion Radius");
         addModifierKey("enchmod:explosion_timer", "Explosion Timer");
-
-        //Magic Barrier
-        addModifierKey("enchmod:barrier_cooldown", "Barrier Cooldown");
-        //Safety Shell
-        addModifierKey("enchmod:shell_cooldown", "Shell Cooldown");
+        //Counter Pulse
+        addModifierKey("enchmod:pulse_knockback", "Pulse Knockback");
+        addModifierKey("enchmod:pulse_radius", "Pulse Radius");
+        //Somersault
+        addModifierKey("enchmod:somersault_launch", "Somersault Launch");
+        addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");
     }
 
     private void addCategoryName(String key, String name) {

@@ -10,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.common.network.effects.RicochetBounceParticleEffect;
 import team.lodestar.enchmod.core.handlers.KnockbackHandler;
@@ -22,11 +21,11 @@ import team.lodestar.lodestone.modules.core.easing.*;
 
 import java.awt.*;
 
-public record TriggerCounterPulse(LevelBasedValue knockback, LevelBasedValue radius) implements EnchantmentEntityEffect {
-    public static final MapCodec<TriggerCounterPulse> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("knockback").forGetter(TriggerCounterPulse::knockback),
-            LevelBasedValue.CODEC.fieldOf("radius").forGetter(TriggerCounterPulse::radius)
-    ).apply(obj, TriggerCounterPulse::new));
+public record TriggerCounterPulseEffect(LevelBasedValue knockback, LevelBasedValue radius) implements EnchantmentEntityEffect {
+    public static final MapCodec<TriggerCounterPulseEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
+            LevelBasedValue.CODEC.fieldOf("knockback").forGetter(TriggerCounterPulseEffect::knockback),
+            LevelBasedValue.CODEC.fieldOf("radius").forGetter(TriggerCounterPulseEffect::radius)
+    ).apply(obj, TriggerCounterPulseEffect::new));
 
     public static final Color PULSE_COLOR = new Color(34, 137, 243);
 

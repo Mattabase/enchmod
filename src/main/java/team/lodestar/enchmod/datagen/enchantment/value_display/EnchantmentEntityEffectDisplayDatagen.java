@@ -225,6 +225,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_MAGIC_BARRIER)
                 .valueReader(r -> r.name("enchmod:barrier_cooldown"))
+                .valueReader(r -> r.name("enchmod:barrier_effectiveness"))
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_SAFETY_SHELL)
                 .valueReader(r -> r.name("enchmod:shell_cooldown"))

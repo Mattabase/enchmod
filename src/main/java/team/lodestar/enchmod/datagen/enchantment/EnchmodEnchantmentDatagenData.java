@@ -84,12 +84,12 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.MAGIC_BARRIER, EnchantmentBrick.BrickShape.LARGE, 2)
-                .description("While the barrier is up, the next damage is greatly reduced.")
+                .description("Reinforces your health with a Magic Barrier, reducing inbound damage.")
                 .subtext("A shield born of focus.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.SAFETY_SHELL, EnchantmentBrick.BrickShape.LARGE, 1)
-                .description("While the shell is up, you survive most fatal damage.")
+                .description("Reinforces your health with a Safety Shell, negating most types of lethal damage.")
                 .subtext("A warm and cozy shell.")
                 .validItems(ItemTags.CHEST_ARMOR_ENCHANTABLE);
 
@@ -164,7 +164,7 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.SOUL_RUPTURE, EnchantmentBrick.BrickShape.LARGE, 2)
-                .description("Slain mobs leave behind a volatile soul that explodes after about 3 seconds.")
+                .description("Slain mobs leave behind a volatile soul that detonates after a brief delay.")
                 .subtext("Top things off with a blast.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);
 

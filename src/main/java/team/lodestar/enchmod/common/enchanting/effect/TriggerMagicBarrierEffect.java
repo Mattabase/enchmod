@@ -11,9 +11,10 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record TriggerMagicBarrierEffect(LevelBasedValue downTime) implements EnchantmentEntityEffect {
+public record TriggerMagicBarrierEffect(LevelBasedValue cooldown, LevelBasedValue damageReduction) implements EnchantmentEntityEffect {
     public static final MapCodec<TriggerMagicBarrierEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("downTime").forGetter(TriggerMagicBarrierEffect::downTime)
+            LevelBasedValue.CODEC.fieldOf("cooldown").forGetter(TriggerMagicBarrierEffect::cooldown),
+            LevelBasedValue.CODEC.fieldOf("damageReduction").forGetter(TriggerMagicBarrierEffect::damageReduction)
     ).apply(obj, TriggerMagicBarrierEffect::new));
 
     @Override
@@ -22,9 +23,12 @@ public record TriggerMagicBarrierEffect(LevelBasedValue downTime) implements Enc
         if (owner == null) return;
 
         var data = owner.getData(ModAttachmentTypes.COOLDOWN_DATA);
-        int calculatedDowntime = Mth.floor(downTime.calculate(i) * 20F);
-        data.barrierCooldownLength = calculatedDowntime;
-        data.barrierCooldown = calculatedDowntime;
+        int seconds = Mth.floor(cooldown.calculate(i) * 20F);
+        float damageReduction = damageReduction().calculate(i);
+
+        data.barrierCooldown = seconds;
+        data.barrierCooldownDuration = seconds;
+        data.barrierDamageReduction = damageReduction;
         owner.syncData(ModAttachmentTypes.COOLDOWN_DATA);
     }
 
