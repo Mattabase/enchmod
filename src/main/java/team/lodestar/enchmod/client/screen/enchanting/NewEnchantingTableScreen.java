@@ -1,5 +1,6 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
@@ -31,6 +32,8 @@ import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTabl
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModSoundEvents;
+import team.lodestar.lodestone.helpers.ColorHelper;
+import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.registry.common.tag.*;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
@@ -371,6 +374,24 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             }
         }
         else {
+            float time = Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getTimer().getGameTimeDeltaTicks();
+            float localTime = time - ((x + y) / 16f);
+
+            float alpha1 = getCurseAlphaValue(localTime, 0f) * alpha;
+            float alpha2 = getCurseAlphaValue(localTime, 0.75f) * alpha;
+            Color red = new Color(183, 34, 27);
+            Color orange = new Color(255, 163, 132);
+            Color color1 = ColorHelper.colorLerp(Easing.LINEAR, getCurseColorValue(localTime, 0f), red, orange);
+            Color color2 = ColorHelper.colorLerp(Easing.LINEAR, getCurseColorValue(localTime, 0.75f), red, orange);
+
+            boolean swap = localTime % 30f > 15f;
+            int vBack = swap ? 64 : 32;
+            int vFront = swap ? 32 : 64;
+            float alphaBack = swap ? alpha1 : alpha2;
+            float alphaFront = swap ? alpha2 : alpha1;
+            Color colorBack = swap ? color1 : color2;
+            Color colorFront = swap ? color2 : color1;
+
             builder.setShader(GameRenderer::getPositionTexColorShader)
                     .setTexture(brickTexture)
                     .setAlpha(alpha)
@@ -378,10 +399,43 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     .setPositionWithWidth(x - 8, y - 8, width + 16, 32);
             builder.setUVWithWidth(0, 0, width + 16, 32, 128)
                     .blit(guiGraphics);
-            builder.setUVWithWidth(0, 32, width + 16, 32, 128)
+            builder.setUVWithWidth(0, vBack, width + 16, 32, 128)
+                    .setAlpha(alphaBack)
+                    .setColor(colorBack)
                     .blit(guiGraphics);
-//            builder.setUVWithWidth(0, 64, width + 16, 32, 128)
-//                    .blit(guiGraphics);
+            builder.setUVWithWidth(0, vFront, width + 16, 32, 128)
+                    .setAlpha(alphaFront)
+                    .setColor(colorFront)
+                    .blit(guiGraphics);
+        }
+    }
+
+    private float getCurseAlphaValue(float time, float offsetSecond) {
+        float second = ((time / 20f) + offsetSecond) % 1.5f;
+        if (second < 0.025f) {
+            return (second / 0.025f);
+        }
+        else if (second < 0.75f) {
+            return 1f;
+        }
+        else if (second < 1.125f) {
+            return 1f - ((second - 0.75f) / 0.375f);
+        }
+        else {
+            return 0f;
+        }
+    }
+
+    private float getCurseColorValue(float time, float offsetSecond) {
+        float second = ((time / 20f) + offsetSecond) % 1.5f;
+        if (second < 0.025f) {
+            return (second / 0.025f);
+        }
+        else if (second < 0.250f) {
+            return 1f - ((second - 0.025f) / 0.225f);
+        }
+        else {
+            return 0f;
         }
     }
 
