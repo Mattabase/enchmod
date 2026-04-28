@@ -13,17 +13,19 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import org.joml.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.model.BookModel;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.client.ModModels;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
 import team.lodestar.lodestone.systems.asset.ReloadListener;
 import team.lodestar.lodestone.systems.model.geo.data.GeoBone;
 
 import java.io.IOException;
-import java.util.*;
 import java.lang.Math;
 
 import static com.mojang.blaze3d.platform.GlConst.GL_DRAW_FRAMEBUFFER;
@@ -31,6 +33,7 @@ import static com.mojang.blaze3d.platform.GlConst.GL_DRAW_FRAMEBUFFER;
 /**
  * Orthographic enchantment book renderer
  */
+//@EventBusSubscriber(value = Dist.CLIENT)
 public class BookRenderer {
     public static BookRenderer INSTANCE;
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
@@ -44,7 +47,7 @@ public class BookRenderer {
 
     private static final ReloadListener reloadListener = new ReloadListener(BookRenderer::loadPostChain);
 
-    public static void render(List<Optional<EnchantmentBrick>> bricks, List<BookPageDecal> decals) {
+    public static void render() {
         DeltaTracker deltaTracker = Minecraft.getInstance().timer;
         Matrix4f oldProjMat = RenderSystem.getProjectionMatrix();
 
@@ -56,11 +59,10 @@ public class BookRenderer {
         Matrix4fStack matrix4fstack = RenderSystem.getModelViewStack();
         matrix4fstack.pushMatrix();
         matrix4fstack.set(getModelViewMatrix());
-
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(getProjectionMatrix(), VertexSorting.ORTHOGRAPHIC_Z);
-
         PoseStack poseStack = new PoseStack();
+
         poseStack.mulPose(Axis.XP.rotationDegrees(-90));
 
         float deg = -45f;
@@ -70,17 +72,18 @@ public class BookRenderer {
         poseStack.translate(0, 10, 0);
 
         BookModel book = ModModels.BOOK;
-        book.setPageContent(bricks, decals);
-
-        GeoBone root = book.getRootBone();
+        var root = book.getRootBone();
         root.setRotation(180 + deg, 0, 0);
 
         float time = Minecraft.getInstance().level.getGameTime() + deltaTracker.getGameTimeDeltaTicks();
-        time /= 20.0f;
+        time /= 20;
         //time = (Mth.PI + Mth.HALF_PI); // closed
         //time = Mth.HALF_PI; // open
-        GeoBone bindyBit = root.getChild("bindy_bit");
-        GeoBone cover = bindyBit.getChild("cover");
+        float angle = (float) (-90*(0.5+0.5*Math.sin(time)));
+
+        var bindyBit = root.getChild("bindy_bit");
+        var cover = bindyBit.getChild("cover");
+        var pages = bindyBit.getChild("pages");
 
         bindyBit.setRotation(0, 0, -90);
         cover.setRotation(0, 0, -90);
@@ -88,23 +91,19 @@ public class BookRenderer {
         int currentPage = 0;
         int nextPage = 8;
         float f = time*0.07f % 1f;
-        //f = EnchmodImGui.imguiLayer.bookInterpolation[0];
-
         GeoBone[] pageArray = book.getPages();
         applyPageFlip(pageArray, currentPage, nextPage, f);
 
-        RenderType bookRenderType = ModRenderTypes.ORTHO_BOOK;
-        book.render(poseStack, bookRenderType, bufferSource);
-        bufferSource.endBatch(bookRenderType);
-
-        root.renderBatchedCustomParts(poseStack, bufferSource);
-        bufferSource.endBatch();
+        book.render(poseStack, ModRenderTypes.ORTHO_BOOK, bufferSource);
+        bufferSource.endBatch(ModRenderTypes.ORTHO_BOOK);
 
         matrix4fstack.popMatrix();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.setProjectionMatrix(oldProjMat, VertexSorting.ORTHOGRAPHIC_Z);
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+
         renderOutlinePass(deltaTracker);
+
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
     }
 
@@ -118,69 +117,34 @@ public class BookRenderer {
         if (dir == 0) dir = 1;
 
         int flips = Math.min(Math.abs(nextPage - currentPage), n);
-        if (flips == 0) return;
 
-        float left = -90f;
-        float right = 90f;
+        float LEFT  = -90f;
+        float RIGHT =  90f;
 
-        float startSide = dir > 0 ? right : left;
-        float endSide = dir > 0 ? left : right;
+        float restAngle   = (dir > 0) ? RIGHT : LEFT;
+        float targetAngle = (dir > 0) ? LEFT  : RIGHT;
+
+        for (GeoBone p : pages) {
+            p.setRotation(0, 0, restAngle);
+        }
+
+        if (t == 0f || t == 1f) return;
 
         float progress = t * flips;
-        int completed = Mth.clamp(Mth.floor(progress), 0, flips);
-        float local = Mth.clamp(progress - completed, 0f, 1f);
-        float turn = local;
+        int pageIndex = Mth.clamp(Mth.floor(progress), 0, flips - 1);
+
+        float turn = progress - pageIndex;
         int smoothStepRecursions = 2;
         for (int i = 0; i < smoothStepRecursions; i++) {
             turn = smoothstep(turn);
         }
 
-        int baseIndex = dir > 0 ? n - 1 : 0;
+        int baseIndex = (dir > 0) ? (n - 1) : 0;
+        int idx = baseIndex - dir * pageIndex;
 
-        final float hideAt = 0.75f;
-        final int keepVisibleCount = 1;
-
-        int visibleFlipped = keepVisibleCount;
-        boolean midFlip = completed < flips;
-
-        if (midFlip && local >= hideAt) {
-            visibleFlipped = 0;
-        }
-
-        for (GeoBone page : pages) {
-            page.setHidden(false);
-        }
-
-        for (int k = 0; k < completed; k++) {
-            int idx = baseIndex - dir * k;
-            if (idx < 0 || idx >= n) {
-                continue;
-            }
-
-            pages[idx].setRotation(0, 0, endSide);
-
-            int ageFromTop = (completed - 1) - k;
-            boolean keepVisible = ageFromTop < visibleFlipped;
-            pages[idx].setHidden(!keepVisible);
-        }
-
-        for (int k = completed + 1; k < flips; k++) {
-            int idx = baseIndex - dir * k;
-            if (idx < 0 || idx >= n) {
-                continue;
-            }
-
-            pages[idx].setRotation(0, 0, startSide);
-            pages[idx].setHidden(false);
-        }
-
-        if (midFlip) {
-            int activeIdx = baseIndex - dir * completed;
-            if (activeIdx >= 0 && activeIdx < n) {
-                float angle = Mth.lerp(turn, startSide, endSide);
-                pages[activeIdx].setRotation(0, 0, angle);
-                pages[activeIdx].setHidden(false);
-            }
+        if (idx >= 0 && idx < n) {
+            float angle = Mth.lerp(turn, restAngle, targetAngle);
+            pages[idx].setRotation(0, 0, angle);
         }
     }
 
@@ -208,6 +172,7 @@ public class BookRenderer {
             EnchMod.LOGGER.error("Failed to load post-processing shader: ", e);
         }
     }
+
 
     private static void renderOutlinePass(DeltaTracker deltaTracker) {
         if (postChain == null) {
@@ -237,4 +202,9 @@ public class BookRenderer {
     public static Vector2ic getTargetSize() {
         return new Vector2i(ORTHO_BOOK_SIZE.x() + TARGET_PADDING_SIDES, ORTHO_BOOK_SIZE.y() + TARGET_PADDING_ABOVE);
     }
+
+//    @SubscribeEvent
+//    public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
+//        event.registerReloadListener(reloadListener);
+//    }
 }
