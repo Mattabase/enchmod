@@ -127,6 +127,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 this::rerollButtonClicked
         ));
         createNewBookWidgets(menu.getBricks());
+        enchantmentBelt.updateBricksFromItem();
+        cursedBelt.updateBricksFromItem();
+        heldItem = menu.getEnchantItemSlot().getItem();
         containerTick();
     }
 
