@@ -4,12 +4,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import org.jetbrains.annotations.*;
 import org.joml.*;
 import team.lodestar.enchmod.*;
-import team.lodestar.enchmod.client.renderer.BookRenderer;
+import team.lodestar.enchmod.client.renderer.*;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
@@ -23,7 +22,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     private static final RandomSource RANDOM = RandomSource.create();
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
-    private final List<BookDecal> decals = new ArrayList<>();
+    private final List<BookPageDecal> decals = new ArrayList<>();
     private final boolean[][] occupied = new boolean[3][6];
 
     private boolean isOpen = false;
@@ -117,19 +116,16 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
             return false;
         }
 
-        boolean canInsert = true;
         for (int i = slot; i < slot + width; i++) {
-            if (i >= 18 || row != i/3) {
-                canInsert = false;
-                break;
+            if (i >= 18 || row != i / 3) {
+                return false;
             }
             Optional<EnchantmentBrick> optional = enchantmentBricks.get(i);
             if (optional.isPresent() && !optional.get().equals(screen.heldBrick)) {
-                canInsert = false;
-                break;
+                return false;
             }
         }
-        return canInsert;
+        return true;
     }
 
     @Override
@@ -141,14 +137,23 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     protected void renderWidget(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
         renderBook(guiGraphics, pMouseX, pMouseY, partial);
         if (isOpen) {
-            //guiGraphics.blitSprite(BOOK_OPEN_TEXTURE, getX(), getY(), 132, 69);
-            for (BookDecal decal : decals) {
-                decal.render(guiGraphics);
-            }
-            super.renderWidget(guiGraphics, pMouseX, pMouseY, partial);
-        } else {
-            //guiGraphics.blitSprite(BOOK_CLOSED_TEXTURE, getX() + 31, getY() + 2, 69, 71);
+            renderBookTooltips(guiGraphics, pMouseX, pMouseY);
         }
+    }
+
+    private void renderBookTooltips(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        int focusedBrick = getFocusedBrickIndex(mouseX, mouseY);
+
+        executeForEachBrick((brick, index) -> {
+            boolean focused = focusedBrick == index;
+            boolean selected = selectedBrick == index;
+
+            if (focused && !selected) {
+                screen.renderTooltip(guiGraphics, brick, getBrickTooltipType(), getDisplayedEnchantmentLevel(brick, index), mouseX, mouseY);
+            }
+
+            return null;
+        });
     }
 
     @Override
@@ -162,14 +167,12 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     private void renderBook(@NotNull GuiGraphics gui, int pMouseX, int pMouseY, float partial) {
-        BookRenderer.render();
+        BookRenderer.render(getEnchantmentBricks(), decals);
 
         RenderSystem.setShaderTexture(0, BookRenderer.getTarget().getColorTextureId());
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
         PoseStack.Pose last = gui.pose().last();
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-
         Vector2ic size = BookRenderer.getTargetSize();
         Vector2ic offset = new Vector2i(1, 5-BookRenderer.TARGET_PADDING_ABOVE);
         bufferbuilder.addVertex(last, getX() + offset.x(), getY() + offset.y(), 0).setUv(0,1);
@@ -212,20 +215,35 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
                     occupied[y][j] = true;
 
                 rowHasDoodle[doodleIndex] = true;
-                decals.add(new BookDoodle(
-                        getX() + (x < 3 ? 6 : 74) + (x % 3) * 18,
-                        getY() + 6 + y * 18, widthInSlots
-                ));
+
+                int doodleWidth = widthInSlots == 1 ? 16 : 34;
+                int variant = RANDOM.nextInt(widthInSlots == 1 ? 7 : 3);
+                int slot = getBookSlotFromDecalGrid(x, y);
+                decals.add(new BookPageDecal(EnchMod.path("doodles"), slot, doodleWidth, 16, 112, 32, doodleWidth * variant, 16 * (widthInSlots - 1)));
             } else {
                 int x = RANDOM.nextInt(6);
                 if (occupied[y][x])
                     continue;
 
                 occupied[y][x] = true;
-                decals.add(new BookRune(
-                        getX() + (x < 3 ? 6 : 74) + (x % 3) * 18,
-                        getY() + 6 + y * 18
-                ));
+                int slot = getBookSlotFromDecalGrid(x, y);
+
+                int[] variants = new int[]{-1, -1, -1, -1};
+                int scribbles = RANDOM.nextInt(2, variants.length + 1);
+
+                for (int j = 0; j < scribbles; j++) {
+                    variants[j] = RANDOM.nextInt(25);
+                }
+
+                for (int j = 0; j < variants.length; j++) {
+                    if (variants[j] == -1) {
+                        continue;
+                    }
+
+                    int localX = j % 2 * 8;
+                    int localY = j / 2 * 8;
+                    decals.add(new BookPageDecal(EnchMod.path("runes"), slot, 5, 7, 150, 7, variants[j] * 6, 0, localX, localY));
+                }
             }
         }
 
@@ -233,74 +251,25 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
             for (int x = 0; x < occupied[y].length; x++) {
                 if (occupied[y][x])
                     continue;
-                decals.add(new BookDecal(EnchMod.path("empty_scribble"),
-                        getX() + (x < 3 ? 6 : 74) + (x % 3) * 18,
-                        getY() + 6 + y * 18
-                ));
+                decals.add(BookPageDecal.full(EnchMod.path("empty_scribble"), getBookSlotFromDecalGrid(x, y), 16, 16));
             }
         }
     }
 
-    public static class BookDecal {
-        protected final ResourceLocation texture;
-        protected final int x;
-        protected final int y;
-
-        public BookDecal(ResourceLocation texture, int x, int y) {
-            this.texture = texture;
-            this.x = x;
-            this.y = y;
-        }
-
-        public void render(GuiGraphics guiGraphics) {
-            guiGraphics.blitSprite(texture, x, y, 16, 16);
-        }
+    private static int getBookSlotFromDecalGrid(int x, int y) {
+        return (x < 3 ? 0 : 9) + y * 3 + x % 3;
     }
 
-    public static class BookDoodle extends BookDecal {
-        private final int widthInSlots;
-        private final int variant;
-
-        public BookDoodle(int x, int y, int widthInSlots, int variant) {
-            super(EnchMod.path("doodles"), x, y);
-            this.widthInSlots = widthInSlots;
-            this.variant = variant;
-        }
-
-        public BookDoodle(int x, int y, int widthInSlots) {
-            this(x, y, widthInSlots, RANDOM.nextInt(widthInSlots == 1 ? 7 : 3));
-        }
-
-        @Override
-        public void render(GuiGraphics guiGraphics) {
-            int doodleWidth = (widthInSlots == 1 ? 16 : 34);
-            guiGraphics.blitSprite(texture, 112, 32, doodleWidth * variant, 16 * (widthInSlots - 1), x, y, 0, doodleWidth, 16);
-        }
-    }
-
-    public static class BookRune extends BookDecal {
-        private final int[] variants = new int[4];
-
-        public BookRune(int x, int y) {
-            super(EnchMod.path("runes"), x, y);
-            Arrays.fill(variants, -1);
-            int scribbles = RANDOM.nextInt(2, variants.length + 1);
-
-            for (int i = 0; i < scribbles; i++)
-                variants[i] = RANDOM.nextInt(25);
-        }
-
-        @Override
-        public void render(GuiGraphics guiGraphics) {
-            for (int i = 0; i < variants.length; i++) {
-                if (variants[i] == -1)
-                    continue;
-
-                int scribbleX = x + i % 2 * 8;
-                int scribbleY = y + i / 2 * 8;
-                guiGraphics.blitSprite(texture, 150, 7, variants[i] * 6, 0, scribbleX, scribbleY, 0, 5, 7);
+    private static BookPageDecal offsetDecalWithinSlot(BookPageDecal decal, int xOffset, int yOffset) {
+        return new BookPageDecal(decal.texture(), decal.slot(), decal.width(), decal.height(), decal.spriteWidth(), decal.spriteHeight(), decal.uOffset(), decal.vOffset()) {
+            public int localXOffset() {
+                return xOffset;
             }
-        }
+
+            public int localYOffset() {
+                return yOffset;
+            }
+        };
     }
 
     @Override

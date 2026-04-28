@@ -15,6 +15,7 @@ public class ModShaders {
 
     public static ShaderHolder CAMERA_OFFSET_TEXTURE = SHADERS.register("camera_displacement_texture", DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
     public static ShaderHolder ORTHO_BOOK = SHADERS.register("book/book", DefaultVertexFormat.POSITION_TEX);
+    public static ShaderHolder DECAL = SHADERS.register("book/decal/decal", DefaultVertexFormat.POSITION_TEX);
 
     @SubscribeEvent
     public static void shaderRegistry(RegisterShadersEvent event) {
