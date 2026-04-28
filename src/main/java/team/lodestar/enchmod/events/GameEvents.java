@@ -168,6 +168,7 @@ public class GameEvents {
     @SubscribeEvent
     public static void livingJump(LivingEvent.LivingJumpEvent event) {
         PullHopHandler.triggerPullHop(event);
+        PirouetteHandler.triggerPirouette(event);
     }
 
     @SubscribeEvent

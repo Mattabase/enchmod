@@ -212,6 +212,10 @@ public class EnchmodEnchantmentDatagenData {
                 .invalidItems(LodestoneItemTags.KNIFE_ENCHANTABLE);
 
         //Swords & Tridents
+        addEnchantmentKeys(ModEnchantmentKeys.PIROUETTE, EnchantmentBrick.BrickShape.SMALL, 3)
+                .description("Jumping after striking a target enables a sidestep maneuver.")
+                .subtext("Gracefully reposition after an attack.")
+                .validItems(ItemTags.SWORD_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE);
         addEnchantmentKeys(ModEnchantmentKeys.FORWARD_STRIKE, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Replaces Sweeping Attacks with a Forward Jab, striking targets behind the struck foe.")
                 .subtext("Jab, not sweep.")

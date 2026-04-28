@@ -4,26 +4,6 @@
     "translate": "enchantment.enchmod.pull_hop"
   },
   "effects": {
-    "enchmod:on_direct_hit": [
-      {
-        "affected": "attacker",
-        "effect": {
-          "type": "enchmod:recharge_pull_hop",
-          "activations": {
-            "type": "minecraft:linear",
-            "base": 1.0,
-            "per_level_above_first": 1.0
-          }
-        },
-        "enchanted": "attacker",
-        "requirements": {
-          "condition": "minecraft:match_tool",
-          "predicate": {
-            "items": "#minecraft:enchantable/trident"
-          }
-        }
-      }
-    ],
     "enchmod:on_ranged_hit": [
       {
         "affected": "attacker",
@@ -33,17 +13,10 @@
             "type": "minecraft:linear",
             "base": 1.0,
             "per_level_above_first": 1.0
-          }
+          },
+          "velocity": 1.0
         },
         "enchanted": "attacker"
-      }
-    ],
-    "enchmod:pull_hop_velocity": [
-      {
-        "effect": {
-          "type": "minecraft:add",
-          "value": 1.0
-        }
       }
     ]
   },

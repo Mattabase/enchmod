@@ -39,8 +39,6 @@ public class ModEnchantmentComponents {
 
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> RECOIL_FORCE =
             valueEffect("recoil_force");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> PULL_HOP_VELOCITY =
-            valueEffect("pull_hop_velocity");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> WIND_UP_COOLDOWN =
             valueEffect("wind_up_cooldown");
     public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentValueEffect>>>> TWIN_CATCH_CHANCE =

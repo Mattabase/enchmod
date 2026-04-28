@@ -49,6 +49,7 @@ public class BombArrowLayer<T extends LivingEntity, M extends AgeableListModel<T
         this.dispatcher = context.getEntityRenderDispatcher();
     }
 
+    @SuppressWarnings("rawtypes")
     public static void addLayer(EntityRenderersEvent.AddLayers event) {
         for (EntityType<?> entityType : event.getEntityTypes()) {
             EntityRenderer<?> renderer = event.getRenderer(entityType);

@@ -266,12 +266,20 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:sneak_time", "Sneaking Duration");
         addModifierKey("enchmod:cloak_duration", "Cloak Duration");
 
-
         //Safety Shell
         addModifierKey("enchmod:shell_cooldown", "Shell Cooldown");
         //Magic Barrier
         addModifierKey("enchmod:barrier_cooldown", "Barrier Cooldown");
         addModifierKey("enchmod:barrier_effectiveness", "Barrier Effectiveness");
+
+
+        //Pull Hop
+        addModifierKey("enchmod:pull_hop_activations", "Consecutive Hops");
+        addModifierKey("enchmod:pull_hop_velocity", "Hop Velocity");
+        //Pirouette
+        addModifierKey("enchmod:pirouette_activations", "Available Sidesteps");
+        addModifierKey("enchmod:pirouette_velocity", "Sidestep Velocity");
+        addModifierKey("enchmod:pirouette_timeframe", "Sidestep Timeframe");
 
         //Stun
         addModifierKey("enchmod:stun_duration", "Stun Duration");
@@ -294,9 +302,6 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:base_stomp_damage", "Stomp Damage");
         addModifierKey("enchmod:stomp_damage_per_fallen_block", "Stomp Damage Gain");
         addModifierKey("enchmod:stomp_knockback_force", "Knockback Force");
-        //Pull Hop
-        addModifierKey("enchmod:pull_hop_activations", "Consecutive Hops");
-        addModifierKey("enchmod:pull_hop_velocity", "Hop Velocity");
         //Shockwave
         addModifierKey("enchmod:shockwave_force", "Shockwave Force");
         addModifierKey("enchmod:shockwave_launch", "Shockwave Launch");

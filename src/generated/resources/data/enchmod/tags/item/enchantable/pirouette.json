@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#minecraft:enchantable/sword",
+    "#minecraft:enchantable/trident",
+    "#lodestone:enchantable/knife"
+  ]
+}

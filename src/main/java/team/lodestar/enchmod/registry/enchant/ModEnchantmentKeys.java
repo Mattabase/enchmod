@@ -78,6 +78,7 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> COUNTER_ATTACK = keyOf("counter_attack");
 
     //Swords & Tridents
+    public static final ResourceKey<Enchantment> PIROUETTE = keyOf("pirouette");
     public static final ResourceKey<Enchantment> FORWARD_STRIKE = keyOf("forward_strike");
 
     //Tridents

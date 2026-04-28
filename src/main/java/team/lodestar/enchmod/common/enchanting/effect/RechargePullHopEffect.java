@@ -11,10 +11,11 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
-public record RechargePullHopEffect(LevelBasedValue activations) implements EnchantmentEntityEffect {
+public record RechargePullHopEffect(LevelBasedValue activations, LevelBasedValue velocity) implements EnchantmentEntityEffect {
 
     public static final MapCodec<RechargePullHopEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("activations").forGetter(RechargePullHopEffect::activations)
+            LevelBasedValue.CODEC.fieldOf("activations").forGetter(RechargePullHopEffect::activations),
+            LevelBasedValue.CODEC.fieldOf("velocity").forGetter(RechargePullHopEffect::velocity)
     ).apply(obj, RechargePullHopEffect::new));
 
     @Override
@@ -22,7 +23,8 @@ public record RechargePullHopEffect(LevelBasedValue activations) implements Ench
         var bunny = item.owner();
         if (bunny != null) {
             int activations = Mth.floor(this.activations.calculate(enchantmentLevel));
-            bunny.getData(ModAttachmentTypes.PULL_HOP_DATA).reset(level, activations);
+            float velocity = this.velocity.calculate(enchantmentLevel);
+            bunny.getData(ModAttachmentTypes.PULL_HOP_DATA).recharge(level, activations, velocity);
             bunny.syncData(ModAttachmentTypes.PULL_HOP_DATA);
         }
     }

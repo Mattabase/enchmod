@@ -1,11 +1,16 @@
 package team.lodestar.enchmod.core.handlers;
 
+import com.mojang.datafixers.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
+import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.level.*;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import team.lodestar.enchmod.client.particle.effects.MotionLineParticleEffects;
@@ -29,76 +34,77 @@ import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParti
 
 import java.awt.*;
 
+import static team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys.getEnchantmentLevel;
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
 
 public class PullHopHandler {
-    public static final Color PULL_HOP_COLOR = new Color(131, 239, 41);
 
+    public static final Vec3 UP = new Vec3(0, 1, 0);
     public static void triggerPullHop(LivingEvent.LivingJumpEvent event) {
-        LivingEntity entity = event.getEntity();
-        boolean hasPullHopData = entity.hasData(ModAttachmentTypes.PULL_HOP_DATA);
-        boolean canHop = entity.isUsingItem();
-        var level = entity.level();
-        long gameTime = level.getGameTime();
-        Vec3 movement = entity instanceof ServerPlayer ? entity.getKnownMovement() : entity.getDeltaMovement();
+        var entity = event.getEntity();
+        var movement = entity instanceof ServerPlayer ? entity.getKnownMovement() : entity.getDeltaMovement();
         if (Math.sqrt(movement.x * movement.x + movement.z * movement.z) < 0.02f) {
             return;
         }
-        if (!canHop && hasPullHopData) {
-            var data = entity.getData(ModAttachmentTypes.PULL_HOP_DATA);
-            canHop = data.canHopViaGracePeriod(level);
+        var level = entity.level();
+        long gameTime = level.getGameTime();
+        var usedItem = entity.getUseItem();
+        var item = getEnchantedItem(entity, ModEnchantmentKeys.PULL_HOP);
+        int enchantmentLevel = item.getSecond();
+        if (enchantmentLevel <= 0) {
+            return;
         }
-        if (canHop) {
-            var usedItem = entity.getUseItem();
-            int enchantmentLevel;
-            if (usedItem.isEmpty()) {
-                var mainHandItem = entity.getMainHandItem();
-                var offHandItem = entity.getMainHandItem();
-                int mainHandEnchantmentLevel = ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, mainHandItem);
-                int offHandEnchantmentLevel = ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, offHandItem);
-                if (mainHandEnchantmentLevel > offHandEnchantmentLevel) {
-                    enchantmentLevel = mainHandEnchantmentLevel;
-                    usedItem = mainHandItem;
-                } else {
-                    enchantmentLevel = offHandEnchantmentLevel;
-                    usedItem = offHandItem;
-                }
+        if (!entity.hasData(ModAttachmentTypes.PULL_HOP_DATA)) {
+            var effect = findEnchantmentEffect(usedItem, byType(RechargePullHopEffect.class));
+            float activations = effect.getValue(RechargePullHopEffect::activations, 0f);
+            float velocity = effect.getValue(RechargePullHopEffect::velocity, 0f);
+            entity.setData(ModAttachmentTypes.PULL_HOP_DATA, new PullHopData(Mth.floor(activations), velocity, gameTime));
+            entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
+        }
+        var data = entity.getData(ModAttachmentTypes.PULL_HOP_DATA);
+        if (!data.tryHop(entity)) {
+            return;
+        }
+        var velocity = data.getHopVelocity();
+        if (entity instanceof Player player) {
+            if (level.isClientSide) {
+                ClientOnly.handlePullHopPlayerMovement(player, velocity, false);
+            }
+        } else {
+            movement = movement.add(entity.getLookAngle().multiply(velocity, 0, velocity));
+            entity.setDeltaMovement(movement);
+            entity.hasImpulse = true;
+        }
+
+        float pitch = 1.0f - (((float) (enchantmentLevel - (data.getAvailableHops() + 1)) / enchantmentLevel) * 0.3f);
+        SoundHelper.playSound(entity, ModSoundEvents.PULL_HOP_DASH.get(), 1.0f, pitch);
+
+        entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
+    }
+
+    public static Pair<ItemStack, Integer> getEnchantedItem(LivingEntity entity, ResourceKey<Enchantment> enchantment) {
+        var level = entity.level();
+        var usedItem = entity.getUseItem();
+        if (usedItem.isEmpty()) {
+            var mainHandItem = entity.getMainHandItem();
+            var offHandItem = entity.getMainHandItem();
+            int mainHandEnchantmentLevel = getEnchantmentLevel(level, enchantment, mainHandItem);
+            int offHandEnchantmentLevel = getEnchantmentLevel(level, enchantment, offHandItem);
+            if (mainHandEnchantmentLevel > offHandEnchantmentLevel) {
+                return Pair.of(mainHandItem, mainHandEnchantmentLevel);
             } else {
-                enchantmentLevel = ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.PULL_HOP, usedItem);
+                return Pair.of(offHandItem, offHandEnchantmentLevel);
             }
-            if (enchantmentLevel > 0) {
-                if (!hasPullHopData) {
-                    var effect = findEnchantmentEffect(usedItem, byType(RechargePullHopEffect.class));
-                    float activations = effect.getValue(RechargePullHopEffect::activations, 0f);
-                    entity.setData(ModAttachmentTypes.PULL_HOP_DATA, new PullHopData(Mth.floor(activations), gameTime));
-                    entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
-                }
-                var data = entity.getData(ModAttachmentTypes.PULL_HOP_DATA);
-                if (data.tryHop(level)) {
-                    var velocity = LodestoneEnchantmentValueEffectHelper.getComponentValue(usedItem, ModEnchantmentComponents.PULL_HOP_VELOCITY.get(), 0);
-                    if (entity instanceof Player player) {
-                        if (level.isClientSide) {
-                            ClientOnly.handlePullHopPlayerMovement(player, velocity);
-                        }
-                    } else {
-                        movement = movement.add(entity.getLookAngle().multiply(velocity, 0, velocity));
-                        entity.setDeltaMovement(movement);
-                        entity.hasImpulse = true;
-                    }
-
-                    float pitch = 1.0f - (((float)(enchantmentLevel - (data.getAvailableHops() + 1)) / enchantmentLevel) * 0.3f);
-                    SoundHelper.playSound(entity, ModSoundEvents.PULL_HOP_DASH.get(), entity.getSoundSource(), 1.0f, pitch);
-
-                    entity.syncData(ModAttachmentTypes.PULL_HOP_DATA);
-                }
-            }
+        } else {
+            return Pair.of(usedItem, getEnchantmentLevel(level, enchantment, usedItem));
         }
     }
 
+
     public static class ClientOnly {
 
-        public static void handlePullHopPlayerMovement(Player player, float velocity) {
+        public static void handlePullHopPlayerMovement(Player player, float velocity, boolean horizontalOnly) {
             var minecraft = Minecraft.getInstance();
             if (player.equals(minecraft.player)) {
                 Options options = minecraft.options;
@@ -108,9 +114,12 @@ public class PullHopHandler {
                 int down = options.keyDown.isDown() ? 1 : 0;
                 int forwards = up - down;
                 int sidestep = left - right;
+                if (horizontalOnly) {
+                    forwards = 0;
+                }
                 var movement = player.getDeltaMovement();
                 var forwardsVector = player.getLookAngle().multiply(1, 0, 1);
-                var sidestepVector = new Vec3(0, 1, 0).cross(forwardsVector);
+                var sidestepVector = UP.cross(forwardsVector);
                 var direction = forwardsVector.scale(forwards).add(sidestepVector.scale(sidestep));
                 movement = movement.add(direction.multiply(velocity, 0, velocity));
                 player.setDeltaMovement(movement);

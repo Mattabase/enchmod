@@ -140,6 +140,27 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:healing_interval"))
         );
 
+
+        //Jump Enchantments
+        add(entityEffect(ModEnchantmentEffects.RECHARGE_PULL_HOP)
+                .valueReader(r -> r.name("enchmod:pull_hop_activations"))
+                .valueReader(r -> r.name("enchmod:pull_hop_velocity"))
+        );
+        add(entityEffect(ModEnchantmentEffects.RECHARGE_PIROUETTE)
+                .valueReader(r -> r.name("enchmod:pirouette_activations"))
+                .valueReader(r -> r.name("enchmod:pirouette_velocity"))
+                .valueReader(r -> r.name("enchmod:pirouette_timeframe"))
+        );
+
+        //Barrier Enchantments
+        add(entityEffect(ModEnchantmentEffects.TRIGGER_MAGIC_BARRIER)
+                .valueReader(r -> r.name("enchmod:barrier_cooldown"))
+                .valueReader(r -> r.name("enchmod:barrier_effectiveness"))
+        );
+        add(entityEffect(ModEnchantmentEffects.TRIGGER_SAFETY_SHELL)
+                .valueReader(r -> r.name("enchmod:shell_cooldown"))
+        );
+
         //Enchantment Specific
         add(entityEffect(ModEnchantmentEffects.APPLY_COUNTER)
                 .valueReader(r -> r.name("enchmod:counter_timing"))
@@ -194,9 +215,6 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:stomp_damage_per_fallen_block"))
                 .valueReader(r -> r.name("enchmod:stomp_knockback_force"))
         );
-        add(entityEffect(ModEnchantmentEffects.RECHARGE_PULL_HOP)
-                .valueReader(r -> r.name("enchmod:pull_hop_activations"))
-        );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_SOUL_EATER)
                 .valueReader(r -> r.name("enchmod:restored_health"))
                 .valueReader(r -> r.name("enchmod:restored_hunger"))
@@ -222,13 +240,6 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:explosion_damage"))
                 .valueReader(r -> r.name("enchmod:explosion_radius"))
                 .valueReader(r -> r.name("enchmod:explosion_timer"))
-        );
-        add(entityEffect(ModEnchantmentEffects.TRIGGER_MAGIC_BARRIER)
-                .valueReader(r -> r.name("enchmod:barrier_cooldown"))
-                .valueReader(r -> r.name("enchmod:barrier_effectiveness"))
-        );
-        add(entityEffect(ModEnchantmentEffects.TRIGGER_SAFETY_SHELL)
-                .valueReader(r -> r.name("enchmod:shell_cooldown"))
         );
     }
 

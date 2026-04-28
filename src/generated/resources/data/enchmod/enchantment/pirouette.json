@@ -1,0 +1,42 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.enchmod.pirouette"
+  },
+  "effects": {
+    "enchmod:on_direct_hit": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "enchmod:recharge_pirouette",
+          "activations": {
+            "type": "minecraft:lookup",
+            "fallback": 3.0,
+            "values": [
+              1.0,
+              1.0,
+              2.0
+            ]
+          },
+          "timeframe": 1.0,
+          "velocity": 0.6
+        },
+        "enchanted": "attacker"
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "slots": [
+    "hand"
+  ],
+  "supported_items": "#enchmod:enchantable/pirouette",
+  "weight": 1
+}

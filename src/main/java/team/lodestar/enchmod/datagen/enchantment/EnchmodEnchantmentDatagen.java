@@ -609,6 +609,15 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
+        //Pirouette
+        register(context, ModEnchantmentKeys.PIROUETTE, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
+                    EnchantmentTarget.ATTACKER,
+                    EnchantmentTarget.ATTACKER,
+                    new RechargePirouetteEffect(LevelBasedValue.lookup(List.of(1f, 1f, 2f), LevelBasedValue.constant(3f)), LevelBasedValue.constant(0.6f), LevelBasedValue.constant(1f))
+            );
+        });
         //Forward Strike
         register(context, ModEnchantmentKeys.FORWARD_STRIKE, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
@@ -711,18 +720,7 @@ public class EnchmodEnchantmentDatagen {
                     ModEnchantmentComponents.ON_RANGED_HIT.get(),
                     EnchantmentTarget.ATTACKER,
                     EnchantmentTarget.ATTACKER,
-                    new RechargePullHopEffect(LevelBasedValue.perLevel(1f))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.ON_DIRECT_HIT.get(),
-                    EnchantmentTarget.ATTACKER,
-                    EnchantmentTarget.ATTACKER,
-                    new RechargePullHopEffect(LevelBasedValue.perLevel(1f)),
-                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.TRIDENT_ENCHANTABLE))
-            );
-            b.withEffect(
-                    ModEnchantmentComponents.PULL_HOP_VELOCITY.get(),
-                    new AddValue(LevelBasedValue.constant(1f))
+                    new RechargePullHopEffect(LevelBasedValue.perLevel(1f), LevelBasedValue.constant(1f))
             );
         });
 

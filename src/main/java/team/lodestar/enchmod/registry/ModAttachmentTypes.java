@@ -58,6 +58,10 @@ public class ModAttachmentTypes {
             "pull_hop_data", () -> AttachmentType.builder(PullHopData::new)
                     .serialize(PullHopData.CODEC).sync(PullHopData.STREAM_CODEC).build());
 
+    public static final Supplier<AttachmentType<PirouetteData>> PIROUETTE_DATA = ATTACHMENT_TYPES.register(
+            "pirouette_data", () -> AttachmentType.builder(PirouetteData::new)
+                    .serialize(PirouetteData.CODEC).sync(PirouetteData.STREAM_CODEC).build());
+
     public static final Supplier<AttachmentType<OverdrawData>> OVERDRAW_DATA = ATTACHMENT_TYPES.register(
             "overdraw_data", () -> AttachmentType.builder(() -> new OverdrawData())
                     .serialize(OverdrawData.CODEC).build());

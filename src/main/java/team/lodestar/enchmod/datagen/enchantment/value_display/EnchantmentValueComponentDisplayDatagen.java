@@ -105,7 +105,6 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
                 .valueReader(r -> r.name("enchmod:flux_effect_chain_radius")));
 
         add(valueComponent(ModEnchantmentComponents.RECOIL_FORCE));
-        add(valueComponent(ModEnchantmentComponents.PULL_HOP_VELOCITY));
         add(valueComponent(ModEnchantmentComponents.WIND_UP_COOLDOWN));
         add(valueComponent(ModEnchantmentComponents.TWIN_CATCH_CHANCE));
         add(valueComponent(ModEnchantmentComponents.BOW_INACCURACY)
