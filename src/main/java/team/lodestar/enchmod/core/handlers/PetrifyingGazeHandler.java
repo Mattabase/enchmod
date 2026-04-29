@@ -1,26 +1,24 @@
 package team.lodestar.enchmod.core.handlers;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
-import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.client.sounds.PetrifyingSoundInstance;
 import team.lodestar.enchmod.common.data.attachment.PetrifyingGazeData;
 import team.lodestar.enchmod.common.network.effects.PetrifyingGazeParticleEffect;
-import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.enchmod.registry.ModAttributeTypes;
-import team.lodestar.enchmod.registry.ModMobEffectTypes;
-import team.lodestar.enchmod.registry.ModParticleEffectTypes;
+import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.EntityHelper;
+import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;
@@ -44,6 +42,22 @@ public class PetrifyingGazeHandler {
                     boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
                     if (!hasEffect) {
                         spawnParticle(level, theLooker, target, gaze, hasEffect);
+
+                        boolean target_is_client = (Minecraft.getInstance().player != null) && (target.getUUID().equals(Minecraft.getInstance().player.getUUID()));
+
+                        SoundHelper.playSound(
+                                target,
+                                ModSoundEvents.PETRIFYING_GAZE_CAST.get(),
+                                theLooker.getSoundSource(),
+                                target_is_client ? 1.0f : 0.5f,
+                                1.0f
+                        );
+                        PetrifyingSoundInstance petrifyingSoundInstance = new PetrifyingSoundInstance(
+                                target,
+                                target_is_client ? ModSoundEvents.PETRIFYING_GAZE_LOOP_STEREO.get() : ModSoundEvents.PETRIFYING_GAZE_LOOP.get(),
+                                theLooker.getSoundSource()
+                        );
+                        Minecraft.getInstance().getSoundManager().queueTickingSound(petrifyingSoundInstance);
                     }
                     MobEffectInstance effect = new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier);
                     target.addEffect(effect);
@@ -121,3 +135,4 @@ public class PetrifyingGazeHandler {
         }
     }
 }
+

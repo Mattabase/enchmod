@@ -42,7 +42,13 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
         add(ModSoundEvents.STEALTH_CLOAKING, s -> s.with(allSounds("minecraft:mob/phantom/flap", se -> se.pitch(0.6f))));
         add(ModSoundEvents.BOMB_ARROW_DETONATION, s -> s.with(allSounds("enchant/explode", se -> se.pitch(1.4f))));
         add(ModSoundEvents.SOUL_RUPTURE, s -> s.with(allSounds("enchant/explode", se -> se.pitch(1.0f))));
+
+        add(ModSoundEvents.PETRIFYING_GAZE_CAST, s -> s.with(allSounds("enchant/petrifying_gaze/cast")));
+        add(ModSoundEvents.PETRIFYING_GAZE_LOOP, s -> s.with(sound("enchant/petrifying_gaze/loop")));
+        add(ModSoundEvents.PETRIFYING_GAZE_LOOP_STEREO, s -> s.with(sound("enchant/petrifying_gaze/loop_stereo")));
+
         add(ModSoundEvents.PULL_HOP_DASH, s -> s.with(allSounds("enchant/pull_hop/dash")));
+        //add(ModSoundEvents.PULL_HOP_CHARGE, s -> s.with(allSounds("enchant/pull_hop/charge")));
 
         add(ModSoundEvents.SOUL_EATER_ABSORB, s -> s.with(allSounds("enchant/soul_eater/absorb")));
         add(ModSoundEvents.SOUL_EATER_RELEASE, s -> s.with(allSounds("enchant/soul_eater/release")));

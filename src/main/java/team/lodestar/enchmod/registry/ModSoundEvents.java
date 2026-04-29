@@ -34,7 +34,13 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> STEALTH_CLOAKING = register(SoundEvent.createVariableRangeEvent(EnchMod.path("stealth_activates")));
     public static final DeferredHolder<SoundEvent, SoundEvent> BOMB_ARROW_DETONATION = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bomb_arrow_detonation")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_RUPTURE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_rupture")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> PETRIFYING_GAZE_CAST = register(SoundEvent.createVariableRangeEvent(EnchMod.path("petrifying_gaze_cast")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> PETRIFYING_GAZE_LOOP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("petrifying_gaze_loop")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> PETRIFYING_GAZE_LOOP_STEREO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("petrifying_gaze_loop_stereo")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> PULL_HOP_DASH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("pull_hop_dash")));
+    //public static final DeferredHolder<SoundEvent, SoundEvent> PULL_HOP_CHARGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("pull_hop_charge")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_EATER_ABSORB = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_exhumed")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_EATER_RELEASE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_released")));

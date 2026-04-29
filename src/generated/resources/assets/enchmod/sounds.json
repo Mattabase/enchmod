@@ -193,6 +193,26 @@
     ],
     "subtitle": "enchmod.subtitle.meteor_slam"
   },
+  "petrifying_gaze_cast": {
+    "sounds": [
+      "enchmod:enchant/petrifying_gaze/cast1",
+      "enchmod:enchant/petrifying_gaze/cast2",
+      "enchmod:enchant/petrifying_gaze/cast3"
+    ],
+    "subtitle": "enchmod.subtitle.petrifying_gaze_cast"
+  },
+  "petrifying_gaze_loop": {
+    "sounds": [
+      "enchmod:enchant/petrifying_gaze/loop"
+    ],
+    "subtitle": "enchmod.subtitle.petrifying_gaze_loop"
+  },
+  "petrifying_gaze_loop_stereo": {
+    "sounds": [
+      "enchmod:enchant/petrifying_gaze/loop_stereo"
+    ],
+    "subtitle": "enchmod.subtitle.petrifying_gaze_loop_stereo"
+  },
   "power_spike_bounce_heavy": {
     "sounds": [
       "enchmod:entity/power_spike/bounce_heavy"
