@@ -115,11 +115,14 @@ public class ExplosionHandler {
                     .customData(new FancyExplosionParticleEffect.FancyExplosionParticleEffectData(radius));
             var color = isInfinity ? InfinityHandler.createInfinityParticleColor(level.random) : colorParticleData != null ? colorParticleData : ColorParticleData.createGrayParticleColor(level.random);
 
-            var optional = aspectData.pickAspectedColor();
-            if (aspectData != null && optional.isPresent()) {
-                optional.ifPresent(effect::color);
-            }
-            else {
+            if (aspectData != null) {
+                var optional = aspectData.pickAspectedColor();
+                if (optional.isPresent()) {
+                    effect.color(optional.get());
+                } else {
+                    effect.color(color);
+                }
+            } else {
                 effect.color(color);
             }
             effect.spawn(level);
