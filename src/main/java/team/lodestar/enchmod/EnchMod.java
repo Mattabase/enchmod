@@ -2,10 +2,12 @@ package team.lodestar.enchmod;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.slf4j.Logger;
 import team.lodestar.enchmod.registry.*;
@@ -37,7 +39,9 @@ public class EnchMod
         ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
-        ModParticleEffectTypes.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ModParticleEffectTypes.init();
+        }
     }
 
     public static ResourceLocation path(String path) {
