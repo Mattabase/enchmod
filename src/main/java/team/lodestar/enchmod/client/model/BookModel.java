@@ -40,8 +40,8 @@ public class BookModel extends BedrockGeometryModel {
         }
 
         for (GeoBone page : this.pages) {
-            page.addCustomPart(new BookPageContentPart(() -> this.pageBricks, () -> this.pageDecals, 0, true, true, -1, 1));
-            page.addCustomPart(new BookPageContentPart(() -> this.pageBricks, () -> this.pageDecals, 9, false, false, 0, 1));
+            page.addCustomPart(new BookPageContentPart(() -> this.pageBricks, () -> this.pageDecals, 0, true, true, 1, 3));
+            page.addCustomPart(new BookPageContentPart(() -> this.pageBricks, () -> this.pageDecals, 9, false, false, 1, 3));
         }
     }
 
