@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -28,85 +29,53 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.modules.core.easing.*;
 
+import java.util.List;
 import java.util.UUID;
 
 public class PowerSpike extends Entity {
 
-    private static final EntityDataAccessor<Integer> DATA_TARGET_ID = SynchedEntityData.defineId(
-            PowerSpike.class, EntityDataSerializers.INT
-    );
-
     private UUID targetUUID;
-    private LivingEntity cachedTarget;
+    private boolean isPlayerSource;
 
     public float rotation = 0f;
+    public int blinkTick = 0;
+    public int blinkTimer = 0;
 
     public PowerSpike(EntityType<? extends PowerSpike> entityType, Level level) {
         super(entityType, level);
     }
 
-    public PowerSpike(Level level, Vec3 pos, UUID targetUUID) {
+    public PowerSpike(Level level, Vec3 pos, UUID targetUUID, boolean isPlayerSource) {
         this(ModEntityTypes.POWER_SPIKE.get(), level);
         this.setPos(pos);
         this.targetUUID = targetUUID;
-
-        LivingEntity target = getTarget();
-        if (target != null) {
-            setTargetId(target.getId());
-        }
-    }
-
-    public int getTargetId() {
-        return getEntityData().get(DATA_TARGET_ID);
-    }
-
-    public void setTargetId(int id) {
-        getEntityData().set(DATA_TARGET_ID, id);
+        this.isPlayerSource = isPlayerSource;
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(DATA_TARGET_ID, -1);
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
-        if (compound.contains("targetId"))
-            setTargetId(compound.getInt("targetId"));
         if (compound.contains("target"))
             targetUUID = compound.getUUID("target");
+        if (compound.contains("isPlayerSource"))
+            isPlayerSource = compound.getBoolean("isPlayerSource");
     }
 
     @Override
     protected void addAdditionalSaveData(@NotNull CompoundTag compound) {
-        compound.putInt("targetId", getTargetId());
-        if (targetUUID != null) {
-            compound.putUUID("target", targetUUID);
-        }
+        compound.putUUID("target", targetUUID);
+        compound.putBoolean("isPlayerSource", isPlayerSource);
     }
 
     public LivingEntity getTarget() {
-        if (cachedTarget != null && !cachedTarget.isRemoved() && cachedTarget.level() == level()) {
-            return cachedTarget;
-        }
-        if (targetUUID == null) {
-            return level().getNearestPlayer(this, 32F);
-        }
         if (level() instanceof ServerLevel level) {
             if (level.getEntity(targetUUID) instanceof LivingEntity living) {
-                setTargetId(living.getId());
-                return cachedTarget = living;
-            }
-        } else {
-            int id = getTargetId();
-            if (id != -1) {
-                if (level().getEntity(id) instanceof LivingEntity living) {
-                    return cachedTarget = living;
-                }
+                return living;
             }
         }
-        setTargetId(-1);
-        cachedTarget = null;
         return null;
     }
 
@@ -127,6 +96,7 @@ public class PowerSpike extends Entity {
 
         if (level().isClientSide()) {
             ClientOnly.updateRotation(this);
+            ClientOnly.updateBlink(this);
         }
 
         float bouncePotential = -(float)this.getDeltaMovement().y();
@@ -155,15 +125,13 @@ public class PowerSpike extends Entity {
         }
 
         Entity target = getTarget();
-        if (target == null || target.isRemoved() || target.level() != level()) {
-            if (!level().isClientSide)
-                this.discard();
-            return;
-        }
+        if (level() instanceof ServerLevel level) {
+            List<Entity> entities = level.getEntities(this, this.getBoundingBox().inflate(0.2));
+            for (Entity entity : entities) {
+                if (entity instanceof LivingEntity living) {
+                    if (entity == target) continue;
+                    if (isPlayerSource && !(entity instanceof Player)) continue;
 
-        if (level() instanceof ServerLevel) {
-            if (target instanceof LivingEntity living) {
-                if (target.getBoundingBox().inflate(0.1).contains(position())) {
                     int amplifier = 0;
                     MobEffectInstance lastEffect = living.getEffect(ModMobEffectTypes.BLOODLUST);
                     if (lastEffect != null) {
@@ -175,7 +143,11 @@ public class PowerSpike extends Entity {
                     ));
                     SoundHelper.playSound(this, ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY.get(), 1.0f, Easing.SINE_IN_OUT.asWeighedRandom(random, 0.7f, 0.9f));
                     this.discard();
+                    return;
                 }
+            }
+            if (tickCount >= 120) {
+                this.discard();
             }
         }
     }
@@ -209,6 +181,15 @@ public class PowerSpike extends Entity {
             }
             else if (spike.rotation < 0) {
                 spike.rotation += 1f;
+            }
+        }
+
+        public static void updateBlink(PowerSpike spike) {
+            if (spike.blinkTimer > 0) spike.blinkTimer--;
+            int period = (int) (Math.max(120f - spike.tickCount, 0f) / 5f + 2f);
+            if (spike.tickCount > spike.blinkTick + period) {
+                spike.blinkTick = spike.tickCount;
+                spike.blinkTimer = 2;
             }
         }
 
