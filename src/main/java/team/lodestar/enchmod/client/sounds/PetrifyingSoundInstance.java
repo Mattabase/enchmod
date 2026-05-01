@@ -7,10 +7,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.data.attachment.PetrifyingGazeData;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.enchmod.registry.ModMobEffectTypes;
 
 @OnlyIn(Dist.CLIENT)
 public class PetrifyingSoundInstance extends AbstractTickableSoundInstance {
@@ -41,8 +39,6 @@ public class PetrifyingSoundInstance extends AbstractTickableSoundInstance {
             PetrifyingGazeData data = target.getData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
             hasEffect = data.isWatched();
         }
-
-        EnchMod.LOGGER.debug(Boolean.toString(hasEffect));
 
         if ((!isFadingOut) && (!hasEffect)) {
             isFadingOut = true;
