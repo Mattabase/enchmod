@@ -29,8 +29,17 @@ import java.util.List;
 
 public class PetrifyingGazeHandler {
 
-    public static void handleGaze(ServerLevel level, LivingEntity theLooker) {
+    public static void spawnParticle(ServerLevel level, LivingEntity theLooker, LivingEntity target) {
+        ModParticleEffectTypes.PETRIFYING_PULSE.createEffect(target)
+                .at(target.getHitbox().getBottomCenter().add(0, target.getHitbox().getYsize() + 0.5f, 0))
+                .color(ColorParticleData.create(Color.WHITE))
+                .customData(new PetrifyingGazeParticleEffect.PetrifyingGazeParticleEffectData(target.getUUID(), theLooker.getUUID()))
+                .spawn(level);
+    }
+
+    public static void handleGaze(LivingEntity theLooker) {
         if (theLooker.isSpectator()) return;
+        var level = theLooker.level();
         double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
         if (gaze > 0.1f) {
             float distance = 10;
@@ -43,8 +52,10 @@ public class PetrifyingGazeHandler {
                     int duration = Mth.floor(gaze * 20);
                     boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
                     if (!hasEffect) {
-                        spawnParticle(level, theLooker, target);
-                        if (level.isClientSide) {
+                        if (level instanceof ServerLevel serverLevel) {
+                            spawnParticle(serverLevel, theLooker, target);
+                        }
+                        else {
                             ClientOnly.tickPetrifyingGazeSound(target, theLooker);
                         }
                     }
@@ -54,14 +65,6 @@ public class PetrifyingGazeHandler {
                 }
             }
         }
-    }
-
-    public static void spawnParticle(ServerLevel level, LivingEntity theLooker, LivingEntity target) {
-        ModParticleEffectTypes.PETRIFYING_PULSE.createEffect(target)
-                .at(target.getHitbox().getBottomCenter().add(0, target.getHitbox().getYsize() + 0.5f, 0))
-                .color(ColorParticleData.create(Color.WHITE))
-                .customData(new PetrifyingGazeParticleEffect.PetrifyingGazeParticleEffectData(target.getUUID(), theLooker.getUUID()))
-                .spawn(level);
     }
 
 

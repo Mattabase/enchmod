@@ -120,10 +120,10 @@ public class GameEvents {
             SuplexHandler.handleSuplex(living);
             HeadStomperHandler.updateSquish(living);
             SomersaultHandler.handleSomersault(living);
+            PetrifyingGazeHandler.handleGaze(living);
         }
         if (entity.level() instanceof ServerLevel serverLevel) {
             if (entity instanceof LivingEntity living) {
-                PetrifyingGazeHandler.handleGaze(serverLevel, living);
                 BombArrowsHandler.tickBombAttachments(serverLevel, living);
                 MagicBarrierHandler.tickMagicBarrier(serverLevel, living);
                 SafetyShellHandler.tickSafetyShell(serverLevel, living);
