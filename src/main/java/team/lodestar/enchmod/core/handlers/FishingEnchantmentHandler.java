@@ -1,7 +1,9 @@
 package team.lodestar.enchmod.core.handlers;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -37,24 +39,29 @@ public class FishingEnchantmentHandler {
     public static Collection<ItemStack> triggerTwinCatch(ServerLevel level, Player player, FishingHook hook, ItemStack rod, LootParams params, LootTable lootTable) {
         float twinCatchValue = createEffectActivator(ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(), level).setItemContext().countValue(rod, player);
         if (twinCatchValue > 0) {
-            float pitch = Easing.SINE_IN_OUT.asWeighedRandom(hook.getRandom(), 0.8f, 1.2f);
-            SoundHelper.playSound(hook, ModSoundEvents.TRIGGER_TWIN_CATCH.get(), 1.0f, pitch);
-            return lootTable.getRandomItems(params);
+            if (level.random.nextFloat() <= twinCatchValue) {
+                float pitch = Easing.SINE_IN_OUT.asWeighedRandom(hook.getRandom(), 0.8f, 1.2f);
+                SoundHelper.playSound(hook, ModSoundEvents.TRIGGER_TWIN_CATCH.get(), 2.0f, pitch);
+                return lootTable.getRandomItems(params);
+            }
         }
         return Collections.emptyList();
     }
 
     public static boolean triggerPullHook(FishingHook hook, Player player, Entity entity, ItemStack rod) {
-        if (!(player.level() instanceof ServerLevel level)) {
+        if (!(player instanceof ServerPlayer serverPlayer)) {
             return false;
         }
+        var level = serverPlayer.serverLevel();
         float pullHookVelocity = createEffectActivator(ModEnchantmentComponents.PULL_HOOK_VELOCITY.get(), level).setItemContext().countValue(rod, player);
         if (pullHookVelocity > 0) {
             float pitch = Easing.SINE_IN_OUT.asWeighedRandom(hook.getRandom(), 0.8f, 1.2f);
             SoundHelper.playSound(hook, ModSoundEvents.TRIGGER_PULL_HOOK.get(), 0.5f, pitch);
             SoundHelper.playSound(player, ModSoundEvents.TRIGGER_PULL_HOOK.get(), 0.5f, pitch);
-            var velocity = new Vec3(hook.getX() - entity.getX(), hook.getY() - entity.getY(), hook.getZ() - entity.getZ()).scale(0.1 * pullHookVelocity);
+            Vec3 distance = new Vec3(hook.getX() - player.getX(), hook.getY() - player.getY(), hook.getZ() - player.getZ());
+            var velocity = distance.normalize().scale(distance.length()+2).scale(0.15 * pullHookVelocity);
             player.push(velocity);
+            serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
             return true;
         }
         return false;

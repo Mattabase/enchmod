@@ -11,6 +11,9 @@ import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFi
 import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFluxAspectEffect;
 import team.lodestar.enchmod.common.enchanting.effect.projectile.aspect.DefineFrostAspectEffect;
 import team.lodestar.lodestone.registry.common.*;
+import team.lodestar.lodestone.registry.common.LodestoneEnchantmentComponents.EntityEffectSupplier;
+import team.lodestar.lodestone.registry.common.LodestoneEnchantmentComponents.TargetedEntityEffectSupplier;
+import team.lodestar.lodestone.registry.common.LodestoneEnchantmentComponents.ValueEffectSupplier;
 
 import java.util.*;
 import java.util.function.Function;
@@ -19,9 +22,9 @@ import java.util.function.Supplier;
 public class ModEnchantmentComponents {
     public static final DeferredRegister<DataComponentType<?>> ENCHANTMENT_COMPONENTS = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, EnchMod.MODID);
 
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ITEM_CONTEXT_POST_ATTACK = targetedEffect("item_context_post_attack");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ITEM_CONTEXT_PROJECTILE_SPAWNED = entityEffect("item_context_projectile_spawned");
     public static final ValueEffectSupplier ITEM_CONTEXT_MOB_EXPERIENCE = valueEffect("item_context_mob_experience");
+    public static final EntityEffectSupplier ITEM_CONTEXT_PROJECTILE_SPAWNED = entityEffect("item_context_projectile_spawned");
+    public static final TargetedEntityEffectSupplier ITEM_CONTEXT_POST_ATTACK = targetedEffect("item_context_post_attack");
 
     public static final ValueEffectSupplier FIRE_PROTECTION_IGNITE_DURATION = valueEffect("fire_protection_ignite_duration");
     public static final ValueEffectSupplier BLAST_PROTECTION_EXPLOSION_RADIUS = valueEffect("blast_protection_explosion_radius");
@@ -40,18 +43,18 @@ public class ModEnchantmentComponents {
     public static final ValueEffectSupplier TWIN_CATCH_CHANCE = valueEffect("twin_catch_chance");
     public static final ValueEffectSupplier PULL_HOOK_VELOCITY = valueEffect("pull_hook_velocity");
 
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_DROP_SPAWNED = entityEffect("on_drop_spawned");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_BROKEN = entityEffect("on_block_broken");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHOOT = entityEffect("on_shoot");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_ATTACK = entityEffect("on_shield_attack");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_BLOCK_IMPACT = entityEffect("on_block_impact");
-    public static final Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> ON_EQUIP_ARMOR = entityEffect("on_equip_armor");
+    public static final EntityEffectSupplier ON_DROP_SPAWNED = entityEffect("on_drop_spawned");
+    public static final EntityEffectSupplier ON_BLOCK_BROKEN = entityEffect("on_block_broken");
+    public static final EntityEffectSupplier ON_SHOOT = entityEffect("on_shoot");
+    public static final EntityEffectSupplier ON_SHIELD_ATTACK = entityEffect("on_shield_attack");
+    public static final EntityEffectSupplier ON_BLOCK_IMPACT = entityEffect("on_block_impact");
+    public static final EntityEffectSupplier ON_EQUIP_ARMOR = entityEffect("on_equip_armor");
 
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_KILL = targetedEffect("on_kill");
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_RANGED_HIT = targetedEffect("on_ranged_hit");
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_DIRECT_HIT = targetedEffect("on_direct_hit");
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_CRITICAL_HIT = targetedEffect("on_critical_hit");
-    public static final Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> ON_SHIELD_BLOCK = targetedEffect("on_shield_block");
+    public static final TargetedEntityEffectSupplier ON_KILL = targetedEffect("on_kill");
+    public static final TargetedEntityEffectSupplier ON_RANGED_HIT = targetedEffect("on_ranged_hit");
+    public static final TargetedEntityEffectSupplier ON_DIRECT_HIT = targetedEffect("on_direct_hit");
+    public static final TargetedEntityEffectSupplier ON_CRITICAL_HIT = targetedEffect("on_critical_hit");
+    public static final TargetedEntityEffectSupplier ON_SHIELD_BLOCK = targetedEffect("on_shield_block");
 
     public static final Supplier<DataComponentType<Unit>> HAS_MAGIC_BARRIER = special("has_magic_barrier", wa -> wa.persistent(Unit.CODEC));
     public static final Supplier<DataComponentType<Unit>> HAS_SAFETY_SHELL = special("has_safety_shell", wa -> wa.persistent(Unit.CODEC));
@@ -61,16 +64,15 @@ public class ModEnchantmentComponents {
         return LodestoneEnchantmentComponents.valueEffect(ENCHANTMENT_COMPONENTS, name);
     }
 
-    private static Supplier<DataComponentType<List<ConditionalEffect<EnchantmentEntityEffect>>>> entityEffect(String name) {
+    private static EntityEffectSupplier entityEffect(String name) {
         return LodestoneEnchantmentComponents.entityEffect(ENCHANTMENT_COMPONENTS, name);
     }
 
-    private static Supplier<DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> targetedEffect(String name) {
+    private static TargetedEntityEffectSupplier targetedEffect(String name) {
         return LodestoneEnchantmentComponents.targetedEffect(ENCHANTMENT_COMPONENTS, name);
     }
 
-    //TODO: Move this to lodestone
     public static <T> Supplier<DataComponentType<T>> special(String name, Function<DataComponentType.Builder<T>, DataComponentType.Builder<T>> modifier) {
-        return LodestoneEnchantmentComponents.special(ENCHANTMENT_COMPONENTS, name);
+        return LodestoneEnchantmentComponents.special(ENCHANTMENT_COMPONENTS, name, modifier);
     }
 }

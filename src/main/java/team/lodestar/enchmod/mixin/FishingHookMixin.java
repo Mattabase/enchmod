@@ -29,7 +29,7 @@ public class FishingHookMixin {
 
     @WrapOperation(method = "retrieve", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/FishingHook;pullEntity(Lnet/minecraft/world/entity/Entity;)V"))
     private void enchmod$triggerPullHook(FishingHook hook, Entity entity, Operation<Void> original, @Local Player player, @Local(argsOnly = true) ItemStack rod) {
-        if (player != null && FishingEnchantmentHandler.triggerPullHook(hook, player, entity, rod)) {
+        if (FishingEnchantmentHandler.triggerPullHook(hook, player, entity, rod)) {
             return;
         }
         original.call(hook, entity);
