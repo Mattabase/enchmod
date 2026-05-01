@@ -32,8 +32,8 @@ public class ModRenderTypes extends LodestoneRenderTypes {
                     .createCompositeState(false));
 
     public static final RenderTypeProvider DECAL = new RenderTypeProvider((token) ->
-            createGenericRenderType(token, "decal", DefaultVertexFormat.POSITION_TEX,
-                    QUADS, builder(token, ModShaders.DECAL, CULL, StateShardHelper.createOutputState("book", () -> BookRenderer.getTarget().bindWrite(false)))
+            createGenericRenderType(token, "decal", DefaultVertexFormat.POSITION_TEX_COLOR,
+                    QUADS, builder(token, ModShaders.DECAL, CULL, StateShards.NORMAL_TRANSPARENCY, StateShardHelper.createOutputState("book", () -> BookRenderer.getTarget().bindWrite(false)))
             )
     );
 }

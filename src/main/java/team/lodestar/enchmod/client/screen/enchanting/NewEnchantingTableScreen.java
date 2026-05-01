@@ -410,7 +410,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
     }
 
-    private float getCurseAlphaValue(float time, float offsetSecond) {
+    public static float getCurseAlphaValue(float time, float offsetSecond) {
         float second = ((time / 20f) + offsetSecond) % 1.5f;
         if (second < 0.025f) {
             return (second / 0.025f);
@@ -426,7 +426,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         }
     }
 
-    private float getCurseColorValue(float time, float offsetSecond) {
+    public static float getCurseColorValue(float time, float offsetSecond) {
         float second = ((time / 20f) + offsetSecond) % 1.5f;
         if (second < 0.025f) {
             return (second / 0.025f);
