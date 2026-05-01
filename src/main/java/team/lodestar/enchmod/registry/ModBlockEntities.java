@@ -14,6 +14,6 @@ public class ModBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, EnchMod.MODID);
 
-    public static final Supplier<LodestoneBlockEntityType<AcidPuddleBlockEntity>> ACID_PUDDLE = BLOCK_ENTITY_TYPES.register("acid_puddle", () -> LodestoneBlockEntityTypeBuilder.create(AcidPuddleBlockEntity::new, ModBlocks.ACID_PUDDLE).build());
+    public static final Supplier<LodestoneBlockEntityType<AcidPuddleBlockEntity>> ACID_PUDDLE = BLOCK_ENTITY_TYPES.register("acid_puddle", () -> LodestoneBlockEntityTypeBuilder.create(AcidPuddleBlockEntity::new, ModBlocks.ACID_PUDDLE).setTickerType(LodestoneBlockEntityTicker.Type.BOTH).build());
 
 }
