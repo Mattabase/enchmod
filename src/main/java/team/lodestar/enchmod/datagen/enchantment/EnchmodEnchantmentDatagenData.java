@@ -40,9 +40,17 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
 
         // Fishing Rod
-        addEnchantmentKeys(ModEnchantmentKeys.TWIN_CATCH, EnchantmentBrick.BrickShape.MEDIUM, 3)
+        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOOK, EnchantmentBrick.BrickShape.MEDIUM, 3)
+                .description("Reeling in an attached bobber pulls you towards the target.")
+                .subtext("Grapple.")
+                .validItems(ItemTags.FISHING_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.TWIN_CATCH, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Sometimes reel in items as if you did so twice.")
                 .subtext("Have another!")
+                .validItems(ItemTags.FISHING_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.GUSHING_INK, EnchantmentBrick.BrickShape.LARGE, 2)
+                .description("Attached bobbers release gushing ink that weakens nearby enemies.")
+                .subtext("Weaken them, so that another may finish the work.")
                 .validItems(ItemTags.FISHING_ENCHANTABLE);
 
         // Armor
@@ -148,7 +156,7 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE);
 
         // Axes & Maces
-        addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.MEDIUM, 2)
+        addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.SMALL, 3)
                 .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")
                 .subtext("Controlled knockback")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.MACE_ENCHANTABLE);

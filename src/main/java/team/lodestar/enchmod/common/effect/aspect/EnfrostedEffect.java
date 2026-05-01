@@ -35,9 +35,9 @@ public class EnfrostedEffect extends MobEffect {
     public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
         if (livingEntity.canFreeze()) {
             //Vanilla subtracts 2 continuously if the entity isn't in powdered snow.
-            //We add 5, resulting in a gain of 3 per tick
+            //We add 7, resulting in a gain of 5 per tick
             int limit = Mth.floor(livingEntity.getTicksRequiredToFreeze() * ENFROSTMENT);
-            livingEntity.setTicksFrozen(Math.min(limit, livingEntity.getTicksFrozen() + 5));
+            livingEntity.setTicksFrozen(Math.min(limit, livingEntity.getTicksFrozen() + 7));
         }
         return true;
     }

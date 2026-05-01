@@ -271,7 +271,7 @@ public class SoftAndWetBubble extends Entity implements InfinityHandler.IInfinit
                 return false;
             }
         }
-        if (target.distanceTo(this) > 6f) {
+        if (target.distanceTo(this) > 8f) {
             return false;
         }
         return hasLineOfSight(level, target);

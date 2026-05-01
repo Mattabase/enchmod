@@ -47,6 +47,10 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
         add(ModSoundEvents.PETRIFYING_GAZE_LOOP, s -> s.with(sound("enchant/petrifying_gaze/loop")));
         add(ModSoundEvents.PETRIFYING_GAZE_LOOP_STEREO, s -> s.with(sound("enchant/petrifying_gaze/loop_stereo")));
 
+        add(ModSoundEvents.TRIGGER_TWIN_CATCH, s -> s.with(allSounds("enchant/twin_catch/lucky")));
+        add(ModSoundEvents.TRIGGER_PULL_HOOK, s -> s.with(allSounds("enchant/pull_hook/pull")));
+
+
         add(ModSoundEvents.PULL_HOP_DASH, s -> s.with(allSounds("enchant/pull_hop/dash")));
         //add(ModSoundEvents.PULL_HOP_CHARGE, s -> s.with(allSounds("enchant/pull_hop/charge")));
 

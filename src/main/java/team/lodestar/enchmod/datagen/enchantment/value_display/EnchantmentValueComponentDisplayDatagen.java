@@ -106,7 +106,10 @@ public class EnchantmentValueComponentDisplayDatagen extends AbstractEnchantment
 
         add(valueComponent(ModEnchantmentComponents.RECOIL_FORCE));
         add(valueComponent(ModEnchantmentComponents.WIND_UP_COOLDOWN));
+
         add(valueComponent(ModEnchantmentComponents.TWIN_CATCH_CHANCE));
+        add(valueComponent(ModEnchantmentComponents.PULL_HOOK_VELOCITY));
+
         add(valueComponent(ModEnchantmentComponents.BOW_INACCURACY)
                 .interpreter(interpreter -> interpreter.baseValue(1))
         );

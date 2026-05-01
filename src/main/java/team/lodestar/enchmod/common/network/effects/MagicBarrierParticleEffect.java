@@ -15,6 +15,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectColorData;
 import team.lodestar.lodestone.systems.network.particle.NetworkedParticleEffectExtraData;
@@ -52,6 +54,7 @@ public class MagicBarrierParticleEffect extends NetworkedParticleEffectType<Magi
         return Optional.of(MagicBarrierParticleEffect.MagicBarrierParticleEffectData.STREAM_CODEC);
     }
 
+    @OnlyIn(Dist.CLIENT)
     @Override
     public void act(Level level, RandomSource randomSource, NetworkedParticleEffectPositionData positionData, NetworkedParticleEffectColorData colorData, MagicBarrierParticleEffectData extraData) {
         var pos = positionData.getAsVector();

@@ -24,7 +24,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 
     //Fishing Rod
+    public static final ResourceKey<Enchantment> PULL_HOOK = keyOf("pull_hook");
     public static final ResourceKey<Enchantment> TWIN_CATCH = keyOf("twin_catch");
+    public static final ResourceKey<Enchantment> GUSHING_INK = keyOf("gushing_ink");
 
     //Armor
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
