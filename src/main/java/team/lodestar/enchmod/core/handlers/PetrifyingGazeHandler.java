@@ -4,8 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -20,7 +18,6 @@ import team.lodestar.enchmod.common.data.attachment.PetrifyingGazeData;
 import team.lodestar.enchmod.common.network.effects.PetrifyingGazeParticleEffect;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.EntityHelper;
-import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;
@@ -50,15 +47,24 @@ public class PetrifyingGazeHandler {
                 if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
                     int amplifier = Mth.floor(gaze * 4 - 1);
                     int duration = Mth.floor(gaze * 20);
-                    boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
-                    if (!hasEffect) {
-                        if (level instanceof ServerLevel serverLevel) {
+
+                    if (level instanceof  ServerLevel serverLevel) {
+                        if (!target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE)) {
                             spawnParticle(serverLevel, theLooker, target);
                         }
-                        else {
+                    } else {
+                        boolean hasEffect = false;
+                        if (target.hasData(ModAttachmentTypes.PETRIFYING_GAZE_DATA)) {
+                            PetrifyingGazeData data = target.getData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
+                            if (data.isWatched()) {
+                                hasEffect = true;
+                            }
+                        }
+                        if (!hasEffect) {
                             ClientOnly.tickPetrifyingGazeSound(target, theLooker);
                         }
                     }
+
                     MobEffectInstance effect = new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier);
                     target.addEffect(effect);
                     EntityHelper.syncEffect(effect, target);
@@ -135,7 +141,9 @@ public class PetrifyingGazeHandler {
             var soundSource = theLooker.getSoundSource();
             var loopingSound = targetIsGameClient ? ModSoundEvents.PETRIFYING_GAZE_LOOP_STEREO.get() : ModSoundEvents.PETRIFYING_GAZE_LOOP.get();
             var petrifyingSoundInstance = new PetrifyingSoundInstance(target, loopingSound, soundSource);
-            SoundHelper.playSound(target, ModSoundEvents.PETRIFYING_GAZE_CAST.get(), soundSource, targetIsGameClient ? 1.0f : 0.5f, 1.0f);
+            if (minecraft.player != null) {
+                minecraft.player.level().playSound(minecraft.player, target.getX(), target.getY(), target.getZ(), ModSoundEvents.PETRIFYING_GAZE_CAST.get(), soundSource, targetIsGameClient ? 1.0f : 0.5f, 1.0f);
+            }
             minecraft.getSoundManager().queueTickingSound(petrifyingSoundInstance);
         }
     }
