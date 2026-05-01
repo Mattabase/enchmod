@@ -1,0 +1,7 @@
+{
+  "enchantment" : "minecraft:looting",
+  "suitableItems": {
+    "tag": "minecraft:enchantable/looting"
+  },
+  "levelRequirements" : [5,7,9]
+}

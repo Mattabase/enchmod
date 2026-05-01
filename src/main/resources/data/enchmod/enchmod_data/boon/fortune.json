@@ -1,0 +1,7 @@
+{
+  "enchantment" : "minecraft:fortune",
+  "suitableItems": {
+    "tag": "minecraft:enchantable/fortune"
+  },
+  "levelRequirements" : [5,7,9]
+}

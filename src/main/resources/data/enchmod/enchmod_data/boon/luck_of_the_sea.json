@@ -1,0 +1,7 @@
+{
+  "enchantment" : "minecraft:luck_of_the_sea",
+  "suitableItems": {
+    "tag": "minecraft:enchantable/luck_of_the_sea"
+  },
+  "levelRequirements" : [5,7,9]
+}
