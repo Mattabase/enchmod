@@ -529,6 +529,8 @@
   "enchmod.enchant.value_display.enchmod:somersault_launch.comparison": "Somersault Launch: %1$s >> %2$s",
   "enchmod.enchant.value_display.enchmod:somersault_recoil": "Somersault Recoil: %2$s",
   "enchmod.enchant.value_display.enchmod:somersault_recoil.comparison": "Somersault Recoil: %1$s >> %2$s",
+  "enchmod.enchant.value_display.enchmod:spike_count": "Power Spike Count: %2$s",
+  "enchmod.enchant.value_display.enchmod:spike_count.comparison": "Power Spike Count: %1$s >> %2$s",
   "enchmod.enchant.value_display.enchmod:stacking_effect_duration": "Effect Duration: %2$s",
   "enchmod.enchant.value_display.enchmod:stacking_effect_duration.comparison": "Effect Duration: %1$s >> %2$s",
   "enchmod.enchant.value_display.enchmod:stacking_effect_limit": "Effect Stack Limit: %2$s",
