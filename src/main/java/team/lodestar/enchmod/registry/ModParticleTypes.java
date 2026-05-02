@@ -9,11 +9,20 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.particle.InfinityCritParticle;
+import team.lodestar.lodestone.systems.particle.screen.LodestoneScreenParticleType;
+import team.lodestar.lodestone.systems.particle.screen.ScreenParticleOptions;
+import team.lodestar.lodestone.systems.particle.screen.ScreenParticleType;
 import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
+
+import static team.lodestar.lodestone.registry.common.particle.LodestoneScreenParticleTypes.*;
 
 public class ModParticleTypes {
     public static DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, EnchMod.MODID);
 
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> CURSE_INK_BASE_WORLD = PARTICLES.register("curse_ink_base", LodestoneWorldParticleType::new);
+    public static final ScreenParticleType<ScreenParticleOptions> CURSE_INK_BASE = registerType(new LodestoneScreenParticleType());
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> CURSE_INK_CURSOR_WORLD = PARTICLES.register("curse_ink_cursor", LodestoneWorldParticleType::new);
+    public static final ScreenParticleType<ScreenParticleOptions> CURSE_INK_CURSOR = registerType(new LodestoneScreenParticleType());
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SMALL_PULSE = PARTICLES.register("small_pulse", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MEDIUM_PULSE = PARTICLES.register("medium_pulse", LodestoneWorldParticleType::new);
@@ -67,6 +76,8 @@ public class ModParticleTypes {
             event.registerSpriteSet(COUNTER_CRIT.get(), CritParticle.Provider::new);
             event.registerSpriteSet(INFINITY_CRIT.get(), InfinityCritParticle.Provider::new);
 
+            registerProvider(CURSE_INK_BASE, new LodestoneScreenParticleType.Factory(getSpriteSet(EnchMod.path("curse_ink_base"))));
+            registerProvider(CURSE_INK_CURSOR, new LodestoneScreenParticleType.Factory(getSpriteSet(EnchMod.path("curse_ink_cursor"))));
         }
     }
 }
