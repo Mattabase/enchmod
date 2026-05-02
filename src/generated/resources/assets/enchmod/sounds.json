@@ -172,6 +172,14 @@
     ],
     "subtitle": "enchmod.subtitle.light_marathon_punt"
   },
+  "lucky_twin_catch": {
+    "sounds": [
+      "enchmod:enchant/twin_catch/lucky1",
+      "enchmod:enchant/twin_catch/lucky2",
+      "enchmod:enchant/twin_catch/lucky3"
+    ],
+    "subtitle": "enchmod.subtitle.lucky_twin_catch"
+  },
   "meteor_slam": {
     "sounds": [
       {
@@ -230,6 +238,14 @@
       "enchmod:entity/power_spike/bounce_medium"
     ],
     "subtitle": "enchmod.subtitle.power_spike_bounce_medium"
+  },
+  "pull_hook_pulls": {
+    "sounds": [
+      "enchmod:enchant/pull_hook/pull1",
+      "enchmod:enchant/pull_hook/pull2",
+      "enchmod:enchant/pull_hook/pull3"
+    ],
+    "subtitle": "enchmod.subtitle.pull_hook_pulls"
   },
   "pull_hop_dash": {
     "sounds": [

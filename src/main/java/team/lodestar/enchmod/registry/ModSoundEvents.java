@@ -39,6 +39,9 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> PETRIFYING_GAZE_LOOP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("petrifying_gaze_loop")));
     public static final DeferredHolder<SoundEvent, SoundEvent> PETRIFYING_GAZE_LOOP_STEREO = register(SoundEvent.createVariableRangeEvent(EnchMod.path("petrifying_gaze_loop_stereo")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> TRIGGER_TWIN_CATCH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("lucky_twin_catch")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> TRIGGER_PULL_HOOK = register(SoundEvent.createVariableRangeEvent(EnchMod.path("pull_hook_pulls")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> PULL_HOP_DASH = register(SoundEvent.createVariableRangeEvent(EnchMod.path("pull_hop_dash")));
     //public static final DeferredHolder<SoundEvent, SoundEvent> PULL_HOP_CHARGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("pull_hop_charge")));
 

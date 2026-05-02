@@ -72,6 +72,8 @@ public class ItemEnchantmentBricksTooltipComponent implements ClientTooltipCompo
         return tooltipEntries;
     }
 
+
+
     public boolean isFull() {
         return component.getTotalCapacity() == component.getOccupiedEnchantmentSlots();
     }

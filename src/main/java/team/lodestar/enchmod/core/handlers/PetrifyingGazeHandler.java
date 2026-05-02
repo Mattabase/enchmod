@@ -18,7 +18,6 @@ import team.lodestar.enchmod.common.data.attachment.PetrifyingGazeData;
 import team.lodestar.enchmod.common.network.effects.PetrifyingGazeParticleEffect;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.EntityHelper;
-import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;
@@ -27,8 +26,17 @@ import java.util.List;
 
 public class PetrifyingGazeHandler {
 
-    public static void handleGaze(ServerLevel level, LivingEntity theLooker) {
+    public static void spawnParticle(ServerLevel level, LivingEntity theLooker, LivingEntity target) {
+        ModParticleEffectTypes.PETRIFYING_PULSE.createEffect(target)
+                .at(target.getHitbox().getBottomCenter().add(0, target.getHitbox().getYsize() + 0.5f, 0))
+                .color(ColorParticleData.create(Color.WHITE))
+                .customData(new PetrifyingGazeParticleEffect.PetrifyingGazeParticleEffectData(target.getUUID(), theLooker.getUUID()))
+                .spawn(level);
+    }
+
+    public static void handleGaze(LivingEntity theLooker) {
         if (theLooker.isSpectator()) return;
+        var level = theLooker.level();
         double gaze = theLooker.getAttributeValue(ModAttributeTypes.PETRIFICATION_SLOWDOWN);
         if (gaze > 0.1f) {
             float distance = 10;
@@ -39,40 +47,30 @@ public class PetrifyingGazeHandler {
                 if (entityHit.getEntity() instanceof LivingEntity target && target != theLooker) {
                     int amplifier = Mth.floor(gaze * 4 - 1);
                     int duration = Mth.floor(gaze * 20);
-                    boolean hasEffect = target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
-                    if (!hasEffect) {
-                        spawnParticle(level, theLooker, target, gaze, hasEffect);
 
-                        boolean target_is_client = (Minecraft.getInstance().player != null) && (target.getUUID().equals(Minecraft.getInstance().player.getUUID()));
-
-                        SoundHelper.playSound(
-                                target,
-                                ModSoundEvents.PETRIFYING_GAZE_CAST.get(),
-                                theLooker.getSoundSource(),
-                                target_is_client ? 1.0f : 0.5f,
-                                1.0f
-                        );
-                        PetrifyingSoundInstance petrifyingSoundInstance = new PetrifyingSoundInstance(
-                                target,
-                                target_is_client ? ModSoundEvents.PETRIFYING_GAZE_LOOP_STEREO.get() : ModSoundEvents.PETRIFYING_GAZE_LOOP.get(),
-                                theLooker.getSoundSource()
-                        );
-                        Minecraft.getInstance().getSoundManager().queueTickingSound(petrifyingSoundInstance);
+                    if (level instanceof  ServerLevel serverLevel) {
+                        if (!target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE)) {
+                            spawnParticle(serverLevel, theLooker, target);
+                        }
+                    } else {
+                        boolean hasEffect = false;
+                        if (target.hasData(ModAttachmentTypes.PETRIFYING_GAZE_DATA)) {
+                            PetrifyingGazeData data = target.getData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
+                            if (data.isWatched()) {
+                                hasEffect = true;
+                            }
+                        }
+                        if (!hasEffect) {
+                            ClientOnly.tickPetrifyingGazeSound(target, theLooker);
+                        }
                     }
+
                     MobEffectInstance effect = new MobEffectInstance(ModMobEffectTypes.PETRIFYING_GAZE, duration, amplifier);
                     target.addEffect(effect);
                     EntityHelper.syncEffect(effect, target);
                 }
             }
         }
-    }
-
-    public static void spawnParticle(ServerLevel level, LivingEntity theLooker, LivingEntity target, double gaze, boolean hasEffect) {
-        ModParticleEffectTypes.PETRIFYING_PULSE.createEffect(target)
-                .at(target.getHitbox().getBottomCenter().add(0, target.getHitbox().getYsize() + 0.5f, 0))
-                .color(ColorParticleData.create(Color.WHITE))
-                .customData(new PetrifyingGazeParticleEffect.PetrifyingGazeParticleEffectData(target.getUUID(), theLooker.getUUID()))
-                .spawn(level);
     }
 
 
@@ -132,6 +130,21 @@ public class PetrifyingGazeHandler {
         }
         else if (entity.hasData(ModAttachmentTypes.PETRIFYING_GAZE_DATA)) {
             entity.removeData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
+        }
+    }
+
+    public static class ClientOnly {
+        public static void tickPetrifyingGazeSound(LivingEntity target, LivingEntity theLooker) {
+            var minecraft = Minecraft.getInstance();
+            boolean targetIsGameClient = (minecraft.player != null) && (target.getUUID().equals(minecraft.player.getUUID()));
+
+            var soundSource = theLooker.getSoundSource();
+            var loopingSound = targetIsGameClient ? ModSoundEvents.PETRIFYING_GAZE_LOOP_STEREO.get() : ModSoundEvents.PETRIFYING_GAZE_LOOP.get();
+            var petrifyingSoundInstance = new PetrifyingSoundInstance(target, loopingSound, soundSource);
+            if (minecraft.player != null) {
+                minecraft.player.level().playSound(minecraft.player, target.getX(), target.getY(), target.getZ(), ModSoundEvents.PETRIFYING_GAZE_CAST.get(), soundSource, targetIsGameClient ? 1.0f : 0.5f, 1.0f);
+            }
+            minecraft.getSoundManager().queueTickingSound(petrifyingSoundInstance);
         }
     }
 }

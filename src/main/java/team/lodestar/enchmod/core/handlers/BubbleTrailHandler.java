@@ -10,7 +10,6 @@ import team.lodestar.enchmod.registry.ModAttachmentTypes;
 public class BubbleTrailHandler {
 
     public static void tickBubbleTrail(ServerLevel level, Entity entity) {
-        if (entity instanceof AbstractArrow arrow && arrow.inGround) return;
         if (!entity.hasData(ModAttachmentTypes.COMMON_PROJECTILE_DATA)) return;
 
         var data = entity.getData(ModAttachmentTypes.COMMON_PROJECTILE_DATA);

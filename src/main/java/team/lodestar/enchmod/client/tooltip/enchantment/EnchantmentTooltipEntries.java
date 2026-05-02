@@ -18,10 +18,12 @@ import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataCo
 import java.util.*;
 
 public class EnchantmentTooltipEntries {
+    private final WaywardItemEnchantmentsDataComponent component;
     private final List<EnchantmentTooltipEntry> tooltipEntries;
 
     public EnchantmentTooltipEntries(WaywardItemEnchantmentsDataComponent component, EnchantmentTooltipConfig config) {
-        List<EnchantmentTooltipEntry> tooltipEntries = new ArrayList<>();
+        this.component = component;
+        var tooltipEntries = new ArrayList<EnchantmentTooltipEntry>();
         var enchantments = component.getAllEnchantments();
         var visibleEnchantments = component.getVisibleEnchantments();
         var holderlookup$provider = Minecraft.getInstance().level.registryAccess();
@@ -64,7 +66,7 @@ public class EnchantmentTooltipEntries {
     @SuppressWarnings("unchecked")
     public static <T> HolderSet<T> getTagOrEmpty(@Nullable HolderLookup.@Nullable Provider provider, ResourceKey<Registry<T>> registryKey, TagKey<T> tag) {
         if (provider != null) {
-            Optional<HolderSet.Named<T>> optional = provider.lookupOrThrow(registryKey).get(tag);
+            var optional = provider.lookupOrThrow(registryKey).get(tag);
             if (optional.isPresent()) {
                 return optional.get();
             }

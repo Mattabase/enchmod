@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -24,7 +25,12 @@ public record TriggerRipperEffect(LevelBasedValue spikes) implements Enchantment
         if (entity instanceof LivingEntity living) {
             int spikeCount = (int)spikes.calculate(enchantmentLevel);
             for (int i = 0; i < spikeCount; i++) {
-                PowerSpike spike = new PowerSpike(level, living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)), living.getLastAttacker().getUUID());
+                PowerSpike spike = new PowerSpike(
+                        level,
+                        living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)),
+                        entity.getUUID(),
+                        ((LivingEntity) entity).getLastAttacker() instanceof Player
+                );
                 level.addFreshEntity(spike);
                 spike.setDeltaMovement(
                         Easing.SINE_IN_OUT.asWeighedRandom(level.random, -0.25f, 0.25f),

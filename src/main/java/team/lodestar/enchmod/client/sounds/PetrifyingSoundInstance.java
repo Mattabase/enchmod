@@ -7,12 +7,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import team.lodestar.enchmod.registry.ModMobEffectTypes;
+import team.lodestar.enchmod.common.data.attachment.PetrifyingGazeData;
+import team.lodestar.enchmod.registry.ModAttachmentTypes;
 
 @OnlyIn(Dist.CLIENT)
 public class PetrifyingSoundInstance extends AbstractTickableSoundInstance {
+
     protected final LivingEntity target;
-    private boolean is_fading_out = false;
+    private boolean isFadingOut = false;
+    private boolean firstTick = true;
 
     public PetrifyingSoundInstance(LivingEntity target, SoundEvent soundEvent, SoundSource source) {
         super(soundEvent, source, SoundInstance.createUnseededRandom());
@@ -26,28 +29,35 @@ public class PetrifyingSoundInstance extends AbstractTickableSoundInstance {
         this.volume = 0.0f;
     }
 
+    @Override
     public void tick() {
-        boolean has_effect = this.target.hasEffect(ModMobEffectTypes.PETRIFYING_GAZE);
+        boolean hasEffect = false;
 
-        if ((!this.is_fading_out) && (!has_effect)) {
-            is_fading_out = true;
+        if (firstTick) {
+            hasEffect = true;
+        } else if (target.hasData(ModAttachmentTypes.PETRIFYING_GAZE_DATA)) {
+            PetrifyingGazeData data = target.getData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
+            hasEffect = data.isWatched();
         }
 
-        if (
-            (this.target.isRemoved()) ||
-            ((is_fading_out) && (this.volume <= 0.0f))
-        )
-        {
-            this.stop();
+        if ((!isFadingOut) && (!hasEffect)) {
+            isFadingOut = true;
         }
 
-        this.x = target.getX();
-        this.y = target.getY();
-        this.z = target.getZ();
+        if ((target.isRemoved()) || ((isFadingOut) && (volume <= 0.0f))) {
+            stop();
+        }
 
-        this.volume = Math.clamp(!is_fading_out ? this.volume + 0.1f : this.volume - 0.05f, 0.0f, 1.0f);
+        x = target.getX();
+        y = target.getY();
+        z = target.getZ();
+
+        volume = Math.clamp(!isFadingOut ? volume + 0.1f : volume - 0.05f, 0.0f, 1.0f);
+
+        firstTick = false;
     }
 
+    @Override
     public boolean canStartSilent() {
         return true;
     }

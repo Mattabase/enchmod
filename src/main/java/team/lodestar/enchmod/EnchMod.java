@@ -39,9 +39,7 @@ public class EnchMod
         ModEnchantmentComponents.ENCHANTMENT_COMPONENTS.register(modEventBus);
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            ModParticleEffectTypes.init();
-        }
+        ModParticleEffectTypes.init();
     }
 
     public static ResourceLocation path(String path) {

@@ -174,13 +174,25 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
-
+        //Pull Hook
+        register(context, ModEnchantmentKeys.PULL_HOOK, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.PULL_HOOK_VELOCITY.get(),
+                        new AddValue(LevelBasedValue.perLevel(0.5f, 0.25f))
+                )
+        );
         //Twin Catch
         register(context, ModEnchantmentKeys.TWIN_CATCH, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(),
-                        new AddValue(LevelBasedValue.perLevel(0.25f))
+                        new AddValue(LevelBasedValue.perLevel(0.1f))
                 )
+        );
+        //Gushing Ink
+        register(context, ModEnchantmentKeys.GUSHING_INK, EquipmentSlotGroup.MAINHAND, b ->
+                {
+
+                }
         );
 
         //Shrink

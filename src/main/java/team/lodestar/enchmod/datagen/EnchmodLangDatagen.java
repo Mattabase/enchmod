@@ -186,9 +186,12 @@ public class EnchmodLangDatagen extends LanguageProvider {
         addModifierKey("enchmod:flux_effect_chain_radius", "Chain Radius");
 
         addModifierKey(ModEnchantmentComponents.RECOIL_FORCE.get(), "Recoil Force");
+        addModifierKey(ModEnchantmentComponents.BOW_AUTOFIRE_DELAY.get(), "Autofire Delay");
         addModifierKey(ModEnchantmentComponents.BOW_INACCURACY.get(), "Deviation");
         addModifierKey(ModEnchantmentComponents.WIND_UP_COOLDOWN.get(), "Effect Cooldown");
+
         addModifierKey(ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(), "Bonus Chance");
+        addModifierKey(ModEnchantmentComponents.PULL_HOOK_VELOCITY.get(), "Pull Velocity");
 
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
     }
