@@ -82,11 +82,16 @@ public class BookRenderer {
 
         GeoBone bindyBit = root.getChild("bindy_bit");
         GeoBone cover = bindyBit.getChild("cover");
+        GeoBone pagesBone = bindyBit.getChild("pages");
 
         float open = smoothstep(smoothstep(openProgress));
 
         bindyBit.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
         cover.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
+
+        float closedPageSpineOffsetX = Mth.lerp(open, 2.7f, 0.0f);
+        float closedPageSpineOffsetY = Mth.lerp(open, 2.5f, 0.0f);
+        pagesBone.setOffset(-closedPageSpineOffsetX, -closedPageSpineOffsetY, 0.0f);
 
         GeoBone[] pageArray = book.getPages();
 
@@ -168,6 +173,7 @@ public class BookRenderer {
 
         int activeIndex;
         int revealIndex;
+        int landingIndex;
         float activeStartAngle;
         float activeEndAngle;
         float revealAngle;
@@ -175,27 +181,41 @@ public class BookRenderer {
         if (dir > 0) {
             activeIndex = visibleSpread;
             revealIndex = visibleSpread + 1;
+            landingIndex = visibleSpread - 1;
             activeStartAngle = OPEN_RIGHT_PAGE_ANGLE;
             activeEndAngle = OPEN_LEFT_PAGE_ANGLE;
             revealAngle = OPEN_RIGHT_PAGE_ANGLE;
         } else {
             activeIndex = visibleSpread - 1;
             revealIndex = visibleSpread - 2;
+            landingIndex = visibleSpread;
             activeStartAngle = OPEN_LEFT_PAGE_ANGLE;
             activeEndAngle = OPEN_RIGHT_PAGE_ANGLE;
             revealAngle = OPEN_LEFT_PAGE_ANGLE;
         }
 
+        if (activeIndex < 0 || activeIndex >= n) {
+            return;
+        }
+
+        float activeAngle = Mth.lerp(turn, activeStartAngle, activeEndAngle);
+        float openedActiveAngle = Mth.lerp(open, CLOSED_PAGE_ANGLE, activeAngle);
+
+        float hideAngle = 5.0f;
+        boolean activeCoversRevealPage = Math.abs(activeAngle - activeStartAngle) <= hideAngle;
+        boolean activeCoversLandingPage = Math.abs(activeAngle - activeEndAngle) <= hideAngle;
+
         if (revealIndex >= 0 && revealIndex < n) {
-            pages[revealIndex].setHidden(false);
+            pages[revealIndex].setHidden(activeCoversRevealPage);
             pages[revealIndex].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, revealAngle));
         }
 
-        if (activeIndex >= 0 && activeIndex < n) {
-            float angle = Mth.lerp(turn, activeStartAngle, activeEndAngle);
-            pages[activeIndex].setHidden(false);
-            pages[activeIndex].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, angle));
+        if (landingIndex >= 0 && landingIndex < n && activeCoversLandingPage) {
+            pages[landingIndex].setHidden(true);
         }
+
+        pages[activeIndex].setHidden(false);
+        pages[activeIndex].setRotation(0, 0, openedActiveAngle);
     }
 
     private static void hideInteriorPages(GeoBone[] pages, int spread) {
