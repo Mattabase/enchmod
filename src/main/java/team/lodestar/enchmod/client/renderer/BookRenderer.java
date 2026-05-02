@@ -36,6 +36,11 @@ public class BookRenderer {
     public static final Vector2ic ORTHO_BOOK_SIZE = new Vector2i(129, 65); // Book size when open is 129x65px
     public static final int TARGET_PADDING_ABOVE = 70;
     public static final int TARGET_PADDING_SIDES = 2;
+
+    private static final float CLOSED_PAGE_ANGLE = 0.0f;
+    private static final float OPEN_LEFT_PAGE_ANGLE = -90.0f;
+    private static final float OPEN_RIGHT_PAGE_ANGLE = 90.0f;
+
     private static RenderTarget target = new TextureTarget(getTargetSize().x(), getTargetSize().y(), true, Minecraft.ON_OSX);
 
     private static final ResourceLocation POST_CHAIN_LOCATION = EnchMod.path("shaders/post/book_outline.json");
@@ -44,7 +49,7 @@ public class BookRenderer {
 
     private static final ReloadListener reloadListener = new ReloadListener(BookRenderer::loadPostChain);
 
-    public static void render(List<Optional<EnchantmentBrick>> bricks, List<BookPageDecal> decals) {
+    public static void render(List<Optional<EnchantmentBrick>> currentBricks, List<Optional<EnchantmentBrick>> targetBricks, List<List<BookPageDecal>> pageDecals, float openProgress, int currentSpread, int targetSpread, float pageTurnProgress) {
         DeltaTracker deltaTracker = Minecraft.getInstance().timer;
         Matrix4f oldProjMat = RenderSystem.getProjectionMatrix();
 
@@ -70,35 +75,35 @@ public class BookRenderer {
         poseStack.translate(0, 10, 0);
 
         BookModel book = ModModels.BOOK;
-        book.setPageContent(bricks, decals);
+        book.setPageContent(currentBricks, targetBricks, pageDecals, currentSpread, targetSpread);
 
         GeoBone root = book.getRootBone();
         root.setRotation(180 + deg, 0, 0);
 
-        float time = Minecraft.getInstance().level.getGameTime() + deltaTracker.getGameTimeDeltaTicks();
-        time /= 20.0f;
-        //time = (Mth.PI + Mth.HALF_PI); // closed
-        //time = Mth.HALF_PI; // open
         GeoBone bindyBit = root.getChild("bindy_bit");
         GeoBone cover = bindyBit.getChild("cover");
 
-        bindyBit.setRotation(0, 0, -90);
-        cover.setRotation(0, 0, -90);
+        float open = smoothstep(smoothstep(openProgress));
 
-        int currentPage = 0;
-        int nextPage = 8;
-        float f = time*0.07f % 1f;
-        //f = EnchmodImGui.imguiLayer.bookInterpolation[0];
+        bindyBit.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
+        cover.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
 
         GeoBone[] pageArray = book.getPages();
-        applyPageFlip(pageArray, currentPage, nextPage, f);
+
+        if (openProgress < 0) {
+            applyPageSpread(pageArray, currentSpread, open, false);
+        } else {
+            applyPageFlip(pageArray, currentSpread, targetSpread, pageTurnProgress, open);
+        }
 
         RenderType bookRenderType = ModRenderTypes.ORTHO_BOOK;
         book.render(poseStack, bookRenderType, bufferSource);
         bufferSource.endBatch(bookRenderType);
 
-        root.renderBatchedCustomParts(poseStack, bufferSource);
-        bufferSource.endBatch();
+        if (openProgress >= 0.0f) {
+            root.renderBatchedCustomParts(poseStack, bufferSource);
+            bufferSource.endBatch();
+        }
 
         matrix4fstack.popMatrix();
         RenderSystem.applyModelViewMatrix();
@@ -108,79 +113,102 @@ public class BookRenderer {
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
     }
 
-    public static void applyPageFlip(GeoBone[] pages, int currentPage, int nextPage, float t) {
+    private static void applyPageSpread(GeoBone[] pages, int spread, float open, boolean hideInterior) {
         int n = pages.length;
         if (n == 0) return;
 
-        t = Mth.clamp(t, 0f, 1f);
+        spread = Mth.clamp(spread, 1, n - 1);
 
-        int dir = Integer.compare(nextPage, currentPage);
-        if (dir == 0) dir = 1;
+        for (int i = 0; i < n; i++) {
+            boolean leftStack = i < spread;
+            float targetAngle = leftStack ? OPEN_LEFT_PAGE_ANGLE : OPEN_RIGHT_PAGE_ANGLE;
+            float angle = Mth.lerp(open, CLOSED_PAGE_ANGLE, targetAngle);
 
-        int flips = Math.min(Math.abs(nextPage - currentPage), n);
-        if (flips == 0) return;
+            pages[i].setHidden(false);
+            pages[i].setRotation(0, 0, angle);
+        }
 
-        float left = -90f;
-        float right = 90f;
+        if (hideInterior) {
+            hideInteriorPages(pages, spread);
+        }
+    }
 
-        float startSide = dir > 0 ? right : left;
-        float endSide = dir > 0 ? left : right;
+    private static void applyPageFlip(GeoBone[] pages, int currentSpread, int targetSpread, float t, float open) {
+        int n = pages.length;
+        if (n == 0) {
+            return;
+        }
 
-        float progress = t * flips;
+        currentSpread = Mth.clamp(currentSpread, 1, n - 1);
+        targetSpread = Mth.clamp(targetSpread, 1, n - 1);
+
+        if (currentSpread == targetSpread || t >= 1.0f) {
+            applyPageSpread(pages, targetSpread, open, true);
+            return;
+        }
+
+        int dir = Integer.compare(targetSpread, currentSpread);
+        int flips = Math.abs(targetSpread - currentSpread);
+
+        float progress = Mth.clamp(t, 0.0f, 1.0f) * flips;
         int completed = Mth.clamp(Mth.floor(progress), 0, flips);
-        float local = Mth.clamp(progress - completed, 0f, 1f);
-        float turn = local;
-        int smoothStepRecursions = 2;
-        for (int i = 0; i < smoothStepRecursions; i++) {
-            turn = smoothstep(turn);
+        float local = Mth.clamp(progress - completed, 0.0f, 1.0f);
+
+        int visibleSpread = currentSpread + dir * completed;
+        visibleSpread = Mth.clamp(visibleSpread, 1, n - 1);
+
+        applyPageSpread(pages, visibleSpread, open, true);
+
+        if (completed >= flips) {
+            applyPageSpread(pages, targetSpread, open, true);
+            return;
         }
 
-        int baseIndex = dir > 0 ? n - 1 : 0;
+        float turn = smoothstep(smoothstep(local));
 
-        final float hideAt = 0.75f;
-        final int keepVisibleCount = 1;
+        int activeIndex;
+        int revealIndex;
+        float activeStartAngle;
+        float activeEndAngle;
+        float revealAngle;
 
-        int visibleFlipped = keepVisibleCount;
-        boolean midFlip = completed < flips;
-
-        if (midFlip && local >= hideAt) {
-            visibleFlipped = 0;
+        if (dir > 0) {
+            activeIndex = visibleSpread;
+            revealIndex = visibleSpread + 1;
+            activeStartAngle = OPEN_RIGHT_PAGE_ANGLE;
+            activeEndAngle = OPEN_LEFT_PAGE_ANGLE;
+            revealAngle = OPEN_RIGHT_PAGE_ANGLE;
+        } else {
+            activeIndex = visibleSpread - 1;
+            revealIndex = visibleSpread - 2;
+            activeStartAngle = OPEN_LEFT_PAGE_ANGLE;
+            activeEndAngle = OPEN_RIGHT_PAGE_ANGLE;
+            revealAngle = OPEN_LEFT_PAGE_ANGLE;
         }
 
-        for (GeoBone page : pages) {
-            page.setHidden(false);
+        if (revealIndex >= 0 && revealIndex < n) {
+            pages[revealIndex].setHidden(false);
+            pages[revealIndex].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, revealAngle));
         }
 
-        for (int k = 0; k < completed; k++) {
-            int idx = baseIndex - dir * k;
-            if (idx < 0 || idx >= n) {
-                continue;
-            }
+        if (activeIndex >= 0 && activeIndex < n) {
+            float angle = Mth.lerp(turn, activeStartAngle, activeEndAngle);
+            pages[activeIndex].setHidden(false);
+            pages[activeIndex].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, angle));
+        }
+    }
 
-            pages[idx].setRotation(0, 0, endSide);
-
-            int ageFromTop = (completed - 1) - k;
-            boolean keepVisible = ageFromTop < visibleFlipped;
-            pages[idx].setHidden(!keepVisible);
+    private static void hideInteriorPages(GeoBone[] pages, int spread) {
+        if (pages.length <= 2) {
+            return;
         }
 
-        for (int k = completed + 1; k < flips; k++) {
-            int idx = baseIndex - dir * k;
-            if (idx < 0 || idx >= n) {
-                continue;
-            }
+        spread = Mth.clamp(spread, 1, pages.length - 1);
 
-            pages[idx].setRotation(0, 0, startSide);
-            pages[idx].setHidden(false);
-        }
-
-        if (midFlip) {
-            int activeIdx = baseIndex - dir * completed;
-            if (activeIdx >= 0 && activeIdx < n) {
-                float angle = Mth.lerp(turn, startSide, endSide);
-                pages[activeIdx].setRotation(0, 0, angle);
-                pages[activeIdx].setHidden(false);
-            }
+        for (int i = 0; i < pages.length; i++) {
+            boolean visibleLeft = i == spread - 1;
+            boolean visibleRight = i == spread;
+            pages[i].setHidden(!visibleLeft && !visibleRight);
         }
     }
 

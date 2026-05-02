@@ -11,21 +11,36 @@ import team.lodestar.enchmod.*;
 import team.lodestar.enchmod.client.renderer.*;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
+import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
+import team.lodestar.lodestone.modules.core.easing.Easing;
 
 import java.awt.*;
+import java.lang.Math;
 import java.util.*;
 import java.util.List;
 
 public class EnchantmentBookWidget extends BrickHolderWidget {
 
     private static final RandomSource RANDOM = RandomSource.create();
+    private static final float OPEN_ANIMATION_SPEED = 0.03f;
+    private static final float PAGE_TURN_SPEED = 0.0045f;
+    private static final int CLOSED_CENTER_X_OFFSET = -33;
 
     private List<Optional<EnchantmentBrick>> bricks = new ArrayList<>();
-    private final List<BookPageDecal> decals = new ArrayList<>();
-    private final boolean[][] occupied = new boolean[3][6];
+    private final List<List<BookPageDecal>> pageDecals = new ArrayList<>();
+
+    private final List<Optional<EnchantmentBrick>> currentDisplayBricks = new ArrayList<>();
+    private final List<Optional<EnchantmentBrick>> targetDisplayBricks = new ArrayList<>();
+
+    private int currentSpread = 1;
+    private int targetSpread = 1;
+    private int pendingTargetSpread = 1;
+    private float pageTurnProgress = 1.0f;
+    private boolean waitingForRerollBricks = false;
 
     private boolean isOpen = false;
+    private float openProgress = 0.0f;
 
     public EnchantmentBookWidget(NewEnchantingTableScreen screen, int x, int y) {
         super(screen, x, y, 69, 71);
@@ -34,16 +49,52 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     public void setBricks(List<Optional<EnchantmentBrick>> bricks, int scribbleSeed) {
         this.bricks = bricks;
 
-        for (boolean[] booleans : occupied) {
-            Arrays.fill(booleans, false);
-        }
-        decals.clear();
+        pageDecals.clear();
         updateBricksFromItem();
         fillWithScribbles(scribbleSeed);
+
+        List<Optional<EnchantmentBrick>> normalized = new ArrayList<>(getEnchantmentBricks());
+
+        if (waitingForRerollBricks) {
+            targetDisplayBricks.clear();
+            targetDisplayBricks.addAll(normalized);
+
+            targetSpread = pendingTargetSpread;
+            pageTurnProgress = 0.0f;
+            waitingForRerollBricks = false;
+        } else if (pageTurnProgress < 1.0f) {
+            targetDisplayBricks.clear();
+            targetDisplayBricks.addAll(normalized);
+        } else {
+            currentDisplayBricks.clear();
+            currentDisplayBricks.addAll(normalized);
+
+            targetDisplayBricks.clear();
+            targetDisplayBricks.addAll(normalized);
+        }
     }
 
     public void setOpen(boolean open) {
         this.isOpen = open;
+    }
+
+    public void startRandomPageTurn() {
+        int maxSpread = Math.max(1, NewEnchantingTableMenu.PAGE_COUNT - 1);
+
+        if (pageTurnProgress < 1.0f) {
+            currentSpread = targetSpread;
+            currentDisplayBricks.clear();
+            currentDisplayBricks.addAll(new ArrayList<>(targetDisplayBricks));
+            pageTurnProgress = 1.0f;
+        }
+
+        int nextSpread = currentSpread;
+        while (nextSpread == currentSpread) {
+            nextSpread = RANDOM.nextInt(1, maxSpread + 1);
+        }
+
+        pendingTargetSpread = nextSpread;
+        waitingForRerollBricks = true;
     }
 
     @Override
@@ -135,9 +186,43 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
     @Override
     protected void renderWidget(@NotNull GuiGraphics guiGraphics, int pMouseX, int pMouseY, float partial) {
+        tickOpenAnimation();
+        tickPageTurnAnimation();
         renderBook(guiGraphics, pMouseX, pMouseY, partial);
-        if (isOpen) {
+        if (openProgress > 0.95f && pageTurnProgress >= 1.0f) {
             renderBookTooltips(guiGraphics, pMouseX, pMouseY);
+        }
+    }
+
+    private void tickOpenAnimation() {
+        float target = isOpen ? 1.0f : 0.0f;
+        openProgress = Mth.lerp(OPEN_ANIMATION_SPEED, openProgress, target);
+
+        if (Math.abs(openProgress - target) < 0.0025f) {
+            openProgress = target;
+        }
+    }
+
+    private void tickPageTurnAnimation() {
+        if (!isOpen) {
+            pageTurnProgress = 1.0f;
+            targetSpread = currentSpread;
+            pendingTargetSpread = currentSpread;
+            waitingForRerollBricks = false;
+            return;
+        }
+
+        if (pageTurnProgress >= 1.0f) {
+            return;
+        }
+
+        pageTurnProgress = Math.min(1.0f, pageTurnProgress + PAGE_TURN_SPEED);
+
+        if (pageTurnProgress >= 1.0f) {
+            currentSpread = targetSpread;
+            currentDisplayBricks.clear();
+            currentDisplayBricks.addAll(new ArrayList<>(targetDisplayBricks));
+            pageTurnProgress = 1.0f;
         }
     }
 
@@ -167,14 +252,15 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     private void renderBook(@NotNull GuiGraphics gui, int pMouseX, int pMouseY, float partial) {
-        BookRenderer.render(getEnchantmentBricks(), decals);
+        BookRenderer.render(currentDisplayBricks, targetDisplayBricks, pageDecals, openProgress, currentSpread, targetSpread, pageTurnProgress);
 
         RenderSystem.setShaderTexture(0, BookRenderer.getTarget().getColorTextureId());
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
         PoseStack.Pose last = gui.pose().last();
         Vector2ic size = BookRenderer.getTargetSize();
-        Vector2ic offset = new Vector2i(1, 5-BookRenderer.TARGET_PADDING_ABOVE);
+        int animatedXOffset = Mth.floor(Easing.LINEAR.lerp(openProgress, CLOSED_CENTER_X_OFFSET, 0));
+        Vector2ic offset = new Vector2i(1+animatedXOffset, 5-BookRenderer.TARGET_PADDING_ABOVE);
         bufferbuilder.addVertex(last, getX() + offset.x(), getY() + offset.y(), 0).setUv(0,1);
         bufferbuilder.addVertex(last, getX() + offset.x(), getY() + size.y() + offset.y(), 0).setUv(0,0);
         bufferbuilder.addVertex(last, getX() + size.x() + offset.x(), getY() + size.y() + offset.y(), 0).setUv(1,0);
@@ -184,21 +270,32 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     }
 
     private void fillWithScribbles(int scribbleSeed) {
-        RANDOM.setSeed(scribbleSeed);
-        int attempts = RANDOM.nextInt(15, 30);
+        pageDecals.clear();
+
+        for (int page = 0; page < NewEnchantingTableMenu.PAGE_COUNT; page++) {
+            pageDecals.add(createPageScribbles(scribbleSeed, page));
+        }
+    }
+
+    private List<BookPageDecal> createPageScribbles(int scribbleSeed, int pageIndex) {
+        RandomSource random = RandomSource.create(Objects.hash(scribbleSeed, pageIndex));
+        List<BookPageDecal> decals = new ArrayList<>();
+        boolean[][] occupied = new boolean[3][6];
+
+        int attempts = random.nextInt(15, 30);
         boolean[] rowHasDoodle = new boolean[6];
 
         outerLoop:
         for (int i = 0; i < attempts; i++) {
-            int y = RANDOM.nextInt(3);
-            int roll = RANDOM.nextInt(10);
+            int y = random.nextInt(3);
+            int roll = random.nextInt(10);
 
             if (roll < 2) {
-                int widthInSlots = RANDOM.nextInt(1, 3);
+                int widthInSlots = random.nextInt(1, 3);
                 int x = switch (widthInSlots) {
-                    case 1 -> new int[]{0, 2, 3, 5}[RANDOM.nextInt(4)];
-                    case 2 -> new int[]{0, 1, 3, 4}[RANDOM.nextInt(4)];
-                    case 3 -> RANDOM.nextBoolean() ? 0 : 3;
+                    case 1 -> new int[]{0, 2, 3, 5}[random.nextInt(4)];
+                    case 2 -> new int[]{0, 1, 3, 4}[random.nextInt(4)];
+                    case 3 -> random.nextBoolean() ? 0 : 3;
                     default -> throw new IllegalStateException("Illegal width: " + widthInSlots);
                 };
 
@@ -217,11 +314,11 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
                 rowHasDoodle[doodleIndex] = true;
 
                 int doodleWidth = widthInSlots == 1 ? 16 : 34;
-                int variant = RANDOM.nextInt(widthInSlots == 1 ? 7 : 3);
+                int variant = random.nextInt(widthInSlots == 1 ? 7 : 3);
                 int slot = getBookSlotFromDecalGrid(x, y);
                 decals.add(new BookPageDecal(EnchMod.path("doodles"), slot, doodleWidth, 16, 112, 32, doodleWidth * variant, 16 * (widthInSlots - 1)));
             } else {
-                int x = RANDOM.nextInt(6);
+                int x = random.nextInt(6);
                 if (occupied[y][x])
                     continue;
 
@@ -229,10 +326,10 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
                 int slot = getBookSlotFromDecalGrid(x, y);
 
                 int[] variants = new int[]{-1, -1, -1, -1};
-                int scribbles = RANDOM.nextInt(2, variants.length + 1);
+                int scribbles = random.nextInt(2, variants.length + 1);
 
                 for (int j = 0; j < scribbles; j++) {
-                    variants[j] = RANDOM.nextInt(25);
+                    variants[j] = random.nextInt(25);
                 }
 
                 for (int j = 0; j < variants.length; j++) {
@@ -254,22 +351,11 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
                 decals.add(BookPageDecal.full(EnchMod.path("empty_scribble"), getBookSlotFromDecalGrid(x, y), 16, 16));
             }
         }
+        return decals;
     }
 
     private static int getBookSlotFromDecalGrid(int x, int y) {
         return (x < 3 ? 0 : 9) + y * 3 + x % 3;
-    }
-
-    private static BookPageDecal offsetDecalWithinSlot(BookPageDecal decal, int xOffset, int yOffset) {
-        return new BookPageDecal(decal.texture(), decal.slot(), decal.width(), decal.height(), decal.spriteWidth(), decal.spriteHeight(), decal.uOffset(), decal.vOffset()) {
-            public int localXOffset() {
-                return xOffset;
-            }
-
-            public int localYOffset() {
-                return yOffset;
-            }
-        };
     }
 
     @Override

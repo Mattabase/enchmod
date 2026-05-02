@@ -43,7 +43,7 @@ import java.util.*;
 public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public static final int BRICK_SLOTS = 6;
-    public static final int PAGE_COUNT = 50;
+    public static final int PAGE_COUNT = 25;
 
     private final ContainerLevelAccess access;
 
