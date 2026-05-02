@@ -40,8 +40,8 @@ public class FishingEnchantmentHandler {
         float twinCatchValue = createEffectActivator(ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(), level).setItemContext().countValue(rod, player);
         if (twinCatchValue > 0) {
             if (level.random.nextFloat() <= twinCatchValue) {
-                float pitch = Easing.SINE_IN_OUT.asWeighedRandom(hook.getRandom(), 0.8f, 1.2f);
-                SoundHelper.playSound(hook, ModSoundEvents.TRIGGER_TWIN_CATCH.get(), 2.0f, pitch);
+                float pitch = Easing.SINE_IN_OUT.asWeighedRandom(hook.getRandom(), 0.9f, 1.1f);
+                SoundHelper.playSound(hook, ModSoundEvents.TRIGGER_TWIN_CATCH.get(), 1.0f, pitch);
                 return lootTable.getRandomItems(params);
             }
         }
