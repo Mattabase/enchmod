@@ -22,22 +22,21 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> CURSE_INK_WORLD = PARTICLES.register("curse_ink", LodestoneWorldParticleType::new);
     public static final ScreenParticleType<ScreenParticleOptions> CURSE_INK = registerType(new LodestoneScreenParticleType());
 
+    //Generic
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SMALL_PULSE = PARTICLES.register("small_pulse", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MEDIUM_PULSE = PARTICLES.register("medium_pulse", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> LARGE_PULSE = PARTICLES.register("large_pulse", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MOTION_LINES = PARTICLES.register("motion_lines", LodestoneWorldParticleType::new);
 
-
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> EXPLOSION = PARTICLES.register("explosion", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> EXPLOSIVE_SPARKS = PARTICLES.register("explosive_sparks", LodestoneWorldParticleType::new);
 
-
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SHOCKWAVE = PARTICLES.register("shockwave", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> WHIRLWIND = PARTICLES.register("whirlwind", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> FORWARD_STRIKE = PARTICLES.register("forward_strike", LodestoneWorldParticleType::new);
-
+    //Complex Effects
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> ACID_DRIP = PARTICLES.register("acid_drip", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> ACID_PUDDLE = PARTICLES.register("acid_puddle", LodestoneWorldParticleType::new);
+
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_POP = PARTICLES.register("soft_and_wet_pop", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_TRAIL = PARTICLES.register("soft_and_wet_trail", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE_EYE = PARTICLES.register("petrifying_gaze_eye", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> PETRIFYING_GAZE_SIGHT = PARTICLES.register("petrifying_gaze_sight", LodestoneWorldParticleType::new);
@@ -46,14 +45,14 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> VOLATILE_SOUL_RUPTURE = PARTICLES.register("soul_rupture", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> VOLATILE_SOUL_RUPTURE_SMALL = PARTICLES.register("soul_rupture_small", LodestoneWorldParticleType::new);
 
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MAGIC_BARRIER = PARTICLES.register("magic_barrier", LodestoneWorldParticleType::new);
 
+
+    //Simple Effects
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> THORNS = PARTICLES.register("thorns", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> GROWTH = PARTICLES.register("growth", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> TWIN_CATCH = PARTICLES.register("twin_catch", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MARATHON_PUNT = PARTICLES.register("marathon_punt", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_POP = PARTICLES.register("soft_and_wet_pop", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SOFT_AND_WET_TRAIL = PARTICLES.register("soft_and_wet_trail", LodestoneWorldParticleType::new);
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> DRAGONS_DREAM_POINTER = PARTICLES.register("dragons_dream_pointer", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MAGIC_BARRIER = PARTICLES.register("magic_barrier", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit");
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> COUNTER_CRIT = register("counter_crit");
