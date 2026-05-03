@@ -19,10 +19,8 @@ import static team.lodestar.lodestone.registry.common.particle.LodestoneScreenPa
 public class ModParticleTypes {
     public static DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, EnchMod.MODID);
 
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> CURSE_INK_BASE_WORLD = PARTICLES.register("curse_ink_base", LodestoneWorldParticleType::new);
-    public static final ScreenParticleType<ScreenParticleOptions> CURSE_INK_BASE = registerType(new LodestoneScreenParticleType());
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> CURSE_INK_CURSOR_WORLD = PARTICLES.register("curse_ink_cursor", LodestoneWorldParticleType::new);
-    public static final ScreenParticleType<ScreenParticleOptions> CURSE_INK_CURSOR = registerType(new LodestoneScreenParticleType());
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> CURSE_INK_WORLD = PARTICLES.register("curse_ink", LodestoneWorldParticleType::new);
+    public static final ScreenParticleType<ScreenParticleOptions> CURSE_INK = registerType(new LodestoneScreenParticleType());
 
     //Generic
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SMALL_PULSE = PARTICLES.register("small_pulse", LodestoneWorldParticleType::new);
@@ -78,8 +76,7 @@ public class ModParticleTypes {
             event.registerSpriteSet(COUNTER_CRIT.get(), CritParticle.Provider::new);
             event.registerSpriteSet(INFINITY_CRIT.get(), InfinityCritParticle.Provider::new);
 
-            registerProvider(CURSE_INK_BASE, new LodestoneScreenParticleType.Factory(getSpriteSet(EnchMod.path("curse_ink_base"))));
-            registerProvider(CURSE_INK_CURSOR, new LodestoneScreenParticleType.Factory(getSpriteSet(EnchMod.path("curse_ink_cursor"))));
+            registerProvider(CURSE_INK, new LodestoneScreenParticleType.Factory(getSpriteSet(EnchMod.path("curse_ink"))));
         }
     }
 }
