@@ -443,7 +443,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         spawnInkParticle(new Color(183, 34, 27), 10, 2, false, true, 0);
         spawnInkParticle(new Color(249, 46, 37), 5, 1, true, true, 0);
         for (int i = 0; i < 4; i++) {
-            spawnInkParticle(new Color(183, 34, 27), 6.5f * ((i+3) / 6f), 1, false, false, i * 100);
+            spawnInkParticle(new Color(183, 34, 27), 6.5f * ((i+4) / 7f), 1, false, false, i * 100);
         }
     }
 
@@ -459,9 +459,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         float damping = 0.95f + (rand.nextFloat()) * 0.04f;
         float minSpeed = 4f + (rand.nextFloat() * 8f);
         float orbitStrength = (4f + (rand.nextFloat() * 4f)) * (rand.nextBoolean() ? -1f : 1f);
-        float turbulenceStrength = 0.5f;
-        float turbulenceSpeed = 1.5f;
-        float timeScale = 0.05f + ((rand.nextFloat()) * 0.2f);
+        float turbulenceStrength = 1f;
+        float turbulenceSpeed = 2f;
+        float timeScale = 0.1f + ((rand.nextFloat()) * 0.25f);
 
         ScreenParticleBuilder.create(ModParticleTypes.CURSE_INK, front ? curseInkParticleHolderFront : curseInkParticleHolderBack)
                 .setRenderType(LodestoneScreenParticleRenderType.TRANSPARENT)
