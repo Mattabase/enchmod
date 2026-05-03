@@ -108,7 +108,8 @@ public class EnchantmentRenderHelper {
         var builder = VFXBuilders.createScreen()
                 .setShader(GameRenderer::getPositionColorShader)
                 .setColor(color)
-                .setAlpha(alpha);
+                .setAlpha(alpha)
+                .setZLevel(1000);
 
         var unwrappedWidth = width.unwrap();
 
