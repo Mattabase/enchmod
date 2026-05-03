@@ -47,7 +47,6 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> VOLATILE_SOUL_RUPTURE = PARTICLES.register("soul_rupture", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> VOLATILE_SOUL_RUPTURE_SMALL = PARTICLES.register("soul_rupture_small", LodestoneWorldParticleType::new);
 
-    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MAGIC_BARRIER = PARTICLES.register("magic_barrier", LodestoneWorldParticleType::new);
 
 
     //Simple Effects
@@ -55,6 +54,7 @@ public class ModParticleTypes {
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> GROWTH = PARTICLES.register("growth", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> TWIN_CATCH = PARTICLES.register("twin_catch", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MARATHON_PUNT = PARTICLES.register("marathon_punt", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MAGIC_BARRIER = PARTICLES.register("magic_barrier", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit");
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> COUNTER_CRIT = register("counter_crit");
