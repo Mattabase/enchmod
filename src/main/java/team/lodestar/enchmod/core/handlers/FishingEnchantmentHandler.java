@@ -1,6 +1,7 @@
 package team.lodestar.enchmod.core.handlers;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,11 +12,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
+import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.modules.core.easing.Easing;
 
+import java.awt.*;
 import java.util.Collection;
 import java.util.Collections;
 
@@ -41,6 +44,15 @@ public class FishingEnchantmentHandler {
         if (twinCatchValue > 0) {
             if (level.random.nextFloat() <= twinCatchValue) {
                 SoundHelper.playSound(hook, ModSoundEvents.TRIGGER_TWIN_CATCH.get(), 1.0f, 1.0f);
+                Vec3 particlePos = hook.position().add(new Vec3(0f, 0.05f, 0f));
+                int fix = 5;
+                while ((fix > 0) && (level.isWaterAt(new BlockPos((int) particlePos.x(), (int) particlePos.y(), (int) particlePos.z())))) {
+                    fix--;
+                    particlePos = new Vec3(particlePos.x(), Math.ceil(particlePos.y()) + 0.05f, particlePos.z());
+                }
+                ModParticleEffectTypes.TWIN_CATCH.createEffect(particlePos)
+                        .color(Color.WHITE)
+                        .spawn(level);
                 return lootTable.getRandomItems(params);
             }
         }
