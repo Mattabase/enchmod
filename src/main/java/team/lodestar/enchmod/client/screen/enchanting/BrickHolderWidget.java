@@ -4,14 +4,11 @@ import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.enchantment.Enchantment;
 import org.joml.Vector2i;
 import team.lodestar.enchmod.client.tooltip.enchantment.config.EnchantmentTooltipType;
 import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
-import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
 import java.awt.*;
@@ -37,16 +34,16 @@ public abstract class BrickHolderWidget extends AbstractWidget {
             boolean focused = focusedBrick == i;
             boolean selected = selectedBrick == i;
             Vector2i pos = getSlotPosition(i);
-            screen.renderBrick(guiGraphics, b, pos.x, pos.y, focused, selected ? 0.5f : 1f);
+            EnchantmentRenderHelper.renderBrick(guiGraphics, b, pos.x, pos.y, focused, selected);
             if (focused && !selected) {
                 screen.renderTooltip(guiGraphics, b, getBrickTooltipType(), getDisplayedEnchantmentLevel(b, i), mouseX, mouseY);
             }
             return null;
         });
-        if (screen.heldBrick != null) {
+        if (screen.getHeldBrick() != null) {
             int focusedSlot = getFocusedSlot(mouseX, mouseY);
             if (focusedBrick != focusedSlot) {
-                var heldBrick = replaceInsertedEnchantment(focusedSlot, screen.heldBrick);
+                var heldBrick = replaceInsertedEnchantment(focusedSlot, screen.getHeldBrick());
                 if (canInsertBrick(focusedSlot, heldBrick)) {
                     Vector2i pos = getSlotPosition(focusedSlot);
                     var highlightTexture = heldBrick.shape().getHighlightTexture().withPrefix("textures/gui/sprites/").withSuffix(".png");
@@ -69,10 +66,10 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 1) {
             deselectBrick();
-        } else if (screen.heldBrick == null) {
+        } else if (screen.getHeldBrick() == null) {
             return trySelectBrick((int) mouseX, (int) mouseY);
         } else {
-            return tryInsertBrick((int) mouseX, (int) mouseY, screen.heldBrick);
+            return tryInsertBrick((int) mouseX, (int) mouseY, screen.getHeldBrick());
         }
         return false;
     }
@@ -205,7 +202,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
     protected void selectBrick(int index) {
         if (index >= 0 && index < getEnchantmentBricks().size()) {
             selectedBrick = index;
-            screen.heldBrick = getEnchantmentBricks().get(selectedBrick).orElse(null);
+            screen.setHeldBrick(getEnchantmentBricks().get(selectedBrick).orElse(null));
             screen.heldBrickSlot = index;
             screen.heldBrickLocation = getBrickLocation();
         }
@@ -226,7 +223,7 @@ public abstract class BrickHolderWidget extends AbstractWidget {
      */
     protected void deselectBrick() {
         selectedBrick = -1;
-        screen.heldBrick = null;
+        screen.setHeldBrick(null);
         screen.heldBrickSlot = -1;
         screen.heldBrickLocation = null;
     }

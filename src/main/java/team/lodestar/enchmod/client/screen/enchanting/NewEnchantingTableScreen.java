@@ -1,12 +1,12 @@
 package team.lodestar.enchmod.client.screen.enchanting;
 
-import net.minecraft.client.DeltaTracker;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -16,6 +16,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.*;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
@@ -31,15 +33,22 @@ import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.common.network.payloads.serverbound.EnchantmentTableMoveBrickPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.enchmod.registry.ModDataComponents;
+import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.lodestone.helpers.ColorHelper;
-import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.registry.common.tag.*;
+import team.lodestar.lodestone.systems.particle.builder.ScreenParticleBuilder;
+import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.render_types.LodestoneScreenParticleRenderType;
+import team.lodestar.lodestone.systems.particle.screen.ScreenParticleHolder;
+import team.lodestar.lodestone.systems.particle.screen.ScreenParticleType;
 import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
 import java.awt.*;
 import java.util.*;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import static team.lodestar.enchmod.client.screen.enchanting.EnchantmentRenderHelper.*;
 
 public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchantingTableMenu> {
 
@@ -69,6 +78,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             Component.translatable("enchmod.container.enchant.reroll.bookshelves")
     );
 
+    private final ScreenParticleHolder curseInkParticleHolderBack = new ScreenParticleHolder();
+    private final ScreenParticleHolder curseInkParticleHolderFront = new ScreenParticleHolder();
 
     private Button upgradeButton;
     private Button rerollButton;
@@ -79,7 +90,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     protected ItemStack heldItem = ItemStack.EMPTY;
 
-    protected EnchantmentBrick heldBrick = null;
+    private EnchantmentBrick heldBrick = null;
     protected int heldBrickSlot = -1;
     protected EnchantmentTableMoveBrickPayload.BrickLocation heldBrickLocation;
     protected BrickHolderWidget selectedHolder = null;
@@ -92,6 +103,10 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     private float itemXpPreview = 0;
     private boolean itemXpPreviewCalculated = false;
     private int xpBarBlinkTimer = 0;
+
+    public PoseStack cachedGuiGraphicsPose = null;
+    public double cachedMouseX = 0;
+    public double cachedMouseY = 0;
 
     public NewEnchantingTableScreen(NewEnchantingTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -197,17 +212,22 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 }
             }
         }
+        curseInkParticleHolderBack.tick();
+        curseInkParticleHolderFront.tick();
     }
 
     @Override
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
+        cachedGuiGraphicsPose = graphics.pose();
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
-        if (heldBrick != null) {
+        if ((heldBrick != null) && (!heldBrick.isCurse())) {
             int x = pMouseX - 8;
             int y = pMouseY - 10;
-            renderBrick(graphics, heldBrick, x, y, false, 1);
+            renderBrick(graphics, heldBrick, x, y, false, false);
         }
         this.renderTooltip(graphics, pMouseX, pMouseY);
+        curseInkParticleHolderBack.render();
+        curseInkParticleHolderFront.render();
     }
 
     @Override
@@ -219,6 +239,13 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         releaseUpgradeButtonIfHeld();
         return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public void mouseMoved(double mouseX, double mouseY) {
+        super.mouseMoved(mouseX, mouseY);
+        cachedMouseX = mouseX;
+        cachedMouseY = mouseY;
     }
 
     @Override
@@ -357,88 +384,6 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         graphics.blitSprite(XP_BAR_FILL_TEXTURE, 162, 5, 0, 0, x, y, (int) (smoothItemXpFill * 162), 5);
     }
 
-    public void renderBrick(GuiGraphics guiGraphics, EnchantmentBrick brick, int x, int y, boolean hasOverlay, float alpha) {
-        var builder = VFXBuilders.createScreen();
-        int width = brick.shape().getWidthInPixels();
-        var brickTexture = brick.icon().withPrefix("textures/gui/sprites/").withSuffix(".png");
-        if (!brick.isCurse()) {
-            builder.setShader(GameRenderer::getPositionTexColorShader)
-                    .setTexture(brickTexture)
-                    .setAlpha(alpha)
-                    .setPositionWithWidth(x, y, width, 16)
-                    .blit(guiGraphics);
-            if (hasOverlay) {
-                var highlightTexture = brick.shape().getHighlightTexture().withPrefix("textures/gui/sprites/").withSuffix(".png");
-                builder.setTexture(highlightTexture)
-                        .blit(guiGraphics);
-            }
-        }
-        else {
-            float time = Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getTimer().getGameTimeDeltaTicks();
-            float localTime = time - ((x + y) / 16f);
-
-            float alpha1 = getCurseAlphaValue(localTime, 0f) * alpha;
-            float alpha2 = getCurseAlphaValue(localTime, 0.75f) * alpha;
-            Color red = new Color(183, 34, 27);
-            Color orange = new Color(255, 163, 132);
-            Color color1 = ColorHelper.colorLerp(Easing.LINEAR, getCurseColorValue(localTime, 0f), red, orange);
-            Color color2 = ColorHelper.colorLerp(Easing.LINEAR, getCurseColorValue(localTime, 0.75f), red, orange);
-
-            boolean swap = localTime % 30f > 15f;
-            int vBack = swap ? 64 : 32;
-            int vFront = swap ? 32 : 64;
-            float alphaBack = swap ? alpha1 : alpha2;
-            float alphaFront = swap ? alpha2 : alpha1;
-            Color colorBack = swap ? color1 : color2;
-            Color colorFront = swap ? color2 : color1;
-
-            builder.setShader(GameRenderer::getPositionTexColorShader)
-                    .setTexture(brickTexture)
-                    .setAlpha(alpha)
-                    .setColor(new Color(183, 34, 27))
-                    .setPositionWithWidth(x - 8, y - 8, width + 16, 32);
-            builder.setUVWithWidth(0, 0, width + 16, 32, 128)
-                    .blit(guiGraphics);
-            builder.setUVWithWidth(0, vBack, width + 16, 32, 128)
-                    .setAlpha(alphaBack)
-                    .setColor(colorBack)
-                    .blit(guiGraphics);
-            builder.setUVWithWidth(0, vFront, width + 16, 32, 128)
-                    .setAlpha(alphaFront)
-                    .setColor(colorFront)
-                    .blit(guiGraphics);
-        }
-    }
-
-    public static float getCurseAlphaValue(float time, float offsetSecond) {
-        float second = ((time / 20f) + offsetSecond) % 1.5f;
-        if (second < 0.025f) {
-            return (second / 0.025f);
-        }
-        else if (second < 0.75f) {
-            return 1f;
-        }
-        else if (second < 1.125f) {
-            return 1f - ((second - 0.75f) / 0.375f);
-        }
-        else {
-            return 0f;
-        }
-    }
-
-    public static float getCurseColorValue(float time, float offsetSecond) {
-        float second = ((time / 20f) + offsetSecond) % 1.5f;
-        if (second < 0.025f) {
-            return (second / 0.025f);
-        }
-        else if (second < 0.250f) {
-            return 1f - ((second - 0.025f) / 0.225f);
-        }
-        else {
-            return 0f;
-        }
-    }
-
     public void renderTooltip(GuiGraphics guiGraphics, EnchantmentBrick brick, EnchantmentTooltipType type, int displayedBrickLevel, int x, int y) {
         var stack = brick.asEnchantmentBook(displayedBrickLevel);
         tooltipDraw = () -> EnchantmentTooltipRenderer.renderTooltip(guiGraphics, stack, x, y, type, c -> c.withReferencedStack(heldItem).withDisplayLimit(brick.enchantment()));
@@ -479,4 +424,62 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     public BlockPos getEnchantingTablePos() {
         return menu.getEnchantingTablePos();
     }
+
+    EnchantmentBrick getHeldBrick() {
+        return heldBrick;
+    }
+
+    void setHeldBrick(EnchantmentBrick brick) {
+        heldBrick = brick;
+        if ((heldBrick != null) && heldBrick.isCurse()) {
+            spawnCurseCursor();
+        }
+    }
+
+    public void spawnCurseCursor() {
+        spawnInkParticle(ModParticleTypes.CURSE_INK_BASE, new Color(183, 34, 27), 10, 2, false);
+        spawnInkParticle(ModParticleTypes.CURSE_INK_CURSOR, new Color(249, 46, 37), 5, 1, true);
+    }
+
+    public void spawnInkParticle(ScreenParticleType<?> type, Color color, float width, float length, boolean front) {
+        List<Vec2> trailPoints = new LinkedList<>();
+        AtomicBoolean death = new AtomicBoolean(false);
+        ScreenParticleBuilder.create(type, front ? curseInkParticleHolderFront : curseInkParticleHolderBack)
+                .setRenderType(LodestoneScreenParticleRenderType.TRANSPARENT)
+                .setTransparencyData(GenericParticleData.create(1))
+                .setScaleData(GenericParticleData.create(0.4f))
+                .setLifetime(15)
+                .addRenderActor(particle -> {
+                    NewEnchantingTableScreen screen = this;
+                    particle.x = screen.cachedMouseX;
+                    particle.y = screen.cachedMouseY;
+
+                    trailPoints.addFirst(new Vec2((float) particle.x, (float) particle.y));
+                    while (trailPoints.size() > length / Minecraft.getInstance().timer.getGameTimeDeltaTicks()) {
+                        trailPoints.removeLast();
+                    }
+
+                    float widthMul = 1.0f - Math.abs((particle.age - 7f) / 7f);
+
+                    var shader = RenderSystem.getShader();
+                    int prevTex = RenderSystem.getShaderTexture(0);
+                    drawScreenTrail(cachedGuiGraphicsPose, trailPoints, GenericParticleData.create(width * widthMul, 0), color, 1f);
+                    RenderSystem.setShader(() -> shader);
+                    RenderSystem.setShaderTexture(0, prevTex);
+                })
+                .addTickActor(particle -> {
+                    NewEnchantingTableScreen screen = this;
+                    if (!death.get()) {
+                        if ((screen.getHeldBrick() == null) || !screen.getHeldBrick().isCurse()) {
+                            particle.age = 8;
+                            death.set(true);
+                        }
+                        else if (particle.age > 7) {
+                            particle.age = 7;
+                        }
+                    }
+                })
+                .spawn(cachedMouseX, cachedMouseY);
+    }
+
 }

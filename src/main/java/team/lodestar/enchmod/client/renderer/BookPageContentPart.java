@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
-import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
+import team.lodestar.enchmod.client.screen.enchanting.EnchantmentRenderHelper;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
 import team.lodestar.lodestone.helpers.ColorHelper;
@@ -130,10 +130,10 @@ public class BookPageContentPart implements IBatchedRenderableModelPart<BookPage
 
         float localTime = time - ((xOffsetPixels + zOffsetPixels + localIndex * 18) / 16.0f);
 
-        float alpha1 = NewEnchantingTableScreen.getCurseAlphaValue(localTime, 0.0f);
-        float alpha2 = NewEnchantingTableScreen.getCurseAlphaValue(localTime, 0.75f);
-        Color color1 = ColorHelper.colorLerp(Easing.LINEAR, NewEnchantingTableScreen.getCurseColorValue(localTime, 0.0f), CURSE_RED, CURSE_ORANGE);
-        Color color2 = ColorHelper.colorLerp(Easing.LINEAR, NewEnchantingTableScreen.getCurseColorValue(localTime, 0.75f), CURSE_RED, CURSE_ORANGE);
+        float alpha1 = EnchantmentRenderHelper.getCurseAlphaValue(localTime, 0.0f);
+        float alpha2 = EnchantmentRenderHelper.getCurseAlphaValue(localTime, 0.75f);
+        Color color1 = ColorHelper.colorLerp(Easing.LINEAR, EnchantmentRenderHelper.getCurseColorValue(localTime, 0.0f), CURSE_RED, CURSE_ORANGE);
+        Color color2 = ColorHelper.colorLerp(Easing.LINEAR, EnchantmentRenderHelper.getCurseColorValue(localTime, 0.75f), CURSE_RED, CURSE_ORANGE);
 
         boolean swap = localTime % 30.0f > 15.0f;
         int vBack = swap ? 64 : 32;

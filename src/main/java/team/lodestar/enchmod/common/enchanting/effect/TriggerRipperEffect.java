@@ -14,17 +14,17 @@ import team.lodestar.enchmod.common.entity.PowerSpike;
 import team.lodestar.lodestone.modules.core.easing.*;
 
 
-public record TriggerRipperEffect(LevelBasedValue spikes) implements EnchantmentEntityEffect {
+public record TriggerRipperEffect(LevelBasedValue spikeCount) implements EnchantmentEntityEffect {
 
     public static final MapCodec<TriggerRipperEffect> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
-            LevelBasedValue.CODEC.fieldOf("spikes").forGetter(TriggerRipperEffect::spikes)
+            LevelBasedValue.CODEC.fieldOf("spikeCount").forGetter(TriggerRipperEffect::spikeCount)
     ).apply(obj, TriggerRipperEffect::new));
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 origin) {
         if (entity instanceof LivingEntity living) {
-            int spikeCount = (int)spikes.calculate(enchantmentLevel);
-            for (int i = 0; i < spikeCount; i++) {
+            int spikes = (int)spikeCount.calculate(enchantmentLevel);
+            for (int i = 0; i < spikes; i++) {
                 PowerSpike spike = new PowerSpike(
                         level,
                         living.position().add(new Vec3(0, living.getBbHeight() * 0.5, 0)),

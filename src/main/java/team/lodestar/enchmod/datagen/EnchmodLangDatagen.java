@@ -322,6 +322,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Counter Pulse
         addModifierKey("enchmod:pulse_knockback", "Pulse Knockback");
         addModifierKey("enchmod:pulse_radius", "Pulse Radius");
+        //Ripper
+        addModifierKey("enchmod:spike_count", "Power Spike Count");
         //Somersault
         addModifierKey("enchmod:somersault_launch", "Somersault Launch");
         addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");

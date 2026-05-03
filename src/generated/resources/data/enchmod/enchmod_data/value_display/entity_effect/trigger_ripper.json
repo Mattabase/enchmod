@@ -5,13 +5,7 @@
       {
         "type": "add",
         "base": 0.0,
-        "name": "enchmod:restored_health",
-        "self_comparison_only": true
-      },
-      {
-        "type": "add",
-        "base": 0.0,
-        "name": "enchmod:restored_hunger",
+        "name": "enchmod:spike_count",
         "self_comparison_only": true
       }
     ]
