@@ -443,7 +443,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         spawnInkParticle(new Color(183, 34, 27), 10, 2, false, true, 0);
         spawnInkParticle(new Color(249, 46, 37), 5, 1, true, true, 0);
         for (int i = 0; i < 4; i++) {
-            spawnInkParticle(new Color(183, 34, 27), 5 * ((i+3) / 6f), 2, false, false, i * 100);
+            spawnInkParticle(new Color(183, 34, 27), 6.5f * ((i+4) / 7f), 1, false, false, i * 100);
         }
     }
 
@@ -455,13 +455,13 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
         final Vec2[] velocity = {new Vec2(rand.nextFloat() * 100 - 50, rand.nextFloat() * 100 - 50)};
         final Vec2[] target = {new Vec2((float)cachedMouseX, (float)cachedMouseY)};
 
-        float stiffness = 5f;
-        float damping = (rand.nextFloat()) * 0.04f + 0.95f;
-        float minSpeed = 5f;
-        float orbitStrength = 20f;
-        float turbulenceStrength = 0.25f;
-        float turbulenceSpeed = 0.5f;
-        float timeScale = (rand.nextFloat()) * 0.3f + 0.2f;
+        float stiffness = 13f + (rand.nextFloat() * 6f);
+        float damping = 0.95f + (rand.nextFloat()) * 0.04f;
+        float minSpeed = 4f + (rand.nextFloat() * 8f);
+        float orbitStrength = (4f + (rand.nextFloat() * 4f)) * (rand.nextBoolean() ? -1f : 1f);
+        float turbulenceStrength = 1f;
+        float turbulenceSpeed = 2f;
+        float timeScale = 0.1f + ((rand.nextFloat()) * 0.25f);
 
         ScreenParticleBuilder.create(ModParticleTypes.CURSE_INK, front ? curseInkParticleHolderFront : curseInkParticleHolderBack)
                 .setRenderType(LodestoneScreenParticleRenderType.TRANSPARENT)
