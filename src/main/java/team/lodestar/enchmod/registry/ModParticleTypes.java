@@ -52,9 +52,12 @@ public class ModParticleTypes {
     //Simple Effects
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> THORNS = PARTICLES.register("thorns", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> GROWTH = PARTICLES.register("growth", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> SHOCKWAVE = PARTICLES.register("shockwave", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> WHIRLWIND = PARTICLES.register("whirlwind", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> TWIN_CATCH = PARTICLES.register("twin_catch", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MARATHON_PUNT = PARTICLES.register("marathon_punt", LodestoneWorldParticleType::new);
     public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> MAGIC_BARRIER = PARTICLES.register("magic_barrier", LodestoneWorldParticleType::new);
+    public static DeferredHolder<ParticleType<?>, LodestoneWorldParticleType> FORWARD_STRIKE = PARTICLES.register("forward_strike", LodestoneWorldParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> FRENZY_CRIT = register("frenzy_crit");
     public static DeferredHolder<ParticleType<?>, SimpleParticleType> COUNTER_CRIT = register("counter_crit");
