@@ -11,11 +11,13 @@ import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.*;
@@ -38,6 +40,7 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.registry.common.tag.*;
 import team.lodestar.lodestone.systems.particle.builder.ScreenParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneScreenParticleRenderType;
 import team.lodestar.lodestone.systems.particle.screen.ScreenParticleHolder;
 import team.lodestar.lodestone.systems.particle.screen.ScreenParticleType;
@@ -437,25 +440,81 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     public void spawnCurseCursor() {
-        spawnInkParticle(ModParticleTypes.CURSE_INK_BASE, new Color(183, 34, 27), 10, 2, false);
-        spawnInkParticle(ModParticleTypes.CURSE_INK_CURSOR, new Color(249, 46, 37), 5, 1, true);
+        spawnInkParticle(new Color(183, 34, 27), 10, 2, false, true, 0);
+        spawnInkParticle(new Color(249, 46, 37), 5, 1, true, true, 0);
+        for (int i = 0; i < 4; i++) {
+            spawnInkParticle(new Color(183, 34, 27), 5 * ((i+3) / 6f), 2, false, false, i * 100);
+        }
     }
 
-    public void spawnInkParticle(ScreenParticleType<?> type, Color color, float width, float length, boolean front) {
+    public void spawnInkParticle(Color color, float width, float length, boolean front, boolean snap, long seed) {
         List<Vec2> trailPoints = new LinkedList<>();
         AtomicBoolean death = new AtomicBoolean(false);
-        ScreenParticleBuilder.create(type, front ? curseInkParticleHolderFront : curseInkParticleHolderBack)
+        RandomSource rand = RandomSource.create(seed);
+        PerlinNoise turbulenceNoise = PerlinNoise.create(RandomSource.create(seed), List.of(0));
+        final Vec2[] velocity = {new Vec2(rand.nextFloat() * 100 - 50, rand.nextFloat() * 100 - 50)};
+        final Vec2[] target = {new Vec2((float)cachedMouseX, (float)cachedMouseY)};
+
+        float stiffness = 5f;
+        float damping = (rand.nextFloat()) * 0.04f + 0.95f;
+        float minSpeed = 5f;
+        float orbitStrength = 20f;
+        float turbulenceStrength = 0.25f;
+        float turbulenceSpeed = 0.5f;
+        float timeScale = (rand.nextFloat()) * 0.3f + 0.2f;
+
+        ScreenParticleBuilder.create(ModParticleTypes.CURSE_INK, front ? curseInkParticleHolderFront : curseInkParticleHolderBack)
                 .setRenderType(LodestoneScreenParticleRenderType.TRANSPARENT)
+                .setColorData(ColorParticleData.create(color))
                 .setTransparencyData(GenericParticleData.create(1))
-                .setScaleData(GenericParticleData.create(0.4f))
+                .setScaleData(GenericParticleData.create(0, 0.04f * width, 0))
                 .setLifetime(15)
                 .addRenderActor(particle -> {
                     NewEnchantingTableScreen screen = this;
-                    particle.x = screen.cachedMouseX;
-                    particle.y = screen.cachedMouseY;
+                    float delta = Minecraft.getInstance().timer.getGameTimeDeltaTicks();
+
+                    if (!death.get()) {
+                        target[0] = new Vec2((float) screen.cachedMouseX, (float) screen.cachedMouseY);
+                    }
+
+                    if (snap && !death.get()) {
+                        particle.x = target[0].x;
+                        particle.y = target[0].y;
+                    }
+                    else {
+                        float time = Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getTimer().getGameTimeDeltaTicks();
+                        Vec2 position = new Vec2((float)particle.x, (float)particle.y);
+
+                        float dt = delta * timeScale;
+                        Vec2 toTarget = target[0].add(position.negated());
+                        float distance = toTarget.length();
+                        Vec2 dir = toTarget.normalized();
+                        if (distance < 1.0E-4F) dir = new Vec2(1, 0);
+                        Vec2 force = dir.scale(stiffness * distance * 0.3f * (death.get() ? 20f : 1f));
+                        Vec2 tangent = new Vec2(-dir.y, dir.x);
+                        force = force.add(tangent.scale(orbitStrength));
+                        time += dt * turbulenceSpeed;
+                        Vec2 noise = new Vec2(
+                                (float) turbulenceNoise.getValue(time * 100.0, 0.0, 0.0),
+                                (float) turbulenceNoise.getValue((time + 1f) * 100.0, 0.0, 0.0)
+                        );
+                        var turbulence = noise.scale(turbulenceStrength * 100f);
+                        force = force.add(turbulence);
+                        Vec2 acceleration = force;
+                        velocity[0] = velocity[0].add(acceleration.scale(dt));
+                        velocity[0] = velocity[0].scale((float)Math.pow(damping * 0.9 * (death.get() ? 0.5f : 1f), dt * 20));
+                        if (velocity[0].length() < minSpeed * 1.2f) {
+                            velocity[0] = velocity[0].normalized().scale(minSpeed * 1.2f);
+                        }
+
+                        position = position.add(velocity[0].scale(dt));
+
+                        particle.x = position.x;
+                        particle.y = position.y;
+                    }
 
                     trailPoints.addFirst(new Vec2((float) particle.x, (float) particle.y));
-                    while (trailPoints.size() > length / Minecraft.getInstance().timer.getGameTimeDeltaTicks()) {
+                    while (trailPoints.size() > length / delta) {
                         trailPoints.removeLast();
                     }
 
