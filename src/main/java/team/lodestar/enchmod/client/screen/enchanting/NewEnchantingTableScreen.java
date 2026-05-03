@@ -78,7 +78,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             Component.translatable("enchmod.container.enchant.reroll.bookshelves")
     );
 
-    private final ScreenParticleHolder curseInkParticleHolder = new ScreenParticleHolder();
+    private final ScreenParticleHolder curseInkParticleHolderBack = new ScreenParticleHolder();
+    private final ScreenParticleHolder curseInkParticleHolderFront = new ScreenParticleHolder();
 
     private Button upgradeButton;
     private Button rerollButton;
@@ -211,7 +212,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 }
             }
         }
-        curseInkParticleHolder.tick();
+        curseInkParticleHolderBack.tick();
+        curseInkParticleHolderFront.tick();
     }
 
     @Override
@@ -224,7 +226,8 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
             renderBrick(graphics, heldBrick, x, y, false, false);
         }
         this.renderTooltip(graphics, pMouseX, pMouseY);
-        curseInkParticleHolder.render();
+        curseInkParticleHolderBack.render();
+        curseInkParticleHolderFront.render();
     }
 
     @Override
@@ -434,14 +437,14 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     public void spawnCurseCursor() {
-        List<Vec2> trailPoints = new LinkedList<>();
-        AtomicBoolean death = new AtomicBoolean(false);
-        spawnInkParticle(ModParticleTypes.CURSE_INK_BASE, new Color(183, 34, 27), 10, trailPoints, death, false);
-        spawnInkParticle(ModParticleTypes.CURSE_INK_CURSOR, new Color(249, 46, 37), 5, trailPoints, death, true);
+        spawnInkParticle(ModParticleTypes.CURSE_INK_BASE, new Color(183, 34, 27), 10, 2, false);
+        spawnInkParticle(ModParticleTypes.CURSE_INK_CURSOR, new Color(249, 46, 37), 5, 1, true);
     }
 
-    public void spawnInkParticle(ScreenParticleType<?> type, Color color, float width, List<Vec2> trailPoints, AtomicBoolean death, boolean dependant) {
-        ScreenParticleBuilder.create(type, curseInkParticleHolder)
+    public void spawnInkParticle(ScreenParticleType<?> type, Color color, float width, float length, boolean front) {
+        List<Vec2> trailPoints = new LinkedList<>();
+        AtomicBoolean death = new AtomicBoolean(false);
+        ScreenParticleBuilder.create(type, front ? curseInkParticleHolderFront : curseInkParticleHolderBack)
                 .setRenderType(LodestoneScreenParticleRenderType.TRANSPARENT)
                 .setTransparencyData(GenericParticleData.create(1))
                 .setScaleData(GenericParticleData.create(0.4f))
@@ -451,11 +454,9 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     particle.x = screen.cachedMouseX;
                     particle.y = screen.cachedMouseY;
 
-                    if (!dependant) {
-                        trailPoints.addFirst(new Vec2((float) particle.x, (float) particle.y));
-                        while (trailPoints.size() > 2f / Minecraft.getInstance().timer.getGameTimeDeltaTicks()) {
-                            trailPoints.removeLast();
-                        }
+                    trailPoints.addFirst(new Vec2((float) particle.x, (float) particle.y));
+                    while (trailPoints.size() > length / Minecraft.getInstance().timer.getGameTimeDeltaTicks()) {
+                        trailPoints.removeLast();
                     }
 
                     float widthMul = 1.0f - Math.abs((particle.age - 7f) / 7f);
@@ -471,9 +472,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                     if (!death.get()) {
                         if ((screen.getHeldBrick() == null) || !screen.getHeldBrick().isCurse()) {
                             particle.age = 8;
-                            if (!dependant) {
-                                death.set(true);
-                            }
+                            death.set(true);
                         }
                         else if (particle.age > 7) {
                             particle.age = 7;
