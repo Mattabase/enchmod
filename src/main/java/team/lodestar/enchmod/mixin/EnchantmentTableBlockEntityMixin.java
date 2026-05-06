@@ -198,8 +198,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
         if (changed) {
             if (itemXp >= neededXp) {
                 component = component.increaseEnchantmentCapacity(heldItem, 1);
-                EnchantmentComponentHandler.modifyRarityForCapacity(heldItem, component);
-                heldItem.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+                EnchantmentComponentHandler.setEnchantmentComponentItemData(heldItem, component);
                 float randomPitch = Easing.SINE_IN_OUT.asWeighedRandom(level.getRandom(), 1.0f, 1.3f);
                 level.playSound(null, getBlockPos(), ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE.get(), SoundSource.BLOCKS, 1.0f, randomPitch);
                 itemXp = 0;

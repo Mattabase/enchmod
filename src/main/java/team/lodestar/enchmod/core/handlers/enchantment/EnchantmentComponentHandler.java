@@ -250,6 +250,19 @@ public class EnchantmentComponentHandler {
         }
     }
 
+    public static ItemStack raiseCapacity(ItemStack stack) {
+        var newStack = stack.copy();
+        var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
+        component = component.increaseEnchantmentCapacity(newStack, 1);
+        EnchantmentComponentHandler.setEnchantmentComponentItemData(newStack, component);
+        return newStack;
+    }
+
+    public static void setEnchantmentComponentItemData(ItemStack stack, WaywardItemEnchantmentsDataComponent component) {
+        EnchantmentComponentHandler.modifyRarityForCapacity(stack, component);
+        stack.set(ModDataComponents.ENCHANTMENT_BRICKS, component);
+    }
+
     public static void modifyRarityForCapacity(ItemStack stack, WaywardItemEnchantmentsDataComponent component) {
         Rarity rarity = getRarityForCapacity(stack, component.getTotalCapacity(), component.getCursedBeltCapacity());
         stack.set(DataComponents.RARITY, rarity);

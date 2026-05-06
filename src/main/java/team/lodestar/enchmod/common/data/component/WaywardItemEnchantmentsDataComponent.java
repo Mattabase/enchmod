@@ -62,8 +62,7 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
         var appliedEnchantment = conversion.orElse(enchantment);
         var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
         component = component.forceAddBrick(stack, EnchantmentBrick.getEnchantmentBrick(appliedEnchantment), enchantmentLevel);
-        EnchantmentComponentHandler.modifyRarityForCapacity(stack, component);
-        stack.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+        EnchantmentComponentHandler.setEnchantmentComponentItemData(stack, component);
     }
 
     public ItemEnchantments asItemEnchantments() {

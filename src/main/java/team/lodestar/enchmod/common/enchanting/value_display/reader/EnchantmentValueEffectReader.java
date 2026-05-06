@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.enchanting.value_display.data.*;
 import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
-import team.lodestar.lodestone.network.ExtraStreamCodecs;
+import team.lodestar.lodestone.modules.toolkit.codec.LodestoneStreamCodecs;
 
 import java.util.List;
 import java.util.Optional;
@@ -45,7 +45,7 @@ public record EnchantmentValueEffectReader(Optional<String> variant, Optional<Ta
     public static final StreamCodec<RegistryFriendlyByteBuf, EnchantmentValueEffectReader> STREAM_CODEC =
             NeoForgeStreamCodecs.composite(
                     ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs::optional), EnchantmentValueEffectReader::variant,
-                    ExtraStreamCodecs.tagStreamCodec(Registries.ITEM).apply(ByteBufCodecs::optional), EnchantmentValueEffectReader::filter,
+                    LodestoneStreamCodecs.tagStreamCodec(Registries.ITEM).apply(ByteBufCodecs::optional), EnchantmentValueEffectReader::filter,
                     Attribute.STREAM_CODEC.apply(ByteBufCodecs::optional), EnchantmentValueEffectReader::baseAttribute,
                     ByteBufCodecs.registry(Registries.ENCHANTMENT_EFFECT_COMPONENT_TYPE).apply(ByteBufCodecs::optional), EnchantmentValueEffectReader::baseComponent,
                     ValuePostProcessor.STREAM_CODEC.apply(ByteBufCodecs::optional), EnchantmentValueEffectReader::postProcessor,

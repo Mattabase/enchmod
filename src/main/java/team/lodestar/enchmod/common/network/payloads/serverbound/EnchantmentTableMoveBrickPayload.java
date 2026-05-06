@@ -160,7 +160,6 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                     }
                     else if (cursed) {
                         component = component.addCurse(brick);
-                        EnchantmentComponentHandler.modifyRarityForCapacity(stack, component);
                     }
                 }
                 else {
@@ -168,7 +167,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                 }
             }
         }
-        stack.set(ModDataComponents.ENCHANTMENT_BRICKS, component);
+        EnchantmentComponentHandler.setEnchantmentComponentItemData(stack, component);
         if (component.hasEnchantments() && stack.is(Items.BOOK)) {
             ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
             book.applyComponents(stack.getComponents());
