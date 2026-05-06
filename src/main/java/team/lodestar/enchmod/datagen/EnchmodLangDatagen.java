@@ -62,7 +62,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
             add("attribute.name." + EnchMod.MODID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
-        entities.forEach(e -> addEntityType(e, simpleTranslation(BuiltInRegistries.ENTITY_TYPE.getKey(e.get()).getPath())));
+        entities.forEach(e -> addEntityType(e, DataHelper.toTitleCase(BuiltInRegistries.ENTITY_TYPE.getKey(e.get()).getPath(), "_")));
 
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addLang(this);
@@ -385,17 +385,5 @@ public class EnchmodLangDatagen extends LanguageProvider {
             }
         }
         return properName;
-    }
-
-    public String simpleTranslation(String path) {
-        final StringBuilder builder = new StringBuilder();
-
-        for (String part : path.split("_")) {
-            if (!builder.isEmpty()) {
-                builder.append(" ");
-            }
-            builder.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
-        }
-        return builder.toString();
     }
 }
