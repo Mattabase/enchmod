@@ -27,18 +27,6 @@ public class ModUtils {
         return levelAsXp + Mth.floor(player.experienceProgress * (float)player.getXpNeededForNextLevel());
     }
 
-
-    //TODO: this is awesome move it to lodestone
-    public static <O> Codec<Optional<O>> optionalCodec(Codec<O> codec) {
-        return Codec.either(
-            codec,
-            Codec.unit(Unit.INSTANCE)
-        ).xmap(
-            e -> e.map(Optional::of, u -> Optional.empty()),
-            o -> o.map(Either::<O, Unit>left).orElse(Either.right(Unit.INSTANCE))
-        );
-    }
-
     public static int ditherFloatToInt(float value, long step) {
         int base = (int) Math.floor(value);
         float frac = value - base;
@@ -46,7 +34,7 @@ public class ModUtils {
         return (phase < frac) ? base + 1 : base;
     }
 
-    //TODO: move to lodestone
+    //TODO: was moved to lodestone, replace here
     public static String intToRoman(int num) {
         String[] sym = {"I", "IV", "V", "IX", "X", "XL", "L", "XC", "C", "CD", "D", "CM", "M"};
         int[] val = {1, 4, 5, 9, 10, 40, 50, 90, 100, 400, 500, 900, 1000};

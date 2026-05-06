@@ -7,6 +7,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import team.lodestar.enchmod.common.*;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
+import team.lodestar.lodestone.modules.toolkit.codec.LodestoneStreamCodecs;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -19,7 +20,7 @@ import java.util.*;
  */
 public class EnchantmentBrickStorage {
 
-    public static final Codec<Optional<EnchantmentBrickStorage>> CODEC = ModUtils.optionalCodec(RecordCodecBuilder.create(obj ->
+    public static final Codec<Optional<EnchantmentBrickStorage>> CODEC = LodestoneStreamCodecs.optionalCodec(RecordCodecBuilder.create(obj ->
             obj.group(
                     EnchantmentBrick.LOOKUP_CODEC.fieldOf("brick").forGetter(EnchantmentBrickStorage::getEnchantmentBrick)
             ).apply(obj, EnchantmentBrickStorage::fromCodec)));

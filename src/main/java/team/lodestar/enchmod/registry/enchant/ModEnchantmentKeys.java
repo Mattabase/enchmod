@@ -128,7 +128,7 @@ public class ModEnchantmentKeys {
         return key;
     }
 
-    //TODO: move this to lodestone, there's a duplicate in malum
+    //TODO: has been moved to LodestoneEnchantmentDataHelper in Lodestone. Remove this and use the Lodestone version instead
     public static int getEnchantmentLevel(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
         HolderGetter<Enchantment> enchantmentLookup = level.registryAccess().asGetterLookup().lookupOrThrow(Registries.ENCHANTMENT);
         if (stack != null) {
