@@ -178,21 +178,28 @@ public class EnchmodEnchantmentDatagen {
         register(context, ModEnchantmentKeys.PULL_HOOK, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.PULL_HOOK_VELOCITY.get(),
-                        new AddValue(LevelBasedValue.perLevel(0.5f, 0.25f))
+                        new AddValue(LevelBasedValue.perLevel(0.75f, 0.5f))
                 )
+        );
+        //Ink Snare
+        register(context, ModEnchantmentKeys.INK_SNARE, EquipmentSlotGroup.MAINHAND, b ->
+                {
+
+                }
         );
         //Twin Catch
         register(context, ModEnchantmentKeys.TWIN_CATCH, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(),
-                        new AddValue(LevelBasedValue.perLevel(0.1f))
+                        new AddValue(LevelBasedValue.perLevel(0.15f))
                 )
         );
-        //Gushing Ink
-        register(context, ModEnchantmentKeys.GUSHING_INK, EquipmentSlotGroup.MAINHAND, b ->
-                {
-
-                }
+        //Hook Efficiency
+        register(context, ModEnchantmentKeys.HOOK_EFFICIENCY, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.BOBBER_VELOCITY.get(),
+                        new AddValue(LevelBasedValue.perLevel(0.2f))
+                )
         );
 
         //Shrink

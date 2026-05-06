@@ -42,6 +42,7 @@ public class ModEnchantmentComponents {
 
     public static final ValueEffectSupplier TWIN_CATCH_CHANCE = valueEffect("twin_catch_chance");
     public static final ValueEffectSupplier PULL_HOOK_VELOCITY = valueEffect("pull_hook_velocity");
+    public static final ValueEffectSupplier BOBBER_VELOCITY = valueEffect("bobber_velocity");
 
     public static final EntityEffectSupplier ON_DROP_SPAWNED = entityEffect("on_drop_spawned");
     public static final EntityEffectSupplier ON_BLOCK_BROKEN = entityEffect("on_block_broken");

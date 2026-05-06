@@ -1,7 +1,7 @@
 {
   "anvil_cost": 1,
   "description": {
-    "translate": "enchantment.enchmod.gushing_ink"
+    "translate": "enchantment.enchmod.ink_snare"
   },
   "max_cost": {
     "base": 20,
@@ -15,6 +15,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#enchmod:enchantable/gushing_ink",
+  "supported_items": "#enchmod:enchantable/ink_snare",
   "weight": 1
 }

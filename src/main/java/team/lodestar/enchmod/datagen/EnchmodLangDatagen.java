@@ -192,6 +192,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         addModifierKey(ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(), "Bonus Chance");
         addModifierKey(ModEnchantmentComponents.PULL_HOOK_VELOCITY.get(), "Pull Velocity");
+        addModifierKey(ModEnchantmentComponents.BOBBER_VELOCITY.get(), "Pull Velocity");
 
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
     }
