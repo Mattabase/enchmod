@@ -257,7 +257,7 @@ public class EnchantmentComponentHandler {
 
     private static Rarity getRarityForCapacity(ItemStack stack, int capacity, int cursedCapacity) {
         Rarity originalRarity = stack.getRarity();
-        Rarity finalRarity = Rarity.COMMON;
+        Rarity finalRarity;
         if (capacity <= 4) {
             finalRarity = Rarity.UNCOMMON;
         } else if (capacity <= 8) {
