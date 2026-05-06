@@ -16,6 +16,7 @@ import team.lodestar.enchmod.common.enchanting.*;
 import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.common.menu.*;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableConfirmMoveBrickPayload;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.mixin_extras.*;
 import team.lodestar.enchmod.registry.*;
@@ -159,6 +160,7 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                     }
                     else if (cursed) {
                         component = component.addCurse(brick);
+                        EnchantmentComponentHandler.modifyRarityForCapacity(stack, component);
                     }
                 }
                 else {

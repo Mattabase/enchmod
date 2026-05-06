@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/item/Rarity",
+      "name": "ENCHMOD_CURSED",
+      "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
+      "parameters": {
+        "class": "team/lodestar/enchmod/registry/ModRarities",
+        "field": "CURSED_RARITY_ENUM_PROXY"
+      }
+    }
+  ]
+}
