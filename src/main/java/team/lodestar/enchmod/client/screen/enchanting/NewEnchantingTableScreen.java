@@ -388,7 +388,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     public void renderTooltip(GuiGraphics guiGraphics, EnchantmentBrick brick, EnchantmentTooltipType type, int displayedBrickLevel, int x, int y) {
-        var stack = brick.asEnchantmentBook(displayedBrickLevel);
+        var stack = brick.asEnchantmentBook(displayedBrickLevel); //TODO this shouldn't be called every tick. Add caching!
         tooltipDraw = () -> EnchantmentTooltipRenderer.renderTooltip(guiGraphics, stack, x, y, type, c -> c.withReferencedStack(heldItem).withDisplayLimit(brick.enchantment()));
     }
 
