@@ -73,8 +73,8 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
         add(ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM, s -> s.with(sound("entity/power_spike/bounce_medium")));
         add(ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY, s -> s.with(sound("entity/power_spike/bounce_heavy")));
 
-        add(ModSoundEvents.WIND_UP_READY, s -> s.with(allSounds("enchant/wind_up/charge")));
-//        add(ModSoundEvents.WIND_UP_ACTIVATES, s -> s.with(allSounds("enchant/wind_up/discharge", 3)));
+        add(ModSoundEvents.WIND_UP_CHARGE, s -> s.with(allSounds("enchant/wind_up/charge")));
+        add(ModSoundEvents.WIND_UP_DISCHARGE, s -> s.with(allSounds("enchant/wind_up/discharge")));
 
         add(ModSoundEvents.SOFT_AND_WET_POP, s -> s.with(allSounds("enchant/bubble_arrows/pop")));
 //        add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> s.with(allSounds("enchant/bubble_arrows/explode", 3)));

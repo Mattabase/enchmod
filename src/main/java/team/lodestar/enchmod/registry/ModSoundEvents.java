@@ -64,8 +64,8 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_MEDIUM = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_medium")));
     public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_HEAVY = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_heavy")));
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_READY = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_winds_up")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_ACTIVATES = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_discharges")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_CHARGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_winds_up")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_DISCHARGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_discharges")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_POP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_pops")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOFT_AND_WET_EXPLODE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("bubble_explodes")));

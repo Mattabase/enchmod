@@ -37,7 +37,7 @@ public class WindUpHandler {
             }
             if (isWindUpReady(level, entity, stack)) {
                 float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f);
-                SoundHelper.playSound(entity, ModSoundEvents.WIND_UP_READY.get(), 1.0F, pitch);
+                SoundHelper.playSound(entity, ModSoundEvents.WIND_UP_CHARGE.get(), 1.0F, pitch);
                 stack.set(component, data.setCharged());
             }
         }
@@ -47,7 +47,8 @@ public class WindUpHandler {
         if (isWindUpReady(level, entity, stack)) {
             if (entity instanceof LivingEntity living) {
                 living.addEffect(new MobEffectInstance(effectType, duration, 0, true, false, false));
-                SoundHelper.playSound(entity, ModSoundEvents.WIND_UP_ACTIVATES.get(), 1.0F, 1.5F);
+                float pitch = Easing.SINE_IN_OUT.asWeighedRandom(level.random, 0.9f, 1.1f);
+                SoundHelper.playSound(entity, ModSoundEvents.WIND_UP_DISCHARGE.get(), 1.0F, pitch);
             }
         }
         //Regardless if wind up is activated, update the effectType

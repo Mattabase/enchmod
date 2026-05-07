@@ -361,6 +361,14 @@
     ],
     "subtitle": "enchmod.subtitle.stealth_activates"
   },
+  "tool_discharges": {
+    "sounds": [
+      "enchmod:enchant/wind_up/discharge1",
+      "enchmod:enchant/wind_up/discharge2",
+      "enchmod:enchant/wind_up/discharge3"
+    ],
+    "subtitle": "enchmod.subtitle.tool_discharges"
+  },
   "tool_winds_up": {
     "sounds": [
       "enchmod:enchant/wind_up/charge1",
