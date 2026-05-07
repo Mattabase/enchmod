@@ -28,6 +28,7 @@ public class ModParticleEffectTypes {
     public static final HeadStompParticleEffect HEAD_STOMP = new HeadStompParticleEffect("head_stomp");
 
     public static final GrowthParticleEffect GROWTH = new GrowthParticleEffect("growth");
+    public static final PullHookParticleEffect PULL_HOOK = new PullHookParticleEffect("pull_hook");
     public static final WhirlwindParticleEffect WHIRLWIND = new WhirlwindParticleEffect("whirlwind");
     public static final TwinCatchParticleEffect TWIN_CATCH = new TwinCatchParticleEffect("twin_catch");
     public static final ThornsRetaliationParticleEffect THORN = new ThornsRetaliationParticleEffect("thorn");

@@ -14,11 +14,14 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import team.lodestar.enchmod.common.network.effects.PullHookParticleEffect;
+import team.lodestar.enchmod.common.network.effects.marathon.MarathonPuntParticleEffect;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.modules.core.easing.Easing;
+import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import java.awt.*;
 import java.util.Collection;
@@ -94,6 +97,13 @@ public class FishingEnchantmentHandler {
         var velocity = distance.normalize().scale(distance.length()+2).multiply(horizontal, vertical, horizontal).add(0, yBonus, 0);
         player.push(velocity);
         serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
+
+        var color = ColorParticleData.createGrayParticleColor(entity.getRandom(), 0.8f, 1f);
+        ModParticleEffectTypes.PULL_HOOK.createEffect(player)
+                .customData(new PullHookParticleEffect.PullHookParticleEffectData(player.getId()))
+                .color(color)
+                .spawn(level);
+
         return true;
     }
 }
