@@ -103,7 +103,7 @@ public abstract class ItemStackMixin {
     }
 
     @Inject(method = "getTooltipLines", at = @At(value = "RETURN", ordinal = 1), cancellable = true)
-    public void waywardAttributes$removeVanillaDurabilityTooltip(Item.TooltipContext tooltipContext, Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> cir) {
+    public void enchmod$modifyAttributeColor(Item.TooltipContext tooltipContext, Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> cir) {
         cir.setReturnValue(EnchantmentComponentHandler.modifyAttributeColorForRarity(cir.getReturnValue(), (ItemStack)(Object)this, tooltipFlag));
     }
 }
