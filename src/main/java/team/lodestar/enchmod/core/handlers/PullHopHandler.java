@@ -19,12 +19,10 @@ import team.lodestar.enchmod.common.enchanting.effect.RechargePullHopEffect;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
-import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 
 import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.modules.core.easing.*;
-import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentValueEffectHelper;
 import team.lodestar.lodestone.systems.particle.SimpleParticleOptions;
 import team.lodestar.lodestone.systems.particle.builder.WorldParticleBuilder;
 import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
@@ -34,7 +32,7 @@ import team.lodestar.lodestone.systems.particle.world.behaviors.DirectionalParti
 
 import java.awt.*;
 
-import static team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys.getEnchantmentLevel;
+import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper.getEnchantmentLevel;
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentEntityEffectHelper.findEnchantmentEffect;
 import static team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEntityEnchantmentEffectFilter.byType;
 

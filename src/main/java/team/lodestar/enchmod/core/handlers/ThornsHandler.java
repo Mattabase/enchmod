@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
 
 import static team.lodestar.enchmod.common.network.effects.ThornsRetaliationParticleEffect.ThornsRetaliationEffectData.DEFAULT;
 
@@ -22,7 +23,7 @@ public class ThornsHandler {
             if (!source.is(DamageTypes.THORNS)) {
                 return;
             }
-            int thornsLevel = ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.THORNS, player.getItemBySlot(EquipmentSlot.CHEST));
+            int thornsLevel = LodestoneEnchantmentDataHelper.getEnchantmentLevel(level, Enchantments.THORNS, player.getItemBySlot(EquipmentSlot.CHEST));
             if (thornsLevel > 0) {
                 var target = event.getEntity();
                 ModParticleEffectTypes.THORN.createEffect(target)

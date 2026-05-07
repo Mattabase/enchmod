@@ -61,6 +61,6 @@ public class ForwardStrikeHandler {
     }
 
     public static boolean hasForwardStrike(Level level, ItemStack stack) {
-        return ModEnchantmentKeys.getEnchantmentLevel(level, ModEnchantmentKeys.FORWARD_STRIKE, stack) > 0;
+        return LodestoneEnchantmentDataHelper.getEnchantmentLevel(level, ModEnchantmentKeys.FORWARD_STRIKE, stack) > 0;
     }
 }

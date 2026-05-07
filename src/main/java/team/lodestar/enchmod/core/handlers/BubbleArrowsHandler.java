@@ -14,6 +14,7 @@ import team.lodestar.enchmod.common.entity.SoftAndWetBubble;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.modules.core.easing.*;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
 
 public class BubbleArrowsHandler {
 
@@ -105,7 +106,7 @@ public class BubbleArrowsHandler {
         }
 
         public BubbleSpawner figureOutInfinity(ServerLevel level, ItemStack stack) {
-            if (ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.INFINITY, stack) > 0) {
+            if (LodestoneEnchantmentDataHelper.getEnchantmentLevel(level, Enchantments.INFINITY, stack) > 0) {
                 return setInfinity(true);
             }
             return this;

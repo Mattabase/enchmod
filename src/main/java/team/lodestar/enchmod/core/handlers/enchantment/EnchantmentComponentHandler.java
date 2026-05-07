@@ -1,10 +1,10 @@
 package team.lodestar.enchmod.core.handlers.enchantment;
 
 import net.minecraft.core.component.*;
+import net.minecraft.network.chat.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.*;
@@ -17,13 +17,14 @@ import net.minecraft.world.item.enchantment.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.level.*;
-import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModRarities;
 import team.lodestar.enchmod.registry.enchant.*;
 import team.lodestar.lodestone.helpers.ColorHelper;
+import team.lodestar.lodestone.modules.toolkit.util.StringUtils;
 import team.lodestar.lodestone.registry.common.tag.*;
+import team.lodestar.wayward_attributes.AttributeDisplay;
 
 import javax.annotation.Nullable;
 import java.awt.*;
@@ -230,14 +231,14 @@ public class EnchantmentComponentHandler {
                 .triggerEntityEffects(weapon, enchanted, victim);
     }
 
-    public static void handleRomanNumeralAddition(MutableComponent mutablecomponent, ItemStack lastToolHighlight) {
-        if (lastToolHighlight.isEnchanted()) {
-            var component = lastToolHighlight.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
+    public static void handleRomanNumeralAddition(MutableComponent mutablecomponent, ItemStack stack) {
+        if (stack.isEnchanted()) {
+            var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
             int level = component.getTotalCapacity();
 
-            String romanLevel = ModUtils.intToRoman(level);
+            String romanLevel = StringUtils.intToRoman(level);
             Style style = Style.EMPTY;
-            var rarityStyle = lastToolHighlight.getRarity().getStyleModifier().apply(style);
+            var rarityStyle = stack.getRarity().getStyleModifier().apply(style);
             TextColor color = rarityStyle.getColor();
             int romanColor = 0;
             if (color != null) {
@@ -248,6 +249,53 @@ public class EnchantmentComponentHandler {
             MutableComponent romanLevelComponent = Component.literal(" " + romanLevel).withColor(romanColor);
             mutablecomponent.append(romanLevelComponent);
         }
+    }
+
+    //TODO this should be a config value later (enabled by default). Add once Lodestone config is implemented
+    public static List<Component> modifyAttributeColorForRarity(List<Component> ogList, ItemStack stack, TooltipFlag tooltipFlag) {
+        Rarity rarity = stack.getRarity();
+        if (rarity == Rarity.COMMON) return ogList;
+
+        var rarityStyle = stack.getRarity().getStyleModifier().apply(Style.EMPTY);
+        TextColor color = rarityStyle.getColor();
+        int finalColor = 0;
+        if (color != null) {
+            Color brighterColor = ColorHelper.brighter(ColorHelper.getColor(color.getValue()), 1, rarity == ModRarities.CURSED_RARITY_ENUM_PROXY.getValue() ? 0.3F : 0.5);
+            finalColor = ColorHelper.getColor(brighterColor);
+        }
+        int size = ogList.size();
+        for (int i = 0; i < size; i++) {
+            var currentComponent = ogList.get(i);
+            if (isAttributeComponent(currentComponent)) {
+                var newComponent = currentComponent.copy().setStyle(Style.EMPTY.withColor(finalColor));
+                ogList.set(i, newComponent);
+            }
+
+        }
+
+        return ogList;
+    }
+
+    private static boolean isAttributeComponent(Component comp) {
+        for (Component sibling : comp.getSiblings()) {
+            if (sibling.getContents() instanceof TranslatableContents translatableContents) {
+                if (translatableContents.getKey().contains("attribute")) {
+                    return true;
+                }
+                for (Object arg : translatableContents.getArgs()) {
+                    if (!(arg instanceof MutableComponent component)) {
+                        continue;
+                    }
+                    if (!(component.getContents() instanceof TranslatableContents argContents)) {
+                        continue;
+                    }
+                    if (argContents.getKey().contains("attribute.name.")) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public static ItemStack raiseCapacity(ItemStack stack) {

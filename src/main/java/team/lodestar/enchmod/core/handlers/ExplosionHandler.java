@@ -19,6 +19,7 @@ import team.lodestar.enchmod.common.network.effects.FancyExplosionParticleEffect
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
 import team.lodestar.enchmod.registry.ModParticleEffectTypes;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 
 import javax.annotation.Nullable;
@@ -58,7 +59,7 @@ public class ExplosionHandler {
         }
 
         public ExplosionSpawner figureOutInfinity(ServerLevel level, ItemStack stack) {
-            if (ModEnchantmentKeys.getEnchantmentLevel(level, Enchantments.INFINITY, stack) > 0) {
+            if (LodestoneEnchantmentDataHelper.getEnchantmentLevel(level, Enchantments.INFINITY, stack) > 0) {
                 return setInfinity(true);
             }
             return this;

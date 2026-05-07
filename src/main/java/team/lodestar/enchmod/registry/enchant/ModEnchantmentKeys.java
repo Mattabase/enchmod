@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
 
 import java.util.ArrayList;
 
@@ -128,16 +129,7 @@ public class ModEnchantmentKeys {
         return key;
     }
 
-    //TODO: has been moved to LodestoneEnchantmentDataHelper in Lodestone. Remove this and use the Lodestone version instead
-    public static int getEnchantmentLevel(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
-        HolderGetter<Enchantment> enchantmentLookup = level.registryAccess().asGetterLookup().lookupOrThrow(Registries.ENCHANTMENT);
-        if (stack != null) {
-            return stack.getEnchantmentLevel(enchantmentLookup.getOrThrow(key));
-        }
-        return 0;
-    }
-
     public static boolean hasEnchantment(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
-        return getEnchantmentLevel(level, key, stack) > 0;
+        return LodestoneEnchantmentDataHelper.getEnchantmentLevel(level, key, stack) > 0;
     }
 }

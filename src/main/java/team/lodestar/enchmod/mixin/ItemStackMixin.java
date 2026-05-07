@@ -4,6 +4,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -98,7 +99,11 @@ public abstract class ItemStackMixin {
     @Inject(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 0), locals = LocalCapture.CAPTURE_FAILSOFT)
     public void enchmod$addRomanNumeralToName(Item.TooltipContext tooltipContext, Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> cir, List list, MutableComponent mutablecomponent) {
         EnchantmentComponentHandler.handleRomanNumeralAddition(mutablecomponent, (ItemStack)(Object)this);
-        //TODO modify attribute colors based on rarity too (as described in the doc)
         //TODO: apply enchanting glint to item name (as a test)
+    }
+
+    @Inject(method = "getTooltipLines", at = @At(value = "RETURN", ordinal = 1), cancellable = true)
+    public void waywardAttributes$removeVanillaDurabilityTooltip(Item.TooltipContext tooltipContext, Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> cir) {
+        cir.setReturnValue(EnchantmentComponentHandler.modifyAttributeColorForRarity(cir.getReturnValue(), (ItemStack)(Object)this, tooltipFlag));
     }
 }
