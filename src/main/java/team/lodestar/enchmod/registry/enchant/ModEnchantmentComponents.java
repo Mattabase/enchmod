@@ -60,6 +60,7 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<Unit>> HAS_MAGIC_BARRIER = special("has_magic_barrier", wa -> wa.persistent(Unit.CODEC));
     public static final Supplier<DataComponentType<Unit>> HAS_SAFETY_SHELL = special("has_safety_shell", wa -> wa.persistent(Unit.CODEC));
     public static final Supplier<DataComponentType<Unit>> PREVENT_ZOMBIE_FIRE_SPREAD = special("prevent_zombie_fire_spread", wa -> wa.persistent(Unit.CODEC));
+    public static final Supplier<DataComponentType<Unit>> DISENCHANT_ON_DROP = special("disenchant_on_drop", wa -> wa.persistent(Unit.CODEC));
 
     private static ValueEffectSupplier valueEffect(String name) {
         return LodestoneEnchantmentComponents.valueEffect(ENCHANTMENT_COMPONENTS, name);

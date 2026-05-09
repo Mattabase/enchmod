@@ -23,7 +23,9 @@ public class GrindstoneMenuMixin {
             return;
         }
         if (item.has(ModDataComponents.ENCHANTMENT_BRICKS.get())) {
-            item.remove(ModDataComponents.ENCHANTMENT_BRICKS.get());
+            var bricks = item.get(ModDataComponents.ENCHANTMENT_BRICKS.get());
+            bricks = bricks.removeAllBricks();
+            item.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), bricks);
         }
         cir.setReturnValue(item);
     }

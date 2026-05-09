@@ -1365,6 +1365,11 @@ public class EnchmodEnchantmentDatagen {
                 b.withEffect(EnchantmentEffectComponents.TICK,
                         new RepairItemEffect(LevelBasedValue.perLevel(10f, -2f), LevelBasedValue.constant(2f)))
         );
+
+        //Disenchants item instead of deleting it
+        register(context, VANISHING_CURSE, EquipmentSlotGroup.ANY, b ->
+                b.withEffect(ModEnchantmentComponents.DISENCHANT_ON_DROP.get())
+        );
     }
 
     public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {

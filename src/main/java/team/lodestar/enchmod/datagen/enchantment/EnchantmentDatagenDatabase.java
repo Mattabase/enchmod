@@ -131,10 +131,17 @@ public class EnchantmentDatagenDatabase {
             var modId = key.getNamespace();
             var id = key.getPath();
             var langKey = "enchantment." + modId + "." + id;
-            var enchantmentName = name != null ? name : DataHelper.toTitleCase(id, "_");
+            var enchantmentName = name != null ? name : fixName(DataHelper.toTitleCase(id, "_"));
             langDatagen.add(langKey, enchantmentName);
             langDatagen.add(langKey + ".desc", description);
             langDatagen.add(langKey + ".subtext", subtext);
+        }
+
+        private String fixName(String name) {
+            if (curseStatus) {
+                name = "Curse of " + name.replace(" Curse", "");
+            }
+            return name;
         }
 
         public JsonObject addBrickData(EnchantmentBrickDatagen datagen) {

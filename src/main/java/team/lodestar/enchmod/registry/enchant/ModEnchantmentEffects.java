@@ -101,7 +101,7 @@ public class ModEnchantmentEffects {
     public static DeferredHolder<MapCodec<? extends EnchantmentEntityEffect>, MapCodec<? extends EnchantmentEntityEffect>> registerEntityEffect(String name, MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
         return ENTITY_EFFECTS.register(name, () -> entityEffect);
     }
-    public static DeferredHolder<MapCodec<? extends EnchantmentLocationBasedEffect>, MapCodec<? extends EnchantmentLocationBasedEffect>> registerLocationBasedEffect(String name, MapCodec<? extends EnchantmentLocationBasedEffect> entityEffect) {
-        return LOCATION_EFFECTS.register(name, () -> entityEffect);
+    public static DeferredHolder<MapCodec<? extends EnchantmentLocationBasedEffect>, MapCodec<? extends EnchantmentLocationBasedEffect>> registerLocationBasedEffect(String name, MapCodec<? extends EnchantmentLocationBasedEffect> locationEffect) {
+        return LOCATION_EFFECTS.register(name, () -> locationEffect);
     }
 }

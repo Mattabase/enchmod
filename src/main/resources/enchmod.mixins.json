@@ -19,6 +19,7 @@
     "ItemEntityMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
+    "MobMixin",
     "PlayerMixin",
     "ProjectileMixin",
     "ProjectileWeaponItemMixin",
