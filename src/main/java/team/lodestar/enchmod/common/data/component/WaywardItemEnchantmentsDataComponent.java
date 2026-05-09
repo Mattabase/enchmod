@@ -115,6 +115,15 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
         return cursedEnchantments.getCapacity();
     }
 
+    public WaywardItemEnchantmentsDataComponent setEnchantmentBeltCapacity(int capacity) {
+        return new WaywardItemEnchantmentsDataComponent(enchantments.setCapacity(capacity), cursedEnchantments, curses, boons);
+    }
+
+    public WaywardItemEnchantmentsDataComponent setCursedBeltCapacity(int capacity) {
+        return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments.setCapacity(capacity), curses, boons);
+    }
+
+
     public boolean isEmpty() {
         return getOccupiedEnchantmentSlots() == 0;
     }
@@ -262,6 +271,10 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
         cursedEnchantments = cursedEnchantments.increaseCapacity(addedCapacity);
         curses.addTo(curse.enchantment(), 1);
         return new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, curses, boons());
+    }
+
+    public WaywardItemEnchantmentsDataComponent setCurses(Object2IntOpenHashMap<Holder<Enchantment>> newCurses) {
+        return new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, newCurses, boons());
     }
 
     public WaywardItemEnchantmentsDataComponent removeCurse(EnchantmentBrick curse) {

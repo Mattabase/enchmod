@@ -113,6 +113,10 @@ public class StoredEnchantmentBelt {
         return new StoredEnchantmentBelt(List.copyOf(enchantments), capacity - amount);
     }
 
+    public StoredEnchantmentBelt setCapacity(int newCapacity) {
+        return new StoredEnchantmentBelt(List.copyOf(enchantments), newCapacity);
+    }
+
     public StoredEnchantmentBelt addBrick(EnchantmentBrick brick) {
         return wedgeBrick(brick, getOccupiedSlots());
     }
