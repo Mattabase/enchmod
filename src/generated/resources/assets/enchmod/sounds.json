@@ -114,6 +114,22 @@
     ],
     "subtitle": "enchmod.subtitle.enchantments_rerolled"
   },
+  "flux_aspect_chain": {
+    "sounds": [
+      "enchmod:enchant/flux_aspect/chain1",
+      "enchmod:enchant/flux_aspect/chain2",
+      "enchmod:enchant/flux_aspect/chain3"
+    ],
+    "subtitle": "enchmod.subtitle.flux_aspect_chain"
+  },
+  "flux_aspect_zap": {
+    "sounds": [
+      "enchmod:enchant/flux_aspect/zap1",
+      "enchmod:enchant/flux_aspect/zap2",
+      "enchmod:enchant/flux_aspect/zap3"
+    ],
+    "subtitle": "enchmod.subtitle.flux_aspect_zap"
+  },
   "growth": {
     "sounds": [
       "enchmod:enchant/growth/growth"
