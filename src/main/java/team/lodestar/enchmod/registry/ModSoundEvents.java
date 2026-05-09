@@ -48,6 +48,9 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_EATER_ABSORB = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_exhumed")));
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUL_EATER_RELEASE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("soul_released")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> FLUX_ASPECT_ZAP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("flux_aspect_zap")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> FLUX_ASPECT_CHAIN = register(SoundEvent.createVariableRangeEvent(EnchMod.path("flux_aspect_chain")));
+
     public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_LIGHT_PUNT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("light_marathon_punt")));
     public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_LIGHT_IMPACT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("light_marathon_impact")));
     public static final DeferredHolder<SoundEvent, SoundEvent> MARATHON_HEAVY_PUNT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("heavy_marathon_punt")));

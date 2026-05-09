@@ -57,6 +57,9 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
         add(ModSoundEvents.SOUL_EATER_ABSORB, s -> s.with(allSounds("enchant/soul_eater/absorb")));
         add(ModSoundEvents.SOUL_EATER_RELEASE, s -> s.with(allSounds("enchant/soul_eater/release")));
 
+        add(ModSoundEvents.FLUX_ASPECT_ZAP, s -> s.with(allSounds("enchant/flux_aspect/zap")));
+        add(ModSoundEvents.FLUX_ASPECT_CHAIN, s -> s.with(allSounds("enchant/flux_aspect/chain")));
+
         add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> s.with(allSounds("enchant/marathon/punt_light")));
         add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> s.with(allSounds("enchant/marathon/impact_light")));
         add(ModSoundEvents.MARATHON_HEAVY_PUNT, s -> s.with(allSounds("enchant/marathon/punt_heavy")));
