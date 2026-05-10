@@ -378,6 +378,17 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
         });
+        //Curse of Frailty
+        register(context, ModEnchantmentKeys.FRAILTY_CURSE, EquipmentSlotGroup.FEET, b -> {
+            addSlotBoundAttributes(b,
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.frailty_curse"),
+                            Attributes.FALL_DAMAGE_MULTIPLIER,
+                            LevelBasedValue.perLevel(0.3f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+        });
 
         //Taunt
         register(context, ModEnchantmentKeys.TAUNT, EquipmentSlotGroup.OFFHAND, b -> {

@@ -56,6 +56,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> HITCHHIKER = keyOf("hitchhiker");
     public static final ResourceKey<Enchantment> HEAD_STOMPER = keyOf("head_stomper");
 
+    public static final ResourceKey<Enchantment> FRAILTY_CURSE = keyOf("frailty_curse");
+
     //Shields
     public static final ResourceKey<Enchantment> TAUNT = keyOf("taunt");
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");

@@ -138,6 +138,12 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Improvised parkour.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.FRAILTY_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("You take increased fall damage.")
+                .subtext("Hard landing.")
+                .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE)
+                .addCurseStatus();
+
         // Shields
         addEnchantmentKeys(ModEnchantmentKeys.TAUNT, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("After dealing damage to an enemy, guarding with your shield will pull them towards you.")
@@ -262,7 +268,7 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("On the knife's edge.")
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
 
-        addEnchantmentKeys(ModEnchantmentKeys.WEIGHT_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+        addEnchantmentKeys(ModEnchantmentKeys.WEIGHT_CURSE, EnchantmentBrick.BrickShape.SMALL, 3)
                 .description("Attack speed is lowered.")
                 .subtext("Shackled down.")
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE)
