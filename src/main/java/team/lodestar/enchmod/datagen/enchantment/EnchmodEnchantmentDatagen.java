@@ -174,6 +174,13 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
+        //Curse of Voiding
+        register(context, ModEnchantmentKeys.VOIDING_CURSE, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DROP_SPAWNED.get(),
+                        new VoidItemEffect()
+                )
+        );
         //Pull Hook
         register(context, ModEnchantmentKeys.PULL_HOOK, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(

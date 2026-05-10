@@ -39,6 +39,12 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Keeps your drops safe.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.VOIDING_CURSE, EnchantmentBrick.BrickShape.LARGE, 1)
+                .description("Prevents all drops.")
+                .subtext("...As if it never existed.")
+                .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE)
+                .addCurseStatus();
+
         // Fishing Rod
         addEnchantmentKeys(ModEnchantmentKeys.PULL_HOOK, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Reeling in an attached bobber pulls you towards the target.")

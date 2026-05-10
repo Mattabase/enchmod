@@ -24,6 +24,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 
+    public static final ResourceKey<Enchantment> VOIDING_CURSE = keyOf("voiding_curse");
+
     //Fishing Rod
     public static final ResourceKey<Enchantment> PULL_HOOK = keyOf("pull_hook");
     public static final ResourceKey<Enchantment> INK_SNARE = keyOf("ink_snare");

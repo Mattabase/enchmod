@@ -83,6 +83,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> RECHARGE_PULL_HOP = registerEntityEffect("recharge_pull_hop", RechargePullHopEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> RECHARGE_PIROUETTE = registerEntityEffect("recharge_pirouette", RechargePirouetteEffect.CODEC);
 
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> VOID_ITEM = registerEntityEffect("void_item", VoidItemEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_SUPLEX = registerEntityEffect("apply_suplex", ApplySuplexEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MARATHON = registerEntityEffect("tick_marathon", TickMarathonEffect.CODEC);
