@@ -171,6 +171,13 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Tear your foes to shreds.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE);
 
+        // Axes & Swords
+        addEnchantmentKeys(ModEnchantmentKeys.WEIGHT_CURSE, EnchantmentBrick.BrickShape.SMALL, 3)
+                .description("Attack speed is lowered.")
+                .subtext("Shackled down.")
+                .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.SWORD_ENCHANTABLE)
+                .addCurseStatus();
+
         // Axes & Maces
         addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.SMALL, 3)
                 .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")
@@ -197,10 +204,18 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Slam attack enables a powerful offensive explosion.")
                 .subtext("Kinetic impact.")
                 .validItems(ItemTags.MACE_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Increases attack speed.")
                 .subtext("Fudging the numbers.")
                 .validItems(ItemTags.MACE_ENCHANTABLE);
+
+        // Maces & Tridents & Knives
+        addEnchantmentKeys(ModEnchantmentKeys.DULLNESS_CURSE, EnchantmentBrick.BrickShape.SMALL, 3)
+                .description("Attack damage is lowered.")
+                .subtext("That won't cut it.")
+                .validItems(ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE)
+                .addCurseStatus();
 
         // Swords
         addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT, EnchantmentBrick.BrickShape.SMALL, 5)
@@ -267,12 +282,6 @@ public class EnchmodEnchantmentDatagenData {
                 .description("As your health goes down - your damage goes up.")
                 .subtext("On the knife's edge.")
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
-
-        addEnchantmentKeys(ModEnchantmentKeys.WEIGHT_CURSE, EnchantmentBrick.BrickShape.SMALL, 3)
-                .description("Attack speed is lowered.")
-                .subtext("Shackled down.")
-                .validItems(LodestoneItemTags.MELEE_ENCHANTABLE)
-                .addCurseStatus();
 
 
         //Tridents & Bows

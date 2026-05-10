@@ -1,5 +1,6 @@
 {
   "values": [
-    "#lodestone:enchantable/melee"
+    "#lodestone:enchantable/axe",
+    "#minecraft:enchantable/sword"
   ]
 }

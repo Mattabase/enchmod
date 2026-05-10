@@ -451,6 +451,18 @@ public class EnchmodEnchantmentDatagen {
                         new TriggerRipperEffect(LevelBasedValue.perLevel(1, 1))
                 )
         );
+        //Curse of Weight
+        register(context, ModEnchantmentKeys.WEIGHT_CURSE, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.weight_curse"),
+                                Attributes.ATTACK_SPEED,
+                                LevelBasedValue.perLevel(-0.15f),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                        )
+                )
+        );
 
         //Suplex
         register(context, ModEnchantmentKeys.SUPLEX, EquipmentSlotGroup.MAINHAND, b -> {
@@ -523,6 +535,13 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(0.15f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
+            );
+        });
+        //Curse of Dullness
+        register(context, ModEnchantmentKeys.DULLNESS_CURSE, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new MultiplyValue(LevelBasedValue.perLevel(0.85f, -0.15f))
             );
         });
 
@@ -723,19 +742,6 @@ public class EnchmodEnchantmentDatagen {
                     new TriggerPerilEffect(LevelBasedValue.perLevel(1.0f, 1.0f))
             );
         });
-
-        //Curse of Weight
-        register(context, ModEnchantmentKeys.WEIGHT_CURSE, EquipmentSlotGroup.MAINHAND, b ->
-                b.withEffect(
-                    EnchantmentEffectComponents.ATTRIBUTES,
-                    new EnchantmentAttributeEffect(
-                            EnchMod.path("enchantment.weight_curse"),
-                            Attributes.ATTACK_SPEED,
-                            LevelBasedValue.perLevel(-0.15f),
-                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                    )
-                )
-        );
 
         //Growth
         register(context, ModEnchantmentKeys.GROWTH, EquipmentSlotGroup.HAND, b -> {

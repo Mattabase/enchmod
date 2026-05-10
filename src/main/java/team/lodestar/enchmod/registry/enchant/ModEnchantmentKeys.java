@@ -67,6 +67,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> WEIGHTED = keyOf("weighted");
     public static final ResourceKey<Enchantment> RIPPER = keyOf("ripper");
 
+    //Axes & Swords
+    public static final ResourceKey<Enchantment> WEIGHT_CURSE = keyOf("weight_curse");
+
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
     public static final ResourceKey<Enchantment> SHOCKWAVE = keyOf("shockwave");
@@ -76,6 +79,9 @@ public class ModEnchantmentKeys {
     //Maces
     public static final ResourceKey<Enchantment> METEOR = keyOf("meteor");
     public static final ResourceKey<Enchantment> LIGHT_ALLOY = keyOf("light_alloy");
+
+    //Maces & Tridents & Knives
+    public static final ResourceKey<Enchantment> DULLNESS_CURSE = keyOf("dullness_curse");
 
     //Swords
     public static final ResourceKey<Enchantment> CUTTHROAT = keyOf("cutthroat");
@@ -96,8 +102,6 @@ public class ModEnchantmentKeys {
     //Melee Weapons
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
     public static final ResourceKey<Enchantment> PERIL = keyOf("peril");
-
-    public static final ResourceKey<Enchantment> WEIGHT_CURSE = keyOf("weight_curse");
 
     //Tridents & Bows
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");

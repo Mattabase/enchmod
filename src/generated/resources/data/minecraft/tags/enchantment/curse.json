@@ -4,6 +4,7 @@
     "minecraft:vanishing_curse",
     "enchmod:glass_curse",
     "enchmod:frailty_curse",
-    "enchmod:weight_curse"
+    "enchmod:weight_curse",
+    "enchmod:dullness_curse"
   ]
 }
