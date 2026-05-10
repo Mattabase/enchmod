@@ -95,6 +95,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> RAGE = keyOf("rage");
     public static final ResourceKey<Enchantment> PERIL = keyOf("peril");
 
+    public static final ResourceKey<Enchantment> WEIGHT_CURSE = keyOf("weight_curse");
+
     //Tridents & Bows
     public static final ResourceKey<Enchantment> GROWTH = keyOf("growth");
 

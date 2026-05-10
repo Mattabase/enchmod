@@ -713,6 +713,19 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
+        //Curse of Weight
+        register(context, ModEnchantmentKeys.WEIGHT_CURSE, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.weight_curse"),
+                            Attributes.ATTACK_SPEED,
+                            LevelBasedValue.perLevel(-0.15f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+                )
+        );
+
         //Growth
         register(context, ModEnchantmentKeys.GROWTH, EquipmentSlotGroup.HAND, b -> {
             b.withEffect(

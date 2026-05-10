@@ -262,6 +262,12 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("On the knife's edge.")
                 .validItems(LodestoneItemTags.MELEE_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.WEIGHT_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("Attack speed is lowered.")
+                .subtext("Shackled down.")
+                .validItems(LodestoneItemTags.MELEE_ENCHANTABLE)
+                .addCurseStatus();
+
 
         //Tridents & Bows
         addEnchantmentKeys(ModEnchantmentKeys.GROWTH, EnchantmentBrick.BrickShape.LARGE, 2)
