@@ -29,6 +29,7 @@ import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.helpers.SoundHelper;
 import team.lodestar.lodestone.modules.core.easing.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -36,6 +37,7 @@ public class PowerSpike extends Entity {
 
     private UUID targetUUID;
     private boolean isPlayerSource;
+    private final List<Integer> notes = List.of(0, 3, 5, 7, 11);
 
     public float rotation = 0f;
     public int blinkTick = 0;
@@ -118,9 +120,8 @@ public class PowerSpike extends Entity {
                 this.setDeltaMovement(new Vec3(0, 0, 0));
                 bounceSound = ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT.get();
             }
-            float pitch = 0.5f * ((float)Math.pow(2f, (Easing.SINE_IN_OUT.asWeighedRandom(random, -1, 1) * 2f + 12f) / 12f));
+            float pitch = 0.5f * ((float)Math.pow(2f, (notes.get(random.nextInt(notes.toArray().length)) + 12f) / 12f));
             //float pitch = 0.75f + Math.clamp (bouncePotential * 1f, 0, 1f) * 1.0f;
-            EnchMod.LOGGER.info(Float.toString(pitch));
             SoundHelper.playSound(this, bounceSound, 0.5f, pitch);
         }
 
@@ -141,7 +142,9 @@ public class PowerSpike extends Entity {
                     living.addEffect(new MobEffectInstance(
                             ModMobEffectTypes.BLOODLUST, Mth.floor(4 * 20), amplifier
                     ));
-                    SoundHelper.playSound(this, ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY.get(), 1.0f, Easing.SINE_IN_OUT.asWeighedRandom(random, 0.7f, 0.9f));
+
+                    float pitch = 0.5f * ((float)Math.pow(2f, (notes.get(random.nextInt(notes.toArray().length)) + 12f) / 12f));
+                    SoundHelper.playSound(this, ModSoundEvents.POWER_SPIKE_PICKUP.get(), 1.0f, pitch);
                     this.discard();
                     return;
                 }

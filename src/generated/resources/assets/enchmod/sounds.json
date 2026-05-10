@@ -255,6 +255,12 @@
     ],
     "subtitle": "enchmod.subtitle.power_spike_bounce_medium"
   },
+  "power_spike_pickup": {
+    "sounds": [
+      "enchmod:entity/power_spike/pickup"
+    ],
+    "subtitle": "enchmod.subtitle.power_spike_pickup"
+  },
   "pull_hook_pulls": {
     "sounds": [
       "enchmod:enchant/pull_hook/pull1",
