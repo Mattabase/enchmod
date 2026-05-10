@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:binding_curse",
-    "minecraft:vanishing_curse"
+    "minecraft:vanishing_curse",
+    "enchmod:glass_curse"
   ]
 }

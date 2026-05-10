@@ -35,6 +35,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
     public static final ResourceKey<Enchantment> COUNTER_PULSE = keyOf("counter_pulse");
 
+    public static final ResourceKey<Enchantment> GLASS_CURSE = keyOf("glass_curse");
+
     //Helmet
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
     public static final ResourceKey<Enchantment> PETRIFYING_GAZE = keyOf("petrifying_gaze");

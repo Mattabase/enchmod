@@ -20,6 +20,7 @@ import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.helpers.DataHelper;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 

@@ -69,13 +69,19 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.COUNTER_PULSE, EnchantmentBrick.BrickShape.SMALL, 3)
-                .description("Pushes mobs away when hurt")
+                .description("Pushes mobs away when hurt.")
                 .subtext("Keep your foes at bay.")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.GLASS_CURSE, EnchantmentBrick.BrickShape.MEDIUM, 2)
+                .description("You take increased damage.")
+                .subtext("Glass cannon.")
+                .validItems(ItemTags.ARMOR_ENCHANTABLE)
+                .addCurseStatus();
+
         // Helmet
         addEnchantmentKeys(ModEnchantmentKeys.QUICK_EATER, EnchantmentBrick.BrickShape.MEDIUM, 2)
-                .description("Food eating is accelerated")
+                .description("Food eating is accelerated.")
                 .subtext("Consume.")
                 .validItems(ItemTags.HEAD_ARMOR_ENCHANTABLE);
 

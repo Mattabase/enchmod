@@ -234,6 +234,18 @@ public class EnchmodEnchantmentDatagen {
                 )
         );
 
+        //Curse of Glass
+        register(context, ModEnchantmentKeys.GLASS_CURSE, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.glass_curse"),
+                                Attributes.ARMOR,
+                                LevelBasedValue.perLevel(-0.1f),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                        )
+                )
+        );
+
         //Quick Eater
         register(context, ModEnchantmentKeys.QUICK_EATER, EquipmentSlotGroup.ARMOR, b ->
                 addSlotBoundAttributes(b,
