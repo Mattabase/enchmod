@@ -8,6 +8,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -37,7 +38,7 @@ public class PowerSpike extends Entity {
 
     private UUID targetUUID;
     private boolean isPlayerSource;
-    private final List<Integer> notes = List.of(0, 3, 5, 7, 11);
+    private final List<Integer> notes = List.of(-5, 4, 6, 9, 11);
 
     public float rotation = 0f;
     public int blinkTick = 0;
@@ -145,6 +146,7 @@ public class PowerSpike extends Entity {
 
                     float pitch = 0.5f * ((float)Math.pow(2f, (notes.get(random.nextInt(notes.toArray().length)) + 12f) / 12f));
                     SoundHelper.playSound(this, ModSoundEvents.POWER_SPIKE_PICKUP.get(), 1.0f, pitch);
+                    SoundHelper.playSound(this, SoundEvents.ITEM_PICKUP, 0.2f, 2.0f);
                     this.discard();
                     return;
                 }

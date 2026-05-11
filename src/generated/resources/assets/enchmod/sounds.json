@@ -257,7 +257,9 @@
   },
   "power_spike_pickup": {
     "sounds": [
-      "enchmod:entity/power_spike/pickup"
+      "enchmod:entity/power_spike/pickup1",
+      "enchmod:entity/power_spike/pickup2",
+      "enchmod:entity/power_spike/pickup3"
     ],
     "subtitle": "enchmod.subtitle.power_spike_pickup"
   },
