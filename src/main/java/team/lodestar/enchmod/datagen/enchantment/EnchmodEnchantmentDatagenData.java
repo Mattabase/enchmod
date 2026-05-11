@@ -359,6 +359,18 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Keep the quiver full.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.TREMOR_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("Lowers weapon accuracy.")
+                .subtext("Easy to miss.")
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE)
+                .addCurseStatus();
+
+        addEnchantmentKeys(ModEnchantmentKeys.STIFFNESS_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("Slows down the speed of drawing.")
+                .subtext("Patience is the key.")
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE)
+                .addCurseStatus();
+
         //All Weapons
         addEnchantmentKeys(ModEnchantmentKeys.FRENZY, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Attacks grant a burst of movement speed. Enables Critical Strikes when Sprinting")

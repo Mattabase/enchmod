@@ -952,6 +952,26 @@ public class EnchmodEnchantmentDatagen {
             );
         });
 
+        //Curse of Tremor
+        register(context, ModEnchantmentKeys.TREMOR_CURSE, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.BOW_INACCURACY.get(),
+                    new MultiplyValue(LevelBasedValue.perLevel(2.0f))
+            );
+        });
+        //Curse of Stiffness
+        register(context, ModEnchantmentKeys.STIFFNESS_CURSE, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.stiffness_curse"),
+                            WaywardAttributeTypes.DRAW_SPEED,
+                            LevelBasedValue.perLevel(-0.15f),
+                            AttributeModifier.Operation.ADD_VALUE
+                    )
+            );
+        });
+
 
         //Frenzy
         register(context, ModEnchantmentKeys.FRENZY, EquipmentSlotGroup.MAINHAND, b -> {

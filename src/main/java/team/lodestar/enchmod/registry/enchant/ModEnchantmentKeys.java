@@ -130,6 +130,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> BUBBLE_ARROWS = keyOf("bubble_arrows");
     public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
 
+    public static final ResourceKey<Enchantment> TREMOR_CURSE = keyOf("tremor_curse");
+    public static final ResourceKey<Enchantment> STIFFNESS_CURSE = keyOf("stiffness_curse");
+
     //All Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
     public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
