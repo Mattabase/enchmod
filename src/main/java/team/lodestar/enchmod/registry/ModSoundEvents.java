@@ -66,6 +66,7 @@ public class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_LIGHT = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_light")));
     public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_MEDIUM = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_medium")));
     public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_BOUNCE_HEAVY = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_bounce_heavy")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> POWER_SPIKE_PICKUP = register(SoundEvent.createVariableRangeEvent(EnchMod.path("power_spike_pickup")));
 
     public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_CHARGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_winds_up")));
     public static final DeferredHolder<SoundEvent, SoundEvent> WIND_UP_DISCHARGE = register(SoundEvent.createVariableRangeEvent(EnchMod.path("tool_discharges")));
