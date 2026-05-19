@@ -57,6 +57,6 @@ public class StunnedEffect extends MobEffect {
     }
 
     public static boolean isSmallCreature(LivingEntity entity) {
-        return entity instanceof Mob mob && mob.isBaby();
+        return entity instanceof Mob mob && mob.isBaby() || entity instanceof Player player && player.getScale() < 0.5f;
     }
 }
