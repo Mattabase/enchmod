@@ -23,7 +23,7 @@ import team.lodestar.enchmod.common.data.attachment.projectile.data.BombArrowDat
 import team.lodestar.enchmod.core.handlers.BombArrowsHandler;
 import team.lodestar.enchmod.core.handlers.InfinityHandler;
 import team.lodestar.enchmod.registry.ModAttachmentTypes;
-import team.lodestar.lodestone.network.ExtraStreamCodecs;
+import team.lodestar.lodestone.modules.toolkit.codec.LodestoneStreamCodecs;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,7 +96,7 @@ public class BombArrowBombAttachmentData {
         ).apply(obj, BombAttachment::new));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, BombAttachment> STREAM_CODEC =
-                ExtraStreamCodecs.composite(
+                LodestoneStreamCodecs.composite(
                         ByteBufCodecs.registry(Registries.ENTITY_TYPE), BombAttachment::arrowType,
                         ItemStack.STREAM_CODEC, BombAttachment::weapon,
                         ArrowProjectileData.STREAM_CODEC, BombAttachment::arrowData,

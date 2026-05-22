@@ -23,7 +23,13 @@ public class GrindstoneMenuMixin {
             return;
         }
         if (item.has(ModDataComponents.ENCHANTMENT_BRICKS.get())) {
-            item.remove(ModDataComponents.ENCHANTMENT_BRICKS.get());
+            var oldBricks = item.get(ModDataComponents.ENCHANTMENT_BRICKS.get());
+            var cursedCapacity = oldBricks.getCursedBeltCapacity();
+            var curses = oldBricks.curses();
+            var bricks = WaywardItemEnchantmentsDataComponent.EMPTY
+                    .setCursedBeltCapacity(cursedCapacity)
+                    .setCurses(curses);
+            item.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), bricks);
         }
         cir.setReturnValue(item);
     }
@@ -44,8 +50,10 @@ public class GrindstoneMenuMixin {
                 }
                 xp += (int) (upgradeXp * 0.9f);
 
-                for (EnchantmentBrick brick : data.enchantments().getEnchantmentBricks()){
-                    xp += brick.enchantment().value().getMinCost(0);
+                for (EnchantmentBrick brick : data.getEnchantmentBricks()){
+                    if (!brick.isCurse()) {
+                        xp += brick.enchantment().value().getMinCost(0);
+                    }
                 }
                 cir.setReturnValue(xp);
             }

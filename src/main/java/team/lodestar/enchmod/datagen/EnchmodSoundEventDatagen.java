@@ -57,6 +57,9 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
         add(ModSoundEvents.SOUL_EATER_ABSORB, s -> s.with(allSounds("enchant/soul_eater/absorb")));
         add(ModSoundEvents.SOUL_EATER_RELEASE, s -> s.with(allSounds("enchant/soul_eater/release")));
 
+        add(ModSoundEvents.FLUX_ASPECT_ZAP, s -> s.with(allSounds("enchant/flux_aspect/zap")));
+        add(ModSoundEvents.FLUX_ASPECT_CHAIN, s -> s.with(allSounds("enchant/flux_aspect/chain")));
+
         add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> s.with(allSounds("enchant/marathon/punt_light")));
         add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> s.with(allSounds("enchant/marathon/impact_light")));
         add(ModSoundEvents.MARATHON_HEAVY_PUNT, s -> s.with(allSounds("enchant/marathon/punt_heavy")));
@@ -72,9 +75,10 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
         add(ModSoundEvents.POWER_SPIKE_BOUNCE_LIGHT, s -> s.with(sound("entity/power_spike/bounce_light")));
         add(ModSoundEvents.POWER_SPIKE_BOUNCE_MEDIUM, s -> s.with(sound("entity/power_spike/bounce_medium")));
         add(ModSoundEvents.POWER_SPIKE_BOUNCE_HEAVY, s -> s.with(sound("entity/power_spike/bounce_heavy")));
+        add(ModSoundEvents.POWER_SPIKE_PICKUP, s -> s.with(allSounds("entity/power_spike/pickup")));
 
-        add(ModSoundEvents.WIND_UP_READY, s -> s.with(allSounds("enchant/wind_up/charge")));
-//        add(ModSoundEvents.WIND_UP_ACTIVATES, s -> s.with(allSounds("enchant/wind_up/discharge", 3)));
+        add(ModSoundEvents.WIND_UP_CHARGE, s -> s.with(allSounds("enchant/wind_up/charge")));
+        add(ModSoundEvents.WIND_UP_DISCHARGE, s -> s.with(allSounds("enchant/wind_up/discharge")));
 
         add(ModSoundEvents.SOFT_AND_WET_POP, s -> s.with(allSounds("enchant/bubble_arrows/pop")));
 //        add(ModSoundEvents.SOFT_AND_WET_EXPLODE, s -> s.with(allSounds("enchant/bubble_arrows/explode", 3)));

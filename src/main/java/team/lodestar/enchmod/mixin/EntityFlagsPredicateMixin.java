@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.mixin_extras.ExtendedEntityFlagsPredicate;
 import team.lodestar.enchmod.mixin_extras.BedrockImpalingPredicate;
+import team.lodestar.lodestone.modules.toolkit.codec.LodestoneStreamCodecs;
 
 import java.util.Optional;
 
@@ -35,7 +36,7 @@ public class EntityFlagsPredicateMixin implements ExtendedEntityFlagsPredicate {
             return; //Changing the codec causes issues with data generation
         }
         var codec = CODEC;
-        CODEC = Codec.pair(codec, ModUtils.optionalCodec(BedrockImpalingPredicate.CODEC)).xmap(
+        CODEC = Codec.pair(codec, LodestoneStreamCodecs.optionalCodec(BedrockImpalingPredicate.CODEC)).xmap(
                 p -> ((ExtendedEntityFlagsPredicate)(Object)p.getFirst()).enchmod$with(p.getSecond()),
                 p -> Pair.of(p, ((ExtendedEntityFlagsPredicate)(Object)p).enchmod$bedrockImpailingPredicate()));
     }

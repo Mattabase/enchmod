@@ -62,8 +62,7 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
         var appliedEnchantment = conversion.orElse(enchantment);
         var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS.get(), WaywardItemEnchantmentsDataComponent.EMPTY);
         component = component.forceAddBrick(stack, EnchantmentBrick.getEnchantmentBrick(appliedEnchantment), enchantmentLevel);
-        EnchantmentComponentHandler.modifyRarityForCapacity(stack, component);
-        stack.set(ModDataComponents.ENCHANTMENT_BRICKS.get(), component);
+        EnchantmentComponentHandler.setEnchantmentComponentItemData(stack, component);
     }
 
     public ItemEnchantments asItemEnchantments() {
@@ -115,6 +114,15 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
     public int getCursedBeltCapacity() {
         return cursedEnchantments.getCapacity();
     }
+
+    public WaywardItemEnchantmentsDataComponent setEnchantmentBeltCapacity(int capacity) {
+        return new WaywardItemEnchantmentsDataComponent(enchantments.setCapacity(capacity), cursedEnchantments, curses, boons);
+    }
+
+    public WaywardItemEnchantmentsDataComponent setCursedBeltCapacity(int capacity) {
+        return new WaywardItemEnchantmentsDataComponent(enchantments, cursedEnchantments.setCapacity(capacity), curses, boons);
+    }
+
 
     public boolean isEmpty() {
         return getOccupiedEnchantmentSlots() == 0;
@@ -263,6 +271,10 @@ public record WaywardItemEnchantmentsDataComponent(StoredEnchantmentBelt enchant
         cursedEnchantments = cursedEnchantments.increaseCapacity(addedCapacity);
         curses.addTo(curse.enchantment(), 1);
         return new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, curses, boons());
+    }
+
+    public WaywardItemEnchantmentsDataComponent setCurses(Object2IntOpenHashMap<Holder<Enchantment>> newCurses) {
+        return new WaywardItemEnchantmentsDataComponent(enchantments(), cursedEnchantments, newCurses, boons());
     }
 
     public WaywardItemEnchantmentsDataComponent removeCurse(EnchantmentBrick curse) {

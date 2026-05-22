@@ -20,6 +20,7 @@ import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
+import team.lodestar.enchmod.registry.enchant.ModEnchantmentKeys;
 import team.lodestar.lodestone.helpers.DataHelper;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
@@ -62,7 +63,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
             add("attribute.name." + EnchMod.MODID + "." + BuiltInRegistries.ATTRIBUTE.getKey(a.get()).getPath(), name);
         });
 
-        entities.forEach(e -> addEntityType(e, simpleTranslation(BuiltInRegistries.ENTITY_TYPE.getKey(e.get()).getPath())));
+        entities.forEach(e -> addEntityType(e, DataHelper.toTitleCase(BuiltInRegistries.ENTITY_TYPE.getKey(e.get()).getPath(), "_")));
 
         for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
             lang.addLang(this);
@@ -192,6 +193,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
 
         addModifierKey(ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(), "Bonus Chance");
         addModifierKey(ModEnchantmentComponents.PULL_HOOK_VELOCITY.get(), "Pull Velocity");
+        addModifierKey(ModEnchantmentComponents.BOBBER_VELOCITY.get(), "Pull Velocity");
 
         addModifierKey("farmersdelight:backstabbing", "Backstab Damage");
     }
@@ -322,6 +324,8 @@ public class EnchmodLangDatagen extends LanguageProvider {
         //Counter Pulse
         addModifierKey("enchmod:pulse_knockback", "Pulse Knockback");
         addModifierKey("enchmod:pulse_radius", "Pulse Radius");
+        //Ripper
+        addModifierKey("enchmod:spike_count", "Power Spike Count");
         //Somersault
         addModifierKey("enchmod:somersault_launch", "Somersault Launch");
         addModifierKey("enchmod:somersault_recoil", "Somersault Recoil");
@@ -382,17 +386,5 @@ public class EnchmodLangDatagen extends LanguageProvider {
             }
         }
         return properName;
-    }
-
-    public String simpleTranslation(String path) {
-        final StringBuilder builder = new StringBuilder();
-
-        for (String part : path.split("_")) {
-            if (!builder.isEmpty()) {
-                builder.append(" ");
-            }
-            builder.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
-        }
-        return builder.toString();
     }
 }

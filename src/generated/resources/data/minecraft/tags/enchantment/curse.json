@@ -1,6 +1,13 @@
 {
   "values": [
     "minecraft:binding_curse",
-    "minecraft:vanishing_curse"
+    "minecraft:vanishing_curse",
+    "enchmod:voiding_curse",
+    "enchmod:glass_curse",
+    "enchmod:frailty_curse",
+    "enchmod:weight_curse",
+    "enchmod:dullness_curse",
+    "enchmod:tremor_curse",
+    "enchmod:stiffness_curse"
   ]
 }

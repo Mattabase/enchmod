@@ -114,6 +114,22 @@
     ],
     "subtitle": "enchmod.subtitle.enchantments_rerolled"
   },
+  "flux_aspect_chain": {
+    "sounds": [
+      "enchmod:enchant/flux_aspect/chain1",
+      "enchmod:enchant/flux_aspect/chain2",
+      "enchmod:enchant/flux_aspect/chain3"
+    ],
+    "subtitle": "enchmod.subtitle.flux_aspect_chain"
+  },
+  "flux_aspect_zap": {
+    "sounds": [
+      "enchmod:enchant/flux_aspect/zap1",
+      "enchmod:enchant/flux_aspect/zap2",
+      "enchmod:enchant/flux_aspect/zap3"
+    ],
+    "subtitle": "enchmod.subtitle.flux_aspect_zap"
+  },
   "growth": {
     "sounds": [
       "enchmod:enchant/growth/growth"
@@ -239,6 +255,14 @@
     ],
     "subtitle": "enchmod.subtitle.power_spike_bounce_medium"
   },
+  "power_spike_pickup": {
+    "sounds": [
+      "enchmod:entity/power_spike/pickup1",
+      "enchmod:entity/power_spike/pickup2",
+      "enchmod:entity/power_spike/pickup3"
+    ],
+    "subtitle": "enchmod.subtitle.power_spike_pickup"
+  },
   "pull_hook_pulls": {
     "sounds": [
       "enchmod:enchant/pull_hook/pull1",
@@ -360,6 +384,14 @@
       }
     ],
     "subtitle": "enchmod.subtitle.stealth_activates"
+  },
+  "tool_discharges": {
+    "sounds": [
+      "enchmod:enchant/wind_up/discharge1",
+      "enchmod:enchant/wind_up/discharge2",
+      "enchmod:enchant/wind_up/discharge3"
+    ],
+    "subtitle": "enchmod.subtitle.tool_discharges"
   },
   "tool_winds_up": {
     "sounds": [

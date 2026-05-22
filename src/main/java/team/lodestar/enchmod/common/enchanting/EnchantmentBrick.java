@@ -24,12 +24,13 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
+import team.lodestar.lodestone.modules.toolkit.codec.LodestoneStreamCodecs;
 
 import java.util.*;
 
 public record EnchantmentBrick(Holder<Enchantment> enchantment, BrickShape shape, ResourceLocation icon) {
 
-    public static final Codec<Optional<EnchantmentBrick>> LOOKUP_CODEC = ModUtils.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT)).xmap(
+    public static final Codec<Optional<EnchantmentBrick>> LOOKUP_CODEC = LodestoneStreamCodecs.optionalCodec(ResourceKey.codec(Registries.ENCHANTMENT)).xmap(
             d -> d.map(ModEnchantmentData.ENCHANTMENT_BRICKS::get),
             d -> d.map(EnchantmentBrick::getKey));
 

@@ -229,8 +229,7 @@ public class EnchantmentEntityEffectDisplayDatagen extends AbstractEnchantmentVa
                 .valueReader(r -> r.name("enchmod:pulse_radius"))
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_RIPPER)
-                .valueReader(r -> r.name("enchmod:restored_health"))
-                .valueReader(r -> r.name("enchmod:restored_hunger"))
+                .valueReader(r -> r.name("enchmod:spike_count"))
         );
         add(entityEffect(ModEnchantmentEffects.TRIGGER_SOMERSAULT_FLIP)
                 .valueReader(r -> r.name("enchmod:somersault_launch"))

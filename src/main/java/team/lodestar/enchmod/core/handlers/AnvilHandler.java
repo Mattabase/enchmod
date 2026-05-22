@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.LinkedList;
@@ -122,7 +123,7 @@ public class AnvilHandler {
         List<EnchantmentBrick> leftoverBricks = new LinkedList<>();
         int freeSlots = bricksA.enchantments().getCapacity();
         while (!bricksToFill.isEmpty()) {
-            pair.a.set(ModDataComponents.ENCHANTMENT_BRICKS, bricksA);
+            EnchantmentComponentHandler.setEnchantmentComponentItemData(pair.a, bricksA);
             EnchantmentBrick brick = bricksToFill.remove();
             var enchantment = brick.enchantment();
             if (!pair.a.supportsEnchantment(enchantment) || (pair.a.getEnchantmentLevel(enchantment) >= enchantment.value().getMaxLevel())) {
@@ -142,8 +143,8 @@ public class AnvilHandler {
 
         leftoverBricks.addAll(bricksToFill);
         bricksB = bricksB.addBricks(leftoverBricks, false);
-        pair.a.set(ModDataComponents.ENCHANTMENT_BRICKS, bricksA);
-        pair.b.set(ModDataComponents.ENCHANTMENT_BRICKS, bricksB);
+        EnchantmentComponentHandler.setEnchantmentComponentItemData(pair.a, bricksA);
+        EnchantmentComponentHandler.setEnchantmentComponentItemData(pair.b, bricksB);
 
         return (transfersRequired <= 0);
     }

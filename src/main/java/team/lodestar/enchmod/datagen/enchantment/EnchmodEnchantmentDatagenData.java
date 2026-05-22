@@ -39,18 +39,28 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Keeps your drops safe.")
                 .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.VOIDING_CURSE, EnchantmentBrick.BrickShape.LARGE, 1)
+                .description("Prevents all drops.")
+                .subtext("...As if it never existed.")
+                .validItems(LodestoneItemTags.WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE)
+                .addCurseStatus();
+
         // Fishing Rod
-        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOOK, EnchantmentBrick.BrickShape.MEDIUM, 3)
+        addEnchantmentKeys(ModEnchantmentKeys.PULL_HOOK, EnchantmentBrick.BrickShape.LARGE, 2)
                 .description("Reeling in an attached bobber pulls you towards the target.")
                 .subtext("Grapple.")
                 .validItems(ItemTags.FISHING_ENCHANTABLE);
-        addEnchantmentKeys(ModEnchantmentKeys.TWIN_CATCH, EnchantmentBrick.BrickShape.SMALL, 5)
+        addEnchantmentKeys(ModEnchantmentKeys.INK_SNARE, EnchantmentBrick.BrickShape.LARGE, 2)
+                .description("Bobbers inflict attached creatures with Inked, hindering their movement speed and attack damage. Reeling in a creature releases an ink blast.")
+                .subtext("Weaken them, so that another may finish the work.")
+                .validItems(ItemTags.FISHING_ENCHANTABLE);
+        addEnchantmentKeys(ModEnchantmentKeys.TWIN_CATCH, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("Sometimes reel in items as if you did so twice.")
                 .subtext("Have another!")
                 .validItems(ItemTags.FISHING_ENCHANTABLE);
-        addEnchantmentKeys(ModEnchantmentKeys.GUSHING_INK, EnchantmentBrick.BrickShape.LARGE, 2)
-                .description("Attached bobbers release gushing ink that weakens nearby enemies.")
-                .subtext("Weaken them, so that another may finish the work.")
+        addEnchantmentKeys(ModEnchantmentKeys.HOOK_EFFICIENCY, EnchantmentBrick.BrickShape.SMALL, 5)
+                .description("Your fishing bobber is accelerated.")
+                .subtext("Reel em in!")
                 .validItems(ItemTags.FISHING_ENCHANTABLE);
 
         // Armor
@@ -65,13 +75,19 @@ public class EnchmodEnchantmentDatagenData {
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
 
         addEnchantmentKeys(ModEnchantmentKeys.COUNTER_PULSE, EnchantmentBrick.BrickShape.SMALL, 3)
-                .description("Pushes mobs away when hurt")
+                .description("Pushes mobs away when hurt.")
                 .subtext("Keep your foes at bay.")
                 .validItems(ItemTags.ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.GLASS_CURSE, EnchantmentBrick.BrickShape.MEDIUM, 2)
+                .description("You take increased damage.")
+                .subtext("Glass cannon.")
+                .validItems(ItemTags.ARMOR_ENCHANTABLE)
+                .addCurseStatus();
+
         // Helmet
         addEnchantmentKeys(ModEnchantmentKeys.QUICK_EATER, EnchantmentBrick.BrickShape.MEDIUM, 2)
-                .description("Food eating is accelerated")
+                .description("Food eating is accelerated.")
                 .subtext("Consume.")
                 .validItems(ItemTags.HEAD_ARMOR_ENCHANTABLE);
 
@@ -128,6 +144,12 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Improvised parkour.")
                 .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE);
 
+        addEnchantmentKeys(ModEnchantmentKeys.FRAILTY_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("You take increased fall damage.")
+                .subtext("Hard landing.")
+                .validItems(ItemTags.FOOT_ARMOR_ENCHANTABLE)
+                .addCurseStatus();
+
         // Shields
         addEnchantmentKeys(ModEnchantmentKeys.TAUNT, EnchantmentBrick.BrickShape.MEDIUM, 3)
                 .description("After dealing damage to an enemy, guarding with your shield will pull them towards you.")
@@ -155,6 +177,13 @@ public class EnchmodEnchantmentDatagenData {
                 .subtext("Tear your foes to shreds.")
                 .validItems(LodestoneItemTags.AXE_ENCHANTABLE);
 
+        // Axes & Swords
+        addEnchantmentKeys(ModEnchantmentKeys.WEIGHT_CURSE, EnchantmentBrick.BrickShape.SMALL, 3)
+                .description("Attack speed is lowered.")
+                .subtext("Shackled down.")
+                .validItems(LodestoneItemTags.AXE_ENCHANTABLE, ItemTags.SWORD_ENCHANTABLE)
+                .addCurseStatus();
+
         // Axes & Maces
         addEnchantmentKeys(ModEnchantmentKeys.SUPLEX, EnchantmentBrick.BrickShape.SMALL, 3)
                 .description("Hitting enemies applies knockback based on your motion. This knockback force rotates proportionally to your camera movement for a short while after.")
@@ -181,10 +210,18 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Slam attack enables a powerful offensive explosion.")
                 .subtext("Kinetic impact.")
                 .validItems(ItemTags.MACE_ENCHANTABLE);
+
         addEnchantmentKeys(ModEnchantmentKeys.LIGHT_ALLOY, EnchantmentBrick.BrickShape.SMALL, 5)
                 .description("Increases attack speed.")
                 .subtext("Fudging the numbers.")
                 .validItems(ItemTags.MACE_ENCHANTABLE);
+
+        // Maces & Tridents & Knives
+        addEnchantmentKeys(ModEnchantmentKeys.DULLNESS_CURSE, EnchantmentBrick.BrickShape.SMALL, 3)
+                .description("Attack damage is lowered.")
+                .subtext("That won't cut it.")
+                .validItems(ItemTags.MACE_ENCHANTABLE, ItemTags.TRIDENT_ENCHANTABLE, LodestoneItemTags.KNIFE_ENCHANTABLE)
+                .addCurseStatus();
 
         // Swords
         addEnchantmentKeys(ModEnchantmentKeys.CUTTHROAT, EnchantmentBrick.BrickShape.SMALL, 5)
@@ -321,6 +358,18 @@ public class EnchmodEnchantmentDatagenData {
                 .description("Arrows that hit a mob are returned to you.")
                 .subtext("Keep the quiver full.")
                 .validItems(LodestoneItemTags.RANGED_ENCHANTABLE);
+
+        addEnchantmentKeys(ModEnchantmentKeys.TREMOR_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("Lowers weapon accuracy.")
+                .subtext("Easy to miss.")
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE)
+                .addCurseStatus();
+
+        addEnchantmentKeys(ModEnchantmentKeys.STIFFNESS_CURSE, EnchantmentBrick.BrickShape.SMALL, 2)
+                .description("Slows down the speed of drawing.")
+                .subtext("Patience is the key.")
+                .validItems(LodestoneItemTags.RANGED_ENCHANTABLE)
+                .addCurseStatus();
 
         //All Weapons
         addEnchantmentKeys(ModEnchantmentKeys.FRENZY, EnchantmentBrick.BrickShape.SMALL, 5)

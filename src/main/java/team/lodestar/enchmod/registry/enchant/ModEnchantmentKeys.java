@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentDataHelper;
 
 import java.util.ArrayList;
 
@@ -23,15 +24,20 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> WIND_UP = keyOf("wind_up");
     public static final ResourceKey<Enchantment> BUBBLE_PRESERVATION = keyOf("bubble_preservation");
 
+    public static final ResourceKey<Enchantment> VOIDING_CURSE = keyOf("voiding_curse");
+
     //Fishing Rod
     public static final ResourceKey<Enchantment> PULL_HOOK = keyOf("pull_hook");
+    public static final ResourceKey<Enchantment> INK_SNARE = keyOf("ink_snare");
     public static final ResourceKey<Enchantment> TWIN_CATCH = keyOf("twin_catch");
-    public static final ResourceKey<Enchantment> GUSHING_INK = keyOf("gushing_ink");
+    public static final ResourceKey<Enchantment> HOOK_EFFICIENCY = keyOf("hook_efficiency");
 
     //Armor
     public static final ResourceKey<Enchantment> SHRINK = keyOf("shrink");
     public static final ResourceKey<Enchantment> IRON_STANCE = keyOf("iron_stance");
     public static final ResourceKey<Enchantment> COUNTER_PULSE = keyOf("counter_pulse");
+
+    public static final ResourceKey<Enchantment> GLASS_CURSE = keyOf("glass_curse");
 
     //Helmet
     public static final ResourceKey<Enchantment> QUICK_EATER = keyOf("quick_eater");
@@ -52,6 +58,8 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> HITCHHIKER = keyOf("hitchhiker");
     public static final ResourceKey<Enchantment> HEAD_STOMPER = keyOf("head_stomper");
 
+    public static final ResourceKey<Enchantment> FRAILTY_CURSE = keyOf("frailty_curse");
+
     //Shields
     public static final ResourceKey<Enchantment> TAUNT = keyOf("taunt");
     public static final ResourceKey<Enchantment> TEMPEST = keyOf("tempest");
@@ -60,6 +68,9 @@ public class ModEnchantmentKeys {
     //Axes
     public static final ResourceKey<Enchantment> WEIGHTED = keyOf("weighted");
     public static final ResourceKey<Enchantment> RIPPER = keyOf("ripper");
+
+    //Axes & Swords
+    public static final ResourceKey<Enchantment> WEIGHT_CURSE = keyOf("weight_curse");
 
     //Axes & Maces
     public static final ResourceKey<Enchantment> SUPLEX = keyOf("suplex");
@@ -70,6 +81,9 @@ public class ModEnchantmentKeys {
     //Maces
     public static final ResourceKey<Enchantment> METEOR = keyOf("meteor");
     public static final ResourceKey<Enchantment> LIGHT_ALLOY = keyOf("light_alloy");
+
+    //Maces & Tridents & Knives
+    public static final ResourceKey<Enchantment> DULLNESS_CURSE = keyOf("dullness_curse");
 
     //Swords
     public static final ResourceKey<Enchantment> CUTTHROAT = keyOf("cutthroat");
@@ -116,6 +130,9 @@ public class ModEnchantmentKeys {
     public static final ResourceKey<Enchantment> BUBBLE_ARROWS = keyOf("bubble_arrows");
     public static final ResourceKey<Enchantment> ARROW_PRESERVATION = keyOf("arrow_preservation");
 
+    public static final ResourceKey<Enchantment> TREMOR_CURSE = keyOf("tremor_curse");
+    public static final ResourceKey<Enchantment> STIFFNESS_CURSE = keyOf("stiffness_curse");
+
     //All Weapons
     public static final ResourceKey<Enchantment> FRENZY = keyOf("frenzy");
     public static final ResourceKey<Enchantment> SOUL_EATER = keyOf("soul_eater");
@@ -127,16 +144,7 @@ public class ModEnchantmentKeys {
         return key;
     }
 
-    //TODO: move this to lodestone, there's a duplicate in malum
-    public static int getEnchantmentLevel(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
-        HolderGetter<Enchantment> enchantmentLookup = level.registryAccess().asGetterLookup().lookupOrThrow(Registries.ENCHANTMENT);
-        if (stack != null) {
-            return stack.getEnchantmentLevel(enchantmentLookup.getOrThrow(key));
-        }
-        return 0;
-    }
-
     public static boolean hasEnchantment(Level level, ResourceKey<Enchantment> key, ItemStack stack) {
-        return getEnchantmentLevel(level, key, stack) > 0;
+        return LodestoneEnchantmentDataHelper.getEnchantmentLevel(level, key, stack) > 0;
     }
 }

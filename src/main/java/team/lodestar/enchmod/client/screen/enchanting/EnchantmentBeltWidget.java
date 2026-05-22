@@ -146,7 +146,7 @@ public class EnchantmentBeltWidget extends BrickHolderWidget {
             }
             if (i < enchantmentBricks.size()) {
                 Optional<EnchantmentBrick> otherBrick = enchantmentBricks.get(i);
-                if (otherBrick.isPresent() && screen.heldBrick != otherBrick.get()) {
+                if (otherBrick.isPresent() && screen.getHeldBrick() != otherBrick.get()) {
                     canInsert = false;
                     break;
                 }

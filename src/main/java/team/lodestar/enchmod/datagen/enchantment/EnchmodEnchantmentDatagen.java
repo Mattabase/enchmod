@@ -174,25 +174,39 @@ public class EnchmodEnchantmentDatagen {
                         )
                 )
         );
+        //Curse of Voiding
+        register(context, ModEnchantmentKeys.VOIDING_CURSE, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.ON_DROP_SPAWNED.get(),
+                        new VoidItemEffect()
+                )
+        );
         //Pull Hook
         register(context, ModEnchantmentKeys.PULL_HOOK, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.PULL_HOOK_VELOCITY.get(),
-                        new AddValue(LevelBasedValue.perLevel(0.5f, 0.25f))
+                        new AddValue(LevelBasedValue.perLevel(0.75f, 0.5f))
                 )
+        );
+        //Ink Snare
+        register(context, ModEnchantmentKeys.INK_SNARE, EquipmentSlotGroup.MAINHAND, b ->
+                {
+
+                }
         );
         //Twin Catch
         register(context, ModEnchantmentKeys.TWIN_CATCH, EquipmentSlotGroup.MAINHAND, b ->
                 b.withEffect(
                         ModEnchantmentComponents.TWIN_CATCH_CHANCE.get(),
-                        new AddValue(LevelBasedValue.perLevel(0.1f))
+                        new AddValue(LevelBasedValue.perLevel(0.15f))
                 )
         );
-        //Gushing Ink
-        register(context, ModEnchantmentKeys.GUSHING_INK, EquipmentSlotGroup.MAINHAND, b ->
-                {
-
-                }
+        //Hook Efficiency
+        register(context, ModEnchantmentKeys.HOOK_EFFICIENCY, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        ModEnchantmentComponents.BOBBER_VELOCITY.get(),
+                        new AddValue(LevelBasedValue.perLevel(0.2f))
+                )
         );
 
         //Shrink
@@ -224,6 +238,18 @@ public class EnchmodEnchantmentDatagen {
                         EnchantmentTarget.VICTIM,
                         EnchantmentTarget.ATTACKER,
                         new TriggerCounterPulseEffect(LevelBasedValue.perLevel(2.5F, 1F), LevelBasedValue.perLevel(1F, 1F))
+                )
+        );
+
+        //Curse of Glass
+        register(context, ModEnchantmentKeys.GLASS_CURSE, EquipmentSlotGroup.ARMOR, b ->
+                addSlotBoundAttributes(b,
+                        new LodestoneSlotBasedEnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.glass_curse"),
+                                Attributes.ARMOR,
+                                LevelBasedValue.perLevel(-0.1f),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                        )
                 )
         );
 
@@ -359,6 +385,17 @@ public class EnchmodEnchantmentDatagen {
                     )
             );
         });
+        //Curse of Frailty
+        register(context, ModEnchantmentKeys.FRAILTY_CURSE, EquipmentSlotGroup.FEET, b -> {
+            addSlotBoundAttributes(b,
+                    new LodestoneSlotBasedEnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.frailty_curse"),
+                            Attributes.FALL_DAMAGE_MULTIPLIER,
+                            LevelBasedValue.perLevel(0.3f),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                    )
+            );
+        });
 
         //Taunt
         register(context, ModEnchantmentKeys.TAUNT, EquipmentSlotGroup.OFFHAND, b -> {
@@ -419,6 +456,18 @@ public class EnchmodEnchantmentDatagen {
                         EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.VICTIM,
                         new TriggerRipperEffect(LevelBasedValue.perLevel(1, 1))
+                )
+        );
+        //Curse of Weight
+        register(context, ModEnchantmentKeys.WEIGHT_CURSE, EquipmentSlotGroup.MAINHAND, b ->
+                b.withEffect(
+                        EnchantmentEffectComponents.ATTRIBUTES,
+                        new EnchantmentAttributeEffect(
+                                EnchMod.path("enchantment.weight_curse"),
+                                Attributes.ATTACK_SPEED,
+                                LevelBasedValue.perLevel(-0.15f),
+                                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                        )
                 )
         );
 
@@ -493,6 +542,13 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(0.15f),
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
                     )
+            );
+        });
+        //Curse of Dullness
+        register(context, ModEnchantmentKeys.DULLNESS_CURSE, EquipmentSlotGroup.MAINHAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.DAMAGE,
+                    new MultiplyValue(LevelBasedValue.perLevel(0.85f, -0.15f))
             );
         });
 
@@ -892,6 +948,26 @@ public class EnchmodEnchantmentDatagen {
                     EnchantmentEffectComponents.PROJECTILE_SPAWNED,
                     new CreateAcidRainArrowEffect(
                             LevelBasedValue.perLevel(12f, 8f), LevelBasedValue.constant(4f)
+                    )
+            );
+        });
+
+        //Curse of Tremor
+        register(context, ModEnchantmentKeys.TREMOR_CURSE, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    ModEnchantmentComponents.BOW_INACCURACY.get(),
+                    new MultiplyValue(LevelBasedValue.perLevel(2.0f))
+            );
+        });
+        //Curse of Stiffness
+        register(context, ModEnchantmentKeys.STIFFNESS_CURSE, EquipmentSlotGroup.HAND, b -> {
+            b.withEffect(
+                    EnchantmentEffectComponents.ATTRIBUTES,
+                    new EnchantmentAttributeEffect(
+                            EnchMod.path("enchantment.stiffness_curse"),
+                            WaywardAttributeTypes.DRAW_SPEED,
+                            LevelBasedValue.perLevel(-0.15f),
+                            AttributeModifier.Operation.ADD_VALUE
                     )
             );
         });
@@ -1357,6 +1433,11 @@ public class EnchmodEnchantmentDatagen {
         register(context, MENDING, EquipmentSlotGroup.ANY, b ->
                 b.withEffect(EnchantmentEffectComponents.TICK,
                         new RepairItemEffect(LevelBasedValue.perLevel(10f, -2f), LevelBasedValue.constant(2f)))
+        );
+
+        //Disenchants item instead of deleting it
+        register(context, VANISHING_CURSE, EquipmentSlotGroup.ANY, b ->
+                b.withEffect(ModEnchantmentComponents.DISENCHANT_ON_DROP.get())
         );
     }
 

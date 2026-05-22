@@ -1,0 +1,8 @@
+{
+  "component": "enchmod:bobber_velocity",
+  "simple_display": [
+    {
+      "base_value": 1.0
+    }
+  ]
+}

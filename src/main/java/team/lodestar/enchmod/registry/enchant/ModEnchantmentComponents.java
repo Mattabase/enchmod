@@ -42,6 +42,7 @@ public class ModEnchantmentComponents {
 
     public static final ValueEffectSupplier TWIN_CATCH_CHANCE = valueEffect("twin_catch_chance");
     public static final ValueEffectSupplier PULL_HOOK_VELOCITY = valueEffect("pull_hook_velocity");
+    public static final ValueEffectSupplier BOBBER_VELOCITY = valueEffect("bobber_velocity");
 
     public static final EntityEffectSupplier ON_DROP_SPAWNED = entityEffect("on_drop_spawned");
     public static final EntityEffectSupplier ON_BLOCK_BROKEN = entityEffect("on_block_broken");
@@ -59,6 +60,7 @@ public class ModEnchantmentComponents {
     public static final Supplier<DataComponentType<Unit>> HAS_MAGIC_BARRIER = special("has_magic_barrier", wa -> wa.persistent(Unit.CODEC));
     public static final Supplier<DataComponentType<Unit>> HAS_SAFETY_SHELL = special("has_safety_shell", wa -> wa.persistent(Unit.CODEC));
     public static final Supplier<DataComponentType<Unit>> PREVENT_ZOMBIE_FIRE_SPREAD = special("prevent_zombie_fire_spread", wa -> wa.persistent(Unit.CODEC));
+    public static final Supplier<DataComponentType<Unit>> DISENCHANT_ON_DROP = special("disenchant_on_drop", wa -> wa.persistent(Unit.CODEC));
 
     private static ValueEffectSupplier valueEffect(String name) {
         return LodestoneEnchantmentComponents.valueEffect(ENCHANTMENT_COMPONENTS, name);

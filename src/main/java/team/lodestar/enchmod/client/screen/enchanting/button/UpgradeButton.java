@@ -10,6 +10,7 @@ import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
 import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
+import team.lodestar.enchmod.core.handlers.enchantment.EnchantmentComponentHandler;
 import team.lodestar.enchmod.registry.ModDataComponents;
 
 import java.util.ArrayList;
@@ -41,8 +42,7 @@ public class UpgradeButton extends ImageButton {
             var menu = screen.getMenu();
             var oldStack = menu.getEnchantItemSlot().getItem();
             var component = oldStack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
-            var newStack = oldStack.copy();
-            newStack.set(ModDataComponents.ENCHANTMENT_BRICKS, component.increaseEnchantmentCapacity(oldStack, 1));
+            var newStack = EnchantmentComponentHandler.raiseCapacity(oldStack.copy());
             int capacity = component.getEnchantmentBeltCapacity();
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(HEADER);

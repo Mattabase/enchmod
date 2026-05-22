@@ -172,7 +172,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
                 return false;
             }
             Optional<EnchantmentBrick> optional = enchantmentBricks.get(i);
-            if (optional.isPresent() && !optional.get().equals(screen.heldBrick)) {
+            if (optional.isPresent() && !optional.get().equals(screen.getHeldBrick())) {
                 return false;
             }
         }
