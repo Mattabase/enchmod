@@ -16,14 +16,11 @@ import net.minecraft.util.Mth;
 import org.joml.*;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.model.BookModel;
-import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.client.ModModels;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
-import team.lodestar.lodestone.systems.asset.ReloadListener;
 import team.lodestar.lodestone.systems.model.geo.data.GeoBone;
 
 import java.io.IOException;
-import java.util.*;
 import java.lang.Math;
 
 import static com.mojang.blaze3d.platform.GlConst.GL_DRAW_FRAMEBUFFER;
@@ -40,6 +37,8 @@ public class BookRenderer {
     private static final float CLOSED_PAGE_ANGLE = 0.0f;
     private static final float OPEN_LEFT_PAGE_ANGLE = -90.0f;
     private static final float OPEN_RIGHT_PAGE_ANGLE = 90.0f;
+    private static final int SIMULTANEOUS_FLIPS = 6;
+    private static final float SETTLE_ANGLE_EPSILON = 2.0f;
 
     private static RenderTarget target = new TextureTarget(getTargetSize().x(), getTargetSize().y(), true, Minecraft.ON_OSX);
 
@@ -47,9 +46,7 @@ public class BookRenderer {
     private static PostChain postChain;
     private static EffectInstance[] effects;
 
-    private static final ReloadListener reloadListener = new ReloadListener(BookRenderer::loadPostChain);
-
-    public static void render(List<Optional<EnchantmentBrick>> currentBricks, List<Optional<EnchantmentBrick>> targetBricks, List<List<BookPageDecal>> pageDecals, float openProgress, int currentSpread, int targetSpread, float pageTurnProgress) {
+    public static void render(float openProgress, int currentSpread, int targetSpread, float pageTurnProgress) {
         DeltaTracker deltaTracker = Minecraft.getInstance().timer;
         Matrix4f oldProjMat = RenderSystem.getProjectionMatrix();
 
@@ -75,7 +72,6 @@ public class BookRenderer {
         poseStack.translate(0, 10, 0);
 
         BookModel book = ModModels.BOOK;
-        book.setPageContent(currentBricks, targetBricks, pageDecals, currentSpread, targetSpread);
 
         GeoBone root = book.getRootBone();
         root.setRotation(180 + deg, 0, 0);
@@ -89,26 +85,18 @@ public class BookRenderer {
         bindyBit.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
         cover.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
 
-        float closedPageSpineOffsetX = Mth.lerp(open, 2.7f, 0.0f);
-        float closedPageSpineOffsetY = Mth.lerp(open, 2.5f, 0.0f);
-        pagesBone.setOffset(-closedPageSpineOffsetX, -closedPageSpineOffsetY, 0.0f);
+        float spineOffsetX = Mth.lerp(open, 2.7f, 0.0f);
+        float spineOffsetY = Mth.lerp(open, 2.5f, 0.0f);
+        pagesBone.setOffset(-spineOffsetX, -spineOffsetY, 0f);
 
-        GeoBone[] pageArray = book.getPages();
-
-        if (openProgress < 0) {
-            applyPageSpread(pageArray, currentSpread, open, false);
-        } else {
-            applyPageFlip(pageArray, currentSpread, targetSpread, pageTurnProgress, open);
-        }
+        applyPageFlip(book.getPages(), currentSpread, targetSpread, pageTurnProgress, open);
 
         RenderType bookRenderType = ModRenderTypes.ORTHO_BOOK;
         book.render(poseStack, bookRenderType, bufferSource);
         bufferSource.endBatch(bookRenderType);
 
-        if (openProgress >= 0.0f) {
-            root.renderBatchedCustomParts(poseStack, bufferSource);
-            bufferSource.endBatch();
-        }
+        root.renderBatchedCustomParts(poseStack, bufferSource);
+        bufferSource.endBatch();
 
         matrix4fstack.popMatrix();
         RenderSystem.applyModelViewMatrix();
@@ -125,16 +113,9 @@ public class BookRenderer {
         spread = Mth.clamp(spread, 1, n - 1);
 
         for (int i = 0; i < n; i++) {
-            boolean leftStack = i < spread;
-            float targetAngle = leftStack ? OPEN_LEFT_PAGE_ANGLE : OPEN_RIGHT_PAGE_ANGLE;
-            float angle = Mth.lerp(open, CLOSED_PAGE_ANGLE, targetAngle);
-
-            pages[i].setHidden(false);
-            pages[i].setRotation(0, 0, angle);
-        }
-
-        if (hideInterior) {
-            hideInteriorPages(pages, spread);
+            float angle = i < spread ? OPEN_LEFT_PAGE_ANGLE : OPEN_RIGHT_PAGE_ANGLE;
+            pages[i].setHidden(hideInterior && i != spread - 1 && i != spread);
+            pages[i].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, angle));
         }
     }
 
@@ -146,6 +127,7 @@ public class BookRenderer {
 
         currentSpread = Mth.clamp(currentSpread, 1, n - 1);
         targetSpread = Mth.clamp(targetSpread, 1, n - 1);
+        t = Mth.clamp(t, 0.0f, 1.0f);
 
         if (currentSpread == targetSpread || t >= 1.0f) {
             applyPageSpread(pages, targetSpread, open, true);
@@ -154,82 +136,110 @@ public class BookRenderer {
 
         int dir = Integer.compare(targetSpread, currentSpread);
         int flips = Math.abs(targetSpread - currentSpread);
+        float stagger = 1.0f/Mth.clamp(SIMULTANEOUS_FLIPS, 1, flips);
+        float progress = t * (1.0f+(flips-1)*stagger);
 
-        float progress = Mth.clamp(t, 0.0f, 1.0f) * flips;
-        int completed = Mth.clamp(Mth.floor(progress), 0, flips);
-        float local = Mth.clamp(progress - completed, 0.0f, 1.0f);
+        int[] state = new int[n];
+        int leftTop = -1, rightTop = -1;
 
-        int visibleSpread = currentSpread + dir * completed;
-        visibleSpread = Mth.clamp(visibleSpread, 1, n - 1);
+        for (int i = 0; i < n; i++) {
+            int seq = dir > 0 ? (i - currentSpread) : (currentSpread - 1 - i);
+            boolean moving = seq >= 0 && seq < flips;
 
-        applyPageSpread(pages, visibleSpread, open, true);
+            float local;
+            if (moving) {
+                float swept = Mth.clamp(progress-seq*stagger, 0.0f, 1.0f);
+                local = dir > 0 ? swept : 1.0f-swept;
+            } else {
+                local = i < currentSpread ? 1.0f : 0.0f;
+            }
 
-        if (completed >= flips) {
-            applyPageSpread(pages, targetSpread, open, true);
-            return;
+            float turn = smoothstep(smoothstep(local));
+            float pageAngle = Mth.lerp(turn, OPEN_RIGHT_PAGE_ANGLE, OPEN_LEFT_PAGE_ANGLE);
+
+            boolean restingLeft  = pageAngle <= OPEN_LEFT_PAGE_ANGLE + SETTLE_ANGLE_EPSILON;
+            boolean restingRight = pageAngle >= OPEN_RIGHT_PAGE_ANGLE - SETTLE_ANGLE_EPSILON;
+
+            if (!restingLeft && !restingRight) {
+                pages[i].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, pageAngle));
+                state[i] = 0;
+            } else {
+                boolean onLeft = restingLeft;
+                pages[i].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, onLeft ? OPEN_LEFT_PAGE_ANGLE : OPEN_RIGHT_PAGE_ANGLE));
+                if (onLeft) {
+                    state[i] = 1;
+                    leftTop = Math.max(leftTop, i);
+                } else {
+                    state[i] = -1;
+                    rightTop = rightTop == -1 ? i : Math.min(rightTop, i);
+                }
+            }
         }
 
-        float turn = smoothstep(smoothstep(local));
-
-        int activeIndex;
-        int revealIndex;
-        int landingIndex;
-        float activeStartAngle;
-        float activeEndAngle;
-        float revealAngle;
-
-        if (dir > 0) {
-            activeIndex = visibleSpread;
-            revealIndex = visibleSpread + 1;
-            landingIndex = visibleSpread - 1;
-            activeStartAngle = OPEN_RIGHT_PAGE_ANGLE;
-            activeEndAngle = OPEN_LEFT_PAGE_ANGLE;
-            revealAngle = OPEN_RIGHT_PAGE_ANGLE;
-        } else {
-            activeIndex = visibleSpread - 1;
-            revealIndex = visibleSpread - 2;
-            landingIndex = visibleSpread;
-            activeStartAngle = OPEN_LEFT_PAGE_ANGLE;
-            activeEndAngle = OPEN_RIGHT_PAGE_ANGLE;
-            revealAngle = OPEN_LEFT_PAGE_ANGLE;
+        for (int i = 0; i < n; i++) {
+            pages[i].setHidden(state[i] != 0);
         }
-
-        if (activeIndex < 0 || activeIndex >= n) {
-            return;
-        }
-
-        float activeAngle = Mth.lerp(turn, activeStartAngle, activeEndAngle);
-        float openedActiveAngle = Mth.lerp(open, CLOSED_PAGE_ANGLE, activeAngle);
-
-        float hideAngle = 5.0f;
-        boolean activeCoversRevealPage = Math.abs(activeAngle - activeStartAngle) <= hideAngle;
-        boolean activeCoversLandingPage = Math.abs(activeAngle - activeEndAngle) <= hideAngle;
-
-        if (revealIndex >= 0 && revealIndex < n) {
-            pages[revealIndex].setHidden(activeCoversRevealPage);
-            pages[revealIndex].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, revealAngle));
-        }
-
-        if (landingIndex >= 0 && landingIndex < n && activeCoversLandingPage) {
-            pages[landingIndex].setHidden(true);
-        }
-
-        pages[activeIndex].setHidden(false);
-        pages[activeIndex].setRotation(0, 0, openedActiveAngle);
+        if (leftTop  >= 0) pages[leftTop].setHidden(false);
+        if (rightTop >= 0) pages[rightTop].setHidden(false);
     }
 
-    private static void hideInteriorPages(GeoBone[] pages, int spread) {
-        if (pages.length <= 2) {
-            return;
+    public static boolean[] computeVisibleLeaves(int leafCount, int currentSpread, int targetSpread, float t) {
+        boolean[] visible = new boolean[leafCount];
+        if (leafCount == 0) {
+            return visible;
         }
 
-        spread = Mth.clamp(spread, 1, pages.length - 1);
+        currentSpread = Mth.clamp(currentSpread, 1, leafCount - 1);
+        targetSpread = Mth.clamp(targetSpread, 1, leafCount - 1);
+        t = Mth.clamp(t, 0f, 1f);
 
-        for (int i = 0; i < pages.length; i++) {
-            boolean visibleLeft = i == spread - 1;
-            boolean visibleRight = i == spread;
-            pages[i].setHidden(!visibleLeft && !visibleRight);
+        if (currentSpread == targetSpread || t >= 1f) {
+            if (targetSpread - 1 >= 0) visible[targetSpread - 1] = true;
+            if (targetSpread < leafCount) visible[targetSpread] = true;
+            return visible;
         }
+
+        int dir   = Integer.compare(targetSpread, currentSpread);
+        int flips = Math.abs(targetSpread - currentSpread);
+        float stagger  = 1f / Mth.clamp(SIMULTANEOUS_FLIPS, 1, flips);
+        float progress = t * (1f + (flips - 1) * stagger);
+
+        int leftTop = -1, rightTop = -1;
+        for (int i = 0; i < leafCount; i++) {
+            int seq = dir > 0 ? (i - currentSpread) : (currentSpread - 1 - i);
+            boolean moving = seq >= 0 && seq < flips;
+
+            float local;
+            if (moving) {
+                float swept = Mth.clamp(progress - seq * stagger, 0f, 1f);
+                local = dir > 0 ? swept : 1f - swept;
+            } else {
+                local = i < currentSpread ? 1f : 0f;
+            }
+
+            float turn = smoothstep(smoothstep(local));
+            float pageAngle = Mth.lerp(turn, OPEN_RIGHT_PAGE_ANGLE, OPEN_LEFT_PAGE_ANGLE);
+            boolean restingLeft  = pageAngle <= OPEN_LEFT_PAGE_ANGLE + SETTLE_ANGLE_EPSILON;
+            boolean restingRight = pageAngle >= OPEN_RIGHT_PAGE_ANGLE - SETTLE_ANGLE_EPSILON;
+
+            if (!restingLeft && !restingRight) {
+                visible[i] = true;
+            } else if (restingLeft) {
+                leftTop = Math.max(leftTop, i);
+            } else {
+                rightTop = rightTop == -1 ? i : Math.min(rightTop, i);
+            }
+        }
+        if (leftTop  >= 0) visible[leftTop]  = true;
+        if (rightTop >= 0) visible[rightTop] = true;
+        return visible;
+    }
+
+    public static boolean isSpreadVisible(int leafCount, int currentSpread, int targetSpread, float t, int spread) {
+        boolean[] visible = computeVisibleLeaves(leafCount, currentSpread, targetSpread, t);
+        boolean leftFaceVisible  = spread - 1 >= 0 && spread - 1 < leafCount && visible[spread - 1];
+        boolean rightFaceVisible = spread >= 0 && spread < leafCount && visible[spread];
+        return leftFaceVisible || rightFaceVisible;
     }
 
     private static float smoothstep(float x) {

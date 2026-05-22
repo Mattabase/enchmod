@@ -13,13 +13,12 @@ import java.util.List;
 import java.util.Optional;
 
 public class BookModel extends BedrockGeometryModel {
+    public static final int SLOTS_PER_FACE = 9;
     private final GeoBone[] pages = new GeoBone[NewEnchantingTableMenu.PAGE_COUNT];
-    private final List<Optional<EnchantmentBrick>> currentSpreadBricks = new ArrayList<>();
-    private final List<Optional<EnchantmentBrick>> targetSpreadBricks = new ArrayList<>();
-    private final List<List<BookPageDecal>> pageDecals = new ArrayList<>();
-
-    private int currentSpread = 1;
-    private int targetSpread = 1;
+    private final List<List<Optional<EnchantmentBrick>>> leftFaceBricks = new ArrayList<>();
+    private final List<List<Optional<EnchantmentBrick>>> rightFaceBricks = new ArrayList<>();
+    private final List<List<BookPageDecal>> leftFaceDecals = new ArrayList<>();
+    private final List<List<BookPageDecal>> rightFaceDecals = new ArrayList<>();
 
     public BookModel() {
         super(EnchMod.path("models/book3.geo.json"));
@@ -44,51 +43,61 @@ public class BookModel extends BedrockGeometryModel {
         }
 
         for (int i = 0; i < this.pages.length; i++) {
-            int pageIndex = i;
-            this.pages[i].addCustomPart(new BookPageContentPart(() -> getBricksForPageSide(pageIndex, true), () -> getDecalsForPage(pageIndex), 0, true, true, 1, 3));
-            this.pages[i].addCustomPart(new BookPageContentPart(() -> getBricksForPageSide(pageIndex, false), () -> getDecalsForPage(pageIndex), 9, false, false, 1, 3));
+            leftFaceBricks.add(emptyFace());
+            rightFaceBricks.add(emptyFace());
+            leftFaceDecals.add(List.of());
+            rightFaceDecals.add(List.of());
+        }
+
+        for (int i = 0; i < this.pages.length; i++) {
+            int leaf = i;
+            this.pages[i].addCustomPart(new BookPageContentPart(() -> leftFaceBricks.get(leaf), () -> leftFaceDecals.get(leaf), 0, true, true, 1, 3));
+            this.pages[i].addCustomPart(new BookPageContentPart(() -> rightFaceBricks.get(leaf), () -> rightFaceDecals.get(leaf), 0, false, false, 1, 3));
         }
     }
 
-    public void setPageContent(List<Optional<EnchantmentBrick>> currentBricks, List<Optional<EnchantmentBrick>> targetBricks, List<List<BookPageDecal>> decals, int currentSpread, int targetSpread) {
-        this.currentSpreadBricks.clear();
-        this.targetSpreadBricks.clear();
-        this.pageDecals.clear();
-
-        if (currentBricks != null) {
-            this.currentSpreadBricks.addAll(currentBricks);
+    private static List<Optional<EnchantmentBrick>> emptyFace() {
+        List<Optional<EnchantmentBrick>> face = new ArrayList<>(SLOTS_PER_FACE);
+        for (int i = 0; i < SLOTS_PER_FACE; i++) {
+            face.add(Optional.empty());
         }
-        if (targetBricks != null) {
-            this.targetSpreadBricks.addAll(targetBricks);
-        }
-        if (decals != null) {
-            this.pageDecals.addAll(decals);
-        }
-
-        int maxSpread = Math.max(1, this.pages.length - 1);
-        this.currentSpread = Math.clamp(currentSpread, 1, maxSpread);
-        this.targetSpread = Math.clamp(targetSpread, 1, maxSpread);
+        return face;
     }
 
-    private List<Optional<EnchantmentBrick>> getBricksForPageSide(int pageIndex, boolean leftSide) {
-        int sideSpread = leftSide ? pageIndex + 1 : pageIndex;
-
-        if (sideSpread == targetSpread) {
-            return targetSpreadBricks;
-        }
-        if (sideSpread == currentSpread) {
-            return currentSpreadBricks;
-        }
-
-        return List.of();
+    private boolean validLeaf(int leaf) {
+        return leaf >= 0 && leaf < pages.length;
     }
 
-    private List<BookPageDecal> getDecalsForPage(int pageIndex) {
-        if (pageIndex >= 0 && pageIndex < pageDecals.size()) {
-            return pageDecals.get(pageIndex);
-        }
+    public void setLeftFaceBricks(int leaf, List<Optional<EnchantmentBrick>> bricks) {
+        if (!validLeaf(leaf)) return;
+        leftFaceBricks.set(leaf, copyFace(bricks));
+    }
 
-        return List.of();
+    public void setRightFaceBricks(int leaf, List<Optional<EnchantmentBrick>> bricks) {
+        if (!validLeaf(leaf)) return;
+        rightFaceBricks.set(leaf, copyFace(bricks));
+    }
+
+    public void setLeftFaceDecals(int leaf, List<BookPageDecal> decals) {
+        if (!validLeaf(leaf)) return;
+        leftFaceDecals.set(leaf, decals == null ? List.of() : new ArrayList<>(decals));
+    }
+
+    public void setRightFaceDecals(int leaf, List<BookPageDecal> decals) {
+        if (!validLeaf(leaf)) return;
+        rightFaceDecals.set(leaf, decals == null ? List.of() : new ArrayList<>(decals));
+    }
+
+    private static List<Optional<EnchantmentBrick>> copyFace(List<Optional<EnchantmentBrick>> source) {
+        List<Optional<EnchantmentBrick>> face = new ArrayList<>(SLOTS_PER_FACE);
+        for (int i = 0; i < SLOTS_PER_FACE; i++) {
+            if (source != null && i < source.size() && source.get(i) != null) {
+                face.add(source.get(i));
+            } else {
+                face.add(Optional.empty());
+            }
+        }
+        return face;
     }
 
     public GeoBone[] getPages() {
