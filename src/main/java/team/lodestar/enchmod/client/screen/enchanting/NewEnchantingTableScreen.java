@@ -269,11 +269,22 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     @Override
     protected void renderBg(GuiGraphics graphics, float pPartialTick, int pMouseX, int pMouseY) {
         graphics.blit(BACKGROUND_1_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
-        renderItemExperienceBar(graphics);
 
+        var pose = graphics.pose();
+        pose.pushPose();
+        pose.translate(leftPos, topPos, 0.0F);
+        graphics.drawString(font, title, titleLabelX, titleLabelY, 4210752, false);
+        pose.popPose();
+
+        renderItemExperienceBar(graphics);
         if (menu.getEnchantItemSlot().hasItem()) {
             graphics.blitSprite(LAPIS_SLOT_TEXTURE, leftPos + menu.getLapisSlot().x - 1, topPos + menu.getLapisSlot().y, 18, 23);
         }
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        guiGraphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 4210752, false);
     }
 
     public void moveBrick(EnchantmentBrick brick, int oldSlot, EnchantmentTableMoveBrickPayload.BrickLocation oldLocation, int newSlot, EnchantmentTableMoveBrickPayload.BrickLocation newLocation) {
