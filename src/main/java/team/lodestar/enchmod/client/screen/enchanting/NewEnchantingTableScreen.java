@@ -317,6 +317,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
 
     @SuppressWarnings("DataFlowIssue")
     private void rerollButtonClicked(Button button) {
+        enchantmentBook.startRandomPageTurn();
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, NewEnchantingTableMenu.REROLL_BUTTON);
     }
 
