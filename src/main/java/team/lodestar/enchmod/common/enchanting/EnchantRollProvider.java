@@ -3,6 +3,7 @@ package team.lodestar.enchmod.common.enchanting;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
@@ -71,9 +72,10 @@ public class EnchantRollProvider {
         return chosenEnchantments.stream().map(EnchantmentBrick::getEnchantmentBrick).collect(Collectors.toCollection(ArrayList::new));
     }
 
-    public static List<Holder<Enchantment>> getApplicableEnchantments(RegistryAccess access, ItemStack stack, boolean curses) {
+    public static List<Holder<Enchantment>> getApplicableEnchantments(RegistryAccess access, ItemStack stack, boolean cursesOnly) {
         var registry = access.registryOrThrow(Registries.ENCHANTMENT);
-        var enchantingTableEnchantments = registry.getTag(curses ? EnchantmentTags.CURSE : EnchantmentTags.IN_ENCHANTING_TABLE).orElseThrow();
+        var tagKey = cursesOnly ? EnchantmentTags.CURSE : EnchantmentTags.IN_ENCHANTING_TABLE;
+        var enchantingTableEnchantments = registry.getTag(tagKey).orElseThrow();
         List<Holder<Enchantment>> enchantments = new ArrayList<>();
         for (Holder<Enchantment> possible : enchantingTableEnchantments) {
             if (!stack.isPrimaryItemFor(possible)) {
@@ -83,6 +85,9 @@ public class EnchantRollProvider {
                 continue;
             }
             if (!canBeApplied(access, stack, possible)) {
+                continue;
+            }
+            if (cursesOnly != possible.is(EnchantmentTags.CURSE)) {
                 continue;
             }
             enchantments.add(possible);

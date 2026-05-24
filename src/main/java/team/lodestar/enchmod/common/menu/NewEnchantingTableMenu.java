@@ -173,7 +173,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
     }
 
     private void rerollButtonClicked(Player player) {
-        boolean curses = getLapisSlot().getItem().is(ModTags.ItemTags.ENCHANTING_TABLE_CURSE_FUEL);
+        boolean curseOnly = getLapisSlot().getItem().is(ModTags.ItemTags.ENCHANTING_TABLE_CURSE_FUEL);
         if (!player.isCreative()) {
             getLapisSlot().remove(1);
         }
@@ -184,7 +184,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         }
 
         List<EnchantmentBrick> rollResult = access.evaluate(
-                        (level, pos) -> EnchantRollProvider.rollRandomBricks(level, getEnchantItemSlot().getItem(), pos, curses))
+                        (level, pos) -> EnchantRollProvider.rollRandomBricks(level, getEnchantItemSlot().getItem(), pos, curseOnly))
                 .orElseThrow();
 
         while (!rollResult.isEmpty()) {
