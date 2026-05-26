@@ -9,10 +9,12 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import team.lodestar.enchmod.client.screen.enchanting.NewEnchantingTableScreen;
+import team.lodestar.enchmod.common.menu.NewEnchantingTableMenu;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
 import team.lodestar.lodestone.systems.network.OneSidedPayloadData;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,6 +46,9 @@ public class EnchantmentTableUpdateBricksPayload extends OneSidedPayloadData {
         }
         if (Minecraft.getInstance().screen instanceof NewEnchantingTableScreen screen) {
             if (screen.getEnchantingTablePos().equals(pos)) {
+                if (screen.getMenu() instanceof NewEnchantingTableMenu menu) {
+                    menu.setBricks(new ArrayList<>(bricks), false);
+                }
                 screen.createNewBookWidgets(bricks);
             }
         }

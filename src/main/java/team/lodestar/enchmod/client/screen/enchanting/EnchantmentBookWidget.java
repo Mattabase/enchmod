@@ -3,6 +3,7 @@ package team.lodestar.enchmod.client.screen.enchanting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.util.*;
@@ -27,11 +28,12 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
     private static final RandomSource RANDOM = RandomSource.create();
     private static final float OPEN_ANIMATION_RATE = 0.2f;
-    private static final int MIN_REROLL_DISTANCE = 5;
+    private static final int MIN_REROLL_DISTANCE = 6;
+    private static final int OPEN_FLIP_DISTANCE = 5;
     private static final int CLOSED_CENTER_X_OFFSET = -33;
 
     private static final float FLIP_DURATION_BASE_TICKS = 11.0f;
-    private static final float FLIP_DURATION_FALLOFF = 0.5f;
+    private static final float FLIP_DURATION_FALLOFF = 1f;
     private static final float FLIP_MIN_DURATION_TICKS = 9.0f;
     private static final float FLIP_MAX_DURATION_TICKS = 26.0f;
 
@@ -58,6 +60,12 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
     private boolean isOpen = false;
     private float openProgress = 0.0f;
 
+    private static BlockPos snapshotPos = null;
+    private static boolean snapshotOpen = false;
+    private static float snapshotOpenProgress = 0.0f;
+    private static int snapshotCurrentSpread = 1;
+    private static int snapshotScribbleSeed = 0;
+
     public EnchantmentBookWidget(NewEnchantingTableScreen screen, int x, int y) {
         super(screen, x, y, 69, 71);
         for (int i = 0; i < PAGE_COUNT; i++) {
@@ -66,6 +74,19 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
             leafLeftDecals.add(new ArrayList<>());
             leafRightDecals.add(new ArrayList<>());
         }
+
+        BlockPos pos = tablePos();
+        if (pos != null && pos.equals(snapshotPos)) {
+            isOpen = snapshotOpen;
+            openProgress = snapshotOpenProgress;
+            currentSpread = snapshotCurrentSpread;
+            targetSpread = snapshotCurrentSpread;
+            scribbleSeed = snapshotScribbleSeed;
+        }
+    }
+
+    private BlockPos tablePos() {
+        return screen.getMenu() instanceof NewEnchantingTableMenu menu ? menu.getEnchantingTablePos() : null;
     }
 
     private static List<Optional<EnchantmentBrick>> emptyFace() {
@@ -94,42 +115,114 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
 
             oldSpread = currentSpread;
             oldSpreadWasSeen = false;
+        } else if (pageTurnProgress < 1.0f) {
+            rerollPending = false;
+            writeSpreadBricks(targetSpread, normalized);
         } else {
             rerollPending = false;
             targetSpread = currentSpread;
             pageTurnProgress = 1.0f;
-            generateDoodlesForSpread(currentSpread);
-            writeSpreadBricks(currentSpread, normalized);
+            if (spreadHasNoDoodles(currentSpread)) {
+                generateDoodlesForSpread(currentSpread);
+            }
+            if (isOpen) {
+                writeSpreadBricks(currentSpread, normalized);
+            } else {
+                clearSpreadBricks(currentSpread);
+            }
         }
     }
 
+    private boolean spreadHasNoDoodles(int spread) {
+        boolean leftEmpty = !validLeaf(spread - 1) || leafLeftDecals.get(spread - 1).isEmpty();
+        boolean rightEmpty = !validLeaf(spread) || leafRightDecals.get(spread).isEmpty();
+        return leftEmpty && rightEmpty;
+    }
+
     public void setOpen(boolean open) {
+        if (open && !this.isOpen) {
+            this.isOpen = true;
+            startOpenFlip();
+            return;
+        }
         this.isOpen = open;
+        if (!open) {
+            clearSnapshot();
+        }
+    }
+
+    private void saveSnapshot() {
+        snapshotPos = tablePos();
+        snapshotOpen = isOpen;
+        snapshotOpenProgress = openProgress;
+        snapshotCurrentSpread = currentSpread;
+        snapshotScribbleSeed = scribbleSeed;
+    }
+
+    public static void clearSnapshot() {
+        snapshotPos = null;
+        snapshotOpen = false;
+        snapshotOpenProgress = 0.0f;
+        snapshotCurrentSpread = 1;
+        snapshotScribbleSeed = 0;
+    }
+
+    private void startOpenFlip() {
+        if (pageTurnProgress < 1.0f) {
+            return;
+        }
+
+        resetToFront();
+
+        int landing = Math.min(1 + OPEN_FLIP_DISTANCE, PAGE_COUNT - 1);
+        if (landing <= currentSpread) {
+            return;
+        }
+
+        List<Optional<EnchantmentBrick>> live = new ArrayList<>(getEnchantmentBricks());
+        generateDoodlesForRange(currentSpread, landing, -1);
+        clearSpreadBricks(currentSpread);
+        writeSpreadBricks(landing, live);
+
+        targetSpread = landing;
+        pageTurnProgress = 0.0f;
+        oldSpread = -1;
     }
 
     public void startRandomPageTurn() {
-        int maxSpread = Math.max(1, PAGE_COUNT - 1);
-
         if (pageTurnProgress < 1.0f) {
             currentSpread = targetSpread;
             pageTurnProgress = 1.0f;
         }
 
-        pendingTargetSpread = pickRandomSpread(currentSpread, maxSpread);
+        resetToFront();
+        pendingTargetSpread = pickForwardSpread();
         rerollPending = true;
     }
 
-    private int pickRandomSpread(int current, int max) {
-        List<Integer> candidates = new ArrayList<>();
-        for (int i = 1; i <= max; i++) {
-            if (Math.abs(i - current) >= MIN_REROLL_DISTANCE) candidates.add(i);
+    private void resetToFront() {
+        if (currentSpread != 1) {
+            List<Optional<EnchantmentBrick>> live = new ArrayList<>(getEnchantmentBricks());
+            List<BookPageDecal> leftDecals = new ArrayList<>(leafLeftDecals.get(currentSpread - 1));
+            List<BookPageDecal> rightDecals = new ArrayList<>(leafRightDecals.get(currentSpread));
+
+            clearSpreadBricks(currentSpread);
+            writeSpreadBricks(1, live);
+            leafLeftDecals.set(0, leftDecals);
+            leafRightDecals.set(1, rightDecals);
         }
-        if (candidates.isEmpty()) {
-            for (int i = 1; i <= max; i++) {
-                if (i != current) candidates.add(i);
-            }
+        currentSpread = 1;
+        targetSpread = 1;
+        oldSpread = -1;
+    }
+
+    private int pickForwardSpread() {
+        int lo = 1 + MIN_REROLL_DISTANCE;
+        int hi = PAGE_COUNT - 1;
+        if (lo > hi) {
+            return hi;
         }
-        return candidates.isEmpty() ? current : candidates.get(RANDOM.nextInt(candidates.size()));
+        return lo + RANDOM.nextInt(hi - lo + 1);
     }
 
     private void writeSpreadBricks(int spread, List<Optional<EnchantmentBrick>> normalized) {
@@ -338,6 +431,9 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         if (openProgress > 0.95f && pageTurnProgress >= 1.0f) {
             renderBookTooltips(guiGraphics, pMouseX, pMouseY);
         }
+        if (isOpen) {
+            saveSnapshot();
+        }
     }
 
     private void tickOpenAnimation(float deltaTicks) {
@@ -380,16 +476,11 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
         return Mth.clamp(scaled, FLIP_MIN_DURATION_TICKS, FLIP_MAX_DURATION_TICKS);
     }
 
-    private float smoothStepPageTurn() {
-        float x = Mth.clamp(pageTurnProgress, 0.0f, 1.0f);
-        return x * x * (3.0f - 2.0f * x);
-    }
-
     private void refreshOldSpread() {
         if (oldSpread < 0) {
             return;
         }
-        if (BookRenderer.isSpreadVisible(PAGE_COUNT, currentSpread, targetSpread, smoothStepPageTurn(), oldSpread)) {
+        if (BookRenderer.isSpreadVisible(PAGE_COUNT, currentSpread, targetSpread, Mth.clamp(pageTurnProgress, 0.0f, 1.0f), oldSpread)) {
             oldSpreadWasSeen = true;
             return;
         }
@@ -435,7 +526,7 @@ public class EnchantmentBookWidget extends BrickHolderWidget {
             book.setRightFaceDecals(leaf, leafRightDecals.get(leaf));
         }
 
-        BookRenderer.render(openProgress, currentSpread, targetSpread, smoothStepPageTurn());
+        BookRenderer.render(openProgress, currentSpread, targetSpread, Mth.clamp(pageTurnProgress, 0.0f, 1.0f));
 
         RenderSystem.setShaderTexture(0, BookRenderer.getTarget().getColorTextureId());
         RenderSystem.setShader(GameRenderer::getPositionTexShader);

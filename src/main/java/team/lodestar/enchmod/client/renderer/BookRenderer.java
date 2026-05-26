@@ -18,6 +18,7 @@ import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.model.BookModel;
 import team.lodestar.enchmod.registry.client.ModModels;
 import team.lodestar.enchmod.registry.client.ModRenderTypes;
+import team.lodestar.lodestone.modules.core.easing.Easing;
 import team.lodestar.lodestone.systems.model.geo.data.GeoBone;
 
 import java.io.IOException;
@@ -38,7 +39,7 @@ public class BookRenderer {
     private static final float OPEN_LEFT_PAGE_ANGLE = -90.0f;
     private static final float OPEN_RIGHT_PAGE_ANGLE = 90.0f;
     private static final int SIMULTANEOUS_FLIPS = 6;
-    private static final float SETTLE_ANGLE_EPSILON = 2.0f;
+    private static final float CULL_ANGLE_EPSILON = 2.5f;
 
     private static RenderTarget target = new TextureTarget(getTargetSize().x(), getTargetSize().y(), true, Minecraft.ON_OSX);
 
@@ -80,7 +81,10 @@ public class BookRenderer {
         GeoBone cover = bindyBit.getChild("cover");
         GeoBone pagesBone = bindyBit.getChild("pages");
 
-        float open = smoothstep(smoothstep(openProgress));
+        float open = openProgress;
+        for (int recursions = 0; recursions < 2; recursions++) {
+            open = Easing.SMOOTH_STEP.ease(open);
+        }
 
         bindyBit.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
         cover.setRotation(0, 0, Mth.lerp(open, 0.0f, -90.0f));
@@ -134,45 +138,30 @@ public class BookRenderer {
             return;
         }
 
+        t = Easing.SINE_IN_OUT.ease(t);
+
         int dir = Integer.compare(targetSpread, currentSpread);
         int flips = Math.abs(targetSpread - currentSpread);
-        float stagger = 1.0f/Mth.clamp(SIMULTANEOUS_FLIPS, 1, flips);
-        float progress = t * (1.0f+(flips-1)*stagger);
 
         int[] state = new int[n];
         int leftTop = -1, rightTop = -1;
 
         for (int i = 0; i < n; i++) {
-            int seq = dir > 0 ? (i - currentSpread) : (currentSpread - 1 - i);
-            boolean moving = seq >= 0 && seq < flips;
+            float pageAngle = leafPageAngle(i, currentSpread, dir, flips, t);
 
-            float local;
-            if (moving) {
-                float swept = Mth.clamp(progress-seq*stagger, 0.0f, 1.0f);
-                local = dir > 0 ? swept : 1.0f-swept;
-            } else {
-                local = i < currentSpread ? 1.0f : 0.0f;
-            }
+            pages[i].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, pageAngle));
 
-            float turn = smoothstep(smoothstep(local));
-            float pageAngle = Mth.lerp(turn, OPEN_RIGHT_PAGE_ANGLE, OPEN_LEFT_PAGE_ANGLE);
+            boolean cullLeft  = pageAngle <= OPEN_LEFT_PAGE_ANGLE + CULL_ANGLE_EPSILON;
+            boolean cullRight = pageAngle >= OPEN_RIGHT_PAGE_ANGLE - CULL_ANGLE_EPSILON;
 
-            boolean restingLeft  = pageAngle <= OPEN_LEFT_PAGE_ANGLE + SETTLE_ANGLE_EPSILON;
-            boolean restingRight = pageAngle >= OPEN_RIGHT_PAGE_ANGLE - SETTLE_ANGLE_EPSILON;
-
-            if (!restingLeft && !restingRight) {
-                pages[i].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, pageAngle));
+            if (!cullLeft && !cullRight) {
                 state[i] = 0;
+            } else if (cullLeft) {
+                state[i] = 1;
+                leftTop = Math.max(leftTop, i);
             } else {
-                boolean onLeft = restingLeft;
-                pages[i].setRotation(0, 0, Mth.lerp(open, CLOSED_PAGE_ANGLE, onLeft ? OPEN_LEFT_PAGE_ANGLE : OPEN_RIGHT_PAGE_ANGLE));
-                if (onLeft) {
-                    state[i] = 1;
-                    leftTop = Math.max(leftTop, i);
-                } else {
-                    state[i] = -1;
-                    rightTop = rightTop == -1 ? i : Math.min(rightTop, i);
-                }
+                state[i] = -1;
+                rightTop = rightTop == -1 ? i : Math.min(rightTop, i);
             }
         }
 
@@ -199,32 +188,20 @@ public class BookRenderer {
             return visible;
         }
 
+        t = Easing.SINE_IN_OUT.ease(t);
+
         int dir   = Integer.compare(targetSpread, currentSpread);
         int flips = Math.abs(targetSpread - currentSpread);
-        float stagger  = 1f / Mth.clamp(SIMULTANEOUS_FLIPS, 1, flips);
-        float progress = t * (1f + (flips - 1) * stagger);
 
         int leftTop = -1, rightTop = -1;
         for (int i = 0; i < leafCount; i++) {
-            int seq = dir > 0 ? (i - currentSpread) : (currentSpread - 1 - i);
-            boolean moving = seq >= 0 && seq < flips;
+            float pageAngle = leafPageAngle(i, currentSpread, dir, flips, t);
+            boolean cullLeft  = pageAngle <= OPEN_LEFT_PAGE_ANGLE + CULL_ANGLE_EPSILON;
+            boolean cullRight = pageAngle >= OPEN_RIGHT_PAGE_ANGLE - CULL_ANGLE_EPSILON;
 
-            float local;
-            if (moving) {
-                float swept = Mth.clamp(progress - seq * stagger, 0f, 1f);
-                local = dir > 0 ? swept : 1f - swept;
-            } else {
-                local = i < currentSpread ? 1f : 0f;
-            }
-
-            float turn = smoothstep(smoothstep(local));
-            float pageAngle = Mth.lerp(turn, OPEN_RIGHT_PAGE_ANGLE, OPEN_LEFT_PAGE_ANGLE);
-            boolean restingLeft  = pageAngle <= OPEN_LEFT_PAGE_ANGLE + SETTLE_ANGLE_EPSILON;
-            boolean restingRight = pageAngle >= OPEN_RIGHT_PAGE_ANGLE - SETTLE_ANGLE_EPSILON;
-
-            if (!restingLeft && !restingRight) {
+            if (!cullLeft && !cullRight) {
                 visible[i] = true;
-            } else if (restingLeft) {
+            } else if (cullLeft) {
                 leftTop = Math.max(leftTop, i);
             } else {
                 rightTop = rightTop == -1 ? i : Math.min(rightTop, i);
@@ -242,9 +219,35 @@ public class BookRenderer {
         return leftFaceVisible || rightFaceVisible;
     }
 
-    private static float smoothstep(float x) {
-        x = Mth.clamp(x, 0f, 1f);
-        return x * x * (3f - 2f * x);
+    private static float leafPageAngle(int leaf, int currentSpread, int dir, int flips, float t) {
+        int seq = dir > 0 ? (leaf - currentSpread) : (currentSpread - 1 - leaf);
+        boolean moving = seq >= 0 && seq < flips;
+
+        float local;
+        if (moving) {
+            float swept = pageSchedule(t, seq, flips);
+            local = dir > 0 ? swept : 1f - swept;
+        } else {
+            local = leaf < currentSpread ? 1f : 0f;
+        }
+
+        local = Mth.clamp(local, 0f, 1f);
+        local = (float) (1 - Math.pow(1-local, 2.5f));
+        local = Easing.SINE_IN_OUT.ease(local);
+        return Mth.lerp(local, OPEN_RIGHT_PAGE_ANGLE, OPEN_LEFT_PAGE_ANGLE);
+    }
+
+    private static float pageSchedule(float t, int seq, int flips) {
+        if (flips <= 1) {
+            return Mth.clamp(t, 0f, 1f);
+        }
+        int sim = Mth.clamp(SIMULTANEOUS_FLIPS, 1, flips);
+        float step = 1f / (flips + sim - 2);
+        float span = (sim - 1) * step;
+        if (span <= 0f) {
+            span = step > 0f ? step : 1f;
+        }
+        return Mth.clamp((t - seq * step) / span, 0f, 1f);
     }
 
     private static void loadPostChain() {

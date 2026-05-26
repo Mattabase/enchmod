@@ -255,6 +255,12 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
     }
 
     @Override
+    public void removed() {
+        EnchantmentBookWidget.clearSnapshot();
+        super.removed();
+    }
+
+    @Override
     protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
         super.renderTooltip(guiGraphics, x, y);
         if (tooltipDraw != null) {
