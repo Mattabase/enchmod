@@ -82,53 +82,54 @@
     ],
     "subtitle": "enchmod.subtitle.counter_attack_unleashed"
   },
+  "enchantment_book_closed": {
+    "sounds": [
+      "enchmod:ui/book_close"
+    ],
+    "subtitle": "enchmod.subtitle.enchantment_book_closed"
+  },
   "enchantment_table_closed": {
     "sounds": [
-      "enchmod:ui/close1",
-      "enchmod:ui/close2"
+      "enchmod:ui/old/close1",
+      "enchmod:ui/old/close2"
     ],
     "subtitle": "enchmod.subtitle.enchantment_table_closed"
   },
-  "enchantment_table_denies_service": {
-    "sounds": [
-      "mob/villager/no1",
-      "mob/villager/no2",
-      "mob/villager/no3"
-    ],
-    "subtitle": "enchmod.subtitle.enchantment_table_denies_service"
-  },
   "enchantment_table_opened": {
     "sounds": [
-      "enchmod:ui/open1",
-      "enchmod:ui/open2",
-      "enchmod:ui/open3",
-      "enchmod:ui/open4"
+      "enchmod:ui/old/open1",
+      "enchmod:ui/old/open2",
+      "enchmod:ui/old/open3",
+      "enchmod:ui/old/open4"
     ],
     "subtitle": "enchmod.subtitle.enchantment_table_opened"
   },
   "enchantments_rerolled": {
     "sounds": [
-      "enchmod:ui/reroll1",
-      "enchmod:ui/reroll2",
-      "enchmod:ui/reroll3"
+      "enchmod:ui/old/reroll1",
+      "enchmod:ui/old/reroll2",
+      "enchmod:ui/old/reroll3"
     ],
     "subtitle": "enchmod.subtitle.enchantments_rerolled"
   },
-  "flux_aspect_chain": {
+  "flux_aspect_chains": {
     "sounds": [
       "enchmod:enchant/flux_aspect/chain1",
       "enchmod:enchant/flux_aspect/chain2",
       "enchmod:enchant/flux_aspect/chain3"
     ],
-    "subtitle": "enchmod.subtitle.flux_aspect_chain"
+    "subtitle": "enchmod.subtitle.flux_aspect_chains"
   },
-  "flux_aspect_zap": {
+  "flux_aspect_reverberates": {
     "sounds": [
       "enchmod:enchant/flux_aspect/zap1",
       "enchmod:enchant/flux_aspect/zap2",
-      "enchmod:enchant/flux_aspect/zap3"
+      "enchmod:enchant/flux_aspect/zap3",
+      "enchmod:enchant/flux_aspect/zap4",
+      "enchmod:enchant/flux_aspect/zap5",
+      "enchmod:enchant/flux_aspect/zap6"
     ],
-    "subtitle": "enchmod.subtitle.flux_aspect_zap"
+    "subtitle": "enchmod.subtitle.flux_aspect_reverberates"
   },
   "growth": {
     "sounds": [
@@ -162,13 +163,13 @@
   },
   "item_enchantments_fill": {
     "sounds": [
-      "enchmod:ui/fill"
+      "enchmod:ui/old/fill"
     ],
     "subtitle": "enchmod.subtitle.item_enchantments_fill"
   },
   "item_enchantments_upgraded": {
     "sounds": [
-      "enchmod:ui/upgrade"
+      "enchmod:ui/old/upgrade"
     ],
     "subtitle": "enchmod.subtitle.item_enchantments_upgraded"
   },
@@ -278,6 +279,26 @@
       "enchmod:enchant/pull_hop/dash3"
     ],
     "subtitle": "enchmod.subtitle.pull_hop_dash"
+  },
+  "rune_extracted": {
+    "sounds": [
+      "enchmod:ui/rune_extract"
+    ],
+    "subtitle": "enchmod.subtitle.rune_extracted"
+  },
+  "rune_inserted": {
+    "sounds": [
+      "enchmod:ui/rune_insert"
+    ],
+    "subtitle": "enchmod.subtitle.rune_inserted"
+  },
+  "rune_sweetener": {
+    "sounds": [
+      "enchmod:ui/rune_sweetener1",
+      "enchmod:ui/rune_sweetener2",
+      "enchmod:ui/rune_sweetener3"
+    ],
+    "subtitle": "enchmod.subtitle.rune_sweetener"
   },
   "shield_bash": {
     "sounds": [

@@ -14,22 +14,15 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
-import team.lodestar.enchmod.Config;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.*;
-import team.lodestar.enchmod.common.ModUtils;
-import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataComponent;
-import team.lodestar.enchmod.common.data.component.ItemExperienceDataComponent;
 import team.lodestar.enchmod.common.network.payloads.EnchantmentTableUpdateBricksPayload;
 import team.lodestar.enchmod.mixin_extras.EnchantingTableAccessor;
-import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.ModMenuTypes;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.enchmod.registry.ModTags;
@@ -157,7 +150,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
 
     public void moveItem(boolean value) {
         getLapisSlot().setActive(value);
-        playSound(value ? ModSoundEvents.ENCHANTMENT_TABLE_OPEN : ModSoundEvents.ENCHANTMENT_TABLE_CLOSE);
+        playSound(value ? ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_OPEN : ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_CLOSE);
     }
 
     private void upgradeButtonClicked(Player player) {
@@ -177,7 +170,7 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
         if (!player.isCreative()) {
             getLapisSlot().remove(1);
         }
-        playSound(ModSoundEvents.ENCHANTMENT_TABLE_REROLL);
+        playSound(ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_REROLL);
         List<Optional<EnchantmentBrick>> rowBricks = new ArrayList<>();
         for (int i = 0; i < BRICK_SLOTS; i++) {
             rowBricks.add(Optional.empty());
@@ -230,10 +223,6 @@ public class NewEnchantingTableMenu extends AbstractContainerMenu {
                 return nextIdx;
             }
         }
-    }
-
-    public void playNoSound() {
-        playSound(ModSoundEvents.NO);
     }
 
     public void playSound(Holder<SoundEvent> soundEvent) {

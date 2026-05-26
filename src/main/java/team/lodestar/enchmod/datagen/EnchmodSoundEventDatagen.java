@@ -1,18 +1,10 @@
 package team.lodestar.enchmod.datagen;
 
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.common.data.SoundDefinition;
-import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.registry.ModSoundEvents;
 import team.lodestar.lodestone.modules.datagen.providers.sound.LodestoneSoundEventSystem;
-
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Supplier;
 
 public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
 
@@ -22,12 +14,20 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
 
     @Override
     public void registerSounds() {
-        add(ModSoundEvents.ENCHANTMENT_TABLE_OPEN, s -> s.with(allSounds("ui/open")));
-        add(ModSoundEvents.ENCHANTMENT_TABLE_REROLL, s -> s.with(allSounds("ui/reroll")));
-        add(ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE, s -> s.with(sound("ui/upgrade")));
-        add(ModSoundEvents.ENCHANTMENT_TABLE_CLOSE, s -> s.with(allSounds("ui/close")));
-        add(ModSoundEvents.ENCHANTMENT_TABLE_FILL, s -> s.with(sound("ui/fill")));
-        add(ModSoundEvents.NO, s -> s.with(allSounds("minecraft:mob/villager/no")));
+        add(ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_OPEN, s -> s.with(allSounds("ui/old/open")));
+        add(ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_REROLL, s -> s.with(allSounds("ui/old/reroll")));
+        add(ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_UPGRADE, s -> s.with(sound("ui/old/upgrade")));
+        add(ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_CLOSE, s -> s.with(allSounds("ui/old/close")));
+        add(ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_FILL, s -> s.with(sound("ui/old/fill")));
+
+        add(ModSoundEvents.ENCHANTMENT_BOOK_CLOSED, s -> s.with(sound("ui/book_close")));
+
+        add(ModSoundEvents.RUNE_INSERT, s -> s.with(sound("ui/rune_insert")));
+        add(ModSoundEvents.RUNE_EXTRACT, s -> s.with(sound("ui/rune_extract")));
+        add(ModSoundEvents.RUNE_SWEETENER, s -> s.with(allSounds("ui/rune_sweetener")));
+
+        add(ModSoundEvents.FLUX_ASPECT_APPLY, s -> s.with(allSounds("enchant/flux_aspect/zap")));
+        add(ModSoundEvents.FLUX_ASPECT_CHAIN, s -> s.with(allSounds("enchant/flux_aspect/chain")));
 
         add(ModSoundEvents.BLAST_PROTECTION_RETALIATION, s -> s.with(allSounds("enchant/explode", se -> se.pitch(1.2f))));
 
@@ -56,9 +56,6 @@ public class EnchmodSoundEventDatagen extends LodestoneSoundEventSystem {
 
         add(ModSoundEvents.SOUL_EATER_ABSORB, s -> s.with(allSounds("enchant/soul_eater/absorb")));
         add(ModSoundEvents.SOUL_EATER_RELEASE, s -> s.with(allSounds("enchant/soul_eater/release")));
-
-        add(ModSoundEvents.FLUX_ASPECT_ZAP, s -> s.with(allSounds("enchant/flux_aspect/zap")));
-        add(ModSoundEvents.FLUX_ASPECT_CHAIN, s -> s.with(allSounds("enchant/flux_aspect/chain")));
 
         add(ModSoundEvents.MARATHON_LIGHT_PUNT, s -> s.with(allSounds("enchant/marathon/punt_light")));
         add(ModSoundEvents.MARATHON_LIGHT_IMPACT, s -> s.with(allSounds("enchant/marathon/impact_light")));

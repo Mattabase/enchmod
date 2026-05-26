@@ -200,7 +200,7 @@ public abstract class EnchantmentTableBlockEntityMixin extends BlockEntity imple
                 component = component.increaseEnchantmentCapacity(heldItem, 1);
                 EnchantmentComponentHandler.setEnchantmentComponentItemData(heldItem, component);
                 float randomPitch = Easing.SINE_IN_OUT.asWeighedRandom(level.getRandom(), 1.0f, 1.3f);
-                level.playSound(null, getBlockPos(), ModSoundEvents.ENCHANTMENT_TABLE_UPGRADE.get(), SoundSource.BLOCKS, 1.0f, randomPitch);
+                level.playSound(null, getBlockPos(), ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_UPGRADE.get(), SoundSource.BLOCKS, 1.0f, randomPitch);
                 itemXp = 0;
                 if (level instanceof ServerLevel serverLevel) {
                     PacketDistributor.sendToPlayersTrackingChunk(serverLevel, serverLevel.getChunk(pos).getPos(), new EnchantmentTableUpgradeItemPayload(pos));

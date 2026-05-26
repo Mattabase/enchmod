@@ -19,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import net.minecraft.world.phys.Vec2;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.*;
 import team.lodestar.enchmod.Config;
 import team.lodestar.enchmod.EnchMod;
@@ -43,8 +42,6 @@ import team.lodestar.lodestone.systems.particle.data.GenericParticleData;
 import team.lodestar.lodestone.systems.particle.data.color.ColorParticleData;
 import team.lodestar.lodestone.systems.particle.render_types.LodestoneScreenParticleRenderType;
 import team.lodestar.lodestone.systems.particle.screen.ScreenParticleHolder;
-import team.lodestar.lodestone.systems.particle.screen.ScreenParticleType;
-import team.lodestar.lodestone.systems.rendering.VFXBuilders;
 
 import java.awt.*;
 import java.util.*;
@@ -211,7 +208,7 @@ public class NewEnchantingTableScreen extends AbstractContainerScreen<NewEnchant
                 }
                 else {
                     float pitch = (float) Math.pow(itemXpFill, 3f) * 0.5f + 0.75f;
-                    player.playSound(ModSoundEvents.ENCHANTMENT_TABLE_FILL.get(), 1.0f, pitch);
+                    player.playSound(ModSoundEvents.DEPRECATED_ENCHANTMENT_TABLE_FILL.get(), 1.0f, pitch);
                 }
             }
         }
