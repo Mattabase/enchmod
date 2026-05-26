@@ -51,7 +51,7 @@ import team.lodestar.enchmod.common.enchanting.effect.protection.FireProtectionI
 import team.lodestar.enchmod.common.enchanting.effect.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effect.whirlwind.TriggerWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.value.ExponentialValue;
-import team.lodestar.enchmod.registry.ModAttributeTypes;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.EnchantmentDefinitionEntry;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModTags;
@@ -266,13 +266,11 @@ public class EnchmodEnchantmentDatagen {
         );
         //Petrifying Gaze
         register(context, ModEnchantmentKeys.PETRIFYING_GAZE, EquipmentSlotGroup.ARMOR, b ->
-                addSlotBoundAttributes(b,
-                        new LodestoneSlotBasedEnchantmentAttributeEffect(
-                                EnchMod.path("enchantment.petrifying_gaze"),
-                                ModAttributeTypes.PETRIFICATION_SLOWDOWN,
-                                LevelBasedValue.perLevel(0.25f),
-                                AttributeModifier.Operation.ADD_VALUE
-                        )
+                b.withEffect(
+                        EnchantmentEffectComponents.TICK,
+                        new TickPetrifyingGazeEffect(
+                                LevelBasedValue.constant(35f),
+                                LevelBasedValue.perLevel(12f, 6f))
                 )
         );
 
@@ -293,7 +291,7 @@ public class EnchmodEnchantmentDatagen {
                         EnchantmentEffectComponents.TICK,
                         new TickHealingAuraEffect(
                                 LevelBasedValue.constant(2),
-                                LevelBasedValue.lookup(List.of(4f, 2f), LevelBasedValue.constant(1f)))
+                                LevelBasedValue.lookup(List.of(6f, 4f), LevelBasedValue.constant(3f)))
                 )
         );
 
@@ -333,17 +331,6 @@ public class EnchmodEnchantmentDatagen {
                             LevelBasedValue.perLevel(4f, 2f)
                     ));
         });
-        //Meditation
-        register(context, ModEnchantmentKeys.MEDITATION, EquipmentSlotGroup.ARMOR, b ->
-                b.withEffect(
-                        EnchantmentEffectComponents.TICK,
-                        new TickMeditationEffect(
-                                LevelBasedValue.constant(1),
-                                LevelBasedValue.constant(0.2f),
-                                LevelBasedValue.lookup(List.of(5f, 4f), LevelBasedValue.constant(3f))
-                        )
-                )
-        );
 
         //Marathon
         register(context, ModEnchantmentKeys.MARATHON, EquipmentSlotGroup.FEET, b -> b.withEffect(
@@ -1443,7 +1430,7 @@ public class EnchmodEnchantmentDatagen {
 
     public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {
         TagKey<Item> enchantable = ModTags.ItemTags.ENCHANTABLE_TAGS.get(enchantment);
-        var data = EnchantmentDatagenDatabase.DATA.get(enchantment.location());
+        EnchantmentDefinitionEntry data = (EnchantmentDefinitionEntry) EnchantmentDatagenSystemCommons.ENCHANTMENT_DATA.get(enchantment.location());
         register(context, enchantment, enchantable, data.getMaxLevel(), group, effect);
     }
 

@@ -11,10 +11,10 @@
           "healingAmount": 2.0,
           "healingInterval": {
             "type": "minecraft:lookup",
-            "fallback": 1.0,
+            "fallback": 3.0,
             "values": [
-              4.0,
-              2.0
+              6.0,
+              4.0
             ]
           }
         }

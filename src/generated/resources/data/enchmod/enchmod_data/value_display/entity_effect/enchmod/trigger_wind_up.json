@@ -1,0 +1,14 @@
+{
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:wind_up_duration",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:trigger_wind_up"
+}

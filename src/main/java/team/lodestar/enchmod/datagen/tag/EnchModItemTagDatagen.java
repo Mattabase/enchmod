@@ -13,7 +13,8 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.EnchantmentDefinitionEntry;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenSystemCommons;
 import team.lodestar.enchmod.registry.ModItems;
 import team.lodestar.enchmod.registry.ModTags;
 
@@ -30,9 +31,8 @@ public class EnchModItemTagDatagen extends ItemTagsProvider {
 
     @Override
     protected void addTags(Provider pProvider) {
-        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
-            lang.addItemTags(this);
-        }
+        EnchantmentDatagenSystemCommons.forAllMatchingData(EnchantmentDefinitionEntry.class, f -> f.addItemTags(this));
+
         tag(ENCHANTING_TABLE_ENCHANTMENT_FUEL).add(Items.LAPIS_LAZULI);
         tag(ENCHANTING_TABLE_CURSE_FUEL).add(ModItems.LAPIS_RUBORIS.get());
     }

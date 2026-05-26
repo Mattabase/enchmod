@@ -14,10 +14,11 @@ import java.util.Map;
 
 public class EnchantmentValueComponentDisplayDataReloadListener extends SimpleJsonResourceReloadListener {
 
+    public static final String DIRECTORY = "enchmod_data/value_display/value_component";
     private static final Gson GSON = new GsonBuilder().create();
 
     public EnchantmentValueComponentDisplayDataReloadListener() {
-        super(GSON, "enchmod_data/value_display/value_component");
+        super(GSON, DIRECTORY);
     }
 
     public static void register(AddReloadListenerEvent event) {

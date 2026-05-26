@@ -51,7 +51,6 @@ public class ModEnchantmentKeys {
 
     //Leggings
     public static final ResourceKey<Enchantment> STEALTH = keyOf("stealth");
-    public static final ResourceKey<Enchantment> MEDITATION = keyOf("meditation");
 
     //Boots
     public static final ResourceKey<Enchantment> MARATHON = keyOf("marathon");

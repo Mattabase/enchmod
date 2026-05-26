@@ -1,0 +1,19 @@
+{
+  "component": "minecraft:damage",
+  "simple_display": [
+    {
+      "base_attribute": "wayward_attributes:arrow_damage",
+      "effectively_an_attribute": true,
+      "filter": "lodestone:enchantable/ranged",
+      "id": "arrow_damage",
+      "post_processor": {
+        "type": "multiply",
+        "attribute": "wayward_attributes:arrow_velocity"
+      }
+    },
+    {
+      "base_attribute": "minecraft:generic.attack_damage",
+      "effectively_an_attribute": true
+    }
+  ]
+}

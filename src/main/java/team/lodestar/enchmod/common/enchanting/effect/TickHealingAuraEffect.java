@@ -30,8 +30,8 @@ public record TickHealingAuraEffect(LevelBasedValue healingAmount, LevelBasedVal
             return;
         }
         float healedAmount = healingAmount.calculate(enchantmentLevel);
-        float horizontalRadius = 6f;
-        float verticalRadius = 4f;
+        float horizontalRadius = 4f;
+        float verticalRadius = 3f;
         var aabb = entity.getBoundingBox().inflate(horizontalRadius, verticalRadius, horizontalRadius);
         boolean success = false;
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, aabb)) {
@@ -42,7 +42,7 @@ public record TickHealingAuraEffect(LevelBasedValue healingAmount, LevelBasedVal
             success = true;
         }
         if (success) {
-            healer.heal(healedAmount);
+            healer.heal(healedAmount/2);
         }
     }
 

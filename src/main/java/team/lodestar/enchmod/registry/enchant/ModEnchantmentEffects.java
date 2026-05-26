@@ -64,24 +64,22 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CREATE_BUBBLE_ARROW = registerEntityEffect("create_bubble_arrow", CreateBubbleArrowEffect.CODEC);
 
     //Healing Enchantments
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_MEDITATION = registerEntityEffect("tick_meditation", TickMeditationEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_HEALING_AURA = registerEntityEffect("tick_healing_aura", TickHealingAuraEffect.CODEC);
+
+    //Stealth Enchantments
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_STEALTH = registerEntityEffect("tick_stealth", TickStealthEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ENTER_STEALTH = registerEntityEffect("enter_stealth", EnterStealthEffect.CODEC);
 
     //Enchantment Specific
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_COUNTER = registerEntityEffect("apply_counter", ApplyCounterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER = registerEntityEffect("trigger_counter", TriggerCounterDamageEffect.CODEC);
-
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> CHARGE_WHIRLWIND = registerEntityEffect("charge_whirlwind", ChargeWhirlwindEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_WHIRLWIND = registerEntityEffect("trigger_whirlwind", TriggerWhirlwindEffect.CODEC);
-
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_STEALTH = registerEntityEffect("tick_stealth", TickStealthEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> ENTER_STEALTH = registerEntityEffect("enter_stealth", EnterStealthEffect.CODEC);
-
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> RECHARGE_PULL_HOP = registerEntityEffect("recharge_pull_hop", RechargePullHopEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> RECHARGE_PIROUETTE = registerEntityEffect("recharge_pirouette", RechargePirouetteEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SAFETY_SHELL = registerEntityEffect("trigger_safety_shell", TriggerSafetyShellEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_MAGIC_BARRIER = registerEntityEffect("trigger_magic_barrier", TriggerMagicBarrierEffect.CODEC);
 
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> RECHARGE_PULL_HOP = registerEntityEffect("recharge_pull_hop", RechargePullHopEffect.CODEC);
-    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> RECHARGE_PIROUETTE = registerEntityEffect("recharge_pirouette", RechargePirouetteEffect.CODEC);
 
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> VOID_ITEM = registerEntityEffect("void_item", VoidItemEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> APPLY_STUN = registerEntityEffect("apply_stun", ApplyStunEffect.CODEC);
@@ -96,6 +94,7 @@ public class ModEnchantmentEffects {
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_EATER = registerEntityEffect("trigger_soul_eater", TriggerSoulEaterEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SHIELD_BASH = registerEntityEffect("trigger_shield_bash", TriggerShieldBashEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOUL_RUPTURE = registerEntityEffect("trigger_soul_rupture", TriggerSoulRuptureEffect.CODEC);
+    public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TICK_PETRIFYING_GAZE = registerEntityEffect("tick_petrifying_gaze", TickPetrifyingGazeEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_COUNTER_PULSE = registerEntityEffect("trigger_counter_pulse", TriggerCounterPulseEffect.CODEC);
     public static final Holder<MapCodec<? extends EnchantmentEntityEffect>> TRIGGER_SOMERSAULT_FLIP = registerEntityEffect("trigger_somersault_flip", TriggerSomersaultFlipEffect.CODEC);
 

@@ -1,0 +1,20 @@
+{
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:potency",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:range",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:tick_petrifying_gaze"
+}

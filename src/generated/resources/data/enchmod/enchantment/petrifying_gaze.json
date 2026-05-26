@@ -4,16 +4,17 @@
     "translate": "enchantment.enchmod.petrifying_gaze"
   },
   "effects": {
-    "lodestone:slot_bound_attributes": [
+    "minecraft:tick": [
       {
-        "amount": {
-          "type": "minecraft:linear",
-          "base": 0.25,
-          "per_level_above_first": 0.25
-        },
-        "attribute": "enchmod:petrification_slowdown",
-        "id": "enchmod:enchantment.petrifying_gaze",
-        "operation": "add_value"
+        "effect": {
+          "type": "enchmod:tick_petrifying_gaze",
+          "effectPotency": 35.0,
+          "effectRange": {
+            "type": "minecraft:linear",
+            "base": 12.0,
+            "per_level_above_first": 6.0
+          }
+        }
       }
     ]
   },

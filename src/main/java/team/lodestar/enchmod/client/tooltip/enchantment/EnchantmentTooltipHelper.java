@@ -9,6 +9,8 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -18,12 +20,12 @@ import team.lodestar.enchmod.common.data.component.WaywardItemEnchantmentsDataCo
 import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedAttribute;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedEntityEffect;
-import team.lodestar.enchmod.common.enchanting.value_display.DisplayedLevelBasedValues;
+import team.lodestar.enchmod.common.enchanting.value_display.EnchantmentDefinitionReader;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
-import team.lodestar.enchmod.common.enchanting.value_display.data.DisplayedEnchantmentValue;
 import team.lodestar.enchmod.common.enchanting.value_display.data.EnchantmentModifierDataStack;
 import team.lodestar.enchmod.registry.ModDataComponents;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
+import team.lodestar.lodestone.helpers.DataHelper;
 import team.lodestar.lodestone.modules.toolkit.enchanting.LodestoneEnchantmentAttributeHelper;
 
 import java.text.DecimalFormat;
@@ -33,7 +35,24 @@ import static team.lodestar.enchmod.common.enchanting.value_display.helper.Encha
 
 public class EnchantmentTooltipHelper {
 
-    public static final String MAGIC_CAPACITY = createValueDisplayLangKey("magic_capacity");
+    public enum DisplayType {
+        INFO("info"),
+        ATTRIBUTE("attribute"),
+        VALUE_COMPONENT("value"),
+        ENTITY_COMPONENT("entity");
+
+        final String name;
+
+        DisplayType(String name) {
+            this.name = name;
+        }
+
+        public String getName() {
+            return name;
+        }
+    }
+
+    public static final String MAGIC_CAPACITY = createDisplayLangKey(DisplayType.INFO, "magic_capacity");
 
     private static final DecimalFormat FORMAT = new DecimalFormat("0.##");
 
@@ -198,7 +217,7 @@ public class EnchantmentTooltipHelper {
         }
         if (actualOldValue != actualNewValue) {
             dataStack.setNewBaseValue(attribute, newValue);
-            String key = createValueDisplayLangKey(data.attribute());
+            String key = createAttributeDisplayLangKey(data.attribute());
             boolean isComparison = oldValue != 0;
             addModifierComponent(tooltip, dataStack, key, actualOldValue, actualNewValue, isComparison);
         }
@@ -230,27 +249,27 @@ public class EnchantmentTooltipHelper {
             }
         });
         display.ifRight(complex -> {
-            ArrayList<DisplayedEnchantmentValue> oldValues = complex.getValueComponentInterpretation(dataStack, dataStack.getOldStack(), data);
-            ArrayList<DisplayedEnchantmentValue> newValues = complex.getValueComponentInterpretation(dataStack, dataStack.getNewStack(), data);
-            addComplexModifierComponent(tooltip, dataStack, oldValues, newValues);
+            var oldValues = complex.getValueComponentInterpretation(dataStack, dataStack.getOldStack(), data);
+            var newValues = complex.getValueComponentInterpretation(dataStack, dataStack.getNewStack(), data);
+            addComplexModifierComponent(tooltip, dataStack, DisplayType.VALUE_COMPONENT, oldValues, newValues);
         });
     }
 
     public static void addEntityModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayedEntityEffect data) {
-        DisplayedLevelBasedValues display = data.display();
-        ArrayList<DisplayedEnchantmentValue> oldValues = display.getEntityEffectInterpretation(dataStack, dataStack.getOldStack(), data);
-        ArrayList<DisplayedEnchantmentValue> newValues = display.getEntityEffectInterpretation(dataStack, dataStack.getNewStack(), data);
-        addComplexModifierComponent(tooltip, dataStack, oldValues, newValues);
+        EnchantmentDefinitionReader display = data.display();
+        var oldValues = display.getEntityEffectInterpretation(dataStack, dataStack.getOldStack(), data);
+        var newValues = display.getEntityEffectInterpretation(dataStack, dataStack.getNewStack(), data);
+        addComplexModifierComponent(tooltip, dataStack, DisplayType.ENTITY_COMPONENT, oldValues, newValues);
     }
 
-    public static void addComplexModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, ArrayList<DisplayedEnchantmentValue> oldValues, ArrayList<DisplayedEnchantmentValue> newValues) {
+    public static void addComplexModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, DisplayType displayType, ArrayList<EnchantmentDefinitionReader.Data> oldValues, ArrayList<EnchantmentDefinitionReader.Data> newValues) {
         for (int i = 0; i < newValues.size(); i++) {
             var enchantmentValue = newValues.get(i);
             float oldValue = oldValues.size() > i ? oldValues.get(i).value() : enchantmentValue.baseValue();
             float newValue = enchantmentValue.value();
             if (oldValue != newValue) {
                 String id = enchantmentValue.id();
-                String key = createValueDisplayLangKey(id);
+                String key = createDisplayLangKey(displayType, id);
                 boolean isComparison = oldValue != 0;
                 addModifierComponent(tooltip, dataStack, key, oldValue, newValue, isComparison);
                 dataStack.setNewBaseValue(id, newValue);
@@ -258,36 +277,32 @@ public class EnchantmentTooltipHelper {
         }
     }
 
-
-    @SuppressWarnings("DataFlowIssue")
     public static void addModifierComponent(Collection<Component> tooltip, EnchantmentModifierDataStack.Args dataStack, String key, float oldValue, float newValue, boolean isComparison) {
         var language = Language.getInstance();
         var filter = dataStack.getFilter();
-        var componentKey = key;
         if (filter != null) {
-            var enchantmentSpecific = key + "_" + filter.getKey().location().getPath();
+            var enchantmentSpecific = createValueDisplayLangKey(key, filter.getKey());
             if (language.has(enchantmentSpecific)) {
-                componentKey = enchantmentSpecific;
+                key = enchantmentSpecific;
             }
         }
         if (isComparison) {
-            componentKey = comparison(key);
+            key = comparison(key);
         }
         var left = Component.literal(FORMAT.format(oldValue)).withStyle(ChatFormatting.GRAY);
         var right = Component.literal(FORMAT.format(newValue)).withStyle(ChatFormatting.GRAY);
         MutableComponent component = Component.literal("┇ ").withStyle(ChatFormatting.DARK_GRAY);
         if (language.has(key)) {
-            component.append(Component.translatable(componentKey, left, right).withStyle(ChatFormatting.DARK_GRAY));
-        }
-        else {
+            component.append(Component.translatable(key, left, right).withStyle(ChatFormatting.DARK_GRAY));
+        } else {
             if (key.contains(":")) {
                 key = key.substring(key.indexOf(":") + 1);
             }
             if (key.contains(".")) {
-                key = key.substring(key.lastIndexOf(".modifier")+10);
+                key = key.substring(key.lastIndexOf(".modifier") + 10);
             }
-            var name = key.substring(key.indexOf(":") + 1).replace("_", " ");
-            name = name.substring(0, 1).toUpperCase() + name.substring(1);
+            var name = key.substring(key.indexOf(":") + 1);
+            name = DataHelper.toTitleCase(name, "_");
             component.append(Component.literal(name + ": ").withStyle(ChatFormatting.DARK_GRAY)
                     .append(isComparison ? left : right));
             if (isComparison) {
@@ -299,19 +314,35 @@ public class EnchantmentTooltipHelper {
     }
 
     @SuppressWarnings("DataFlowIssue")
-    public static String createValueDisplayLangKey(Holder<Attribute> attribute) {
-        return createValueDisplayLangKey(attribute.getKey().location().toString());
+    public static String createAttributeDisplayLangKey(Holder<Attribute> attribute) {
+        return createDisplayLangKey(DisplayType.ATTRIBUTE, attribute.getKey().location().toString());
     }
 
     public static String createValueDisplayLangKey(DataComponentType<?> component) {
-        return createValueDisplayLangKey(DisplayedValueComponent.getComponentId(component).toString());
-    }
-    public static String createValueDisplayLangKey(DataComponentType<?> component, String variant) {
-        return createValueDisplayLangKey(DisplayedValueComponent.getComponentId(component).toString()) + "_" + variant;
+        return createValueDisplayLangKey(DisplayedValueComponent.getComponentId(component));
     }
 
-    public static String createValueDisplayLangKey(String name) {
-        return "enchmod.enchant.value_display." + name;
+    public static String createValueDisplayLangKey(ResourceLocation id) {
+        return createDisplayLangKey(DisplayType.VALUE_COMPONENT, id.toString());
+    }
+
+    public static String createValueDisplayLangKey(String id, ResourceKey<Enchantment> enchantment) {
+        var key = id;
+        if (!key.startsWith("enchmod.value_display.")) {
+            key = createDisplayLangKey(DisplayType.VALUE_COMPONENT, id);
+        }
+        return variant(key, enchantment.location().toString());
+    }
+
+    public static String createDisplayLangKey(DisplayType type, String key) {
+        return "enchmod.value_display." + type.getName() + "." + key;
+    }
+
+    public static String variant(String key, String variant) {
+        if (variant.isEmpty()) {
+            return key;
+        }
+        return key + "." + variant;
     }
 
     public static String comparison(String key) {

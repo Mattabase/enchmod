@@ -8,10 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.datagen.enchantment.EnchantmentBrickDatagen;
-import team.lodestar.enchmod.datagen.enchantment.value_display.EnchantmentAttributeDisplayDatagen;
-import team.lodestar.enchmod.datagen.enchantment.value_display.EnchantmentEntityEffectDisplayDatagen;
-import team.lodestar.enchmod.datagen.enchantment.value_display.EnchantmentValueComponentDisplayDatagen;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentEverythingDatagen;
 import team.lodestar.enchmod.datagen.tag.*;
 
 import java.util.concurrent.CompletableFuture;
@@ -31,6 +28,8 @@ public class DataGenerators {
 
         var registryDataDatagen = new EnchmodRegistryDataGenerator(output, provider);
         var registryProvider = registryDataDatagen.getRegistryProvider();
+
+
         generator.addProvider(includeServer, registryDataDatagen);
 
         var langDatagen = new EnchmodLangDatagen(output);
@@ -44,10 +43,7 @@ public class DataGenerators {
         var damageTypeTagDatagen = new EnchmodDamageTypeTagDatagen(output, registryProvider, helper);
         var entityTypeTagDatagen = new EnchmodEntityTypeTagDatagen(output, registryProvider, helper);
 
-        var enchantmentBrickDatagen = new EnchantmentBrickDatagen(output);
-        var enchantmentAttributeDisplayDatagen = new EnchantmentAttributeDisplayDatagen(output, langDatagen);
-        var enchantmentEntityEffectDisplayDatagen = new EnchantmentEntityEffectDisplayDatagen(output, langDatagen);
-        var enchantmentValueComponentDisplayDatagen = new EnchantmentValueComponentDisplayDatagen(output, langDatagen);
+        var enchantmentEverythingDatagen = new EnchantmentEverythingDatagen(output, langDatagen);
 
         generator.addProvider(includeServer, langDatagen);
         generator.addProvider(includeClient, soundDatagen);
@@ -60,10 +56,7 @@ public class DataGenerators {
         generator.addProvider(includeServer, damageTypeTagDatagen);
         generator.addProvider(includeServer, entityTypeTagDatagen);
 
-        generator.addProvider(includeServer, enchantmentBrickDatagen);
-        generator.addProvider(includeServer, enchantmentAttributeDisplayDatagen);
-        generator.addProvider(includeServer, enchantmentEntityEffectDisplayDatagen);
-        generator.addProvider(includeServer, enchantmentValueComponentDisplayDatagen);
+        generator.addProvider(includeServer, enchantmentEverythingDatagen);
 
     }
 }

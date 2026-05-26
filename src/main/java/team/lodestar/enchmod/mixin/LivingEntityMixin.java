@@ -61,12 +61,6 @@ public abstract class LivingEntityMixin {
         return original.call(instance, effect) || CloakedEffect.isInvisible(instance);
     }
 
-    @Inject(method = "updateInvisibilityStatus", at = @At("TAIL"))
-    private void enchmod$updateSynchronizedMobEffectParticles(CallbackInfo ci) {
-        LivingEntity entity = (LivingEntity) (Object) this;
-        PetrifyingGazeHandler.syncEffectForEntity(entity);
-    }
-
     @Inject(method = "onEquipItem", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/world/item/Equipable;get(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/Equipable;"))
     private void enchmod$onEquipItem(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
         if (!slot.isArmor()) return;

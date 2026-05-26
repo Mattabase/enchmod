@@ -115,9 +115,9 @@ public class GameEvents {
             StunnedEffect.tickStun(living);
             MarathonData.tickMarathon(living);
             SuplexHandler.handleSuplex(living);
+            PetrifyingGazeHandler.tickGaze(living);
             HeadStomperHandler.updateSquish(living);
             SomersaultHandler.handleSomersault(living);
-            PetrifyingGazeHandler.handleGaze(living);
         }
         if (entity.level() instanceof ServerLevel serverLevel) {
             if (entity instanceof LivingEntity living) {

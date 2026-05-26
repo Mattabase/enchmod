@@ -1,0 +1,14 @@
+{
+  "complex_display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:fire_effect_duration",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "component": "enchmod:define_fire_aspect"
+}

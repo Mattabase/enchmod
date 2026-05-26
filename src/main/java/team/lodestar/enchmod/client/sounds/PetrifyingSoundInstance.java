@@ -37,7 +37,7 @@ public class PetrifyingSoundInstance extends AbstractTickableSoundInstance {
             hasEffect = true;
         } else if (target.hasData(ModAttachmentTypes.PETRIFYING_GAZE_DATA)) {
             PetrifyingGazeData data = target.getData(ModAttachmentTypes.PETRIFYING_GAZE_DATA);
-            hasEffect = data.isWatched();
+            hasEffect = data.isBeingWatched();
         }
 
         if ((!isFadingOut) && (!hasEffect)) {

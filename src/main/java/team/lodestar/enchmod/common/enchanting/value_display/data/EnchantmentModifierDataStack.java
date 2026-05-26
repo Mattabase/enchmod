@@ -60,7 +60,7 @@ public class EnchantmentModifierDataStack {
             if (optional.isPresent()) {
                 baseValue = reader.type().apply(baseValue, getBaseValueOrDefault(optional.get()));
             }
-            return getBaseValueOrDefault(reader.name(), baseValue);
+            return getBaseValueOrDefault(reader.id(), baseValue);
         }
 
         public float getBaseValueOrDefault(DataComponentType<?> component) {

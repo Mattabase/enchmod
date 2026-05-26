@@ -14,10 +14,11 @@ import java.util.*;
 
 public class EnchantmentEntityEffectDisplayDataReloadListener extends SimpleJsonResourceReloadListener {
 
+    public static final String DIRECTORY = "enchmod_data/value_display/entity_effect";
     private static final Gson GSON = new GsonBuilder().create();
 
     public EnchantmentEntityEffectDisplayDataReloadListener() {
-        super(GSON, "enchmod_data/value_display/entity_effect");
+        super(GSON, DIRECTORY);
     }
 
     public static void register(AddReloadListenerEvent event) {

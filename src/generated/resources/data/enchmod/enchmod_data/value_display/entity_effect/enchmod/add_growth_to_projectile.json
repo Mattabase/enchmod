@@ -1,0 +1,26 @@
+{
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:growth_damage_gain",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:growth_limit",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:growth_interval",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:add_growth_to_projectile"
+}

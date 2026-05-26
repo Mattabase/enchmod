@@ -11,20 +11,20 @@ import team.lodestar.lodestone.systems.attribute.*;
 
 import static team.lodestar.lodestone.registry.common.LodestoneAttributes.*;
 
-@EventBusSubscriber()
+//@EventBusSubscriber()
 public class ModAttributeTypes {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, EnchMod.MODID);
-
-    public static final DeferredHolder<Attribute, Attribute> PETRIFICATION_SLOWDOWN = registerAttribute(ATTRIBUTES,
-            LodestoneRangedAttribute.create(EnchMod.path("petrification_slowdown"), 0.0D, 0.0D, 2048.0D)
-                    .forcePercentageDisplay().setSyncable(true));
-
-    @SubscribeEvent
-    public static void modifyEntityAttributes(EntityAttributeModificationEvent event) {
-        event.getTypes().forEach(e -> {
-            for (DeferredHolder<Attribute, ? extends Attribute> entry : ATTRIBUTES.getEntries()) {
-                event.add(e, entry);
-            }
-        });
-    }
+//
+//    public static final DeferredHolder<Attribute, Attribute> PETRIFICATION_SLOWDOWN = registerAttribute(ATTRIBUTES,
+//            LodestoneRangedAttribute.create(EnchMod.path("petrification_slowdown"), 0.0D, 0.0D, 2048.0D)
+//                    .forcePercentageDisplay().setSyncable(true));
+//
+//    @SubscribeEvent
+//    public static void modifyEntityAttributes(EntityAttributeModificationEvent event) {
+//        event.getTypes().forEach(e -> {
+//            for (DeferredHolder<Attribute, ? extends Attribute> entry : ATTRIBUTES.getEntries()) {
+//                event.add(e, entry);
+//            }
+//        });
+//    }
 }

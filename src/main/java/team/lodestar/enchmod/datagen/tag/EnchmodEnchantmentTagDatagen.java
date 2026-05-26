@@ -7,7 +7,8 @@ import net.minecraft.tags.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.common.data.*;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenDatabase;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.EnchantmentDefinitionEntry;
+import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenSystemCommons;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -17,12 +18,9 @@ public class EnchmodEnchantmentTagDatagen extends EnchantmentTagsProvider {
         super(pOutput, pProvider, EnchMod.MODID, existingFileHelper);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     protected void addTags(Provider pProvider) {
-        for (EnchantmentDatagenDatabase.EnchantmentDatagenData lang : EnchantmentDatagenDatabase.DATA.values()) {
-            lang.addEnchantmentTags(this);
-        }
+        EnchantmentDatagenSystemCommons.forAllMatchingData(EnchantmentDefinitionEntry.class, f -> f.addEnchantmentTags(this));
     }
 
     public TagAppender<Enchantment> enchantmentTag(TagKey<Enchantment> tag) {

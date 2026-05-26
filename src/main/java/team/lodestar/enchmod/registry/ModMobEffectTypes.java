@@ -33,11 +33,11 @@ public class ModMobEffectTypes {
     public static final DeferredHolder<MobEffect, MobEffect> BULLSEYE = EFFECT_TYPES.register("bullseye", BullseyeEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> BLOODLUST = EFFECT_TYPES.register("bloodlust", BloodlustEffect::new);
 
+    public static final DeferredHolder<MobEffect, MobEffect> TERRIFIED = EFFECT_TYPES.register("terrified", TerrifiedEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> CLOAKED = EFFECT_TYPES.register("cloaked", CloakedEffect::new);
 
     public static final DeferredHolder<MobEffect, MobEffect> TOOL_WIND_UP = EFFECT_TYPES.register("tool_wind_up", ToolWindUpEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> WEAPON_WIND_UP = EFFECT_TYPES.register("weapon_wind_up", MeleeWindUpEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> RANGED_WIND_UP = EFFECT_TYPES.register("ranged_wind_up", RangedWindUpEffect::new);
 
-    public static final DeferredHolder<MobEffect, MobEffect> PETRIFYING_GAZE = EFFECT_TYPES.register("petrifying_gaze", PetrifyingGazeEffect::new);
 }

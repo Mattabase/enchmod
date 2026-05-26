@@ -1,0 +1,26 @@
+{
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:pirouette_activations",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:pirouette_velocity",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:pirouette_timeframe",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:recharge_pirouette"
+}

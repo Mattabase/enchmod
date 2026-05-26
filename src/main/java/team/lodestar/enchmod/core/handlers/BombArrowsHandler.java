@@ -104,7 +104,7 @@ public class BombArrowsHandler {
                 .setOwner(owner)
                 .spawnExplosion(level, damageSource, position, bombData.damage, bombData.radius);
         if (arrowData.bubbleData != null) {
-            BubbleArrowsHandler.spawnAllBubbles(level, position, owner, aspectData, arrowData.bubbleData, isInfinity, 2);
+            BubbleArrowsHandler.spawnAllBubbles(level, position, owner, aspectData, arrowData.bubbleData, isInfinity, 2f);
         }
         SoundHelper.playSound(owner, ModSoundEvents.BOMB_ARROW_DETONATION.get(), owner.getSoundSource(), 1.0f, 1.0f);
     }

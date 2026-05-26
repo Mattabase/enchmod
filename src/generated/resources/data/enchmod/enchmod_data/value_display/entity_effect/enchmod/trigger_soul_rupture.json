@@ -1,0 +1,26 @@
+{
+  "display": {
+    "value_condensers": [],
+    "value_readers": [
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:soul_rupture_damage",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:soul_rupture_radius",
+        "self_comparison_only": true
+      },
+      {
+        "type": "add",
+        "base": 0.0,
+        "id": "enchmod:soul_rupture_delay",
+        "self_comparison_only": true
+      }
+    ]
+  },
+  "effect_type": "enchmod:trigger_soul_rupture"
+}
