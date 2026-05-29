@@ -3,6 +3,7 @@ package team.lodestar.enchmod.common.enchanting.conversion;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -14,10 +15,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public record EnchantmentConversion(List<Holder<Enchantment>> matchingEnchantments, int forcedLevel) {
+public record EnchantmentConversion(ResourceLocation id, List<Holder<Enchantment>> matchingEnchantments, int forcedLevel) {
 
     public static Codec<EnchantmentConversion> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
+                    ResourceLocation.CODEC.fieldOf("id").forGetter(EnchantmentConversion::id),
                     Enchantment.CODEC.listOf().fieldOf("matching_enchantments").forGetter(EnchantmentConversion::matchingEnchantments),
                     Codec.INT.optionalFieldOf("forcedLevel", -1).forGetter(EnchantmentConversion::forcedLevel)
             ).apply(instance, EnchantmentConversion::new)

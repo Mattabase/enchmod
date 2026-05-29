@@ -47,7 +47,6 @@ public record EnchantmentDefinitionReader(List<LevelBasedValueReader> valueReade
         return getModifiers(dataStack, effect);
     }
 
-
     public ArrayList<Data> getModifiers(EnchantmentModifierDataStack.Args dataStack, LocatedEnchantmentEffect<?> effect) {
         ArrayList<Data> result = new ArrayList<>();
         if (!effect.isPresent()) {

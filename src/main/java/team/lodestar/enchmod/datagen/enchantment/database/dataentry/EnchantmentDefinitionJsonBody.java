@@ -1,8 +1,10 @@
 package team.lodestar.enchmod.datagen.enchantment.database.dataentry;
 
-import com.google.gson.JsonObject;
 import com.machinezoo.noexception.optional.OptionalBoolean;
 import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EnchantmentTags;
@@ -21,7 +23,7 @@ import team.lodestar.lodestone.helpers.DataHelper;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EnchantmentDefinitionEntry extends WaywardDatagenDatabaseEntry {
+public class EnchantmentDefinitionJsonBody extends WaywardDatagenJsonBody<EnchantmentBrick> {
     private final Either<ResourceKey<Enchantment>, ResourceLocation> key;
     private final EnchantmentBrick.BrickShape shape;
     private final int maxLevel;
@@ -36,14 +38,14 @@ public class EnchantmentDefinitionEntry extends WaywardDatagenDatabaseEntry {
     private final List<TagKey<Item>> validItems = new ArrayList<>();
     private final List<TagKey<Item>> invalidItems = new ArrayList<>();
 
-    public EnchantmentDefinitionEntry(ResourceKey<Enchantment> key, EnchantmentBrick.BrickShape shape, int maxLevel) {
+    public EnchantmentDefinitionJsonBody(ResourceKey<Enchantment> key, EnchantmentBrick.BrickShape shape, int maxLevel) {
         super(key.location());
         this.key = Either.left(key);
         this.shape = shape;
         this.maxLevel = maxLevel;
     }
 
-    public EnchantmentDefinitionEntry(ResourceLocation key, EnchantmentBrick.BrickShape shape, int maxLevel) {
+    public EnchantmentDefinitionJsonBody(ResourceLocation key, EnchantmentBrick.BrickShape shape, int maxLevel) {
         super(key);
         this.key = Either.right(key);
         this.shape = shape;
@@ -54,49 +56,49 @@ public class EnchantmentDefinitionEntry extends WaywardDatagenDatabaseEntry {
         return maxLevel;
     }
 
-    public EnchantmentDefinitionEntry changedTexture(String texture) {
+    public EnchantmentDefinitionJsonBody changedTexture(String texture) {
         this.texture = texture;
         return this;
     }
 
-    public EnchantmentDefinitionEntry changedName(String name) {
+    public EnchantmentDefinitionJsonBody changedName(String name) {
         this.name = name;
         return this;
     }
 
-    public EnchantmentDefinitionEntry description(String description) {
+    public EnchantmentDefinitionJsonBody description(String description) {
         this.description = description;
         return this;
     }
 
-    public EnchantmentDefinitionEntry subtext(String subtext) {
+    public EnchantmentDefinitionJsonBody subtext(String subtext) {
         this.subtext = subtext;
         return this;
     }
 
-    public EnchantmentDefinitionEntry removeExistingTreasureStatus() {
+    public EnchantmentDefinitionJsonBody removeExistingTreasureStatus() {
         this.treasureStatus = OptionalBoolean.of(false);
         return this;
     }
 
-    public EnchantmentDefinitionEntry addTreasureStatus() {
+    public EnchantmentDefinitionJsonBody addTreasureStatus() {
         this.treasureStatus = OptionalBoolean.of(true);
         return this;
     }
 
-    public EnchantmentDefinitionEntry addCurseStatus() {
+    public EnchantmentDefinitionJsonBody addCurseStatus() {
         this.curseStatus = true;
         return this;
     }
 
     @SafeVarargs
-    public final EnchantmentDefinitionEntry validItems(TagKey<Item>... tags) {
+    public final EnchantmentDefinitionJsonBody validItems(TagKey<Item>... tags) {
         validItems.addAll(List.of(tags));
         return this;
     }
 
     @SafeVarargs
-    public final EnchantmentDefinitionEntry invalidItems(TagKey<Item>... tags) {
+    public final EnchantmentDefinitionJsonBody invalidItems(TagKey<Item>... tags) {
         invalidItems.addAll(List.of(tags));
         return this;
     }
@@ -120,14 +122,18 @@ public class EnchantmentDefinitionEntry extends WaywardDatagenDatabaseEntry {
     public String getDataLocation() {
         return "enchmod_data/enchant";
     }
+
     @Override
-    public JsonObject build(EnchantmentEverythingDatagen datagen) {
-        JsonObject object = new JsonObject();
-        var location = getKey();
-        object.addProperty("enchantment", location.toString());
-        object.addProperty("shape", shape.getSerializedName());
-        object.addProperty("texture", datagen.getBrickTextureLocation(texture != null ? texture : location.getPath(), curseStatus));
-        return object;
+    public EnchantmentBrick build(EnchantmentEverythingDatagen datagen, HolderLookup.Provider provider) {
+        var textureLocation = datagen.getBrickTextureLocation(texture != null ? texture : getKey().getPath(), curseStatus);
+        var enchantmentRegistryLookup = provider.lookup(Registries.ENCHANTMENT).orElseThrow();
+        var holder = enchantmentRegistryLookup.get(ResourceKey.create(Registries.ENCHANTMENT, getKey())).orElseThrow();
+        return new EnchantmentBrick(holder, shape, textureLocation);
+    }
+
+    @Override
+    public Codec<EnchantmentBrick> getCodec() {
+        return EnchantmentBrick.DIRECT_CODEC;
     }
 
     private String fixName(String name) {

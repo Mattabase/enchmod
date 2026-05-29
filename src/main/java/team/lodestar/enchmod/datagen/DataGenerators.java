@@ -43,7 +43,7 @@ public class DataGenerators {
         var damageTypeTagDatagen = new EnchmodDamageTypeTagDatagen(output, registryProvider, helper);
         var entityTypeTagDatagen = new EnchmodEntityTypeTagDatagen(output, registryProvider, helper);
 
-        var enchantmentEverythingDatagen = new EnchantmentEverythingDatagen(output, langDatagen);
+        var enchantmentEverythingDatagen = new EnchantmentEverythingDatagen(output, registryProvider, langDatagen);
 
         generator.addProvider(includeServer, langDatagen);
         generator.addProvider(includeClient, soundDatagen);

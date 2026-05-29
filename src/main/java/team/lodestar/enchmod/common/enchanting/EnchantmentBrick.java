@@ -21,7 +21,6 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.NotNull;
 import team.lodestar.enchmod.EnchMod;
-import team.lodestar.enchmod.common.ModUtils;
 import team.lodestar.enchmod.core.listeners.EnchantmentBrickDataReloadListener;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 import team.lodestar.lodestone.modules.toolkit.codec.LodestoneStreamCodecs;

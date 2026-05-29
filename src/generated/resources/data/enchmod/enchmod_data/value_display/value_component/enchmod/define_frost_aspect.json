@@ -1,5 +1,6 @@
 {
-  "complex_display": {
+  "component": "enchmod:define_frost_aspect",
+  "definition_reader": {
     "value_condensers": [],
     "value_readers": [
       {
@@ -21,6 +22,5 @@
         "self_comparison_only": true
       }
     ]
-  },
-  "component": "enchmod:define_frost_aspect"
+  }
 }

@@ -1,48 +1,54 @@
 package team.lodestar.enchmod.core.listeners;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonParseException;
-import com.mojang.serialization.JsonOps;
-import net.minecraft.resources.RegistryOps;
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
+import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
+import team.lodestar.lodestone.modules.toolkit.reload_listener.CodecBasedReloadListener;
 
+import java.util.Collection;
 import java.util.Map;
 
-public class EnchantmentBoonDataReloadListener extends SimpleJsonResourceReloadListener {
+public class EnchantmentBoonDataReloadListener extends FancyCodecBasedReloadListener<ResourceKey<Enchantment>, EnchantmentBoon> {
 
-    private static final Gson GSON = new GsonBuilder().create();
+    public static final EnchantmentBoonDataReloadListener DATA = new EnchantmentBoonDataReloadListener();
 
     public EnchantmentBoonDataReloadListener() {
-        super(GSON, "enchmod_data/boon");
+        super("enchmod_data/boon");
     }
 
     public static void register(AddReloadListenerEvent event) {
-        event.addListener(new EnchantmentBoonDataReloadListener());
+        event.addListener(DATA);
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> objectIn, ResourceManager resourceManagerIn, ProfilerFiller profilerIn) {
-        ModEnchantmentData.ENCHANTMENT_BOONS.clear();
+    public Either<Collection<EnchantmentBoon>, Map<ResourceKey<Enchantment>, EnchantmentBoon>> collection() {
+        return Either.right(ModEnchantmentData.ENCHANTMENT_BOONS);
+    }
 
-        for (int i = 0; i < objectIn.size(); i++) {
-            var location = (ResourceLocation) objectIn.keySet().toArray()[i];
-            var object = objectIn.get(location).getAsJsonObject();
 
-            try {
-                var result = EnchantmentBoon.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).result();
-                result.ifPresent(b -> ModEnchantmentData.ENCHANTMENT_BOONS.put(b.enchantment().getKey(), b));
-            } catch (JsonParseException exception) {
-                EnchMod.LOGGER.info("Could not parse Bonus Enchantment Source Data: ", exception);
-            }
-        }
+    @Override
+    public Codec<ResourceKey<Enchantment>> getKeyCodec() {
+        return ResourceKey.codec(Registries.ENCHANTMENT);
+    }
+
+    @Override
+    public Codec<EnchantmentBoon> getCodec() {
+        return EnchantmentBoon.DIRECT_CODEC;
+    }
+
+    @Override
+    public ResourceKey<Enchantment> getID(EnchantmentBoon instance) {
+        return instance.enchantment().getKey();
     }
 }

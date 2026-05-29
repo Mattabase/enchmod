@@ -16,7 +16,7 @@ import java.util.UUID;
 public class PetrifyingGazeData {
 
     public static final Codec<PetrifyingGazeData> CODEC = RecordCodecBuilder.create(obj -> obj.group(
-            Codec.unboundedMap(UUIDUtil.CODEC, PetrifyingGazeTag.CODEC).fieldOf("tags").forGetter(c -> c.tags)
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, PetrifyingGazeTag.CODEC).fieldOf("tags").forGetter(c -> c.tags)
     ).apply(obj, PetrifyingGazeData::new));
 
     public static final StreamCodec<ByteBuf, PetrifyingGazeData> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -42,6 +42,10 @@ public class PetrifyingGazeData {
 
     public void removeLooker(LivingEntity looker) {
         tags.remove(looker.getUUID());
+    }
+
+    public void clear() {
+        tags.clear();
     }
 
     public boolean isBeingWatched() {

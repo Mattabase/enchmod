@@ -4,7 +4,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.AttributeDisplayEntry;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.AttributeDisplayJsonBody;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
 
 import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenSystemCommons.*;
@@ -55,11 +55,11 @@ public class EnchantmentAttributeDisplayDatagenData {
         //Enchmod Attributes
     }
 
-    public static AttributeDisplayEntry addAttributeDisplay(Holder<Attribute> attribute) {
+    public static AttributeDisplayJsonBody addAttributeDisplay(Holder<Attribute> attribute) {
         return addAttributeDisplay(attribute.getKey().location());
     }
 
-    public static AttributeDisplayEntry addAttributeDisplay(ResourceLocation key) {
-        return addData(key, AttributeDisplayEntry::new);
+    public static AttributeDisplayJsonBody addAttributeDisplay(ResourceLocation key) {
+        return addData(key, AttributeDisplayJsonBody::new);
     }
 }

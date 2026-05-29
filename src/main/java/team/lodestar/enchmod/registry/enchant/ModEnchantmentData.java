@@ -24,10 +24,8 @@ import java.util.Map;
 public class ModEnchantmentData {
 
     public static final Map<ResourceKey<Enchantment>, EnchantmentBrick> ENCHANTMENT_BRICKS = new HashMap<>();
-//    public static final Map<ResourceKey<Enchantment>, EnchantmentBrick> ENCHANTMENT_BRICKS_REMOTE = new HashMap<>();
 
     public static final Map<ResourceKey<Enchantment>, EnchantmentBoon> ENCHANTMENT_BOONS = new HashMap<>();
-//    public static final Map<ResourceKey<Enchantment>, EnchantmentBoon> ENCHANTMENT_BOONS_REMOTE = new HashMap<>();
 
     public static final Map<ResourceLocation, EnchantmentCategory> ENCHANTMENT_CATEGORIES = new LinkedHashMap<>();
 

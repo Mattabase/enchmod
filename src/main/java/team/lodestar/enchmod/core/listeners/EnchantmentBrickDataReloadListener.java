@@ -1,9 +1,9 @@
 package team.lodestar.enchmod.core.listeners;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -13,22 +13,21 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.EnchMod;
+import team.lodestar.enchmod.common.enchanting.EnchantmentBoon;
 import team.lodestar.enchmod.common.enchanting.EnchantmentBrick;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 
+import java.util.Collection;
 import java.util.Map;
 
-public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReloadListener {
-
-    private static final Gson GSON = new GsonBuilder().create();
+public class EnchantmentBrickDataReloadListener extends FancyCodecBasedReloadListener<ResourceKey<Enchantment>, EnchantmentBrick> {
 
     public EnchantmentBrickDataReloadListener() {
-        super(GSON, "enchmod_data/enchant");
+        super("enchmod_data/enchant");
     }
 
     public static void register(AddReloadListenerEvent event) {
@@ -36,24 +35,29 @@ public class EnchantmentBrickDataReloadListener extends SimpleJsonResourceReload
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> objectIn, ResourceManager resourceManagerIn, ProfilerFiller profilerIn) {
-        ModEnchantmentData.ENCHANTMENT_BRICKS.clear();
-
-        for (int i = 0; i < objectIn.size(); i++) {
-            var location = (ResourceLocation) objectIn.keySet().toArray()[i];
-            var object = objectIn.get(location).getAsJsonObject();
-
-            try {
-                var result = EnchantmentBrick.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup()), object).result();
-                result.ifPresent(brick -> {
-                    var key = brick.enchantment().getKey();
-                    ModEnchantmentData.ENCHANTMENT_BRICKS.put(key, brick);
-                });
-            } catch (JsonParseException exception) {
-                EnchMod.LOGGER.info("Could not parse Enchantment Brick Data: ", exception);
-            }
-        }
+    protected void apply(Map<ResourceLocation, JsonElement> objects, ResourceManager resourceManager, ProfilerFiller profilerFiller) {
+        super.apply(objects, resourceManager, profilerFiller);
         populateUnknownEntries(getRegistryLookup());
+    }
+
+    @Override
+    public Either<Collection<EnchantmentBrick>, Map<ResourceKey<Enchantment>, EnchantmentBrick>> collection() {
+        return Either.right(ModEnchantmentData.ENCHANTMENT_BRICKS);
+    }
+
+    @Override
+    public Codec<ResourceKey<Enchantment>> getKeyCodec() {
+        return ResourceKey.codec(Registries.ENCHANTMENT);
+    }
+
+    @Override
+    public Codec<EnchantmentBrick> getCodec() {
+        return EnchantmentBrick.DIRECT_CODEC;
+    }
+
+    @Override
+    public ResourceKey<Enchantment> getID(EnchantmentBrick instance) {
+        return instance.enchantment().getKey();
     }
 
     public static EnchantmentBrick getEnchantmentBrickSafe(Registry<Enchantment> registry, ResourceKey<Enchantment> key) {

@@ -1,6 +1,6 @@
 {
   "component": "minecraft:projectile_spread",
-  "simple_display": [
+  "value_component_reader": [
     {
       "base_value": 1.0
     }

@@ -3,6 +3,7 @@ package team.lodestar.enchmod.common.enchanting.value_display;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -18,12 +19,18 @@ import static net.minecraft.core.registries.Registries.ENCHANTMENT_ENTITY_EFFECT
 public record DisplayedEntityEffect(MapCodec<? extends EnchantmentEntityEffect> entityEffect, EnchantmentDefinitionReader display) {
 
     public static ResourceLocation getComponentId(MapCodec<? extends EnchantmentEntityEffect> entityEffect) {
-        for (Map.Entry<ResourceKey<MapCodec<? extends EnchantmentEntityEffect>>, MapCodec<? extends EnchantmentEntityEffect>> entry : BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE.entrySet()) {
-            if (entry.getValue().equals(entityEffect)) {
-                return entry.getKey().location();
+        var registry = BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE;
+        for (ResourceLocation key : registry.keySet()) {
+            var effect = Objects.requireNonNull(registry.get(key));
+            if (effect.equals(entityEffect)) {
+                return key;
             }
         }
         throw new UnsupportedOperationException();
+    }
+    public static MapCodec<? extends EnchantmentEntityEffect> getComponent(ResourceLocation id) {
+        var registry = BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE;
+        return registry.get(id);
     }
 
     public static final Codec<MapCodec<? extends EnchantmentEntityEffect>> EFFECT_CODEC = BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE.byNameCodec();

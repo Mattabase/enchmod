@@ -8,7 +8,7 @@ import net.minecraft.world.item.enchantment.effects.*;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedEntityEffect;
 import team.lodestar.enchmod.common.enchanting.value_display.math.ComparisonType;
 import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
-import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.EntityEffectDisplayEntry;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.EntityEffectDisplayEntryJsonBody;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentEffects;
 
 import static team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenSystemCommons.*;
@@ -216,15 +216,15 @@ public class EnchantmentEntityEffectDisplayDatagenData {
                 .valueReader(r -> r.id("enchmod:somersault_recoil"), "Somersault Recoil");
     }
 
-    public static EntityEffectDisplayEntry addEntityDisplay(MapCodec<? extends EnchantmentEntityEffect> codec) {
+    public static EntityEffectDisplayEntryJsonBody addEntityDisplay(MapCodec<? extends EnchantmentEntityEffect> codec) {
         return addEntityDisplay(DisplayedEntityEffect.getComponentId(codec));
     }
 
-    public static EntityEffectDisplayEntry addEntityDisplay(Holder<MapCodec<? extends EnchantmentEntityEffect>> codec) {
+    public static EntityEffectDisplayEntryJsonBody addEntityDisplay(Holder<MapCodec<? extends EnchantmentEntityEffect>> codec) {
         return addEntityDisplay(codec.value());
     }
 
-    public static EntityEffectDisplayEntry addEntityDisplay(ResourceLocation key) {
-        return addData(key, EntityEffectDisplayEntry::new);
+    public static EntityEffectDisplayEntryJsonBody addEntityDisplay(ResourceLocation key) {
+        return addData(key, EntityEffectDisplayEntryJsonBody::new);
     }
 }

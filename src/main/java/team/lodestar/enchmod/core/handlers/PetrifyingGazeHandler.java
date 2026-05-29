@@ -39,9 +39,6 @@ import java.util.function.Supplier;
 public class PetrifyingGazeHandler {
 
     public static final ResourceLocation TERRIFIED = EnchMod.path("terrified");
-    public static final Function<Integer, Multimap<Holder<Attribute>, AttributeModifier>> TERRIFIED_MODIFIERS =
-            i -> ImmutableMultimap.of(Attributes.MOVEMENT_SPEED, new AttributeModifier(TERRIFIED, i * 0.01f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-
     public static void spawnParticle(ServerLevel level, LivingEntity theLooker, LivingEntity target) {
         ModParticleEffectTypes.PETRIFYING_TENDRIL.createEffect(target)
                 .at(target.getHitbox().getBottomCenter().add(0, target.getHitbox().getYsize() + 0.5f, 0))
@@ -60,10 +57,12 @@ public class PetrifyingGazeHandler {
             if (data.isBeingWatched()) {
                 if (slowdown > 0) {
                     attributes.addTransientAttributeModifiers(modifiers);
+                    data.clear();
                 }
             }
             else {
                 affected.removeData(dataType);
+                affected.syncData(dataType);
                 attributes.removeAttributeModifiers(modifiers);
             }
         }

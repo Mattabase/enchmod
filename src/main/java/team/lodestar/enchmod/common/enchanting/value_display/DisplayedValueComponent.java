@@ -33,7 +33,7 @@ public record DisplayedValueComponent(DataComponentType<?> valueComponent,
 
     public static final Codec<DisplayedValueComponent> DIRECT_CODEC = RecordCodecBuilder.create(inst -> inst.group(
             EnchantmentEffectComponents.COMPONENT_CODEC.fieldOf("component").forGetter(DisplayedValueComponent::valueComponent),
-            EnchantmentValueComponentReader.CODEC.listOf().optionalFieldOf("value_effect_reader").forGetter(DisplayedValueComponent::valueEffectReader),
+            EnchantmentValueComponentReader.CODEC.listOf().optionalFieldOf("value_component_reader").forGetter(DisplayedValueComponent::valueEffectReader),
             EnchantmentDefinitionReader.CODEC.optionalFieldOf("definition_reader").forGetter(DisplayedValueComponent::definitionReader)
     ).apply(inst, DisplayedValueComponent::new));
 

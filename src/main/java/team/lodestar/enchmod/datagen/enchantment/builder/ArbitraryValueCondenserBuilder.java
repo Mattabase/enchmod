@@ -3,6 +3,7 @@ package team.lodestar.enchmod.datagen.enchantment.builder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import team.lodestar.enchmod.common.enchanting.value_display.math.ComparisonType;
+import team.lodestar.enchmod.common.enchanting.value_display.reader.EnchantmentEffectValueCondenser;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,15 +28,7 @@ public final class ArbitraryValueCondenserBuilder {
         return this;
     }
 
-    public JsonObject build() {
-        JsonObject json = new JsonObject();
-        json.addProperty("updated_name", updatedName);
-        JsonArray array = new JsonArray();
-        for (int i : indices) {
-            array.add(i);
-        }
-        json.add("indices", array);
-        json.addProperty("condition", type.getSerializedName());
-        return json;
+    public EnchantmentEffectValueCondenser build() {
+        return new EnchantmentEffectValueCondenser(updatedName, indices, type);
     }
 }

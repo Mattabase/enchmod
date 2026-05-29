@@ -295,6 +295,7 @@ public class EnchantmentTooltipHelper {
         if (language.has(key)) {
             component.append(Component.translatable(key, left, right).withStyle(ChatFormatting.DARK_GRAY));
         } else {
+
             if (key.contains(":")) {
                 key = key.substring(key.indexOf(":") + 1);
             }

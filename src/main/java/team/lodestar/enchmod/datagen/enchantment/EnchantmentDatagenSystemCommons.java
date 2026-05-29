@@ -10,8 +10,8 @@ import team.lodestar.enchmod.datagen.enchantment.database.VanillaEnchantmentData
 import team.lodestar.enchmod.datagen.enchantment.database.display.EnchantmentAttributeDisplayDatagenData;
 import team.lodestar.enchmod.datagen.enchantment.database.display.EnchantmentEntityEffectDisplayDatagenData;
 import team.lodestar.enchmod.datagen.enchantment.database.display.EnchantmentValueEffectDisplayDatagenData;
-import team.lodestar.enchmod.datagen.enchantment.database.dataentry.WaywardDatagenDatabaseEntry;
-import team.lodestar.enchmod.datagen.enchantment.database.dataentry.EnchantmentDefinitionEntry;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.WaywardDatagenBody;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.EnchantmentDefinitionJsonBody;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -20,8 +20,8 @@ import java.util.function.Function;
 
 public class EnchantmentDatagenSystemCommons {
 
-    public static final HashMap<ResourceLocation, EnchantmentDefinitionEntry> ENCHANTMENT_DATA = new LinkedHashMap<>();
-    public static final HashMap<ResourceLocation, WaywardDatagenDatabaseEntry> DISPLAY_DATA = new LinkedHashMap<>();
+    public static final HashMap<ResourceLocation, EnchantmentDefinitionJsonBody> ENCHANTMENT_DATA = new LinkedHashMap<>();
+    public static final HashMap<ResourceLocation, WaywardDatagenBody> DISPLAY_DATA = new LinkedHashMap<>();
 
     static {
         VanillaEnchantmentDatagenData.init();
@@ -33,40 +33,40 @@ public class EnchantmentDatagenSystemCommons {
         EnchantmentEntityEffectDisplayDatagenData.init();
     }
 
-    public static <T extends WaywardDatagenDatabaseEntry> void forAllMatchingData(Class<T> type, Consumer<T> consumer) {
-        for (WaywardDatagenDatabaseEntry value : ENCHANTMENT_DATA.values()) {
+    public static <T extends WaywardDatagenBody> void forAllMatchingData(Class<T> type, Consumer<T> consumer) {
+        for (WaywardDatagenBody value : ENCHANTMENT_DATA.values()) {
             if (type.isInstance(value)) {
                 consumer.accept(type.cast(value));
             }
         }
     }
 
-    public static  void forAllData(Consumer<WaywardDatagenDatabaseEntry> consumer) {
-        for (WaywardDatagenDatabaseEntry value : ENCHANTMENT_DATA.values()) {
+    public static  void forAllData(Consumer<WaywardDatagenBody> consumer) {
+        for (WaywardDatagenBody value : ENCHANTMENT_DATA.values()) {
             consumer.accept(value);
         }
-        for (WaywardDatagenDatabaseEntry value : DISPLAY_DATA.values()) {
+        for (WaywardDatagenBody value : DISPLAY_DATA.values()) {
             consumer.accept(value);
         }
     }
 
-    public static EnchantmentDefinitionEntry addEnchantmentKeys(ResourceLocation key, EnchantmentBrick.BrickShape shape, int maxLevel) {
-        var entry = new EnchantmentDefinitionEntry(key, shape, maxLevel);
+    public static EnchantmentDefinitionJsonBody addEnchantmentKeys(ResourceLocation key, EnchantmentBrick.BrickShape shape, int maxLevel) {
+        var entry = new EnchantmentDefinitionJsonBody(key, shape, maxLevel);
         return addFancyData(key, entry);
     }
 
-    public static EnchantmentDefinitionEntry addEnchantmentKeys(ResourceKey<Enchantment> key, EnchantmentBrick.BrickShape shape, int maxLevel) {
+    public static EnchantmentDefinitionJsonBody addEnchantmentKeys(ResourceKey<Enchantment> key, EnchantmentBrick.BrickShape shape, int maxLevel) {
         var location = key.location();
-        var entry = new EnchantmentDefinitionEntry(key, shape, maxLevel);
+        var entry = new EnchantmentDefinitionJsonBody(key, shape, maxLevel);
         return addFancyData(location, entry);
     }
 
-    public static <T extends WaywardDatagenDatabaseEntry> T addData(ResourceLocation key, Function<ResourceLocation, T> entry) {
+    public static <T extends WaywardDatagenBody> T addData(ResourceLocation key, Function<ResourceLocation, T> entry) {
         return addFancyData(key, entry.apply(key));
     }
 
-    public static <T extends WaywardDatagenDatabaseEntry> T addFancyData(ResourceLocation key, T entry) {
-        if (entry instanceof EnchantmentDefinitionEntry cast) {
+    public static <T extends WaywardDatagenBody> T addFancyData(ResourceLocation key, T entry) {
+        if (entry instanceof EnchantmentDefinitionJsonBody cast) {
             ENCHANTMENT_DATA.put(key, cast);
         }
         else {

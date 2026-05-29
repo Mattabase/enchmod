@@ -7,7 +7,7 @@ import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.Enchantments;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
 import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
-import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.ValueComponentDisplayEntry;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.ValueComponentDisplayJsonBody;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentComponents;
 import team.lodestar.lodestone.registry.common.tag.LodestoneItemTags;
 import team.lodestar.wayward_attributes.registry.WaywardAttributeTypes;
@@ -95,15 +95,15 @@ public class EnchantmentValueEffectDisplayDatagenData {
                 .reader(c -> c.baseComponent(EnchantmentEffectComponents.DAMAGE));
     }
 
-    public static <T> ValueComponentDisplayEntry addValueDisplay(Supplier<DataComponentType<T>> component) {
+    public static <T> ValueComponentDisplayJsonBody addValueDisplay(Supplier<DataComponentType<T>> component) {
         return addValueDisplay(component.get());
     }
 
-    public static <T> ValueComponentDisplayEntry addValueDisplay(DataComponentType<T> component) {
+    public static <T> ValueComponentDisplayJsonBody addValueDisplay(DataComponentType<T> component) {
         return addValueDisplay(DisplayedValueComponent.getComponentId(component));
     }
 
-    public static ValueComponentDisplayEntry addValueDisplay(ResourceLocation key) {
-        return addData(key, ValueComponentDisplayEntry::new);
+    public static ValueComponentDisplayJsonBody addValueDisplay(ResourceLocation key) {
+        return addData(key, ValueComponentDisplayJsonBody::new);
     }
 }

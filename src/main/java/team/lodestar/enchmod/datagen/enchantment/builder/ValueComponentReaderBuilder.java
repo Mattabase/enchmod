@@ -3,14 +3,19 @@ package team.lodestar.enchmod.datagen.enchantment.builder;
 import com.google.gson.JsonObject;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.Item;
+import team.lodestar.enchmod.EnchMod;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedValueComponent;
 import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
+import team.lodestar.enchmod.common.enchanting.value_display.reader.EnchantmentValueComponentReader;
 import team.lodestar.enchmod.common.enchanting.value_display.reader.ValuePostProcessor;
 import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
+
+import java.util.Optional;
 
 public final class ValueComponentReaderBuilder {
     private String id;
@@ -64,34 +69,8 @@ public final class ValueComponentReaderBuilder {
         }
     }
 
-    public JsonObject build() {
-        JsonObject json = new JsonObject();
-
-        if (id != null) {
-            json.addProperty("id", id);
-        }
-        if (filter != null) {
-            json.addProperty("filter", filter.location().toString());
-        }
-        if (baseAttribute != null) {
-            json.addProperty("base_attribute", baseAttribute.getKey().location().toString());
-        }
-        if (baseComponent != null) {
-            json.addProperty("base_component", DisplayedValueComponent.getComponentId(baseComponent).toString());
-        }
-        if (postProcessor != null) {
-            JsonObject postProcessor = new JsonObject();
-            postProcessor.addProperty("attribute", this.postProcessor.attribute().getKey().location().toString());
-            postProcessor.addProperty("type", this.postProcessor.type().getSerializedName());
-            json.add("post_processor", postProcessor);
-        }
-        if (effectivelyAnAttribute) {
-            json.addProperty("effectively_an_attribute", true);
-        }
-        if (baseValue != 0) {
-            json.addProperty("base_value", baseValue);
-        }
-
-        return json;
+    public EnchantmentValueComponentReader build() {
+        var id = Optional.ofNullable(this.id).map(EnchMod::path);
+        return new EnchantmentValueComponentReader(id, Optional.of(filter), Optional.of(baseAttribute), Optional.of(baseComponent), Optional.of(postProcessor), effectivelyAnAttribute, baseValue);
     }
 }

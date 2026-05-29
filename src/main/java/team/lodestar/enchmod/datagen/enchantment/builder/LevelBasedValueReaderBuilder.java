@@ -1,11 +1,13 @@
 package team.lodestar.enchmod.datagen.enchantment.builder;
 
-import com.google.gson.JsonObject;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper;
 import team.lodestar.enchmod.common.enchanting.value_display.math.OperationType;
+import team.lodestar.enchmod.common.enchanting.value_display.reader.LevelBasedValueReader;
 import team.lodestar.enchmod.datagen.EnchmodLangDatagen;
+
+import java.util.Optional;
 
 public final class LevelBasedValueReaderBuilder {
     private String id;
@@ -43,16 +45,7 @@ public final class LevelBasedValueReaderBuilder {
         langDatagen.addModifierKey(id, displayType, translation);
     }
 
-    public JsonObject build() {
-        JsonObject json = new JsonObject();
-
-        json.addProperty("id", id);
-        json.addProperty("type", type.getSerializedName());
-        json.addProperty("base", base);
-        json.addProperty("self_comparison_only", selfComparisonOnly);
-        if (baseAttribute != null) {
-            json.addProperty("base_attribute", baseAttribute.getKey().location().toString());
-        }
-        return json;
+    public LevelBasedValueReader build() {
+        return new LevelBasedValueReader(id, type, base, selfComparisonOnly, Optional.ofNullable(baseAttribute));
     }
 }

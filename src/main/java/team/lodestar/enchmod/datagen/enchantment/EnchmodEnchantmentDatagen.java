@@ -51,7 +51,7 @@ import team.lodestar.enchmod.common.enchanting.effect.protection.FireProtectionI
 import team.lodestar.enchmod.common.enchanting.effect.whirlwind.ChargeWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.effect.whirlwind.TriggerWhirlwindEffect;
 import team.lodestar.enchmod.common.enchanting.value.ExponentialValue;
-import team.lodestar.enchmod.datagen.enchantment.database.dataentry.EnchantmentDefinitionEntry;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.EnchantmentDefinitionJsonBody;
 import team.lodestar.enchmod.registry.ModDamageTypeKeys;
 import team.lodestar.enchmod.registry.ModMobEffectTypes;
 import team.lodestar.enchmod.registry.ModTags;
@@ -1430,7 +1430,7 @@ public class EnchmodEnchantmentDatagen {
 
     public static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> enchantment, EquipmentSlotGroup group, Consumer<Enchantment.Builder> effect) {
         TagKey<Item> enchantable = ModTags.ItemTags.ENCHANTABLE_TAGS.get(enchantment);
-        EnchantmentDefinitionEntry data = (EnchantmentDefinitionEntry) EnchantmentDatagenSystemCommons.ENCHANTMENT_DATA.get(enchantment.location());
+        EnchantmentDefinitionJsonBody data = EnchantmentDatagenSystemCommons.ENCHANTMENT_DATA.get(enchantment.location());
         register(context, enchantment, enchantable, data.getMaxLevel(), group, effect);
     }
 

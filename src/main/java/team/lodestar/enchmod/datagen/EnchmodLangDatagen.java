@@ -11,7 +11,7 @@ import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper
 import team.lodestar.enchmod.client.tooltip.enchantment.EnchantmentTooltipHelper.DisplayType;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
 import team.lodestar.enchmod.datagen.enchantment.EnchantmentDatagenSystemCommons;
-import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.LevelBasedValueParserEntry;
+import team.lodestar.enchmod.datagen.enchantment.database.dataentry.display.EnchantmentDefinitionReaderJsonBody;
 import team.lodestar.enchmod.registry.*;
 import team.lodestar.lodestone.helpers.DataHelper;
 
@@ -103,7 +103,7 @@ public class EnchmodLangDatagen extends LanguageProvider {
         add(EnchantmentCategory.createCategoryLangKey(key), name);
     }
 
-    public void addModifierKey(String key, LevelBasedValueParserEntry.VariantEntry variantEntry) {
+    public void addModifierKey(String key, EnchantmentDefinitionReaderJsonBody.VariantEntry variantEntry) {
         var translation = variantEntry.translation();
         var langKey = EnchantmentTooltipHelper.createValueDisplayLangKey(key, variantEntry.enchantment());
         addDisplay(langKey, translation);

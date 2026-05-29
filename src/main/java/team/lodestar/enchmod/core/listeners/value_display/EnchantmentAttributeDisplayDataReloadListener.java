@@ -1,42 +1,47 @@
 package team.lodestar.enchmod.core.listeners.value_display;
 
-import com.google.gson.*;
-import com.mojang.serialization.JsonOps;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.Holder;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.common.enchanting.value_display.DisplayedAttribute;
+import team.lodestar.enchmod.core.listeners.FancyCodecBasedReloadListener;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
 
+import java.util.Collection;
 import java.util.Map;
 
-public class EnchantmentAttributeDisplayDataReloadListener extends SimpleJsonResourceReloadListener {
+public class EnchantmentAttributeDisplayDataReloadListener extends FancyCodecBasedReloadListener<Holder<Attribute>, DisplayedAttribute> {
 
     public static final String DIRECTORY = "enchmod_data/value_display/attribute";
-    private static final Gson GSON = new GsonBuilder().create();
+    public static final EnchantmentAttributeDisplayDataReloadListener DATA = new EnchantmentAttributeDisplayDataReloadListener();
 
     public EnchantmentAttributeDisplayDataReloadListener() {
-        super(GSON, DIRECTORY);
+        super(DIRECTORY);
     }
 
     public static void register(AddReloadListenerEvent event) {
-        event.addListener(new EnchantmentAttributeDisplayDataReloadListener());
+        event.addListener(DATA);
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> objectIn, ResourceManager resourceManagerIn, ProfilerFiller profilerIn) {
-        ModEnchantmentData.DISPLAYED_ATTRIBUTES.clear();
-        var context = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
-        for (int i = 0; i < objectIn.size(); i++) {
-            var location = (ResourceLocation) objectIn.keySet().toArray()[i];
-            var object = objectIn.get(location).getAsJsonObject();
-            var optional = DisplayedAttribute.DIRECT_CODEC.parse(context, object).result();
-            if (optional.isPresent()) {
-                var result = optional.get();
-                ModEnchantmentData.DISPLAYED_ATTRIBUTES.put(result.attribute(), result);
-            }
-        }
+    public Either<Collection<DisplayedAttribute>, Map<Holder<Attribute>, DisplayedAttribute>> collection() {
+        return Either.right(ModEnchantmentData.DISPLAYED_ATTRIBUTES);
+    }
+
+    @Override
+    public Codec<Holder<Attribute>> getKeyCodec() {
+        return Attribute.CODEC;
+    }
+
+    @Override
+    public Codec<DisplayedAttribute> getCodec() {
+        return DisplayedAttribute.DIRECT_CODEC;
+    }
+
+    @Override
+    public Holder<Attribute> getID(DisplayedAttribute instance) {
+        return instance.attribute();
     }
 }

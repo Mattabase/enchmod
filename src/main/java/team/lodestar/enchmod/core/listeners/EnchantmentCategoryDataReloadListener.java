@@ -1,45 +1,49 @@
 package team.lodestar.enchmod.core.listeners;
 
-import com.google.gson.*;
-import com.mojang.serialization.*;
-import net.minecraft.resources.*;
-import net.minecraft.server.packs.resources.*;
-import net.minecraft.util.profiling.*;
-import net.neoforged.neoforge.event.*;
-import team.lodestar.enchmod.*;
+import com.google.gson.JsonElement;
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import team.lodestar.enchmod.common.enchanting.category.EnchantmentCategory;
+import team.lodestar.enchmod.common.enchanting.conversion.EnchantmentConversion;
 import team.lodestar.enchmod.registry.enchant.ModEnchantmentData;
+import team.lodestar.lodestone.modules.toolkit.reload_listener.CodecBasedReloadListener;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.Map;
 
-public class EnchantmentCategoryDataReloadListener extends SimpleJsonResourceReloadListener {
+public class EnchantmentCategoryDataReloadListener extends FancyCodecBasedReloadListener<ResourceLocation, EnchantmentCategory> {
 
-    private static final Gson GSON = new GsonBuilder().create();
+    public static final EnchantmentCategoryDataReloadListener DATA = new EnchantmentCategoryDataReloadListener();
 
     public EnchantmentCategoryDataReloadListener() {
-        super(GSON, "enchmod_data/category");
+        super("enchmod_data/category");
     }
 
     public static void register(AddReloadListenerEvent event) {
-        event.addListener(new EnchantmentCategoryDataReloadListener());
+        event.addListener(DATA);
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> objectIn, ResourceManager resourceManagerIn, ProfilerFiller profilerIn) {
-        ModEnchantmentData.ENCHANTMENT_CATEGORIES.clear();
-        for (int i = 0; i < objectIn.size(); i++) {
-            var location = (ResourceLocation) objectIn.keySet().toArray()[i];
-            var array = objectIn.get(location).getAsJsonArray();
-            var context = RegistryOps.create(JsonOps.INSTANCE, getRegistryLookup());
-            for (JsonElement jsonElement : array) {
-                try {
-                    var category = EnchantmentCategory.DIRECT_CODEC.parse(context, jsonElement).getOrThrow(JsonParseException::new);
-                    var key = category.id();
-                    ModEnchantmentData.ENCHANTMENT_CATEGORIES.put(key, category);
-                } catch (JsonParseException exception) {
-                    EnchMod.LOGGER.info("Could not parse Enchantment Category Definition: ", exception);
-                }
-            }
-        }
+    public Either<Collection<EnchantmentCategory>, Map<ResourceLocation, EnchantmentCategory>> collection() {
+        return Either.right(ModEnchantmentData.ENCHANTMENT_CATEGORIES);
+    }
+
+    @Override
+    public Codec<ResourceLocation> getKeyCodec() {
+        return ResourceLocation.CODEC;
+    }
+
+    @Override
+    public Codec<EnchantmentCategory> getCodec() {
+        return EnchantmentCategory.DIRECT_CODEC;
+    }
+
+    @Override
+    public ResourceLocation getID(EnchantmentCategory instance) {
+        return instance.id();
     }
 }
