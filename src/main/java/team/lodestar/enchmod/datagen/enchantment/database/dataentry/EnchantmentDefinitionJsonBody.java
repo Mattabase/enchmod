@@ -1,10 +1,14 @@
 package team.lodestar.enchmod.datagen.enchantment.database.dataentry;
 
+import com.google.gson.JsonElement;
 import com.machinezoo.noexception.optional.OptionalBoolean;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderOwner;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EnchantmentTags;
@@ -126,9 +130,19 @@ public class EnchantmentDefinitionJsonBody extends WaywardDatagenJsonBody<Enchan
     @Override
     public EnchantmentBrick build(EnchantmentEverythingDatagen datagen, HolderLookup.Provider provider) {
         var textureLocation = datagen.getBrickTextureLocation(texture != null ? texture : getKey().getPath(), curseStatus);
-        var enchantmentRegistryLookup = provider.lookup(Registries.ENCHANTMENT).orElseThrow();
-        var holder = enchantmentRegistryLookup.get(ResourceKey.create(Registries.ENCHANTMENT, getKey())).orElseThrow();
-        return new EnchantmentBrick(holder, shape, textureLocation);
+        // Holder is created in buildJson using the encoding RegistryOps to ensure owner identity match
+        return new EnchantmentBrick(null, shape, textureLocation);
+    }
+
+    @Override
+    public JsonElement buildJson(RegistryOps<JsonElement> dynamicOps, EnchantmentBrick instance) {
+        // Create a standalone holder whose HolderOwner is the exact same object the RegistryFixedCodec
+        // will check against during encoding. This avoids the identity mismatch that occurs when
+        // the holder comes from RegistrySetBuilder (UniversalOwner) or a separate serialization context.
+        var enchantmentKey = ResourceKey.create(Registries.ENCHANTMENT, getKey());
+        HolderOwner<Enchantment> owner = dynamicOps.owner(Registries.ENCHANTMENT).orElseThrow();
+        var holder = Holder.Reference.createStandAlone(owner, enchantmentKey);
+        return super.buildJson(dynamicOps, new EnchantmentBrick(holder, instance.shape(), instance.icon()));
     }
 
     @Override
