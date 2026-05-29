@@ -8,6 +8,7 @@ import net.minecraft.server.level.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
 import net.neoforged.neoforge.network.*;
 import net.neoforged.neoforge.network.handling.*;
@@ -80,13 +81,16 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
         if (level.getBlockEntity(pos) instanceof EnchantingTableAccessor accessor) {
             if (player.containerMenu instanceof NewEnchantingTableMenu menu) {
                 var oldBrick = getBrickAtLocation(player, level, oldLocation, oldSlot);
-                if (!brick.equals(oldBrick)) {
-                    //If the brick we are trying to move does not match with the actual brick in the corresponding slot
-                    //Check if it *does* match if we convert it into an appropriate enchantment, matching the behavior in the UI
+                if (oldBrick == null || !brick.equals(oldBrick)) {
                     var heldItem = menu.getEnchantItemSlot().getItem();
-                    var modified = EnchantmentConversion.tryFindAppropriateEnchantment(heldItem, oldBrick.enchantment());
-                    if (modified.isEmpty() || !modified.get().equals(brick.enchantment()))
-                        throw new IllegalStateException("Client tried to move a brick that is not in the expected slot! This is a Desync. Expected: " + oldBrick + ", Actual: " + brick);
+                    var modified = oldBrick == null ? Optional.<Holder<Enchantment>>empty()
+                            : EnchantmentConversion.tryFindAppropriateEnchantment(heldItem, oldBrick.enchantment());
+                    if (modified.isEmpty() || !modified.get().equals(brick.enchantment())) {
+                        if (player.level() instanceof ServerLevel) {
+                            menu.setBricks(new ArrayList<>(accessor.enchmod$getBricks()), true);
+                        }
+                        return;
+                    }
                     oldBrick = EnchantmentBrickDataReloadListener.getEnchantmentBrickSafe(modified.get());
                 }
 
@@ -119,7 +123,10 @@ public class EnchantmentTableMoveBrickPayload extends OneSidedPayloadData {
                 var component = stack.getOrDefault(ModDataComponents.ENCHANTMENT_BRICKS, WaywardItemEnchantmentsDataComponent.EMPTY);
                 //TODO
                 return switch (location) {
-                    case BOOK -> accessor.enchmod$getBricks().get(slot).orElseThrow();
+                    case BOOK -> {
+                        var serverBricks = accessor.enchmod$getBricks();
+                        yield (slot >= 0 && slot < serverBricks.size()) ? serverBricks.get(slot).orElse(null) : null;
+                    }
                     case ENCHANTMENTS -> getBrickFromBelt(component.enchantments(), slot, false);
                     case CURSED_ENCHANTMENTS -> getBrickFromBelt(component.cursedEnchantments(), slot, false);
                 };
